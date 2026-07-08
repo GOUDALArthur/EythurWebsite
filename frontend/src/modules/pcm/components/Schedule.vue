@@ -2,7 +2,7 @@
 import TableSchedule from "./tables/TableSchedule.vue";
 import type { ScheduleRow } from "./tables/TableSchedule.vue";
 import { ref, onMounted } from "vue";
-import { getRaces, getRaceStages } from "../api/apiPcm.ts";
+import { getRaces, getRaceStages } from "../api/pcmApi.ts";
 import type { Race } from "../types/race.ts";
 import type { Stage } from "../types/stage.ts";
 

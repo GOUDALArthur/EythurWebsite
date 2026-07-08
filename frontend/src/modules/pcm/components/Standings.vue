@@ -11,7 +11,7 @@ import {
   getListCyclistCumulativeScore,
   getListCountryCumulativeScore,
   getListTeamCumulativeScore
-} from "../api/apiPcm.ts";
+} from "../api/pcmApi.ts";
 import { CumulativeScore } from "../types/score.ts";
 import type { Race } from "../types/race.ts";
 

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {computed, onMounted, ref} from 'vue';
-import { getCyclists, getRaces, addScore } from "../../api/apiPcm.ts";
+import { getCyclists, getRaces, addScore } from "../../api/pcmApi.ts";
 import type { Cyclist } from "../../types/cyclist.ts";
 import type { Race } from "../../types/race.ts";
 import vSelect from "vue-select";

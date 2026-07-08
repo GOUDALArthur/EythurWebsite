@@ -1,0 +1,81 @@
+import { defineStore } from 'pinia'
+import { ref, computed } from 'vue'
+import { supabase } from '@/lib/api/supabase'
+import type { User, Session } from '@supabase/supabase-js'
+
+export const useAuthStore = defineStore('auth', () => {
+    const user = ref<User | null>(null)
+    const session = ref<Session | null>(null)
+
+    const isAuthenticated = computed(() => !!user.value)
+
+    const initializeAuth = async () => {
+        const { data } = await supabase.auth.getSession()
+        session.value = data.session
+        user.value = data.session?.user || null
+
+        supabase.auth.onAuthStateChange((_event, _session) => {
+            session.value = _session
+            user.value = _session?.user || null
+        })
+    }
+
+    // Inscription
+    const signUp = async (email: string, password: string, nickname: string) => {
+        // On passe le username dans "options.data" pour que le Trigger SQL le récupère
+        const { data, error } = await supabase.auth.signUp({
+            email,
+            password,
+            options: {
+                data: {
+                    username: nickname
+                }
+            }
+        })
+        if (error) throw error
+        // Pas de redirection auto ici car souvent il faut valider l'email d'abord
+    }
+
+    // Connexion
+    const signIn = async (loginIdentifier: string, password: string) => {
+        let emailToUse = loginIdentifier
+
+        const isEmail = loginIdentifier.includes('@')
+
+        if (!isEmail) {
+            // On cherche l'email associé au pseudo
+            const { data, error } = await supabase
+                .rpc('get_email_by_username', {
+                    username_input: loginIdentifier
+                })
+
+            if (error) {
+                console.error("Erreur RPC:", error)
+                throw new Error("Erreur technique")
+            }
+
+            if (!data) {
+                throw new Error('Pseudo introuvable')
+            }
+            emailToUse = data
+        }
+
+        const { data, error } = await supabase.auth.signInWithPassword({
+            email: emailToUse,
+            password
+        })
+
+        if (error) throw error
+
+        session.value = data.session
+        user.value = data.user
+    }
+
+    const signOut = async () => {
+        await supabase.auth.signOut()
+        user.value = null
+        session.value = null
+    }
+
+    return { user, session, isAuthenticated, initializeAuth, signIn, signUp, signOut }
+})

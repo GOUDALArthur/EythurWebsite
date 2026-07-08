@@ -17,7 +17,7 @@
 <style scoped>
 footer {
   text-align: center;
-  padding: 1em;
+  padding-top: 1em;
   margin-top: auto;
 }
 

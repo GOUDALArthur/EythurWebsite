@@ -40,3 +40,6 @@ frontend/node_modules/
 
 ### Mac OS ###
 .DS_Store
+
+### Environment Files ###
+.env

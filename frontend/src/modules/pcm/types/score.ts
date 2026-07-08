@@ -1,5 +1,4 @@
 export interface Score {
-    id: number;
     raceId: number;
     cyclistId: number;
     points: number;
