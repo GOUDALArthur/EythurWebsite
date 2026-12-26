@@ -1,0 +1,16 @@
+SELECT id FROM ad WHERE state_id=1 ORDER BY begin_at,id LIMIT 30;
+SELECT id FROM ad WHERE state_id=2 ORDER BY end_at,id LIMIT 30;
+SELECT id FROM ad WHERE state_id=3 ORDER BY decision_at,id LIMIT 30;
+SELECT id FROM ad WHERE user_id=md5('42')::uuid;
+SELECT id FROM user_card WHERE user_id=md5('42')::uuid AND player_card_id=5000000001;
+SELECT auction_id FROM bid WHERE user_id=md5('6100')::uuid;
+SELECT amount FROM bid WHERE auction_id=6100 ORDER BY amount DESC LIMIT 1;
+SELECT ad_id FROM trade_offer WHERE user_id=md5('42')::uuid;
+SELECT id FROM trade_offer WHERE ad_id=42 AND state_id=1 ORDER BY id;
+SELECT trade_offer_id FROM to_form WHERE user_card_id=142;
+SELECT ad_id FROM to_sell WHERE user_card_id=6200;
+SELECT count(*) FROM favorite_ad WHERE ad_id=42;
+SELECT id FROM market_notification WHERE user_id=md5('42')::uuid ORDER BY created_at,id;
+SELECT id FROM market_notification ORDER BY created_at LIMIT 30;
+SELECT operation_id FROM market_command ORDER BY expires_at LIMIT 30;
+SELECT ad_id FROM ad_auction ORDER BY coalesce(current_price,starting_price) LIMIT 30;

@@ -5,7 +5,7 @@ import BoosterPack from './BoosterPack.vue';
 defineProps<{
   name: string,
   boosters: Booster[],
-  userGold: number
+  userGold: number | string
 }>();
 
 const emit = defineEmits<{

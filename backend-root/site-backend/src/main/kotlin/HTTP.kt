@@ -14,6 +14,7 @@ import io.ktor.server.routing.*
 fun Application.configureHTTP() {
     install(CORS) {
         allowHost("localhost:5173", schemes = listOf("http"))
+        allowHost("192.168.1.75:5173", schemes = listOf("http"))
         allowMethod(HttpMethod.Options)
         allowMethod(HttpMethod.Get)
         allowMethod(HttpMethod.Post)

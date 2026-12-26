@@ -3,63 +3,74 @@ package com.example.inazuma.service
 import com.example.inazuma.dto.PlayerCardDTO
 import com.example.inazuma.entity.Team
 import com.example.inazuma.repository.PlayerCardRepository
+import com.example.inazuma.database.InazumaDatabaseFactory
 import org.jetbrains.exposed.sql.transactions.transaction
 import java.util.UUID
+
+
 
 class PlayerCardService(
     private val playerCardRepository: PlayerCardRepository
 ) {
 
-    private fun mapTeamsToDTO(teams: List<Pair<Team, Int?>>?): List<PlayerCardDTO.CardTeamDTO> {
+    private fun mapTeamsToDto(teams: List<Pair<Team, Int?>>?): List<PlayerCardDTO.CardTeamDTO> {
         return teams?.map { (team, order) ->
             PlayerCardDTO.CardTeamDTO(
-                team = PlayerCardDTO.TeamInfoDTO(team.id.value, team.name, team.logo, team.isReal),
+                teamId = team.id.value,
                 teamOrder = order
             )
         } ?: emptyList()
     }
 
-    fun getAllCards(): List<PlayerCardDTO> = transaction {
+    fun getAllCards(): List<PlayerCardDTO> = transaction(InazumaDatabaseFactory.db) {
         val cards = playerCardRepository.getAllCards()
         val cardTeamsMap = playerCardRepository.getAllCardTeams()
 
         cards.map { card ->
-            PlayerCardDTO.fromEntity(card, isObtained = false, teams = mapTeamsToDTO(cardTeamsMap[card.id.value]))
+            PlayerCardDTO.fromEntity(card, mapTeamsToDto(cardTeamsMap[card.id.value]))
         }
     }
 
-    fun getAvailableCards(): List<PlayerCardDTO> = transaction {
+    fun getAvailableCards(): List<PlayerCardDTO> = transaction(InazumaDatabaseFactory.db) {
         val cards = playerCardRepository.getAvailableCards()
         val cardTeamsMap = playerCardRepository.getAllCardTeams()
 
         cards.map { card ->
-            PlayerCardDTO.fromEntity(card, isObtained = false, teams = mapTeamsToDTO(cardTeamsMap[card.id.value]))
+            PlayerCardDTO.fromEntity(card, mapTeamsToDto(cardTeamsMap[card.id.value]))
         }
     }
 
-    fun getUnavailableCards(): List<PlayerCardDTO> = transaction {
+    fun getUnavailableCards(): List<PlayerCardDTO> = transaction(InazumaDatabaseFactory.db) {
         val cards = playerCardRepository.getUnavailableCards()
         val cardTeamsMap = playerCardRepository.getAllCardTeams()
 
         cards.map { card ->
-            PlayerCardDTO.fromEntity(card, isObtained = false, teams = mapTeamsToDTO(cardTeamsMap[card.id.value]))
+            PlayerCardDTO.fromEntity(card, mapTeamsToDto(cardTeamsMap[card.id.value]))
         }
     }
 
-    fun getCardsForUser(userId: String): List<PlayerCardDTO> = transaction {
-        val userUuid = try {
-            UUID.fromString(userId)
-        } catch (e: IllegalArgumentException) {
-            return@transaction emptyList()
-        }
-
-        val allAvailableCards = playerCardRepository.getAvailableCards()
-        val userCardIds = playerCardRepository.getUserCardIds(userUuid)
+    fun getCardsForPlayer(playerId: Long): List<PlayerCardDTO> = transaction(InazumaDatabaseFactory.db) {
+        val cards = playerCardRepository.getCardsForPlayer(playerId)
         val cardTeamsMap = playerCardRepository.getAllCardTeams()
 
-        allAvailableCards.map { card ->
-            val isObtained = userCardIds.contains(card.id.value)
-            PlayerCardDTO.fromEntity(card, isObtained, teams = mapTeamsToDTO(cardTeamsMap[card.id.value]))
+        cards.map { card ->
+            PlayerCardDTO.fromEntity(card, mapTeamsToDto(cardTeamsMap[card.id.value]))
         }
+    }
+
+    fun getCardsIdsForUser(userUuid: UUID): List<Long> = transaction(InazumaDatabaseFactory.db) {
+        playerCardRepository.getUserCardsIds(userUuid)
+    }
+
+    fun getRecentCardsForUser(userUuid: UUID): List<PlayerCardDTO> = transaction(InazumaDatabaseFactory.db) {
+        val cards = playerCardRepository.getRecentCardsForUser(userUuid)
+        val cardTeamsMap = playerCardRepository.getAllCardTeams()
+        cards.map { card ->
+            PlayerCardDTO.fromEntity(card, mapTeamsToDto(cardTeamsMap[card.id.value]))
+        }
+    }
+
+    fun getCardsIdsForPlayer(playerId: Long): List<Long> = transaction(InazumaDatabaseFactory.db) {
+        playerCardRepository.getCardsIdsForPlayer(playerId)
     }
 }

@@ -9,24 +9,26 @@ import org.jetbrains.exposed.dao.id.IdTable
 import org.jetbrains.exposed.dao.id.LongIdTable
 import org.jetbrains.exposed.sql.Table
 import org.jetbrains.exposed.sql.javatime.datetime
-import java.time.LocalDateTime
+import org.jetbrains.exposed.sql.javatime.timestampWithTimeZone
 import java.util.UUID
 
 // === Tables ===
 
 object UserDatas : IdTable<UUID>("user_data") {
     override val id = uuid("user_id").entityId()
-    val gold = integer("gold")
-    val token = integer("token")
-    val badge = integer("badge")
-    val createdAt = datetime("created_at")
+    val lockedGold = long("locked_gold")
+    val gold = long("gold")
+    val token = long("token")
+    val badge = long("badge")
+    val createdAt = timestampWithTimeZone("created_at")
     override val primaryKey = PrimaryKey(id)
 }
 
 object InventoryTechniques : Table("inventory_technique") {
     val userId = uuid("user_id")
     val card = reference("card_id", TechniqueCards)
-    val quantity = integer("quantity")
+    val quantityObtained = integer("quantity_obtained")
+    val quantityHeld = integer("quantity_held")
     val obtainedAt = datetime("obtained_at").nullable()
     override val primaryKey = PrimaryKey(userId, card)
 }
@@ -34,11 +36,16 @@ object InventoryTechniques : Table("inventory_technique") {
 object UserCards : LongIdTable("user_card") {
     val userId = uuid("user_id")
     val playerCard = reference("player_card_id", PlayerCards)
-    val matchesPlayed = integer("matches_played").default(0)
+    val matchesPlayed = long("matches_played").default(0L)
     val isUpgraded = bool("is_upgraded").default(false)
+    val isMaxed = bool("is_maxed").default(false)
     val isFavorite = bool("is_favorite").default(false)
+    val isFoil = bool("is_foil").default(false)
+    val isPrismatic = bool("is_prismatic").default(false)
+    val isFullArt = bool("is_full_art").default(false)
     val isLocked = bool("is_locked").default(false)
-    val obtainedAt = datetime("obtained_at").default(LocalDateTime.now())
+    val obtainedAt = timestampWithTimeZone("obtained_at").databaseGenerated()
+    val saleAvailableAt = timestampWithTimeZone("sale_available_at").nullable()
 }
 
 object Expansions : LongIdTable("expansion") {
@@ -50,6 +57,7 @@ object Expansions : LongIdTable("expansion") {
 
 class UserData(id: EntityID<UUID>) : Entity<UUID>(id) {
     companion object : EntityClass<UUID, UserData>(UserDatas)
+    var lockedGold by UserDatas.lockedGold
     var gold by UserDatas.gold
     var token by UserDatas.token
     var badge by UserDatas.badge
@@ -62,8 +70,13 @@ class UserCard(id: EntityID<Long>) : LongEntity(id) {
     var playerCard by PlayerCard referencedOn UserCards.playerCard
     var matchesPlayed by UserCards.matchesPlayed
     var isUpgraded by UserCards.isUpgraded
+    var isMaxed by UserCards.isMaxed
     var isFavorite by UserCards.isFavorite
+    val isFoil by UserCards.isFoil
+    val isPrismatic by UserCards.isPrismatic
+    val isFullArt by UserCards.isFullArt
     var isLocked by UserCards.isLocked
+    val saleAvailableAt by UserCards.saleAvailableAt
     var obtainedAt by UserCards.obtainedAt
 }
 

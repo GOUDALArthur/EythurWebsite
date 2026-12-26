@@ -3,4 +3,5 @@ export interface BoosterGroup {
     label: string;
     isDisplayed: boolean;
     isOnTheBill: boolean;
+    isOnHome: boolean;
 }

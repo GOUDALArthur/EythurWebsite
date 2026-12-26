@@ -1,3 +1,4 @@
+import { parseInazuma } from '../../modules/inazuma-tcg/utils/exactInteger';
 import { useAuthStore } from '../../modules/auth/stores/authStore.ts';
 import { supabase } from './supabase.ts';
 
@@ -39,5 +40,5 @@ export async function apiCall(endpoint: string, options: RequestInit = {}) {
         throw new Error(errorMessage);
     }
 
-    return response.json()
+    return endpoint.startsWith('/inazuma/') ? parseInazuma(await response.text()) : response.json()
 }

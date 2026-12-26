@@ -30,6 +30,7 @@ object BoosterGroups : IntIdTable("booster_group") {
     val label = varchar("label", 255)
     val isDisplayed = bool("is_displayed")
     val isOnTheBill = bool("is_on_the_bill")
+    val isOnHome = bool("is_on_home")
 }
 
 object BoosterLevels : IntIdTable("booster_level") {
@@ -41,7 +42,7 @@ object BoosterLevels : IntIdTable("booster_level") {
 object Boosters : LongIdTable("booster") {
     val name = varchar("name", 255)
     val description = varchar("description", 1000).nullable()
-    val price = integer("price")
+    val price = long("price")
     val groupOrder = integer("group_order")
     val tokenLowRange = integer("token_low_range")
     val tokenHighRange = integer("token_high_range")
@@ -101,6 +102,7 @@ class BoosterGroup(id: EntityID<Int>) : IntEntity(id) {
     var label by BoosterGroups.label
     var isDisplayed by BoosterGroups.isDisplayed
     var isOnTheBill by BoosterGroups.isOnTheBill
+    var isOnHome by BoosterGroups.isOnHome
 }
 
 class BoosterLevel(id: EntityID<Int>) : IntEntity(id) {

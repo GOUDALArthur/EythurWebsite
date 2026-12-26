@@ -12,9 +12,10 @@ export interface BoosterOpeningResult {
     success: boolean;
     message: string;
     evolved: boolean[];
-    earnedGold: number;
-    newGoldBalance: number;
-    earnedToken: number;
-    newTokenBalance: number;
+    earnedGold: number | string;
+    availableGold: number | string;
+    newGoldBalance: number | string;
+    earnedToken: number | string;
+    newTokenBalance: number | string;
     cards: OpenedCard[];
 }

@@ -1,15 +1,9 @@
 <script setup lang="ts">
-import { onMounted } from 'vue';
 import { useRoute } from 'vue-router';
-import { useAuthStore } from '@/modules/auth/stores/authStore';
 import MainHeader from "./components/MainHeader.vue";
 
-const authStore = useAuthStore();
 const route = useRoute();
 
-onMounted(async () => {
-  await authStore.initializeAuth();
-});
 </script>
 
 <template>

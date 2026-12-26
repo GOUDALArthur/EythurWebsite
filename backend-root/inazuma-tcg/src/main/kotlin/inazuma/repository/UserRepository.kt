@@ -1,16 +1,19 @@
 package com.example.inazuma.repository
 
 import com.example.inazuma.entity.UserData
-import org.jetbrains.exposed.sql.transactions.transaction
+import com.example.inazuma.entity.UserDatas
+import org.jetbrains.exposed.sql.selectAll
 import java.util.UUID
 
 class UserRepository {
 
-    fun findById(userId: UUID): UserData? = transaction {
-        UserData.findById(userId)
+    fun findById(userUuid: UUID): UserData? {
+        return UserData.findById(userUuid)
     }
 
-    fun findAll(): List<UserData> = transaction {
-        UserData.all().toList()
-    }
+    fun findByIdForUpdate(userUuid: UUID): UserData? = UserDatas.selectAll()
+        .where { UserDatas.id eq userUuid }
+        .forUpdate()
+        .singleOrNull()
+        ?.let { UserData.wrapRow(it) }
 }

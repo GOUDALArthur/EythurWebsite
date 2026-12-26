@@ -1,0 +1,206 @@
+/* Réglages communs aux deux formats. Voir docs/fusion-effets.md. */
+.card-frame {
+  /* Foil partagé : même lumière et même mouvement sur les deux formats */
+  --foil-opacity-b: .35;
+  --foil-opacity-c: .5;
+  --foil-saturation: 100%;
+  --foil-band-width: 40%;
+  --foil-idle-duration: 10s;
+  --foil-transition-duration: 360ms;
+  --foil-spectrum: #ff4a96 0%, #ffb642 6%, #edff78 10%, #51ffc1 14%, #33bfff 18%, #ab6fff 23%, #ff4a96 28%;
+  /* Cadre prismatique */
+  --prism-border-width: 4px;
+  --prism-opacity: .96;
+  --prism-saturation: 132%;
+  --prism-cycle-duration: 7s;
+  --prism-sparkle-spacing: 23px;
+  --prism-sparkle-size: 1.2px;
+  --prism-sparkle-opacity: .96;
+  --prism-bleed: 3px;
+  --prism-spectrum: #ff66ae 0%, #ffea84 15%, #7bffcd 30%, #5aafff 47%, #b778ff 64%, #fff 80%, #ff66ae 100%;
+  /* Mouvement commun */
+  --card-resolution: 3;
+  --card-zoom-duration: 320ms;
+  --tilt-max: 9deg;
+  --tilt-return: 400ms;
+}
+
+.card-frame.owned {
+  isolation: isolate;
+  -webkit-user-drag: none;
+  --x: calc(var(--light-x, .5) * 100%);
+  --y: calc(var(--light-y, .5) * 100%);
+  transform: var(--card-zoom, scale(1)) perspective(850px)
+    rotateX(calc((.5 - var(--light-y, .5)) * 1.6 * var(--tilt-max)))
+    rotateY(calc((var(--light-x, .5) - .5) * 2 * var(--tilt-max)));
+  --tilt-duration: var(--tilt-return);
+  transition-duration: var(--tilt-duration);
+}
+/* Le cadre conserve sa taille et porte seul le mouvement 3D. La face est
+   dessinée à plus haute résolution avant projection, sans déplacer la grille.
+   Ancrage en bas à droite pour éviter de prolonger les zones de défilement. */
+.card-frame > .card-face {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+}
+@property --face-resolution {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+@supports (zoom: 2) {
+  .card-frame.owned > .card-face {
+    zoom: var(--face-resolution, 1);
+    width: calc(100% * var(--face-resolution, 1));
+    height: calc(100% * var(--face-resolution, 1));
+    transform-origin: bottom right;
+    transform: scale(calc(1 / var(--face-resolution, 1)));
+  }
+  /* Garder la définition pendant le retour, sans animer les dimensions. */
+  @media (prefers-reduced-motion: no-preference) {
+    .card-frame.owned > .card-face {
+      transition: --face-resolution 0s max(var(--card-zoom-duration), var(--tilt-return));
+    }
+  }
+  .card-frame.owned:is(.detail-card, .hover-zoom:hover, [data-tracking]) > .card-face {
+    --face-resolution: var(--card-resolution);
+    transition: none;
+    will-change: transform;
+  }
+}
+.card-frame.detailed { touch-action: none; user-select: none; }
+.card-frame.detailed img { pointer-events: none; }
+.card-frame[data-tracking] { --tilt-duration: 110ms; }
+
+/* Le pointeur réoriente la carte sans relancer le zoom en cours. */
+.card-frame.owned.hover-zoom:hover {
+  scale: 1.6;
+  translate: 0 -16px;
+  box-shadow: 0 25px 50px 0 rgba(0, 0, 0, 0.9);
+  z-index: 50;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card-frame.owned.hover-zoom {
+    transition:
+      scale var(--card-zoom-duration) ease-in-out,
+      translate var(--card-zoom-duration) ease-in-out,
+      box-shadow var(--card-zoom-duration) ease-in-out,
+      transform var(--tilt-duration) ease-out,
+      z-index 0s var(--card-zoom-duration);
+  }
+  .card-frame.owned.hover-zoom:hover { transition-delay: 0s; }
+}
+
+/* Le bloc absolu commence au bord intérieur du cadre, y compris en mode prismatique. */
+.card-frame .reverse {
+  z-index: 1;
+}
+/* La phase reste continue pendant le geste. Seul son poids dans la position varie. */
+@property --foil-phase { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@property --foil-weight { syntax: '<number>'; inherits: false; initial-value: 1; }
+@property --foil-x { syntax: '<percentage>'; inherits: false; initial-value: 50%; }
+@property --foil-y { syntax: '<percentage>'; inherits: false; initial-value: 50%; }
+
+.card-frame .foil-light {
+  --foil-x: var(--x);
+  --foil-y: var(--y);
+  --x-pos: calc(var(--foil-x) + 34% * var(--foil-weight) * sin(var(--foil-phase)));
+  --y-pos: calc(var(--foil-y) + 12% * var(--foil-weight) * cos(var(--foil-phase)));
+  position: absolute;
+  inset: 0;
+  border-radius: calc(.5rem - 3px);
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at var(--x) var(--y), #fffd, transparent var(--foil-band-width)),
+    repeating-linear-gradient(114deg, #fff4 0 1px, #0004 1px 3px),
+    repeating-linear-gradient(116deg, var(--foil-spectrum));
+  background-size: 100% 100%, 100% 100%, 240% 210%;
+  background-position: center, center, var(--x-pos) var(--y-pos);
+  background-blend-mode: screen, overlay, normal;
+  mix-blend-mode: screen;
+  filter: saturate(var(--foil-saturation)) contrast(1.25) brightness(.87);
+  opacity: var(--foil-opacity-b);
+}
+.card-frame.prism.owned > .card-face {
+  border: var(--prism-border-width) solid transparent;
+  overflow: visible;
+}
+.card-frame.prism::before, .card-frame.prism::after {
+  content: "";
+  position: absolute;
+  z-index: 15;
+  pointer-events: none;
+  inset: 0;
+  border-radius: inherit;
+  padding: var(--prism-border-width);
+  mask: linear-gradient(black,black) content-box, linear-gradient(black,black);
+  mask-composite: exclude;
+}
+.card-frame.prism::before {
+  background: conic-gradient(from calc(var(--prism-phase, 0deg) + (var(--light-x, .5) + var(--light-y, .5)) * 150deg), var(--prism-spectrum));
+  filter: saturate(var(--prism-saturation));
+  opacity: var(--prism-opacity);
+  transition: --prism-phase var(--tilt-return);
+}
+.card-frame.prism::after {
+  inset: calc(-1 * var(--prism-bleed));
+  padding: calc(var(--prism-border-width) + 2 * var(--prism-bleed));
+  border-radius: calc(.5rem + var(--prism-bleed));
+  background-image:
+    radial-gradient(ellipse var(--prism-sparkle-size) calc(4 * var(--prism-sparkle-size)), white, transparent),
+    radial-gradient(ellipse calc(4 * var(--prism-sparkle-size)) var(--prism-sparkle-size), white, transparent),
+    radial-gradient(white var(--prism-sparkle-size), #fff6 calc(1.6 * var(--prism-sparkle-size)), transparent calc(3 * var(--prism-sparkle-size)));
+  --tile: var(--prism-sparkle-spacing) calc(.77 * var(--prism-sparkle-spacing));
+  background-size: var(--tile), var(--tile), calc(1.47 * var(--prism-sparkle-spacing)) calc(1.22 * var(--prism-sparkle-spacing));
+  background-repeat: repeat;
+  background-position: 3px 4px, 3px 4px, -6px -4px;
+  mask-image: repeating-linear-gradient(52deg,#fff 0%, #fff3 7%, #fff 11%), linear-gradient(black,black), linear-gradient(black,black);
+  mask-clip: border-box, content-box, border-box;
+  mask-composite: intersect, exclude;
+  opacity: var(--prism-sparkle-opacity);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card-frame[data-tracking] .foil-light {
+    opacity: var(--foil-opacity-c);
+  }
+  .card-frame[data-lit].detailed.prism:not([data-tracking])::before {
+    animation: prism-cycle var(--prism-cycle-duration) linear infinite;
+  }
+  .card-frame[data-lit].prism:is(.detailed,[data-tracking])::after {
+    animation: prism-glint calc(var(--prism-cycle-duration) / 3) ease-in-out infinite alternate;
+  }
+}
+@property --prism-phase {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes prism-cycle {
+  to { --prism-phase: 360deg; }
+}
+@keyframes prism-glint {
+  to { background-position: 10px 6px, 10px 6px, -9px -10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-frame.owned { --light-x: .5 !important; --light-y: .5 !important; }
+  .card-frame.owned, .card-frame.owned .foil-light, .card-frame.prism::before { transition: none; }
+}
+
+
+@media (prefers-reduced-motion: no-preference) {
+  .card-frame .foil-light {
+    transition: opacity var(--foil-transition-duration), --foil-weight var(--tilt-return),
+      --foil-x var(--tilt-return), --foil-y var(--tilt-return);
+  }
+  .card-frame[data-lit].detailed .foil-light {
+    animation: foil-sweep var(--foil-idle-duration) linear infinite;
+  }
+  .card-frame[data-tracking] .foil-light {
+    --foil-weight: 0;
+    transition-duration: var(--foil-transition-duration), 90ms, 90ms, 90ms;
+  }
+}
+@keyframes foil-sweep { to { --foil-phase: 360deg; } }

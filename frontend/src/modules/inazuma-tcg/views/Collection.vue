@@ -1,8 +1,15 @@
 <script setup lang="ts">
+import { exactId } from '../utils/exactInteger';
 import { ref, onMounted, computed } from 'vue';
-import * as PlayerCardService from '../services/playerCardService';
+import { useRoute } from 'vue-router';
+import { fetchCards } from '../services/playerCardService';
+import { appearances } from '../services/userCardService';
+import { representatives, renderCard, type Appearance, type RenderedCard } from '../utils/fusion';
 import * as TechniqueCardService from '../services/techniqueCardService';
 import type { PlayerCard } from '../types/playerCard';
+import { loadStores } from '../utils/loadStores';
+import { usePlayerCardStore } from '../stores/playerCardStore';
+import { useTeamStore } from '../stores/teamStore';
 import { useAuthStore } from "@/modules/auth/stores/authStore";
 import PlayerCardBasic from '../components/PlayerCardBasic.vue';
 import PlayerCardFullArt from '../components/PlayerCardFullArt.vue';
@@ -10,14 +17,20 @@ import TechniqueCard from '../components/TechniqueCard.vue';
 import TabsNavigation from '../components/TabsNavigation.vue';
 import BackButton from '../components/BackButton.vue';
 import PlayerCardDetail from '../components/PlayerCardDetail.vue';
+import "../styles/style.css";
 
-const cards = ref<PlayerCard[]>([]);
+const authStore = useAuthStore();
+const playerCardStore = usePlayerCardStore();
+const teamStore = useTeamStore();
+
+const route = useRoute();
+const initialId = ref<number>();
+const copies = ref<Appearance[]>([]);
+const best = computed(() => representatives(copies.value));
+const ownedCards = computed(() => Array.from(best.value.keys()));
 const techniques = ref<any[]>([]);
 const isLoading = ref(false);
 const error = ref<string | null>(null);
-const authStore = useAuthStore();
-
-const showMissing = ref(true);
 
 const tabs = [
   { id: 'joueurs', label: 'Joueurs' },
@@ -28,21 +41,34 @@ const activeTab = ref('joueurs');
 const selectedCard = ref<PlayerCard | null>(null);
 
 const openCardDetail = (card: PlayerCard) => {
-  if (card.isObtained) {
+  if (ownedCards.value.includes(card.id)) {
     selectedCard.value = card;
   }
 };
 
 const closeCardDetail = () => {
+  initialId.value = undefined;
   selectedCard.value = null;
 };
 
 const loadCards = async () => {
   isLoading.value = true;
+  const userId = authStore.user?.id;
+  if (!userId) {
+    error.value = "Session utilisateur indisponible.";
+    isLoading.value = false;
+    return;
+  }
+
   try {
-    cards.value = await PlayerCardService.fetchUserInventory(authStore.user.id);
-    techniques.value = await TechniqueCardService.fetchUserInventory(authStore.user.id);
-    console.log(cards.value);
+    [copies.value] = await Promise.all([appearances(userId), loadStores()]);
+    const target = copies.value.find(c => c.id === exactId(route.query.instance));
+    if (target) {
+      initialId.value = target.id;
+      selectedCard.value = playerCardStore.getPlayerCard(target.modelId)
+        ?? (await fetchCards()).find(card => card.id === target.modelId) ?? null;
+    }
+    techniques.value = await TechniqueCardService.fetchCards(true, userId);
   } catch (e) {
     console.error(e);
     error.value = "Impossible de charger la collection.";
@@ -51,29 +77,26 @@ const loadCards = async () => {
   }
 };
 
-const filteredCards = computed(() => {
-  if (showMissing.value) {
-    return cards.value;
-  }
-  return cards.value.filter((card: PlayerCard) => card.isObtained);
-});
-
 const computedCardsByTeam = computed(() => {
-  const teams: Record<string, PlayerCard[]> = {};
-  filteredCards.value.forEach((card: PlayerCard) => {
+  const teams: Record<string, RenderedCard[]> = {};
+  const cardsMap = playerCardStore.getPlayerCards();
+
+  cardsMap.forEach((card: PlayerCard) => {
+    if (!card) return;
     card.teams.forEach(cardTeam => {
-      const teamName = cardTeam.team.name;
+      const teamName = teamStore.getTeam(cardTeam.teamId)?.name || 'UNDEFINED';
       if (!teams[teamName]) {
         teams[teamName] = [];
       }
-      teams[teamName].push(card);
+      teams[teamName].push(renderCard(card, best.value.get(card.id)));
     });
   });
+
   return teams;
 });
 
-onMounted(() => {
-  loadCards();
+onMounted(async () => {
+  await loadCards();
 });
 </script>
 
@@ -86,16 +109,26 @@ onMounted(() => {
 
       <div v-if="isLoading"></div>
 
-      <div v-else-if="error" class="text-center text-red-500">
+      <div v-else-if="error" class="text-center text-red-500 bg-red-900/20 p-4 rounded border border-red-500/50">
         {{ error }}
       </div>
 
       <div v-else>
 
-        <TabsNavigation
-            v-model="activeTab"
-            :tabs="tabs"
-        />
+        <div class="collection-toolbar relative mb-4">
+          <TabsNavigation
+              v-model="activeTab"
+              :tabs="tabs"
+              class="mb-0" />
+
+          <button
+              v-if="activeTab === 'joueurs'"
+              @click="$router.push({name: 'InazumaFusion'})"
+              type="button"
+              class="fusion-action fusion-link px-4 py-2 rounded-full font-bold uppercase tracking-wider transition-all duration-300 border-2 border-transparent disabled:opacity-40">
+            Fusion
+          </button>
+        </div>
 
         <div v-if="activeTab === 'joueurs'">
           <div v-for="(teamCards, teamName) in computedCardsByTeam" :key="teamName" class="mb-12">
@@ -105,21 +138,19 @@ onMounted(() => {
               </h3>
             </div>
 
-            <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 xl:grid-cols-8 gap-4 px-4">
+            <div class="player-sizing player-grid px-4">
               <template v-for="card in teamCards" :key="card.id">
                 <PlayerCardBasic
                     v-if="!card.isFullArt"
                     :card="card"
-                    :calculate-is-owned="true"
-                    @click="openCardDetail(card)"
-                />
+                    :is-owned="ownedCards.includes(card.id)"
+                    @click="openCardDetail(card)" />
 
                 <PlayerCardFullArt
                     v-else
                     :card="card"
-                    :calculate-is-owned="true"
-                    @click="openCardDetail(card)"
-                />
+                    :is-owned="ownedCards.includes(card.id)"
+                    @click="openCardDetail(card)" />
               </template>
             </div>
           </div>
@@ -136,20 +167,18 @@ onMounted(() => {
             <template v-for="tech in techniques" :key="tech.id">
               <TechniqueCard
                   :card="tech"
-                  :calculate-is-owned="true"
-              />
+                  :calculate-is-owned="true" />
             </template>
           </div>
         </div>
-+
       </div>
     </div>
 
     <div v-if="selectedCard"
-         class="fixed inset-0 z-[200] bg-black/80 backdrop-blur-sm p-4 cursor-pointer"
+         class="fixed inset-0 overflow-auto z-[200] bg-black/80 backdrop-blur-sm p-4 cursor-pointer"
          @click="closeCardDetail">
       <div class="relative cursor-default" @click.stop>
-        <PlayerCardDetail :card="selectedCard" />
+        <PlayerCardDetail :initial-id="initialId" :best="best" :card="selectedCard" :owned-cards="ownedCards" @close="closeCardDetail" />
       </div>
     </div>
 

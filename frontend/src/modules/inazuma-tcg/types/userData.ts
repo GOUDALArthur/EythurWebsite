@@ -1,7 +1,9 @@
 export interface UserData {
     userId: string;
-    gold: number;
-    token: number;
-    badge: number;
+    lockedGold: number | string;
+    availableGold: number | string;
+    gold: number | string;
+    token: number | string;
+    badge: number | string;
     createdAt: string;
 }

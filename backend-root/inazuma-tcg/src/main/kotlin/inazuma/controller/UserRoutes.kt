@@ -10,18 +10,10 @@ fun Route.inazumaUserRoutes(userService: UserService) {
 
     route("/api/inazuma/users") {
 
-        // GET /api/inazuma/users/data
-        get("/data") {
-            val allData = userService.findAllData()
-            call.respond(HttpStatusCode.OK, allData)
-        }
-
         // GET /api/inazuma/users/{userId}/data
         get("/{userId}/data") {
-            val userId = call.parameters["userId"]
-                ?: return@get call.respond(HttpStatusCode.BadRequest, mapOf("error" to "ID utilisateur manquant"))
-
-            val userData = userService.findDataById(userId)
+            val userUuid = call.requireUserUuid(call.parameters["userId"]) ?: return@get
+            val userData = userService.findDataById(userUuid)
 
             if (userData != null) {
                 call.respond(HttpStatusCode.OK, userData)

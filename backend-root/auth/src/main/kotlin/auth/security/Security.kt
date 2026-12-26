@@ -1,44 +1,41 @@
 package com.example.auth.security
 
-import com.auth0.jwk.JwkProviderBuilder
+import com.auth0.jwt.JWT
+import com.auth0.jwt.algorithms.Algorithm
 import io.ktor.http.*
 import io.ktor.server.application.*
 import io.ktor.server.auth.*
 import io.ktor.server.auth.jwt.*
 import io.ktor.server.response.*
-import java.net.URI
-import java.util.concurrent.TimeUnit
+import java.util.UUID
 
 fun Application.configureSecurity() {
+    val jwtSecret = environment.config.property("jwt.secret").getString().trim()
 
-    val jwksUri = environment.config.property("jwt.jwksUri").getString()
-
-    // L'issuer ("l'émetteur" du token) est l'URL de base sans la fin
-    val issuer = jwksUri.removeSuffix("/.well-known/jwks.json")
-
-    // Le "Provider" va télécharger et mettre en cache les clés de Supabase
-    val jwkProvider = JwkProviderBuilder(URI(jwksUri).toURL())
-        .cached(10, 24, TimeUnit.HOURS)
-        .rateLimited(10, 1, TimeUnit.MINUTES)
-        .build()
-
-    // Installation du plugin Ktor d'authentification
-    install(Authentication) {
+    authentication {
         jwt("auth-jwt") {
-            verifier(jwkProvider, issuer) {
-                acceptLeeway(3)
-            }
+            verifier(
+                JWT.require(Algorithm.HMAC256(jwtSecret))
+                    .withAudience("authenticated")
+                    .acceptLeeway(3)
+                    .build()
+            )
 
-            // Vérification du contenu du token
             validate { credential ->
-                // "authenticated" est le statut dans Supabase
-                if (credential.payload.audience.contains("authenticated")) {
+                val subject = credential.payload.subject ?: return@validate null
+                val userUuid = try {
+                    UUID.fromString(subject)
+                } catch (_: IllegalArgumentException) {
+                    return@validate null
+                }
+
+                if (credential.payload.expiresAt != null && userUuid.toString().equals(subject, ignoreCase = true)) {
                     JWTPrincipal(credential.payload)
                 } else null
             }
 
             challenge { _, _ ->
-                call.respond(HttpStatusCode.Unauthorized, mapOf("error" to "Accès refusé. Token invalide, expiré ou manquant."))
+                call.respond(HttpStatusCode.Unauthorized, mapOf("error" to "Session invalide ou expirée"))
             }
         }
     }

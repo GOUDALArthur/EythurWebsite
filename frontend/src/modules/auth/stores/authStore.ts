@@ -1,29 +1,47 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { supabase } from '@/lib/api/supabase'
-import type { User, Session } from '@supabase/supabase-js'
+import type { AuthChangeEvent, User, Session } from '@supabase/supabase-js'
 
 export const useAuthStore = defineStore('auth', () => {
     const user = ref<User | null>(null)
     const session = ref<Session | null>(null)
+    const isInitialized = ref(false)
+    let initializationPromise: Promise<void> | null = null
 
     const isAuthenticated = computed(() => !!user.value)
 
-    const initializeAuth = async () => {
-        const { data } = await supabase.auth.getSession()
-        session.value = data.session
-        user.value = data.session?.user || null
+    const initializeAuth = (): Promise<void> => {
+        if (isInitialized.value) {
+            return Promise.resolve()
+        }
 
-        supabase.auth.onAuthStateChange((_event, _session) => {
-            session.value = _session
-            user.value = _session?.user || null
-        })
+        if (!initializationPromise) {
+            initializationPromise = (async () => {
+                const { data, error } = await supabase.auth.getSession()
+                if (error) throw error
+
+                session.value = data.session
+                user.value = data.session?.user || null
+
+                supabase.auth.onAuthStateChange((_event: AuthChangeEvent, currentSession: Session | null) => {
+                    session.value = currentSession
+                    user.value = currentSession?.user || null
+                })
+
+                isInitialized.value = true
+            })().finally(() => {
+                initializationPromise = null
+            })
+        }
+
+        return initializationPromise
     }
 
     // Inscription
     const signUp = async (email: string, password: string, nickname: string) => {
         // On passe le username dans "options.data" pour que le Trigger SQL le récupère
-        const { data, error } = await supabase.auth.signUp({
+        const { error } = await supabase.auth.signUp({
             email,
             password,
             options: {
@@ -77,5 +95,5 @@ export const useAuthStore = defineStore('auth', () => {
         session.value = null
     }
 
-    return { user, session, isAuthenticated, initializeAuth, signIn, signUp, signOut }
+    return { user, session, isAuthenticated, isInitialized, initializeAuth, signIn, signUp, signOut }
 })

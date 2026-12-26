@@ -42,7 +42,7 @@ const loadCyclistsCumulativeScores = async () => {
       const score = cyclistsCumulativeScores.value[i];
       const cyclist = cyclists.find((c: any) => c.id === score.instanceId);
       if (cyclist) {
-        let pos = i + 1;
+        let pos: string | number = i + 1;
         if (score.totalPoints === cyclistsStandingData.value[cyclistsStandingData.value.length - 1]?.score) {
           pos = '-';
         }
@@ -75,7 +75,7 @@ const loadCountriesCumulativeScores = async () => {
       const score = countriesCumulativeScores.value[i];
       const country = countries.find((c: any) => c.id === score.instanceId);
       if (country) {
-        let pos = i + 1;
+        let pos: string | number = i + 1;
         if (score.totalPoints === countriesStandingData.value[countriesStandingData.value.length - 1]?.score) {
           pos = '-';
         }
@@ -108,7 +108,7 @@ const loadTeamsCumulativeScores = async () => {
       const score = teamsCumulativeScores.value[i];
       const team = teams.find((t: any) => t.id === score.instanceId);
       if (team) {
-        let pos = i + 1;
+        let pos: string | number = i + 1;
         if (score.totalPoints === teamsStandingData.value[teamsStandingData.value.length - 1]?.score) {
           pos = '-';
         }

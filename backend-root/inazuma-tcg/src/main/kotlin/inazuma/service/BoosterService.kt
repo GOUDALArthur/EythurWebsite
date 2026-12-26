@@ -5,27 +5,31 @@ import com.example.inazuma.dto.PlayerCardDTO
 import com.example.inazuma.dto.TechniqueCardDTO
 import com.example.inazuma.entity.CardRarity
 import com.example.inazuma.entity.PlayerCard
+import com.example.inazuma.entity.Team
 import com.example.inazuma.entity.TechniqueCard
-import com.example.inazuma.entity.UserData
+import com.example.inazuma.repository.UserRepository
 import com.example.inazuma.repository.BoosterRepository
-import com.example.inazuma.repository.InventoryTechniqueRepository
 import com.example.inazuma.repository.PlayerCardRepository
 import com.example.inazuma.repository.TechniqueCardRepository
 import com.example.inazuma.repository.UserCardRepository
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.EncodeDefault
+import com.example.inazuma.database.InazumaDatabaseFactory
 import org.jetbrains.exposed.sql.transactions.transaction
 import java.util.UUID
 import kotlin.random.Random
 
+@OptIn(kotlinx.serialization.ExperimentalSerializationApi::class)
 @Serializable
 data class BoosterOpeningResult(
     val success: Boolean,
     val message: String,
     val evolved: List<Boolean> = emptyList(),
-    val earnedGold: Int = 0,
-    val newGoldBalance: Int = 0,
-    val earnedToken: Int = 0,
-    val newTokenBalance: Int = 0,
+    @EncodeDefault val earnedGold: Long = 0,
+    @EncodeDefault val newGoldBalance: Long = 0,
+    @EncodeDefault val earnedToken: Long = 0,
+    @EncodeDefault val newTokenBalance: Long = 0,
+    @EncodeDefault val availableGold: Long = 0,
     val cards: List<PulledCardDTO> = emptyList()
 )
 
@@ -42,47 +46,40 @@ class BoosterService(
     private val playerCardRepository: PlayerCardRepository,
     private val techniqueCardRepository: TechniqueCardRepository,
     private val userCardRepository: UserCardRepository,
-    private val inventoryTechniqueRepository: InventoryTechniqueRepository
+    private val inventoryTechniqueService: InventoryTechniqueService,
+    private val users: UserRepository,
+    private val random: Random = Random.Default
 ) {
 
-    fun getAllBoostersForShop(): List<BoosterDTO> = transaction {
+    fun getAllBoostersForShop(): List<BoosterDTO> = transaction(InazumaDatabaseFactory.db) {
         boosterRepository.getShopBoosters().map { BoosterDTO.fromEntity(it) }
     }
 
-    private fun mapTeamsToDTO(teams: List<Pair<com.example.inazuma.entity.Team, Int?>>?): List<PlayerCardDTO.CardTeamDTO> {
+    private fun mapTeamsToDto(teams: List<Pair<Team, Int?>>?): List<PlayerCardDTO.CardTeamDTO> {
         return teams?.map { (team, order) ->
             PlayerCardDTO.CardTeamDTO(
-                team = PlayerCardDTO.TeamInfoDTO(team.id.value, team.name, team.logo, team.isReal),
+                teamId = team.id.value,
                 teamOrder = order
             )
         } ?: emptyList()
     }
 
-    fun openBooster(userIdStr: String, boosterId: Long): BoosterOpeningResult {
-        val userUuid = try {
-            UUID.fromString(userIdStr)
-        } catch (e: Exception) {
-            return BoosterOpeningResult(false,"ID utilisateur invalide")
-        }
+    fun openBooster(userUuid: UUID, boosterId: Long): BoosterOpeningResult {
+        return marketWrite {
+            owners(listOf(userUuid))
+            val user = users.findByIdForUpdate(userUuid)
+                ?: return@marketWrite BoosterOpeningResult(false, "Utilisateur introuvable")
 
-        return transaction {
-            val user = UserData.findById(userUuid)
-                ?: return@transaction BoosterOpeningResult(false, "Utilisateur introuvable")
-
-            var booster = boosterRepository.getBoosterById(boosterId)
-                ?: return@transaction BoosterOpeningResult(false, "Booster introuvable")
-
-            if (user.gold < booster.price) {
-                return@transaction BoosterOpeningResult(false, "Fonds insuffisants")
-            }
+            var booster = boosterRepository.findBoosterById(boosterId)
+                ?: return@marketWrite BoosterOpeningResult(false, "Booster introuvable")
 
             // Mécanique d'évolution
             val evolvedList = mutableListOf(false, false, false)
             val stepEvolutionChance = 10.0 / 3.0
 
             for (step in 0..2) {
-                if (booster.level.rank < 3 && Random.nextDouble(100.0) < stepEvolutionChance) {
-                    val evolvedBooster = boosterRepository.getEvolvedBooster(
+                if (booster.level.rank < 3 && random.nextDouble(100.0) < stepEvolutionChance) {
+                    val evolvedBooster = boosterRepository.findEvolvedBooster(
                         booster.family.id.value,
                         booster.level.rank
                     )
@@ -93,19 +90,17 @@ class BoosterService(
                 }
             }
 
-            // --- Gestion des monnaies ---
-
-            // Déduction de la monnaie
-            user.gold -= booster.price
+            if (booster.price < 0 || booster.price > user.availableGold)
+                return@marketWrite BoosterOpeningResult(false, "Fonds insuffisants")
 
             // Génération des golds
             val gainsList = boosterRepository.getAllBoosterGains()
-            var earnedGold = 0
+            var earnedGold = 0L
 
             // Tirage de la fourchette
             if (gainsList.isNotEmpty()) {
                 val totalWeight = gainsList.sumOf { it.dropRate.toDouble() }
-                val randomDrop = Random.nextDouble(totalWeight)
+                val randomDrop = random.nextDouble(totalWeight)
 
                 var cumulativeWeight = 0.0
                 var selectedGain = gainsList.last()
@@ -118,17 +113,14 @@ class BoosterService(
                     }
                 }
                 // Tirage du nombre de golds dans la fourchette
-                val selectedGold = Random.nextInt(selectedGain.lowRange, selectedGain.highRange + 1)
+                val selectedGold = random.nextLong(selectedGain.lowRange.toLong(), selectedGain.highRange + 1L)
                 // Multiplication par le coefficient du booster
-                earnedGold = (selectedGold * booster.goldCoefficient).toInt()
-                // Attribution au joueur
-                user.gold += earnedGold
+                earnedGold = booster.goldCoefficient.toBigDecimal().multiply(selectedGold.toBigDecimal())
+                    .toBigInteger().longValueExact()
             }
 
             // Génération des tokens
-            val earnedToken = Random.nextInt(booster.tokenLowRange, booster.tokenHighRange + 1)
-            user.token += earnedToken
-
+            val earnedToken = random.nextLong(booster.tokenLowRange.toLong(), booster.tokenHighRange + 1L)
             // ----
 
             // --- Gestion des cartes ---
@@ -154,7 +146,7 @@ class BoosterService(
             }
 
             val availablePlayers = validPlayers.groupBy { it.rarity.id.value }
-            val availableTechniques = techniqueCardRepository.getAvailableCards().groupBy { it.rarity.id.value }
+            val availableTechniques = techniqueCardRepository.getAllCards(true).groupBy { it.rarity.id.value }
 
             // Variables de stockage du tirage
             val pulledCards = mutableListOf<PulledCardDTO>()
@@ -187,7 +179,7 @@ class BoosterService(
 
                 // Tirage
                 val totalWeight = adjustedProbabilities.values.sum().toDouble()
-                val random = Random.nextDouble(totalWeight)
+                val random = random.nextDouble(totalWeight)
                 var current = 0.0
                 var selectedRarity = adjustedProbabilities.keys.first()
 
@@ -206,16 +198,15 @@ class BoosterService(
             val playerGuarantees = guarantees.filter { it.type == "Player" }
 
             // Tirages garantis
-            for (guarantee in playerGuarantees) {
-                val quantity = guarantee.iteration
-                val guaranteedRank = rarityRanks[guarantee.rarityId] ?: 1
+            for ((_, quantity, rarityId) in playerGuarantees) {
+                val guaranteedRank = rarityRanks[rarityId] ?: 1
                 for (i in 1..quantity) {
                     val pulled = pullCard(availablePlayers, minRarityRank = guaranteedRank)
                     if (pulled != null) {
                         pulledPlayers.add(pulled)
                         pulledCards.add(PulledCardDTO(
                             type = "Player",
-                            player = PlayerCardDTO.fromEntity(pulled, true, mapTeamsToDTO(cardTeamsMap[pulled.id.value])),
+                            player = PlayerCardDTO.fromEntity(pulled, mapTeamsToDto(cardTeamsMap[pulled.id.value])),
                             rarityRank = pulled.rarity.rank
                         ))
                         remainingPlayersToPull--
@@ -230,7 +221,7 @@ class BoosterService(
                     pulledPlayers.add(pulled)
                     pulledCards.add(PulledCardDTO(
                         type = "Player",
-                        player = PlayerCardDTO.fromEntity(pulled, true, mapTeamsToDTO(cardTeamsMap[pulled.id.value])),
+                        player = PlayerCardDTO.fromEntity(pulled, mapTeamsToDto(cardTeamsMap[pulled.id.value])),
                         rarityRank = pulled.rarity.rank
                     ))
                 }
@@ -241,16 +232,15 @@ class BoosterService(
             val techniqueGuarantees = guarantees.filter { it.type == "Technique" }
 
             // Tirages garantis
-            for (guarantee in techniqueGuarantees) {
-                val quantity = guarantee.iteration
-                val guaranteedRank = rarityRanks[guarantee.rarityId] ?: 1
+            for ((_, quantity, rarityId) in techniqueGuarantees) {
+                val guaranteedRank = rarityRanks[rarityId] ?: 1
                 for (i in 1..quantity) {
                     val pulled = pullCard(availableTechniques, minRarityRank = guaranteedRank)
                     if (pulled != null) {
                         pulledTechniques.add(pulled)
                         pulledCards.add(PulledCardDTO(
                             type = "Technique",
-                            technique = TechniqueCardDTO.fromEntity(pulled, true),
+                            technique = TechniqueCardDTO.fromEntity(pulled, 1),
                             rarityRank = pulled.rarity.rank
                         ))
                         remainingTechniquesToPull--
@@ -265,7 +255,7 @@ class BoosterService(
                     pulledTechniques.add(pulled)
                     pulledCards.add(PulledCardDTO(
                         type = "Technique",
-                        technique = TechniqueCardDTO.fromEntity(pulled, true),
+                        technique = TechniqueCardDTO.fromEntity(pulled, 1),
                         rarityRank = pulled.rarity.rank
                     ))
                 }
@@ -273,18 +263,27 @@ class BoosterService(
 
             pulledCards.sortBy { it.rarityRank }
 
-            // ----
+            if (pulledPlayers.size != booster.playerNumber ||
+                pulledTechniques.size != booster.techniqueNumber
+            ) {
+                return@marketWrite BoosterOpeningResult(false, "Cartes insuffisantes pour ouvrir ce booster")
+            }
 
-            // -- Sauvegarde en BD et retour --
+            spend(user, booster.price)
+            adjust(user, earnedGold, absolute = false, gold = true)
+            adjust(user, earnedToken, absolute = false, gold = false)
+            events += Invalidation("inventory", userUuid)
+
+            // Sauvegarde en BD
 
             // Sauvegarde des cartes joueurs
             if (pulledPlayers.isNotEmpty()) {
-                userCardRepository.saveUserCards(userUuid, pulledPlayers)
+                userCardRepository.insertUserCards(userUuid, pulledPlayers)
             }
 
             // Sauvegarde des cartes techniques
             if (pulledTechniques.isNotEmpty()) {
-                inventoryTechniqueRepository.saveCards(userUuid, pulledTechniques)
+                inventoryTechniqueService.saveCards(userUuid, pulledTechniques)
             }
 
             // Retour au front
@@ -294,6 +293,7 @@ class BoosterService(
                 evolved = evolvedList,
                 earnedGold = earnedGold,
                 newGoldBalance = user.gold,
+                availableGold = user.availableGold,
                 earnedToken = earnedToken,
                 newTokenBalance = user.token,
                 cards = pulledCards

@@ -14,27 +14,20 @@ data class PlayerCardDTO(
     val speed: Int,
     val physical: Int,
     val agility: Int,
-    val power: Int,
     val imageUrl: String,
     val isAvailable: Boolean,
-    val isFullArt: Boolean,
-    val isObtained: Boolean,
+    val canBeFullArt: Boolean,
 
-    val player: PlayerVariantDTO?,
+    val playerId: Long,
     val teams: List<CardTeamDTO>,
-    val rarity: RarityInfoDTO?
+    val rarityId: Long,
+    val techniquesIds: List<Long>? = null
 ) {
     @Serializable
-    data class CardTeamDTO(val team: TeamInfoDTO, val teamOrder: Int?)
-
-    @Serializable
-    data class TeamInfoDTO(val id: Long, val name: String, val logo: String?, val isReal: Boolean)
-
-    @Serializable
-    data class RarityInfoDTO(val id: Long, val label: String, val level: Int)
+    data class CardTeamDTO(val teamId: Long, val teamOrder: Int?)
 
     companion object {
-        fun fromEntity(card: PlayerCard, isObtained: Boolean, teams: List<CardTeamDTO>) = PlayerCardDTO(
+        fun fromEntity(card: PlayerCard, teams: List<CardTeamDTO> = emptyList()) = PlayerCardDTO(
             id = card.id.value,
             title = card.title,
             general = card.general,
@@ -44,14 +37,13 @@ data class PlayerCardDTO(
             speed = card.speed.toInt(),
             physical = card.physical.toInt(),
             agility = card.agility.toInt(),
-            power = card.power.toInt(),
             imageUrl = card.imageUrl,
             isAvailable = card.isAvailable,
-            isFullArt = card.isFullArt,
-            isObtained = isObtained,
-            player = card.player.let { PlayerVariantDTO.fromEntity(it) },
+            canBeFullArt = card.canBeFullArt,
+            playerId = card.player.id.value,
             teams = teams,
-            rarity = card.rarity.let { RarityInfoDTO(it.id.value, it.label, it.rank) }
+            rarityId = card.rarity.id.value,
+            techniquesIds = card.techniques.map { it.id.value }
         )
     }
 }

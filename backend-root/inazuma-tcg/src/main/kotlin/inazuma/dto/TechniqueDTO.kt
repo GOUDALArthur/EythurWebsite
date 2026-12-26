@@ -10,40 +10,21 @@ data class TechniqueDTO(
     val description: String,
     val power: Int,
 
-    val element: ElementDTO,
-    val type: TechniqueTypeDTO,
-    val mastery: TechniqueMasteryDTO
+    val elementId: Long,
+    val typeId: Long,
+    val masteryId: Long,
+    val learningTokenCost: Int
 ) {
-    @Serializable
-    data class ElementDTO(val id: Long, val label: String, val imageUrl: String)
-
-    @Serializable
-    data class TechniqueTypeDTO(val id: Long, val label: String, val imageUrl: String)
-
-    @Serializable
-    data class TechniqueMasteryDTO(val id: Long, val stepOne: Int, val stepTwo: Int)
-
     companion object {
-        fun fromEntity(technique: Technique) = TechniqueDTO(
+        fun fromEntity(technique: Technique, learningTokenCost: Int) = TechniqueDTO(
             id = technique.id.value,
             name = technique.name,
             description = technique.description,
             power = technique.power,
-            element = ElementDTO(
-                id = technique.element.id.value,
-                label = technique.element.label,
-                imageUrl = technique.element.imageUrl
-            ),
-            type = TechniqueTypeDTO(
-                id = technique.type.id.value,
-                label = technique.type.label,
-                imageUrl = technique.type.imageUrl
-            ),
-            mastery = TechniqueMasteryDTO(
-                id = technique.mastery.id.value,
-                stepOne = technique.mastery.stepOne,
-                stepTwo = technique.mastery.stepTwo
-            )
+            elementId = technique.element.id.value,
+            typeId = technique.type.id.value,
+            masteryId = technique.mastery.id.value,
+            learningTokenCost = learningTokenCost
         )
     }
 }

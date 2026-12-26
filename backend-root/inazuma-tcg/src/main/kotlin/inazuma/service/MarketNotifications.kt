@@ -1,0 +1,59 @@
+package com.example.inazuma.service
+
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.*
+import java.time.Instant
+import java.util.UUID
+
+@Serializable
+internal enum class Outcome(val id: Long) {
+    AUCTION_WON(1), AUCTION_SOLD(2), TRADE_COMPLETED(3), AUCTION_UNSOLD(4)
+}
+
+@Serializable
+internal data class Notice(val id: String, val type: Outcome, val createdAt: String, val payload: JsonObject)
+
+internal class MarketNotifications(private val rules: MarketRules, private val clock: (() -> Instant)? = null) {
+    fun record(tx: MarketTx, event: UUID, recipient: UUID, type: Outcome, models: List<Long>,
+               amount: Long? = null, given: List<Long> = emptyList()) = with(tx) {
+        require(models.size in 1..rules.lot && given.size <= rules.lot)
+        require((models + given).all { it > 0 })
+        require((type == Outcome.TRADE_COMPLETED) == given.isNotEmpty())
+        require((type == Outcome.AUCTION_WON || type == Outcome.AUCTION_SOLD) == (amount != null))
+        require(amount == null || amount > 0)
+        val payload = buildJsonObject {
+            putJsonArray("models") { models.forEach { add(it.toString()) } }
+            if (amount != null) put("amount", amount.toString())
+            if (given.isNotEmpty()) putJsonArray("given") { given.forEach { add(it.toString()) } }
+        }
+        val added = ids("""INSERT INTO market_notification(event_id,user_id,type_id,created_at,payload)
+            VALUES(?,?,?,?,?::jsonb) ON CONFLICT(event_id,user_id) DO NOTHING RETURNING id""",
+            event, recipient, type.id, now(), payload.toString())
+        if (added.isNotEmpty()) events += Invalidation("notices",recipient)
+    }
+
+    fun pending(actor: UUID) = marketWrite(clock = clock) {
+        query("""SELECT id,type_id,created_at,payload FROM market_notification
+            WHERE user_id=? AND created_at>? ORDER BY created_at,id""", actor, now() - rules.retention) { row ->
+            Notice(row.getString(1), Outcome.entries.single { it.id == row.getLong(2) },
+                row.getTimestamp(3).toInstant().toString(), Json.parseToJsonElement(row.getString(4)).jsonObject)
+        }
+    }
+
+    fun acknowledge(actor: UUID, presented: Set<Long>) = marketWrite {
+        if (presented.isNotEmpty() && ids("""DELETE FROM market_notification
+            WHERE user_id=? AND id IN (${presented.joinToString()}) RETURNING id""",actor).isNotEmpty())
+            events += Invalidation("notices",actor)
+    }
+
+    fun purge() = marketWrite(clock = clock) {
+        val at = now()
+        ids("""DELETE FROM market_notification WHERE id IN (SELECT id FROM market_notification
+            WHERE created_at<=? ORDER BY created_at LIMIT ? FOR UPDATE SKIP LOCKED) RETURNING id""",
+            at - rules.retention, rules.batch)
+        ids("""DELETE FROM market_command WHERE (user_id,operation_id) IN (SELECT user_id,operation_id
+            FROM market_command WHERE expires_at<=? ORDER BY expires_at LIMIT ? FOR UPDATE SKIP LOCKED)
+            RETURNING 1""", at, rules.batch)
+        Unit
+    }
+}

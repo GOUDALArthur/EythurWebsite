@@ -1,0 +1,104 @@
+.attribute-label {
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-shadow: black 1px 0 10px;
+}
+
+.attribute-label.ATT {
+    color: #ff2f00;
+}
+
+.attribute-label.MIL {
+    color: orange;
+}
+
+.attribute-label.DEF {
+    color: dodgerblue;
+}
+
+.attribute-label.GAR {
+    color: gray;
+}
+
+.attribute-label.endurance {
+    color: aquamarine;
+}
+
+.attribute-label.energy {
+    @apply text-orange-400
+}
+
+.attribute-label.recovery {
+    color: #ff32dd;
+}
+
+.level-one-tech {
+    @apply text-yellow-300
+}
+
+.level-two-tech {
+    @apply text-orange-400
+}
+
+.level-three-tech {
+    @apply text-sky-400
+}
+
+.custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: theme('colors.yellow.500') theme('colors.slate.800');
+}
+
+@supports selector(::-webkit-scrollbar) {
+    .custom-scrollbar {
+        scrollbar-width: auto;
+        scrollbar-color: auto;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 7px;
+        height: 7px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background: theme('colors.slate.800');
+        border-radius: 999px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: theme('colors.yellow.500');
+        border-radius: 999px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: theme('colors.yellow.400');
+    }
+}
+
+/* Même grille de référence pour la collection et la cible de fusion. */
+.player-sizing {
+  --player-columns: 2;
+  --player-gap: 1.5rem;
+}
+@media (min-width: 640px) { .player-sizing { --player-columns: 4; } }
+@media (min-width: 768px) { .player-sizing { --player-columns: 5; } }
+@media (min-width: 1024px) { .player-sizing { --player-columns: 7; } }
+@media (min-width: 1280px) { .player-sizing { --player-columns: 8; } }
+.player-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--player-columns), minmax(0, 1fr));
+  gap: var(--player-gap);
+}
+.fusion-action:is(.fusion-link, [aria-pressed='true']) {
+  background: linear-gradient(110deg, #70f4ef, #c3aeff, #ffdb98);
+  color: #141733;
+  box-shadow: 0 0 20px #7ee8ff66;
+}
+@media (max-width: 767px) { .fusion-link { display: block; margin: 1rem auto 0; } }
+.fusion-link:enabled:hover { filter: brightness(1.1); }
+.fusion-link:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+@media (min-width: 768px) {
+  .collection-toolbar { padding-inline: 1.5rem; display: grid; align-items: stretch; }
+  .collection-toolbar > * { grid-area: 1 / 1; margin-block: 0 !important; }
+  .collection-toolbar .fusion-link { justify-self: start; z-index: 1; }
+}

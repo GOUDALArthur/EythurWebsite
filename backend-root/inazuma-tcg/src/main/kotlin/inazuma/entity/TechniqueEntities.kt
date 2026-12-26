@@ -31,8 +31,8 @@ object Techniques : LongIdTable("technique") {
 object TechniquesLearnt : Table("technique_learnt") {
     val userCard = reference("user_card_id", UserCards)
     val technique = reference("technique_id", Techniques)
-    val masteryLevel = integer("mastery_level")
-    val masteryProgress = integer("mastery_progress")
+    val masteryLevel = integer("mastery_level").default(1)
+    val masteryProgress = integer("mastery_progress").default(0)
     override val primaryKey = PrimaryKey(userCard, technique)
 }
 

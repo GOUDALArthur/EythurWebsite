@@ -1,0 +1,93 @@
+# Marché des transferts · Recette 03
+
+25 décembre 2026 · HEAD 9749bd116c5171cab4ffdfdcb544c08090b5d436 et état de travail initial, dont les services non suivis. AGENTS.md racine. Consigne spécifique locale prioritaire sur l’inspection distante MCP. Aucun démarrage du site configuré, accès externe, changement de migration ou déploiement.
+
+## Référence avant intervention
+
+Procédure [locale](../marche-deploiement.md), PostgreSQL 17.12 depuis les binaires déjà en cache, initdb neuf UTF8 C, port libre 55743. Contrôle IP 127.0.0.1, cluster inazuma_market_disposable et répertoire absolu neuf avant création des rôles et export de INAZUMA_TEST_PG_PORT. MarketPostgresTest.database reconstruit le schéma par base jetable et applique la migration historique, contrôle du catalogue et des déclencheurs inclus. core.sql ajoute les catalogues réduits, comptes, deux racines et lots synthétiques. Pool Hikari de trois sessions service_role local BYPASSRLS et observateur JDBC indépendant. Les droits et données distants restent à vérifier avant bascule.
+
+Depuis backend-root, `.\gradlew.bat --offline test :site-backend:compileKotlin --rerun-tasks` avec JDK 21. Rapports TEST-*.xml sous inazuma-tcg/build/test-results/test relus et copiés avant itérations. 36 succès, zéro erreur, échec ou ignoré. MarketPostgresTest 12, MarketCoreTest 15, LineupPostgresTest 1, LineupRulesTest 4, TechniqueTransferTest 4. Auth et site sans tests. Node 24 depuis la racine `node --test frontend/tests/*.test.mjs`, 9 succès, zéro ignoré.
+
+## Vérification ciblée 02
+
+Chemins relatifs à inazuma-tcg/src/main/kotlin/inazuma/service sauf mention. Assertions de src/test/kotlin/inazuma/service/MarketCoreTest.kt.
+
+- MarketTransactions.marketWrite refuse l’imbrication, READ COMMITTED, JDBC et DAO sur la même transaction, une tentative Exposed, trois au total pour 40001 et 40P01, lock_timeout 8 s. verifyClosure avant commit, MarketEvents.publish ensuite. C3 injecte les deux reprises, rollback et panne de diffusion. Le verrou exclusif (20261225,2) précède même les commandes indépendantes. Variante partagée pour évolutions. MarketTx.owners trie les UUID sans élargissement, MarketCards.references stabilise parents, sous-types et offres, MarketDeadlines.lockRoot inclut tête, vendeur et acteur, puis comptes et cartes triés. A4 sur ajustements indépendants, 120 opérations par mode, 1197/s sans verrou commun et 1055/s avec. Ce test ne mesure pas la mise.
+- GoldService.changeLeader vérifie maximum, current_price et tête attendue. Il écrit bid, prix, révision et immobilisations une fois. En vente il appelle spend après libération et crédite par addition exacte. A1–A3 et outbidAndIntegrity vérifient les montants, la somme et les refus. BoosterService.openBooster débite avant gains, DebugService.changeCurrency passe par adjust et repository/UserRepository.findByIdForUpdate. UserCardService, DebugService et LineupService protègent apprentissage, transfert, suppression, fusion et placements. MarketCards.publish/transfer/unsold vérifient engagement et propriété, clearOthers retire les PENDING entières. B1–B5 vérifient refus conservés, délai, historiques et détachement. acquisitionGuard confirme le témoin après acquisition ordinaire validée et le retour possible uniquement dans le cas annulé sans activité.
+- InazumaModule charge inazuma.market depuis market.conf inclus par application.conf. MarketRules, Window et C1 couvrent 12 h, 30 min, 24 h, 2 h, 60 s, pas 1 et 5 %. Délai 72 h, limite 16, purge 7 jours, validité 60 min, lots de 30, pause 1000 ms. C1 observe le blocage avant changement d’heure. C2 vérifie guarded/current, wake indépendant, rattrapage, reprise et arrêt. C4 vérifie MarketNotifications.record, pending, acknowledge et purge.
+- MarketCommands.execute compare sujet, clé et empreinte canonique avant toute action. C3 vérifie divergence, simultanéité et expiration après purge. Accusé minimal suffisant pour recharger Mes annonces. Les détails nécessitent une nouvelle autorisation. Frontend src/lib/api/api.ts appelle parseInazuma, exactId protège les routes Collection/Fusion/LineupEditor et BoostersHome compare availableGold par canSpend. exactInteger.test.mjs vérifie lecture et renvoi au-delà de 2⁵³.
+
+### Correction isolée avant le moteur
+
+`.\gradlew.bat --offline :inazuma-tcg:test --tests "*MarketCoreTest.bidAtAdmission"` a reproduit une assertion en échec. Après admission à une seconde de la borne, avancer l’horloge à la borne avant changeLeader datait la mise une seconde trop tard par rapport à la prolongation. Deadline.effectiveAt capture maintenant l’heure après lockRoot, utilisée dans current et transmise à changeLeader par admittedAt. Les anciens appels isolés conservent leur horloge par défaut. Relance avec `--tests "*MarketCoreTest"`, 16/16, zéro ignoré, erreur ou échec.
+
+## Contrat livré
+
+Sous `/api/inazuma/market`, authentification auth-jwt du module, acteur issu du sujet vérifié via requireUserUuid. JSON sans champ libre. Les bigint positifs en entrée sont des **chaînes** décimales sans signe ni zéro initial, les bigint en sortie sont aussi des chaînes, y compris les petites valeurs. Les dates sont des instants ISO 8601. Réponses privées no-store.
+
+| Méthode et chemin relatif | Corps et résultat |
+|---|---|
+| POST operations | Envoyer {}. Retour operationId UUID v8 canonique, serverTime, validMinutes, startLimitMinutes, minimumMinutes et endLimitMinutes numériques pour les durées. |
+| POST auctions | operationId, cards tableau d’un id d’exemplaire, startingPrice et reservePrice obligatoires, durationMinutes entier JSON. Facultatifs anonymous=false, autoReject=true, beginAt instant absolu aligné à la minute. Omettre beginAt pour commencer immédiatement. |
+| GET auctions/{id} | Détail personnel selon phase et droits ci-dessous. |
+| POST auctions/{id}/bids | operationId, version, amount, anonymous facultatif par défaut faux. La première préférence enregistrée prévaut pour les mises suivantes. |
+| POST auctions/{id}/cancel, /accept ou /reject | operationId et version seulement. Aucune substitution de prix ni de bénéficiaire. |
+
+Demander une clé avant chaque intention. Garder la clé et le corps ensemble par compte jusqu’au résultat certain. En cas de réponse perdue renvoyer **la même** requête à la même adresse avec le même compte. Succès 200 `{"ok":true}`, puis recharger Mes annonces ou le détail encore autorisé. L’empreinte porte sur l’acteur, l’opération et les valeurs normalisées, dont id et version pour une annonce existante. Aucune donnée privée dans l’accusé. La vérification précède toute relecture de racine. Après expiration ou divergence, resynchroniser avant une nouvelle intention explicite. Aucun renchérissement automatique.
+
+Les erreurs métier renvoient code et error générique. 400 invalid_request, invalid_command, invalid_lot, invalid_schedule, invalid_price. 401 challenge de session. 403 forbidden ou ineligible. 404 missing_ad pour inexistant, inaccessible ou phase échue non encore traitée. 409 notamment version_changed, phase_changed, closed, cannot_cancel, low_bid, price_limit, insufficient_gold, missing_profile, unavailable, card_engaged, command_conflict et expired_command. Le client relit sur conflit. Les défaillances inattendues relèvent du 500 générique de Routing.kt. Aucun détail confidentiel ni version à exploiter dans l’erreur.
+
+- AuctionDetail.read utilise visibleAuction et Auction.authorize sous verrou partagé du parent. Programmée et active visibles par les authentifiés, décision réservée au vendeur et à la tête. Nouvelle vérification après recherche groupée des seuls pseudonymes publics via auth.UserService.usernames. Aucun nom de remplacement. Le catalogue peut compléter card.modelId. L’objet card porte matchesPlayed, les cinq indicateurs et techniques (techniqueId, masteryLevel, masteryProgress), sans clé d’exemplaire ni propriétaire. Le favori et le compteur de premier niveau concernent l’annonce.
+- Champs id, version, state, serverTime, beginAt, endAt, decisionAt si applicable, startingPrice, currentPrice nullable, minimum nullable hors domaine, step, reserveReached, favoriteCount, isFavorite, isMine, isLeading, myAnonymous si participation, canBid, canCancel, canDecide. sellerName seulement si public et disponible. reservePrice et autoReject uniquement pour le vendeur. bids du plus récent au plus ancien, amount, createdAt, isMine et éventuellement username.
+- AuctionService est construit avant deadlines.start dans InazumaModule. Publication par MarketCards.publish, admission par guarded → execute → current, révision de mise uniquement par changeLeader. Pas de seconde écriture de bid ni de current_price. L’extension modifie seulement end_at. Réveil et décision partagent finish. Avec tête, next=null et sell selon le résultat. Historique par INSERT SELECT sur la carte verrouillée, transfert ou unsold, avis puis suppression de ad dans la même transaction. Le contrôle de clôture et le journal de commande restent dans cette transaction.
+- AUCTION_WON et AUCTION_SOLD partagent un événement avec modèle et prix. AUCTION_UNSOLD au vendeur seul sans mise, au vendeur et à la dernière tête en cas de refus automatique, manuel ou expiration. Les dépassés ne sont plus engagés. Annulation volontaire uniquement cancelled aux auteurs distincts des mises. Signaux internes ad, removed, outbid à l’ancienne tête, decision aux deux parties, balance, inventory, lineups, notices. Une décision déjà expirée lors du rattrapage ne produit pas d’invalidation de décision à afficher. Livraison locale après commit. Refiltrer par destinataire avant toute future diffusion.
+- Lot 04 peut réutiliser la clé, les commandes, les verrous, Deadline.effectiveAt, le gestionnaire par type, les cartes et les avis. Lots 05–07, réutiliser les droits, le décodage exact et la relecture après accusé. Lot 08, même principe pour les confirmations versionnées. Lot 09, invalidations à resynchroniser et avis privés à acquitter après présentation. Aucun transport ajouté. Contrats du §4 inchangés.
+
+## Scénarios du moteur
+
+AuctionTest.e01 à e15 dans src/test/kotlin/inazuma/service. Une base par cas. Préparation par core.sql puis retrait des deux annonces de démonstration et libération de leurs cartes, données synthétiques complémentaires par cas. Les annonces testées passent par publish. Toutes les fins de cas comparent locked_gold par compte à la somme des têtes vivantes. Les courses fonctionnelles retiennent les verrous d’entrée jusqu’à observation des sessions en attente dans pg_locks. Horloge injectée et lecture des effets validés par la connexion témoin.
+
+| Test | Contrôle |
+|---|---|
+| E01 | Publication immédiate et +12 h pour 12 h, refus 29 min, 12 h 01, départ tardif ou non aligné, réserve trop basse, lot vide ou double, propriété, délai, verrou et doublon. États, dates, version 1 et valeurs nulles relus. |
+| E02 | Offre concurrente à deux cartes et refus préparés en SQL. Suppression PENDING entière et refus conservé, verrou programmé, refus avant début, ouverture à la borne et tardive. |
+| E03 | Départ égal réserve annulable, première mise 99, minimum 104, saut à 150 puis minimum 158. Long.MAX_VALUE avec vendeur à zéro, minimum nul, nouvelle mise refusée et vente exacte. |
+| E04 | Vendeur, ancien propriétaire et tête refusés. Retour après dépassement, anonymat initial et trois bulles conservés. |
+| E05 | Réservations 30+40 sur 100, refus de 31 puis remplacement à 50. Totaux et réservations des trois acteurs relus. |
+| E06 | Deux mises de 45 et ouverture BoosterService.openBooster sur 100, évolution déterministe au prix 31 avec gain 50. Deux têtes financées, achat accepté avant immobilisation complète ou rejeté après. Deux autres mises même version, une seule ligne et version 2. |
+| E07 | 17:59:00, 17:59:40 après attente et 18:00:25. Dates 18:00, 18:00:40, 18:01:25. Ancien réveil, rejeu, échec sans report. À la borne exacte la commande disparaît avec la clôture sans vente. |
+| E08 | Annulation programmée et active, avec ou sans mises, cascade favoris d’annonce, favori d’exemplaire préservé, délai 72 h, soldes et signaux privés sans avis durable. Course réserve contre annulation, un seul succès. |
+| E09 | Balayage à −1 s puis à la borne. Sans mise, égalité, dépassement et refus automatique. Deux ventes, deux échecs et destinataires contrôlés. |
+| E10 | Décision courte à T+3680 s après prolongation, puis fin au-delà de 24 h et décision plafonnée à 2 h. Droits, réserve, maintien des fonds et cartes, acceptation, refus, expiration exacte. |
+| E11 | Vente automatique et sous réserve. Deux paiements, deux historiques avec cinq indicateurs et date, quatre avis, propriétaires, matchs, favori, délai, progression, placements et invalidité des équipes. |
+| E12 | Déclencheur de test en erreur à l’insertion des avis après transfert. Rollback des paiements, historique, transfert et placements, aucun signal. Deux réveils concurrents avec diffuseur défaillant puis nouveau balayage après les deux échéances. Une vente et une libération. |
+| E13 | Publications et mises simultanées à clé égale, réponses perdues puis rejouées y compris après suppression, divergence, autre acteur et expiration après purge. Une mise, un report, un seul règlement et deux avis. |
+| E14 | Ktor Netty local sur port dynamique, JWT signés de test et résolveur synthétique. 401, 400, 403, 404, 409 et 200, absence de réserve refusée, montants invalides, champ injecté, acteur dépassé, tiers, vendeur, tête, changement de visibilité pendant résolution, anonymat et rejeu. Identifiant et mise 9007199254740993. |
+| E15 | Trois travailleurs et trois connexions sur le moteur de commande complet, voir ci-dessous. |
+
+## E15 · Mesure locale
+
+Trois travailleurs lancés ensemble par CyclicBarrier. 40 vagues par mode dont 4 de chauffe exclues, donc 36 répétitions de trois demandes mesurées. Prix croissant selon nextPrice et alternance d’acheteurs pour éviter de miser contre soi. Vendeurs et acheteurs distincts en mode indépendant. Même acheteur sur trois annonces dans le second mode. Dans le troisième, trois acheteurs présentent la même version sur une annonce, une seule mise passe par vague. Vérification du nombre de mises et de la somme des têtes après chaque série.
+
+Résultats de system-out du XML final. Toutes les latences en µs, médiane / P95. Débit de demandes par seconde, échecs métier inclus, hors chauffe et publication.
+
+| Mode | Demandes | Conflits de version | Reprises | Pool | Entrée | Suite | Total | Débit |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Indépendantes | 108 | 0 | 0 | 2 / 17 | 5100 / 13676 | 4893 / 8725 | 10193 / 23199 | 176 |
+| Même compte | 108 | 0 | 0 | 1 / 5 | 4619 / 9641 | 4313 / 5326 | 8960 / 14316 | 220 |
+| Même annonce | 108 | 72 | 0 | 1 / 1 | 4366 / 6384 | 1824 / 4240 | 6093 / 8381 | 379 |
+
+Pool via IMetricsTracker de Hikari. Entrée de la connexion acquise à la première lecture d’horloge de MarketCommands, comprenant ouverture, verrou global et recherche de clé. Suite jusqu’au retour avec les autres verrous, validation ou rollback et remise locale. Total chronométré autour de bid, empreinte comprise. Reprises estimées par acquisitions supplémentaires. L’entrée ne mesure pas exclusivement le temps du verrou. Les demandes indépendantes attendent la même clé exclusive, même avec un pool presque immédiatement disponible. Le débit supérieur sur une annonce inclut deux refus rapides sur trois. Ordre des modes, JIT, charge et horloge simulée limitent l’extrapolation. Pas de seuil ni changement de verrouillage. Premier passage isolé, mêmes volumes et zéro reprise, 150 / 200 / 356 demandes par seconde dans le même ordre.
+
+## Résultat final et limites
+
+- Itérations `.\gradlew.bat --offline :inazuma-tcg:test --tests "*AuctionTest"` puis ciblages .e14 et .e15. Compilation et relance finale par la commande complète de référence. BUILD SUCCESSFUL, 14 tâches exécutées. Les nœuds testcase ont été comptés indépendamment des attributs de suite dans les XML de référence et finaux. **52/52** dont AuctionTest 15, MarketCoreTest 16, MarketPostgresTest 12, LineupPostgresTest 1, LineupRulesTest 4 et TechniqueTransferTest 4. Aucun échec, erreur ou ignoré. Auth et site sans sources de test. Avertissements de dépréciation Gradle et appel sûr superflu dans PositionDTO préexistant.
+- Depuis frontend, `node --test tests/*.test.mjs` 9/9, zéro ignoré. Lecture Node de la ligne E14 synthetic du XML via parseInazuma, exactId, canSpend et JSON.stringify, id et mise réémis exactement et minimum non finançable reconnu. `npm.cmd run build -- --outDir <dossier temporaire neuf>` hors ligne, vue-tsc et Vite réussis, avertissement de destination extérieure attendu. `node --require <préchargement local> tests/fusion.browser.mjs` avec playwright-core en cache, Chrome avec résolution externe bloquée et API simulée, Fusion browser checks passed. Aucun changement de dist.
+- Vérification finale du cluster, seules postgres, template0 et template1 subsistent. Arrêt confirmé par pg_ctl -m fast -w stop. Le test HTTP utilise les routes réelles, un vérificateur JWT local et des noms synthétiques. L’intégration Auth de production est compilée seulement. Aucune mesure inter-instance, réseau de production ou écran du marché. Les calculs restent bornés par bigint. Le crédit du vendeur doit être représentable, sinon Math.addExact annule la transaction et le réveil sera retenté. Aucun écrêtage ni règle de crédit supplémentaire.
+- Comparaison au relevé initial, contrôle git status incluant les non-suivis, git diff --check backend et comparaison des sources à la copie initiale, y compris les migrations. Aucun changement des migrations. La procédure de déploiement consultée initialement sous docs/marche-deploiement.md se trouve désormais sous docs/marche/marche-deploiement.md, déplacement extérieur au lot laissé intact.
+
+## Inventaire de l’intervention
+
+Sous `backend-root/inazuma-tcg/`, créations de `src/main/kotlin/inazuma/controller/AuctionRoutes.kt`, `src/main/kotlin/inazuma/service/AuctionService.kt`, `src/main/kotlin/inazuma/service/AuctionDetail.kt` et `src/test/kotlin/inazuma/service/AuctionTest.kt`. Modifications de `build.gradle.kts` (dépendances de test Ktor), `src/main/kotlin/inazuma/InazumaModule.kt`, et pour la correction isolée de `src/main/kotlin/inazuma/service/GoldService.kt`, `src/main/kotlin/inazuma/service/MarketDeadlines.kt` et `src/test/kotlin/inazuma/service/MarketCoreTest.kt`.
+
+Intégration dans `backend-root/auth/src/main/kotlin/auth/service/UserService.kt` et `backend-root/site-backend/src/main/kotlin/Application.kt`. Création de `docs/marche/marche-lot-03/marche-03-recette.md` et actualisation de `docs/marche/marche-suivi.md`. État **À relire**. Arrêt avant le lot 04.

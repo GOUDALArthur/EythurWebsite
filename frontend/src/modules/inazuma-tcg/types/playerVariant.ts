@@ -1,15 +1,17 @@
-import { Position } from './position';
-import { Element } from './element';
 import { Player } from './player';
-import { Technique } from './technique';
 
 export interface PlayerVariant {
     id: number;
     nickname: string | null;
-    position: Position;
-    element: Element;
-    secondPosition: Position | null;
+    positionId: number;
+    secondPositionId: number | null;
     description: string | null;
     player: Player;
-    techniques: Technique[];
+    energy: number;
+    endurance: number;
+    recovery: number;
+    fight: number;
+    combativeness: number;
+    ardor: number;
+    techniquesIds: number[];
 }

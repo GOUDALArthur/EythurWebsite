@@ -5,7 +5,6 @@ import othersRoutes from "@/modules/others/routes.ts";
 import pickemRoutes from "@/modules/pickem/routes.ts";
 import pcmRoutes from "@/modules/pcm/routes.ts";
 import { useAuthStore } from "../modules/auth/stores/authStore.ts";
-import { supabase } from "../lib/api/supabase.ts";
 
 const routes = [
     ...authRoutes,
@@ -20,21 +19,19 @@ const router = createRouter({
     routes
 });
 
-router.beforeEach(async (to, from, next) => {
+router.beforeEach(async (to) => {
     const authStore = useAuthStore();
 
-    if (!authStore.isAuthenticated) {
-        await authStore.initializeAuth();
-    }
+    await authStore.initializeAuth();
 
     if (to.meta.requiresAuth && !authStore.isAuthenticated) {
-        next({
+        return {
             name: 'SiteLogin',
             query: { redirect: to.fullPath }
-        });
-    } else {
-        next();
+        };
     }
+
+    return true;
 });
 
 export default router;

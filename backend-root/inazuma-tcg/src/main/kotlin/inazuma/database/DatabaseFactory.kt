@@ -9,7 +9,7 @@ object InazumaDatabaseFactory {
     lateinit var db: Database
         private set
 
-    fun init(url: String, user: String, pass: String) {
+    fun init(url: String, user: String, pass: String): HikariDataSource {
         val config = HikariConfig().apply {
             jdbcUrl = url
             username = user
@@ -20,6 +20,6 @@ object InazumaDatabaseFactory {
             transactionIsolation = "TRANSACTION_REPEATABLE_READ"
             validate()
         }
-        db = Database.connect(HikariDataSource(config))
+        return HikariDataSource(config).also { db = Database.connect(it) }
     }
 }

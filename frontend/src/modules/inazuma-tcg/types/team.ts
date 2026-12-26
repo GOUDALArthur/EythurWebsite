@@ -1,6 +1,6 @@
 export interface Team {
     id: number;
     name: string;
-    logo: string | null;
+    logo: string | undefined;
     isReal: boolean;
 }

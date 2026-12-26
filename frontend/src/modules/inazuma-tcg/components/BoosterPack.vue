@@ -1,22 +1,22 @@
 <script setup lang="ts">
-import type { Booster } from '../types/booster';
+import { canSpend } from '../utils/exactInteger';
 import { computed } from "vue";
-
-const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
+import type { Booster } from '../types/booster';
+import { getImageUrl } from '../utils/imageHelper';
 
 const props = defineProps<{
   booster: Booster,
-  userGold: number
+  userGold: number | string
 }>();
 
-const canBuy = computed(() => props.userGold >= props.booster.price);
+const canBuy = computed(() => canSpend(props.userGold, props.booster.price));
 
 const imageUrl = props.booster.family.imageUrl;
 
 const imgSrc = computed(() => {
   return imageUrl
-      ? `${BACKEND_URL}${imageUrl}`
-      : `${BACKEND_URL}/images/boosters/booster_vierge.png`;
+      ? getImageUrl(imageUrl)
+      : getImageUrl('/images/boosters/booster_vierge.png');
 });
 
 // Variable calculée pour injecter l'URL propre dans le CSS

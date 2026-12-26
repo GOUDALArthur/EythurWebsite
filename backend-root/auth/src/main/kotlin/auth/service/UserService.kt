@@ -4,6 +4,8 @@ import com.example.auth.database.AuthDatabaseFactory
 import com.example.auth.entity.Role
 import com.example.auth.entity.Roles
 import com.example.auth.entity.Profile
+import com.example.auth.entity.Profiles
+import org.jetbrains.exposed.sql.select
 import org.jetbrains.exposed.sql.SizedCollection
 import org.jetbrains.exposed.sql.transactions.transaction
 import kotlinx.serialization.Serializable
@@ -19,6 +21,13 @@ data class UserProfileDTO(
 )
 
 class UserService {
+
+    fun usernames(ids: Set<UUID>): Map<UUID, String> = transaction(AuthDatabaseFactory.db) {
+        Profiles.select(Profiles.id, Profiles.username).where { Profiles.id inList ids }
+            .mapNotNull { row ->
+                row[Profiles.username]?.takeIf { it.isNotBlank() }?.let { row[Profiles.id].value to it }
+            }.toMap()
+    }
 
     fun getUserById(supabaseId: String): UserProfileDTO? {
         val uuid = UUID.fromString(supabaseId)

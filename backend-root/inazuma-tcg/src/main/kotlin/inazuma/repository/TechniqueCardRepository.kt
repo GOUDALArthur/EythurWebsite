@@ -1,42 +1,60 @@
 package com.example.inazuma.repository
 
 import com.example.inazuma.entity.*
+import com.example.inazuma.dto.DebugCardDTO
+import org.jetbrains.exposed.dao.with
 import org.jetbrains.exposed.sql.*
-import org.jetbrains.exposed.sql.transactions.transaction
-import java.util.UUID
 
 class TechniqueCardRepository {
 
-    fun getAllCards(): List<TechniqueCard> = transaction {
+    fun getAvailableDebugCards(): List<DebugCardDTO> =
+        (TechniqueCards innerJoin Techniques innerJoin CardRarities)
+            .select(TechniqueCards.id, Techniques.name, CardRarities.label)
+            .where { TechniqueCards.isAvailable eq true }
+            .map { row ->
+                DebugCardDTO(row[TechniqueCards.id].value, "${row[Techniques.name]} · ${row[CardRarities.label]}")
+            }
+
+    fun getAllCards(onlyAvailable: Boolean? = null): List<TechniqueCard> {
         val query = TechniqueCards
             .innerJoin(Techniques)
             .innerJoin(CardRarities)
             .selectAll()
-            .orderBy(TechniqueCards.id to SortOrder.ASC)
-        TechniqueCard.wrapRows(query).toList()
-    }
-
-    fun getAvailableCards(): List<TechniqueCard> = transaction {
-        val query = TechniqueCards
-            .innerJoin(Techniques)
-            .innerJoin(CardRarities)
-            .selectAll().where { TechniqueCards.isAvailable eq true }
+            .where {
+                onlyAvailable?.let { TechniqueCards.isAvailable eq it } ?: Op.TRUE // Op.TRUE = pas de filtre
+            }
             .orderBy(CardRarities.rank to SortOrder.ASC, Techniques.name to SortOrder.ASC)
-        TechniqueCard.wrapRows(query).toList()
+
+        return TechniqueCard.wrapRows(query)
+            .with(
+                TechniqueCard::technique,
+                TechniqueCard::rarity,
+                TechniqueCard::expansion
+            )
+            .toList()
     }
 
-    fun getUnavailableCards(): List<TechniqueCard> = transaction {
+    fun findCardById(id: Long): TechniqueCard? {
+        return TechniqueCard.findById(id)
+    }
+
+    fun getCardsForTechnique(techniqueId: Long, onlyAvailable: Boolean? = null) : List<TechniqueCard> {
         val query = TechniqueCards
             .innerJoin(Techniques)
             .innerJoin(CardRarities)
-            .selectAll().where { TechniqueCards.isAvailable eq false }
-            .orderBy(TechniqueCards.id to SortOrder.ASC)
-        TechniqueCard.wrapRows(query).toList()
-    }
+            .selectAll()
+            .where {
+                val baseCondition = Techniques.id eq techniqueId
+                onlyAvailable?.let { baseCondition and (TechniqueCards.isAvailable eq it) } ?: baseCondition
+            }
+            .orderBy(CardRarities.rank to SortOrder.ASC, Techniques.name to SortOrder.ASC)
 
-    fun getUserCardIds(userUuid: UUID): List<Long> = transaction {
-        InventoryTechniques
-            .selectAll().where { InventoryTechniques.userId eq userUuid }
-            .map { it[InventoryTechniques.card].value }
+        return TechniqueCard.wrapRows(query)
+            .with(
+                TechniqueCard::technique,
+                TechniqueCard::rarity,
+                TechniqueCard::expansion
+            )
+            .toList()
     }
 }

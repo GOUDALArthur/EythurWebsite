@@ -10,6 +10,7 @@ import org.jetbrains.exposed.sql.Table
 
 object Positions : LongIdTable("position") {
     val label = varchar("label", 255)
+    val pitchZone = reference("pitch_zone_id", PitchZones)
 }
 
 object Teams : LongIdTable("team") {
@@ -25,15 +26,22 @@ object Elements : LongIdTable("element") {
 
 object Players : LongIdTable("player") {
     val name = text("name")
+    val element = reference("element_id", Elements)
 }
 
 object PlayerVariants : LongIdTable("player_variant") {
     val nickname = text("nickname").nullable()
     val position = reference("position_id", Positions)
-    val element = reference("element_id", Elements)
-    val secondPosition = reference("second_position_id", Positions)
+    val secondPosition = reference("second_position_id", Positions).nullable()
     val description = text("description").nullable()
     val player = reference("player_id", Players)
+
+    val energy = short("energy")
+    val endurance = short("endurance")
+    val recovery = short("recovery")
+    val fight = short("fight")
+    val combativeness = short("combativeness")
+    val ardor = short("ardor")
 }
 
 object PlayerTechniques : Table("player_technique") {
@@ -48,6 +56,7 @@ object PlayerTechniques : Table("player_technique") {
 class Position(id: EntityID<Long>) : LongEntity(id) {
     companion object : LongEntityClass<Position>(Positions)
     var label by Positions.label
+    var pitchZone by PitchZone referencedOn Positions.pitchZone
 }
 
 class Team(id: EntityID<Long>) : LongEntity(id) {
@@ -66,16 +75,23 @@ class Element(id: EntityID<Long>) : LongEntity(id) {
 class Player(id: EntityID<Long>) : LongEntity(id) {
     companion object : LongEntityClass<Player>(Players)
     var name by Players.name
+    var element by Element referencedOn Players.element
 }
 
 class PlayerVariant(id: EntityID<Long>) : LongEntity(id) {
     companion object : LongEntityClass<PlayerVariant>(PlayerVariants)
     var nickname by PlayerVariants.nickname
     var position by Position referencedOn PlayerVariants.position
-    var element by Element referencedOn PlayerVariants.element
-    var secondPosition by Position referencedOn PlayerVariants.secondPosition
+    var secondPosition by Position optionalReferencedOn PlayerVariants.secondPosition
     var description by PlayerVariants.description
     var player by Player referencedOn PlayerVariants.player
+
+    var energy by PlayerVariants.energy
+    var endurance by PlayerVariants.endurance
+    var recovery by PlayerVariants.recovery
+    var fight by PlayerVariants.fight
+    var combativeness by PlayerVariants.combativeness
+    var ardor by PlayerVariants.ardor
 
     var techniques by Technique via PlayerTechniques
 }

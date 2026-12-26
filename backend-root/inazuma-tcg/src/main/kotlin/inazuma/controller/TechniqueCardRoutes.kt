@@ -8,25 +8,29 @@ import io.ktor.server.routing.*
 
 fun Route.techniqueCardRoutes(techniqueCardService: TechniqueCardService) {
 
-    route("/api/inazuma/techniques/cards") {
+    route("/api/inazuma/techniques") {
 
-        // GET /api/inazuma/techniques/cards?onlyAvailable=true
-        get {
-            val onlyAvailable = call.request.queryParameters["onlyAvailable"]?.toBooleanStrictOrNull()
-            val techniques = when (onlyAvailable) {
-                true -> techniqueCardService.getAvailableCards()
-                false -> techniqueCardService.getUnavailableCards()
-                null -> techniqueCardService.getAllCards()
-            }
+        // GET /api/inazuma/techniques/cards?onlyAvailable={}&userId={}
+        get ("/cards") {
+            val onlyAvailable = call.request.queryParameters["onlyAvailable"]?.toBoolean()
+            val userId = call.request.queryParameters["userId"]
+            val userUuid = if (userId != null) call.requireUserUuid(userId) ?: return@get else null
+            val techniques = techniqueCardService.getCards(onlyAvailable, userUuid)
             call.respond(HttpStatusCode.OK, techniques)
         }
 
-        // GET /api/inazuma/techniques/cards/users/{userId}
-        get("/users/{userId}") {
-            val userId = call.parameters["userId"]
-                ?: return@get call.respond(HttpStatusCode.BadRequest, "ID utilisateur manquant")
-            val inventory = techniqueCardService.getCardsForUser(userId)
-            call.respond(HttpStatusCode.OK, inventory)
+        // GET /api/inazuma/techniques/{techniqueId}/cards?onlyAvailable={}&userId={}
+        get ("/{techniqueId}/cards") {
+            val onlyAvailable = call.request.queryParameters["onlyAvailable"]?.toBoolean()
+            val userId = call.request.queryParameters["userId"]
+            val userUuid = if (userId != null) call.requireUserUuid(userId) ?: return@get else null
+            val techniqueId = call.parameters["techniqueId"]?.toLongOrNull()
+            if (techniqueId == null) {
+                call.respond(HttpStatusCode.BadRequest, "Invalid techniqueId")
+                return@get
+            }
+            val cards = techniqueCardService.getCardsForTechnique(techniqueId, onlyAvailable, userUuid)
+            call.respond(HttpStatusCode.OK, cards)
         }
 
     }

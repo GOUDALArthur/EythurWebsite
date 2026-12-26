@@ -10,7 +10,9 @@ import org.jetbrains.exposed.sql.Table
 
 object CardRarities : LongIdTable("card_rarity") {
     val label = varchar("label", 255)
+    val fusionCost = integer("fusion_cost")
     val rank = integer("rank")
+    val colorClass = varchar("color_class", 255).default("white")
 }
 
 object PlayerCards : LongIdTable("player_card") {
@@ -21,10 +23,9 @@ object PlayerCards : LongIdTable("player_card") {
     val speed = short("speed").default(100)
     val physical = short("physical").default(100)
     val agility = short("agility").default(100)
-    val power = short("power").default(100)
     val imageUrl = text("image_url")
     val isAvailable = bool("is_available").default(false)
-    val isFullArt = bool("is_full_art").default(false)
+    val canBeFullArt = bool("can_be_full_art").default(false)
 
     val player = reference("player_id", PlayerVariants)
     val rarity = reference("rarity_id", CardRarities)
@@ -47,12 +48,21 @@ object CardTeams : Table("card_team") {
     override val primaryKey = PrimaryKey(card, team)
 }
 
+object PlayerCardTechniques : Table("playercard_technique") {
+    val player = reference("card_id", PlayerCards)
+    val technique = reference("technique_id", Techniques)
+
+    override val primaryKey = PrimaryKey(player, technique)
+}
+
 // === Entities ===
 
 class CardRarity(id: EntityID<Long>) : LongEntity(id) {
     companion object : LongEntityClass<CardRarity>(CardRarities)
     var label by CardRarities.label
+    val fusionCost by CardRarities.fusionCost
     var rank by CardRarities.rank
+    var colorClass by CardRarities.colorClass
 }
 
 class PlayerCard(id: EntityID<Long>) : LongEntity(id) {
@@ -64,14 +74,14 @@ class PlayerCard(id: EntityID<Long>) : LongEntity(id) {
     var speed by PlayerCards.speed
     var physical by PlayerCards.physical
     var agility by PlayerCards.agility
-    var power by PlayerCards.power
     var imageUrl by PlayerCards.imageUrl
     var isAvailable by PlayerCards.isAvailable
-    var isFullArt by PlayerCards.isFullArt
+    var canBeFullArt by PlayerCards.canBeFullArt
 
     var player by PlayerVariant referencedOn PlayerCards.player
     var rarity by CardRarity referencedOn PlayerCards.rarity
     var expansion by Expansion referencedOn PlayerCards.expansion
+    var techniques by Technique via PlayerCardTechniques
 
     val general: Int
         get() = (strike + attack + defense + speed + physical + agility) / 6

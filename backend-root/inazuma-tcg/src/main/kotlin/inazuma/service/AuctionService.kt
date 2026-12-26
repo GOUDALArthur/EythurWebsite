@@ -1,0 +1,186 @@
+package com.example.inazuma.service
+
+import com.example.inazuma.repository.UserRepository
+import kotlinx.serialization.json.*
+import java.time.Duration
+import java.time.Instant
+import java.time.temporal.ChronoUnit
+import java.util.UUID
+
+internal data class Publication(
+    val cards: List<Long>, val startingPrice: Long, val reservePrice: Long,
+    val durationMinutes: Long, val beginAt: Instant? = null,
+    val anonymous: Boolean = false, val autoReject: Boolean = true
+) {
+    fun normalized() = buildJsonObject {
+        putJsonArray("cards") { cards.forEach { add(it.toString()) } }
+        put("startingPrice", startingPrice.toString())
+        put("reservePrice", reservePrice.toString())
+        put("durationMinutes", durationMinutes)
+        put("beginAt", beginAt?.toString())
+        put("anonymous", anonymous)
+        put("autoReject", autoReject)
+    }
+}
+
+internal fun MarketRules.publicationWindow(at: Instant, beginAt: Instant?, durationMinutes: Long): Window {
+    val begin = beginAt ?: at
+    if (begin < at || begin > at + startLimit ||
+        (beginAt != null && begin != begin.truncatedTo(ChronoUnit.MINUTES)) ||
+        durationMinutes !in 1..endLimit.toMinutes()) throw MarketConflict("invalid_schedule")
+    val duration = Duration.ofMinutes(durationMinutes)
+    val end = begin + duration
+    if (duration < minimum || end > at + endLimit) throw MarketConflict("invalid_schedule")
+    return Window(begin, end)
+}
+
+internal enum class AuctionAction { CANCEL, ACCEPT, REJECT }
+
+internal class AuctionService(
+    private val rules: MarketRules,
+    users: UserRepository,
+    private val deadlines: MarketDeadlines,
+    private val notices: MarketNotifications,
+    private val commands: MarketCommands,
+    private val clock: (() -> Instant)? = null
+) {
+    private val cards = MarketCards(rules)
+    private val gold = GoldService(users)
+
+    init {
+        deadlines.register(MarketType.AUCTION) { advance(it) }
+    }
+
+    fun issue() = marketWrite(clock = clock) {
+        val at = now()
+        buildJsonObject {
+            put("operationId", commands.issue(at).toString())
+            put("serverTime", at.toString())
+            put("validMinutes", rules.validity.toMinutes())
+            put("startLimitMinutes", rules.startLimit.toMinutes())
+            put("minimumMinutes", rules.minimum.toMinutes())
+            put("endLimitMinutes", rules.endLimit.toMinutes())
+        }
+    }
+
+    fun publish(actor: UUID, key: UUID, request: Publication) =
+        deadlines.guarded {
+            commands.execute(actor, key, "auction.publish", request.normalized()) {
+                val card = request.cards.singleOrNull() ?: throw MarketConflict("invalid_lot")
+                if (request.startingPrice <= 0 || request.reservePrice < request.startingPrice)
+                    throw MarketConflict("invalid_price")
+                owners(listOf(actor))
+                references(request.cards)
+                if (ids("SELECT 1 FROM user_data WHERE user_id=? FOR UPDATE", actor).isEmpty())
+                    throw MarketConflict("missing_profile")
+                if (ids("SELECT id FROM user_card WHERE id=? AND user_id=? FOR UPDATE", card, actor).isEmpty())
+                    throw MarketConflict("unavailable")
+                val at = now()
+                val window = rules.publicationWindow(at, request.beginAt, request.durationMinutes)
+                val state = if (window.begin > at) AdState.SCHEDULED else AdState.ACTIVE
+                val id = ids("""INSERT INTO ad(user_id,state_id,begin_at,end_at,is_anonymous)
+                    VALUES(?,?,?,?,?) RETURNING id""", actor, state.id, window.begin, window.end, request.anonymous).single()
+                ids("""INSERT INTO ad_auction(ad_id,starting_price,reserve_price,auto_reject)
+                    VALUES(?,?,?,?) RETURNING ad_id""", id, request.startingPrice, request.reservePrice, request.autoReject).single()
+                cards.publish(this, id, actor, request.cards)
+            }
+        }
+
+    private fun mutate(actor: UUID, key: UUID, id: Long, version: Long, operation: String,
+                       fields: JsonObjectBuilder.() -> Unit = {}, action: MarketTx.(Deadline, Auction) -> Unit): JsonObject {
+        val normalized = buildJsonObject {
+            put("id", id.toString())
+            put("version", version.toString())
+            fields()
+        }
+        try {
+            return deadlines.guarded {
+                commands.execute(actor, key, "auction.$operation", normalized) {
+                    val root = deadlines.current(this, id, actor)
+                    val auction = auction(id, actor)
+                    auction.authorize(actor)
+                    if (root.version != version) throw MarketConflict("version_changed")
+                    action(root, auction)
+                }
+            }
+        } catch (e: MarketConflict) {
+            // A late command may have made this root private or removed it.
+            if (e.code == "phase_changed") marketWrite(clock = clock) { visibleAuction(id, actor) }
+            throw e
+        }
+    }
+
+    fun bid(actor: UUID, key: UUID, id: Long, version: Long, amount: Long, anonymous: Boolean) =
+        mutate(actor, key, id, version, "bid", {
+            put("amount", amount.toString())
+            put("anonymous", anonymous)
+        }) { root, auction ->
+            val at = root.effectiveAt
+            if (root.state != AdState.ACTIVE || !root.window.open(at)) throw MarketConflict("closed")
+            if (!auction.eligible(actor)) throw MarketConflict("ineligible")
+            val minimum = auction.minimum(rules) ?: throw MarketConflict("price_limit")
+            if (amount < minimum) throw MarketConflict("low_bid")
+            val end = root.window.extended(at, rules).end
+            with(gold) {
+                changeLeader(id, auction.leader, Leader(actor, amount), auction.myAnonymous ?: anonymous, admittedAt = at)
+            }
+            if (end != root.window.end)
+                ids("UPDATE ad SET end_at=? WHERE id=? RETURNING id", end, id).single()
+            auction.leader?.let { events += Invalidation("outbid", it.buyer, id) }
+        }
+
+    fun decide(actor: UUID, key: UUID, id: Long, version: Long, action: AuctionAction) =
+        mutate(actor, key, id, version, action.name) { root, auction ->
+            if (actor != auction.seller) throw MarketConflict("forbidden")
+            if (action == AuctionAction.CANCEL) {
+                if (!auction.cancellable) throw MarketConflict("cannot_cancel")
+            } else if (root.state != AdState.AWAITING_DECISION) throw MarketConflict("closed")
+            finish(auction, sell = action == AuctionAction.ACCEPT, cancelled = action == AuctionAction.CANCEL)
+        }
+
+    private fun MarketTx.advance(root: Deadline) {
+        val id = root.id
+        if (root.state == AdState.SCHEDULED) {
+            ids("UPDATE ad SET state_id=? WHERE id=? RETURNING id", AdState.ACTIVE.id, id).single()
+            revise(id, root.version)
+            return
+        }
+        val auction = auction(id, null)
+        if (root.state == AdState.ACTIVE && auction.leader != null && !auction.reached && !auction.autoReject) {
+            ids("UPDATE ad SET state_id=?,decision_at=? WHERE id=? RETURNING id",
+                AdState.AWAITING_DECISION.id, root.window.decision(rules), id).single()
+            revise(id, root.version)
+            events += Invalidation("decision", auction.seller, id)
+            events += Invalidation("decision", auction.leader.buyer, id)
+        } else finish(auction, sell = auction.reached)
+    }
+
+    private fun MarketTx.finish(auction: Auction, sell: Boolean, cancelled: Boolean = false) {
+        val id = auction.id
+        val leader = auction.leader
+        if (leader != null) with(gold) { changeLeader(id, leader, null, sell = sell) }
+        val models = listOf(auction.model)
+        val event = UUID.randomUUID()
+        if (sell) {
+            checkNotNull(leader)
+            ids("""INSERT INTO auction_sale(player_card_id,price,is_foil,is_prismatic,is_full_art,is_upgraded,is_maxed,sold_at)
+                SELECT player_card_id,?,is_foil,is_prismatic,is_full_art,is_upgraded,is_maxed,?
+                FROM user_card WHERE id=? RETURNING id""", leader.amount, now(), auction.card).single()
+            cards.transfer(this, id, leader.buyer)
+            notices.record(this, event, leader.buyer, Outcome.AUCTION_WON, models, leader.amount)
+            notices.record(this, event, auction.seller, Outcome.AUCTION_SOLD, models, leader.amount)
+        } else {
+            cards.unsold(this, id, cancelled)
+            if (cancelled) {
+                query("SELECT DISTINCT user_id FROM bid WHERE auction_id=?", id) { it.getObject(1, UUID::class.java) }
+                    .forEach { events += Invalidation("cancelled", it, id) }
+            } else {
+                notices.record(this, event, auction.seller, Outcome.AUCTION_UNSOLD, models)
+                leader?.let { notices.record(this, event, it.buyer, Outcome.AUCTION_UNSOLD, models) }
+            }
+        }
+        // A late wake can enter and leave decision in the same commit.
+        events.removeAll { it.ad == id && it.topic in setOf("decision", "ad") }
+        ids("DELETE FROM ad WHERE id=? RETURNING id", id).single()
+    }
+}

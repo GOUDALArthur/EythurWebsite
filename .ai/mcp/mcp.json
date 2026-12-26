@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "supabase-inazuma": {
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "npx.cmd -y mcp-remote 'https://mcp.supabase.com/mcp?project_ref=jnosxlhkoeetcauzsqpf&read_only=true&features=database'"
+      ]
+    },
+    "supabase-auth": {
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "npx.cmd -y mcp-remote 'https://mcp.supabase.com/mcp?project_ref=yecwucrypaupebvxadqn&read_only=true&features=database'"
+      ]
+    }
+  }
+}

@@ -2,11 +2,10 @@
 import { ref, computed } from 'vue';
 import { Booster } from '../types/booster';
 import { BoosterOpeningResult } from '../types/boosterOpeningResult';
+import { getImageUrl } from '../utils/imageHelper';
 import PlayerCardBasic from './PlayerCardBasic.vue';
-import PlayerCardFullArt from './PlayerCardFullArt.vue';
-import TechniqueCard from './TechniqueCard.vue';
 
-const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
+import TechniqueCard from './TechniqueCard.vue';
 
 const props = defineProps<{
   initialBooster: Booster,
@@ -95,7 +94,7 @@ const shadowClass = computed(() => {
         @click="handleBoosterClick">
 
       <img
-          :src="initialBooster.family.imageUrl ? `${BACKEND_URL}${initialBooster.family.imageUrl}` : `${BACKEND_URL}/images/boosters/booster_vierge.png`"
+          :src="initialBooster.family.imageUrl ? getImageUrl(initialBooster.family.imageUrl) : getImageUrl('/images/boosters/booster_vierge.png')"
           :alt="initialBooster.name"
           class="w-64 md:w-80 object-contain transition-all duration-500 ease-out transform hover:scale-105 active:scale-95 active:rotate-1"
           :class="shadowClass" />
@@ -134,7 +133,7 @@ const shadowClass = computed(() => {
       <div class="relative flex flex-col items-center mt-36 mb-12">
         <div class="animate-card-reveal flex flex-col items-center justify-center">
           <img
-              :src="`${BACKEND_URL}/images/inz-tcg/tokens/training-token.png`"
+              :src="getImageUrl('/images/inz-tcg/tokens/training-token.png')"
               class="w-24 h-24 mb-6 drop-shadow-[0_0_30px_rgba(34,197,94,0.8)]"
               alt="Jetons"
           />
@@ -156,14 +155,11 @@ const shadowClass = computed(() => {
           {{ currentCardIndex + 1 }} / {{ result.cards.length }}
         </span>
         <PlayerCardBasic
-            v-if="currentCard.type === 'Player' && currentCard.player && currentCard.player.isFullArt === false"
+            v-if="currentCard.type === 'Player' && currentCard.player"
             :card="currentCard.player"
             class="animate-card-reveal w-48 h-64" />
 
-        <PlayerCardFullArt
-            v-else-if="currentCard.type === 'Player' && currentCard.player && currentCard.player.isFullArt === true"
-            :card="currentCard.player"
-            class="animate-card-reveal w-48 h-64" />
+        
 
         <TechniqueCard
             v-else-if="currentCard.type === 'Technique' && currentCard.technique"
@@ -184,7 +180,7 @@ const shadowClass = computed(() => {
           <span class="text-xl md:text-2xl font-bold text-yellow-400 drop-shadow">+{{ result.earnedGold }}</span>
         </div>
         <div class="flex items-center space-x-3 bg-gray-900/80 px-4 py-2 md:px-6 md:py-3 rounded-full border border-green-500/50 shadow-[0_0_15px_rgba(34,197,94,0.3)]">
-          <img :src="`${BACKEND_URL}/images/inz-tcg/tokens/training-token.png`" class="w-6 h-6 md:w-8 md:h-8 drop-shadow" alt="Jetons" />
+          <img :src="getImageUrl('/images/inz-tcg/tokens/training-token.png')" class="w-6 h-6 md:w-8 md:h-8 drop-shadow" alt="Jetons" />
           <span class="text-xl md:text-2xl font-bold text-green-400 drop-shadow">+{{ result.earnedToken }}</span>
         </div>
       </div>
@@ -196,13 +192,10 @@ const shadowClass = computed(() => {
             class="animate-summary-reveal"
             :style="{ animationDelay: `${index * 100}ms` }">
           <PlayerCardBasic
-              v-if="openedCard.type === 'Player' && openedCard.player && !openedCard.player.isFullArt"
+              v-if="openedCard.type === 'Player' && openedCard.player"
               :card="openedCard.player"
               class="w-32 md:w-40 aspect-[3/4]" />
-          <PlayerCardFullArt
-              v-else-if="openedCard.type === 'Player' && openedCard.player && openedCard.player.isFullArt"
-              :card="openedCard.player"
-              class="w-32 md:w-40 aspect-[3/4]" />
+          
           <TechniqueCard
               v-else-if="openedCard.type === 'Technique' && openedCard.technique"
               :card="openedCard.technique"

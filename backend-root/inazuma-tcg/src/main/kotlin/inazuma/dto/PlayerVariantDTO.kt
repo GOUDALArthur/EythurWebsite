@@ -8,40 +8,32 @@ data class PlayerVariantDTO(
     val id: Long,
     val nickname: String?,
     val description: String?,
-    val position: PositionDTO,
-    val element: ElementDTO,
-    val secondPosition: PositionDTO,
+    val positionId: Long,
+    val secondPositionId: Long?,
     val player: PlayerDTO,
-    val techniques: List<TechniqueDTO>
+    val energy: Short,
+    val endurance: Short,
+    val recovery: Short,
+    val fight: Short,
+    val combativeness: Short,
+    val ardor: Short,
+    val techniquesIds: List<Long>
 ) {
-    @Serializable
-    data class PositionDTO(val id: Long, val label: String)
-
-    @Serializable
-    data class ElementDTO(val id: Long, val label: String, val imageUrl: String)
-
     companion object {
         fun fromEntity(variant: PlayerVariant) = PlayerVariantDTO(
             id = variant.id.value,
             nickname = variant.nickname,
             description = variant.description,
-            position = PositionDTO(
-                id = variant.position.id.value,
-                label = variant.position.label
-            ),
-            element = ElementDTO(
-                id = variant.element.id.value,
-                label = variant.element.label,
-                imageUrl = variant.element.imageUrl
-            ),
-            secondPosition = PositionDTO(
-                id = variant.secondPosition.id.value,
-                label = variant.secondPosition.label
-            ),
+            positionId = variant.position.id.value,
+            secondPositionId = variant.secondPosition?.id?.value,
             player = PlayerDTO.fromEntity(variant.player),
-            techniques = variant.techniques
-                .map { TechniqueDTO.fromEntity(it) }
-                .sortedWith(compareBy({ - it.type.id }, { it.name }))
+            energy = variant.energy,
+            endurance = variant.endurance,
+            recovery = variant.recovery,
+            fight = variant.fight,
+            combativeness = variant.combativeness,
+            ardor = variant.ardor,
+            techniquesIds = variant.techniques.map { it.id.value }
         )
     }
 }

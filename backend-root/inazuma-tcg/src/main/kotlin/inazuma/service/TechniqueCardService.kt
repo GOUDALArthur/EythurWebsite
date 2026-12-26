@@ -1,46 +1,43 @@
 package com.example.inazuma.service
 
-import com.example.inazuma.dto.PlayerCardDTO
 import com.example.inazuma.dto.TechniqueCardDTO
+import com.example.inazuma.entity.TechniqueCard
+import com.example.inazuma.repository.InventoryQuantities
 import com.example.inazuma.repository.TechniqueCardRepository
+import com.example.inazuma.database.InazumaDatabaseFactory
 import org.jetbrains.exposed.sql.transactions.transaction
 import java.util.UUID
 
 class TechniqueCardService(
-    private val techniqueCardRepository: TechniqueCardRepository
+    private val techniqueCardRepository: TechniqueCardRepository,
+    private val inventoryTechniqueService: InventoryTechniqueService
 ) {
 
-    fun getAllCards(): List<TechniqueCardDTO> = transaction  {
-        techniqueCardRepository.getAllCards().map { card ->
-            TechniqueCardDTO.fromEntity(card, isObtained = false)
+    fun getCards(onlyAvailable: Boolean? = null, userUuid: UUID? = null): List<TechniqueCardDTO> = transaction(InazumaDatabaseFactory.db) {
+        val baseCards = techniqueCardRepository.getAllCards(onlyAvailable)
+
+        if (userUuid == null) {
+            return@transaction baseCards.map { TechniqueCardDTO.fromEntity(it) }
         }
+
+        associateQuantities(baseCards, userUuid)
     }
 
-    fun getAvailableCards(): List<TechniqueCardDTO> = transaction  {
-        techniqueCardRepository.getAvailableCards().map { card ->
-            TechniqueCardDTO.fromEntity(card, isObtained = false)
+    fun getCardsForTechnique(techniqueId: Long, onlyAvailable: Boolean? = null, userUuid: UUID? = null): List<TechniqueCardDTO> = transaction(InazumaDatabaseFactory.db) {
+        val cards = techniqueCardRepository.getCardsForTechnique(techniqueId, onlyAvailable)
+        if (userUuid == null) {
+            return@transaction cards.map { TechniqueCardDTO.fromEntity(it) }
         }
+        associateQuantities(cards, userUuid)
     }
 
-    fun getUnavailableCards(): List<TechniqueCardDTO> = transaction  {
-        techniqueCardRepository.getUnavailableCards().map { card ->
-            TechniqueCardDTO.fromEntity(card, isObtained = false)
-        }
-    }
+    private fun associateQuantities(cards: List<TechniqueCard>, userUuid: UUID): List<TechniqueCardDTO> {
+        val inventoryMap = inventoryTechniqueService.getUserInventoryMap(userUuid)
 
-    fun getCardsForUser(userId: String): List<TechniqueCardDTO> = transaction {
-        val allAvailableCards = techniqueCardRepository.getAvailableCards()
-
-        val userUuid = try {
-            UUID.fromString(userId)
-        } catch (e: IllegalArgumentException) {
-            return@transaction emptyList()
-        }
-        val userCardIds = techniqueCardRepository.getUserCardIds(userUuid)
-
-        allAvailableCards.map { card ->
-            val isObtained = userCardIds.contains(card.id.value)
-            TechniqueCardDTO.fromEntity(card, isObtained)
+        return cards.map { card ->
+            val cardId = card.id.value
+            val quantities = inventoryMap[cardId] ?: InventoryQuantities(0, 0)
+            TechniqueCardDTO.fromEntity(card, quantities.obtained, quantities.held)
         }
     }
 }

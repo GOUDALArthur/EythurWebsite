@@ -3,7 +3,7 @@ import {onMounted, ref} from 'vue';
 import {apiCall} from "@/lib/api/api";
 
 const loading = ref(true);
-const discordInviteCode = 'DHMGXgV2cv';
+const discordInviteCode = 'JKK2t5F8Cm';
 const serverIcon = ref('');
 const targetAvatars = [
   "668873820043477002",
@@ -54,7 +54,7 @@ onMounted(async () => {
       <div class="curved-arrow" id="left-arrow"></div>
       <div>
         <h1>Rejoins le serveur !</h1>
-        <a href="https://discord.gg/DHMGXgV2cv" target="_blank" rel="noopener noreferrer">
+        <a :href="`https://discord.gg/${discordInviteCode}`" target="_blank" rel="noopener noreferrer">
           <img src="@/lib/assets/img/discord.png" alt="Rejoins le Discord" id="discord-link" />
         </a>
       </div>

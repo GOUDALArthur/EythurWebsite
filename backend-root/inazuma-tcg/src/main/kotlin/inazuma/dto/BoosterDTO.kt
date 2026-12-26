@@ -8,7 +8,7 @@ data class BoosterDTO(
     val id: Long,
     val name: String,
     val description: String?,
-    val price: Int,
+    val price: Long,
     val cssClass: String? = null,
     val groupOrder: Int,
     val playerNumber: Int,
@@ -21,7 +21,7 @@ data class BoosterDTO(
     val family: BoosterFamilyDTO
 ) {
     @Serializable
-    data class BoosterGroupDTO(val id: Int, val label: String, val isDisplayed: Boolean, val isOnTheBill: Boolean)
+    data class BoosterGroupDTO(val id: Int, val label: String, val isDisplayed: Boolean, val isOnTheBill: Boolean, val isOnHome: Boolean)
 
     @Serializable
     data class BoosterLevelDTO(val id: Int, val label: String, val rank: Int, val description: String?)
@@ -44,7 +44,8 @@ data class BoosterDTO(
                 id = booster.group.id.value,
                 label = booster.group.label,
                 isDisplayed = booster.group.isDisplayed,
-                isOnTheBill = booster.group.isOnTheBill
+                isOnTheBill = booster.group.isOnTheBill,
+                isOnHome = booster.group.isOnHome
             ),
             level = BoosterLevelDTO(
                 id = booster.level.id.value,

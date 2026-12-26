@@ -33,7 +33,11 @@ build/
 !**/src/test/**/build/
 
 ### Node Modules ###
+node_modules/
 frontend/node_modules/
+
+# Build frontend
+frontend/dist/
 
 ### VS Code ###
 .vscode/

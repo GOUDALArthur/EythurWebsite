@@ -1,6 +1,6 @@
 <script setup lang="ts">
 export interface ResultRow {
-  position: string;
+  position: string | number;
   country: string;
   name: string;
   team: string | null;

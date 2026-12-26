@@ -1,41 +1,65 @@
 package com.example.inazuma.repository
 
 import com.example.inazuma.entity.InventoryTechniques
-import com.example.inazuma.entity.TechniqueCard
 import org.jetbrains.exposed.sql.and
 import org.jetbrains.exposed.sql.insert
 import org.jetbrains.exposed.sql.selectAll
-import org.jetbrains.exposed.sql.transactions.transaction
 import org.jetbrains.exposed.sql.update
 import java.time.LocalDateTime
 import java.util.UUID
-import kotlin.collections.forEach
+
+data class UserInventoryRecord(val cardId: Long, val quantities: InventoryQuantities)
+data class InventoryQuantities(val obtained: Int, val held: Int)
 
 class InventoryTechniqueRepository {
 
-    fun saveCards(userUuid: UUID, cards: List<TechniqueCard>) = transaction {
-        cards.forEach { card ->
-            // Vérification si l'utilisateur possède déjà la technique
-            val existing = InventoryTechniques
-                .selectAll()
-                .where { (InventoryTechniques.userId eq userUuid) and (InventoryTechniques.card eq card.id.value) }
-                .singleOrNull()
-
-            if (existing != null) {
-                // Incrémentation de la quantité si déjà possédée
-                val currentQty = existing[InventoryTechniques.quantity]
-                InventoryTechniques.update({ (InventoryTechniques.userId eq userUuid) and (InventoryTechniques.card eq card.id.value) }) {
-                    it[quantity] = currentQty + 1
-                }
-            } else {
-                // Sinon insertion
-                InventoryTechniques.insert {
-                    it[userId] = userUuid
-                    it[this.card] = card.id.value
-                    it[quantity] = 1
-                    it[obtainedAt] = LocalDateTime.now()
-                }
+    fun findCard(userUuid: UUID, cardId: Long, forUpdate: Boolean = false): UserInventoryRecord? {
+        val query = InventoryTechniques
+            .selectAll()
+            .where { (InventoryTechniques.userId eq userUuid) and (InventoryTechniques.card eq cardId) }
+        if (forUpdate) query.forUpdate()
+        return query.singleOrNull()
+            ?.let {
+                UserInventoryRecord(
+                    cardId = it[InventoryTechniques.card].value,
+                    quantities = InventoryQuantities(
+                        obtained = it[InventoryTechniques.quantityObtained],
+                        held = it[InventoryTechniques.quantityHeld]
+                    )
+                )
             }
+    }
+
+    fun insertCard(userUuid: UUID, cardId: Long, quantity: Int = 1) {
+        InventoryTechniques.insert {
+            it[userId] = userUuid
+            it[this.card] = cardId
+            it[quantityObtained] = quantity
+            it[quantityHeld] = quantity
+            it[obtainedAt] = LocalDateTime.now()
         }
     }
+
+    fun updateCard(userUuid: UUID, cardId: Long, newQuantityObtained: Int, newQuantityHeld: Int) {
+        InventoryTechniques.update({ (InventoryTechniques.userId eq userUuid) and (InventoryTechniques.card eq cardId) }) {
+            it[quantityObtained] = newQuantityObtained
+            it[quantityHeld] = newQuantityHeld
+        }
+    }
+
+    fun getAllForUser(userUuid: UUID) : List<UserInventoryRecord> {
+        return InventoryTechniques
+            .selectAll()
+            .where { InventoryTechniques.userId eq userUuid }
+            .map {
+                UserInventoryRecord(
+                    cardId = it[InventoryTechniques.card].value,
+                    quantities = InventoryQuantities(
+                        obtained = it[InventoryTechniques.quantityObtained],
+                        held = it[InventoryTechniques.quantityHeld]
+                    )
+                )
+            }
+    }
+
 }

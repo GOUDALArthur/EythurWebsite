@@ -1,9 +1,7 @@
-import { RouterView } from "vue-router";
-
 const routes = [
     {
         path: "/inazuma",
-        component: RouterView,
+        component: () => import("./views/InazumaLayout.vue"),
         children: [
             {
                 path: "home",
@@ -13,6 +11,11 @@ const routes = [
             {
                 path: "collection",
                 children: [
+                    {
+                        path: "fusion",
+                        name: "InazumaFusion",
+                        component: () => import("./views/Fusion.vue")
+                    },
                     {
                         path: "me",
                         name: "InazumaMyCollection",
@@ -25,6 +28,12 @@ const routes = [
                 path: "boosters",
                 name: "InazumaBoosters",
                 component: () => import("./views/BoostersHome.vue"),
+                meta: { hideHeader: true }
+            },
+            {
+                path: "teambuilder/:id",
+                name: "InazumaLineupEditor",
+                component: () => import("./views/LineupEditor.vue"),
                 meta: { hideHeader: true }
             },
             {

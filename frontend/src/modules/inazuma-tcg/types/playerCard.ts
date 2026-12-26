@@ -1,5 +1,3 @@
-import { PlayerVariant } from './playerVariant';
-import { Rarity } from './rarity';
 import { CardTeam } from './cardTeam';
 
 export interface PlayerCard {
@@ -13,15 +11,15 @@ export interface PlayerCard {
     speed: number;
     physical: number;
     agility: number;
-    power: number;
 
     imageUrl: string;
     isAvailable: boolean;
-    isFullArt: boolean;
+    canBeFullArt: boolean;
 
-    player: PlayerVariant;
-    rarity: Rarity;
+    playerId: number;
+    rarityId: number;
     teams: CardTeam[];
+    techniquesIds: number[];
 
     isObtained: boolean;
 }

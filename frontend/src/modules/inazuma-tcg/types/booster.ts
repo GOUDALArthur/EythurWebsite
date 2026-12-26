@@ -6,7 +6,7 @@ export interface Booster {
     id: number;
     name: string;
     description: string;
-    price: number;
+    price: number | string;
     cssClass: string;
     groupOrder: number;
     playerNumber: number;
