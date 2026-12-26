@@ -3,7 +3,7 @@ import { computed } from 'vue';
 import type { UserCard } from '../types/userCard';
 import UserCardRow from './UserCardRow.vue';
 
-const props = defineProps<{ cards: T[], selectedId?: number, disabledIds?: Set<number>, donorIds?: Set<number>, targetId?: number, silent?: boolean }>();
+const props = defineProps<{ cards: T[], selectedId?: number, disabledIds?: Set<number>, donorIds?: Set<number>, targetId?: number, silent?: boolean, reasons?: Map<number,string> }>();
 const emit = defineEmits<{ select: [card: T | undefined] }>();
 
 function toggleSelection(card: T) {
@@ -19,7 +19,7 @@ const userInventoryList = computed(() => {
       : 0;
   };
 
-  const group = (id: number) => id === props.targetId ? 2 : props.donorIds?.has(id) ? 1 : 0;
+  const group = (id: number) => id === props.targetId ? 2 : !props.reasons && props.donorIds?.has(id) ? 1 : 0;
   return [...props.cards].sort((a, b) =>
     group(a.id) - group(b.id) ||
     Number(b.isFavorite) - Number(a.isFavorite) ||
@@ -45,7 +45,7 @@ const userInventoryList = computed(() => {
         <UserCardRow
             v-for="item in userInventoryList"
             :key="item.id"
-            :item="item"
+            :item="item" :reason="reasons?.get(item.id)"
             selectable
             :donor="donorIds?.has(item.id)"
             :silent="silent"

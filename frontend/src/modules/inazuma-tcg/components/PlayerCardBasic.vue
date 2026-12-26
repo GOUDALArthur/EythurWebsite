@@ -32,7 +32,9 @@ const position = computed(() => {
   if (!player.value) return null;
   return positionStore.getPosition(player.value.positionId);
 });
-const rarity = computed(() => cardRarityStore.getCardRarity(props.card.rarityId));
+const rarity = computed(() =>
+  props.card.rarityId == null ? null : cardRarityStore.getCardRarity(props.card.rarityId)
+);
 
 const isOwned = computed(() => {
   if (props.isOwned === undefined) {
@@ -43,7 +45,7 @@ const isOwned = computed(() => {
 </script>
 
 <template>
-  <div v-if="!player || !element || !position || !rarity" class="flex items-center justify-center w-full h-full bg-gray-800 text-white text-sm font-bold rounded-lg">
+  <div v-if="!player || !element || !position || (props.card.rarityId != null && !rarity)" class="flex items-center justify-center w-full h-full bg-gray-800 text-white text-sm font-bold rounded-lg">
     Erreur données
   </div>
 
@@ -61,7 +63,7 @@ const isOwned = computed(() => {
       :class="[
         { 'overflow-hidden': !card.isPrismatic },
         `bg-${element.label}`,
-        isOwned ? `border-3 border-${rarity.colorClass}` : 'border border-gray-600'
+        isOwned ? (rarity ? `border-3 border-${rarity.colorClass}` : 'border-3 border-gray-400') : 'border border-gray-600'
       ]"
     >
       <i v-if="card.isFoil" aria-hidden="true" class="foil-light reverse"></i>

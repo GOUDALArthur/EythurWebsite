@@ -30,6 +30,23 @@ const type = computed(() => {
   return techniqueTypeStore.getTechniqueType(technique.value.typeId);
 });
 
+const techniqueBadges = computed(() => {
+  const current = technique.value;
+  if (!current) return [];
+
+  const badges: Array<{ label: string; title: string; colorClass: string }> = [];
+  if (current.blockade) {
+    badges.push({ label: 'B', title: 'Blocage', colorClass: 'bg-red-600' });
+  }
+  if (current.longShot) {
+    badges.push({ label: 'T', title: 'Tir de loin', colorClass: 'bg-green-600' });
+  }
+  if (current.chain) {
+    badges.push({ label: 'C', title: 'Chaîne', colorClass: 'bg-blue-900' });
+  }
+  return badges;
+});
+
 const isOwned = computed(() => {
   if (props.calculateIsOwned === undefined || !props.calculateIsOwned) {
     return true;
@@ -95,7 +112,8 @@ watch([titleRef, () => technique.value?.name], ([element], _, onCleanup) => {
         isOwned ? `border-3 border-${rarity.colorClass}` : 'border border-gray-600'
       ]"
       :style="{
-        backgroundImage:`url('${getImageUrl(card.imageUrl)}')`,
+        '--card-bg': `url('${getImageUrl(card.imageUrl)}')`,
+        backgroundImage: 'var(--card-bg)',
         backgroundSize: 'cover',
         backgroundPosition: 'center'
       }"
@@ -125,9 +143,28 @@ watch([titleRef, () => technique.value?.name], ([element], _, onCleanup) => {
 
       <div class="w-full h-32 relative z-0"></div>
 
-      <div class="p-2 relative z-10 backdrop-blur-[1px] bg-black/20 rounded border border-white/10 mt-auto">
-        <div class="flex justify-center items-center text-gray-200 px-0.5">
+      <div class="p-2 relative z-10 overflow-hidden rounded border border-white/10 mt-auto">
+        <div aria-hidden="true" class="power-backdrop">
+          <div v-if="!isOwned" class="absolute inset-0 bg-gray-900/70"></div>
+          <div class="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/60"></div>
+        </div>
+        <div aria-hidden="true" class="absolute inset-0 bg-black/20 pointer-events-none"></div>
+        <div class="relative z-10 flex justify-center items-center text-gray-200 px-0.5">
           <span class="font-bold text-orange-500 text-[12px]">{{ technique.power }}</span>
+        </div>
+        <div
+          v-if="techniqueBadges.length > 0"
+          class="absolute right-1 top-1/2 -translate-y-1/2 z-10 flex items-center gap-0.5"
+        >
+          <span
+            v-for="badge in techniqueBadges"
+            :key="badge.label"
+            :title="badge.title"
+            class="inline-flex items-center justify-center w-3.5 h-3.5 rounded-sm text-[9px] font-black leading-none text-white border border-white/25 shadow-sm select-none"
+            :class="badge.colorClass"
+          >
+            {{ badge.label }}
+          </span>
         </div>
       </div>
     </div>
@@ -137,6 +174,23 @@ watch([titleRef, () => technique.value?.name], ([element], _, onCleanup) => {
 <style scoped>
 .card-frame {
   transform-origin: center center;
+}
+
+.card-face {
+  container-type: size;
+}
+
+.power-backdrop {
+  position: absolute;
+  left: calc(-0.25rem - 1px);
+  right: calc(-0.25rem - 1px);
+  bottom: calc(-0.25rem - 1px);
+  height: calc(100cqh + 0.5rem);
+  background-image: var(--card-bg);
+  background-size: cover;
+  background-position: center;
+  filter: blur(1px);
+  pointer-events: none;
 }
 
 .owned {

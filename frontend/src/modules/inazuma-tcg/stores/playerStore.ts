@@ -18,9 +18,13 @@ export const usePlayerStore = defineStore('player', () => {
         isLoaded.value = true
     }
 
+    function getPlayers() {
+        return playersMap.value
+    }
+
     function getPlayer(id: number) {
         return playersMap.value.get(id)
     }
 
-    return { fetchPlayers, getPlayer, isLoaded }
+    return { fetchPlayers, getPlayers, getPlayer, isLoaded }
 })

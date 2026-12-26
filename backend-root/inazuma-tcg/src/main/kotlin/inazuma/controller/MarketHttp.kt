@@ -22,6 +22,11 @@ internal fun JsonObject.flag(name: String, default: Boolean = false): Boolean {
     return (value as? JsonPrimitive)?.takeUnless { it.isString }?.booleanOrNull ?: invalid()
 }
 
+internal fun JsonObject.optionalFlag(name: String): Boolean? {
+    if (name !in this) return null
+    return (get(name) as? JsonPrimitive)?.takeUnless { it.isString }?.booleanOrNull ?: invalid()
+}
+
 internal suspend fun ApplicationCall.body(vararg fields: String): JsonObject {
     val parsed = try {
         Json.parseToJsonElement(receiveText()) as? JsonObject ?: invalid()

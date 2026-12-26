@@ -14,6 +14,7 @@ import PlayerCardBasic from '../components/PlayerCardBasic.vue';
 import PlayerCardFullArt from '../components/PlayerCardFullArt.vue';
 import { usePlayerStore } from '../stores/playerStore';
 import { useElementStore } from '../stores/elementStore';
+import { useMarketStore } from '../stores/marketStore';
 
 const homeBoosterImages = ref<string[]>([]);
 const recentCards = ref<PlayerCard[]>([]);
@@ -21,6 +22,7 @@ const isHomeContentLoaded = ref(false);
 const authStore = useAuthStore();
 const playerStore = usePlayerStore();
 const elementStore = useElementStore();
+const marketStore = useMarketStore();
 
 const preloadImage = async (url: string) => {
   const image = new Image();
@@ -39,6 +41,10 @@ onMounted(async () => {
       console.error('Impossible de charger les référentiels de l’accueil.', error);
     })];
     if (userId) {
+      marketStore.ensureAccount(userId);
+      requests.push(marketStore.loadAlerts().catch(error => {
+        console.error('Impossible de charger les alertes du marché.', error);
+      }));
       requests.push(Promise.all([fetchRecentUserCards(userId), appearances(userId)]).then(([cards, copies]) => {
         const best = representatives(copies);
         recentCards.value = cards.map(card => renderCard(card, best.get(card.id)));
@@ -100,8 +106,25 @@ onMounted(async () => {
     </NavigationButton>
   </div>
   <div id="bot-div">
-    <NavigationButton route="/inazuma/teambuilder" width="92vw" height="25vh">
-      Construit ton équipe
+    <NavigationButton
+      class="bottom-navigation market-navigation relative"
+      route="/inazuma/market"
+      width="20vw"
+      height="25vh"
+      data-testid="home-market-button"
+    >
+      <span class="bottom-title text-yellow-500 font-bold uppercase tracking-wider">Marché</span>
+      <span
+        v-if="marketStore.hasHomeDiode"
+        data-testid="home-market-diode"
+        role="status"
+        aria-label="Alertes actives sur le marché des transferts"
+        class="home-market-diode"
+      />
+    </NavigationButton>
+
+    <NavigationButton class="bottom-navigation" route="/inazuma/teambuilder" width="70vw" height="25vh">
+      <span class="bottom-title text-yellow-500 font-bold uppercase tracking-wider">Construit ton équipe</span>
     </NavigationButton>
   </div>
   </template>
@@ -183,6 +206,42 @@ onMounted(async () => {
   display: flex;
   justify-content: center;
   gap: 2vw
+}
+
+#bot-div {
+  margin: 0 3vw 3vh 3vw;
+  display: flex;
+  justify-content: center;
+  gap: 2vw;
+}
+
+.bottom-navigation {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 2vw, 2rem);
+  cursor: pointer;
+}
+
+.bottom-navigation:focus-visible {
+  outline: 3px solid #eab308;
+  outline-offset: 4px;
+}
+
+.bottom-title {
+  font-size: clamp(0.95rem, 2.2vw, 2.25rem);
+}
+
+.home-market-diode {
+  position: absolute;
+  top: 1.5rem;
+  right: 2.75rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 9999px;
+  background-color: #facc15;
+  border: 2px solid #030712;
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.9);
 }
 </style>
 

@@ -17,7 +17,7 @@ export interface PlayerCard {
     canBeFullArt: boolean;
 
     playerId: number;
-    rarityId: number;
+    rarityId: number | null;
     teams: CardTeam[];
     techniquesIds: number[];
 

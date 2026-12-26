@@ -41,6 +41,12 @@ const routes = [
                 name: "InazumaTeamBuilder",
                 component: () => import("./views/TeamBuilder.vue"),
                 meta: { hideHeader: true }
+            },
+            {
+                path: "market",
+                name: "InazumaMarket",
+                component: () => import("./views/Market.vue"),
+                meta: { hideHeader: true }
             }
         ],
         meta: { requiresAuth: true }

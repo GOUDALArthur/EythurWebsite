@@ -32,7 +32,9 @@ const position = computed(() => {
   if (!player.value) return null;
   return positionStore.getPosition(player.value.positionId);
 });
-const rarity = computed(() => cardRarityStore.getCardRarity(props.card.rarityId));
+const rarity = computed(() =>
+  props.card.rarityId == null ? null : cardRarityStore.getCardRarity(props.card.rarityId)
+);
 
 const isOwned = computed(() => {
   if (props.isOwned === undefined) {
@@ -43,7 +45,7 @@ const isOwned = computed(() => {
 </script>
 
 <template>
-  <div v-if="!player || !element || !position || !rarity" class="flex items-center justify-center w-full h-full bg-gray-800 text-white text-sm font-bold rounded-lg">
+  <div v-if="!player || !element || !position || (props.card.rarityId != null && !rarity)" class="flex items-center justify-center w-full h-full bg-gray-800 text-white text-sm font-bold rounded-lg">
     Erreur données
   </div>
 
@@ -60,7 +62,7 @@ const isOwned = computed(() => {
       class="card-face p-1 rounded-lg flex flex-col justify-between"
       :class="[
         { 'overflow-hidden': !card.isPrismatic },
-        isOwned ? `border-[3px] border-${rarity.colorClass}` : 'border border-gray-600'
+        isOwned ? (rarity ? `border-[3px] border-${rarity.colorClass}` : 'border-[3px] border-gray-400') : 'border border-gray-600'
       ]"
       :style="{
         backgroundImage:`url('${getImageUrl(card.imageUrl)}')`,

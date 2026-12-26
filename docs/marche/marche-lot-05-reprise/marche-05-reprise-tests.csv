@@ -1,0 +1,242 @@
+﻿passage,catégorie,suite,test,secondes,état
+reference,node,market.test.mjs,exact bigint balance and price bounds never round via Number,0.0016467,OK
+reference,node,market.test.mjs,"sortMarketCards orders by rarity DESC, Full Art, Foil, Prismatic, modelId ASC with missing rarity last",0.0010742,OK
+reference,node,market.test.mjs,buildMarketAdsQuery transmits public filters only on MARKET and strips prices on TRADE,0.0005726,OK
+reference,node,market.test.mjs,"monotone clock sync and countdown transitions across scheduled, active, and decision",0.0003141,OK
+reference,node,market.test.mjs,alert key extraction distinguishes new outbids and offer transitions without relying on ad version,0.0011585,OK
+reference,node,market.test.mjs,sessionStorage prefs and localStorage read markers are strictly isolated per account,0.0004479,OK
+diagnostic-initial,node,diagnostic-05.mjs,D1 · Dédupliquer deux pages qui se chevauchent après reconstruction,0.004846,FAIL
+diagnostic-initial,node,diagnostic-05.mjs,D2 · Un détail encore autorisé reste ouvert au passage en décision,0.0011565,FAIL
+diagnostic-initial,node,diagnostic-05.mjs,D3 · Une synchronisation couvre aussi la troisième page affichée,0.0008183,FAIL
+diagnostic-initial,node,diagnostic-05.mjs,D4 · Une ancienne page ne restaure pas une annonce purgée,0.000334,FAIL
+diagnostic-initial,node,diagnostic-05.mjs,D5 · Une ancienne synchronisation ne remplace pas la version 3 par la 2,0.0005031,FAIL
+pinia-initial,node,marketSync.test.mjs,D1 · Dédupliquer deux pages qui se chevauchent après reconstruction,0.0077999,FAIL
+pinia-initial,node,marketSync.test.mjs,D2 · Un détail encore autorisé reste ouvert au passage en décision,0.0020342,FAIL
+pinia-initial,node,marketSync.test.mjs,D3 · Une synchronisation couvre aussi la troisième page affichée,0.0034391,FAIL
+pinia-initial,node,marketSync.test.mjs,D4 · Une ancienne page ne restaure pas une annonce purgée,0.0008856,FAIL
+pinia-initial,node,marketSync.test.mjs,D5 · Une ancienne synchronisation ne remplace pas la version 3 par la 2,0.0012385,FAIL
+correction,node,marketSync.test.mjs,D1 · Dédupliquer deux pages qui se chevauchent après reconstruction,0.0075696,OK
+correction,node,marketSync.test.mjs,D2 · Un détail encore autorisé reste ouvert au passage en décision,0.0020801,OK
+correction,node,marketSync.test.mjs,D3 · Une synchronisation couvre aussi la troisième page affichée,0.0036256,OK
+correction,node,marketSync.test.mjs,D4 · Une ancienne page ne restaure pas une annonce purgée,0.0007674,OK
+correction,node,marketSync.test.mjs,D5 · Une ancienne synchronisation ne remplace pas la version 3 par la 2,0.0012795,OK
+correction,node,marketSync.test.mjs,D4 · purge après réception puis nouvelle lecture autorisée,0.000712,OK
+correction,node,marketSync.test.mjs,"D5 · versions exactes, phase et favori à version égale",0.0012115,OK
+correction,node,marketSync.test.mjs,Rang puis sortie de filtre sans perte de droits,0.0009659,OK
+correction,node,marketSync.test.mjs,"D2 · relecture avant le détail, phase calculée à version stable",0.0074917,OK
+correction,node,marketSync.test.mjs,D5 · réponses dans l’ordre et lecture du compte précédent,0.001445,OK
+correction,node,marketSync.test.mjs,Bornes simultanées et reprise automatique après incident,0.0024621,OK
+correction,serveur,AuctionTest,r1Aggregate,3.086,OK
+correction,serveur,AuctionTest,r1Credit,1.035,OK
+correction,serveur,AuctionTest,r2,0.989,OK
+correction,serveur,AuctionTest,r3,0.838,OK
+correction,serveur,AuctionTest,e01,0.931,OK
+correction,serveur,AuctionTest,e02,0.838,OK
+correction,serveur,AuctionTest,e03,0.929,OK
+correction,serveur,AuctionTest,e04,0.898,OK
+correction,serveur,AuctionTest,e05,0.909,OK
+correction,serveur,AuctionTest,e06,1.143,OK
+correction,serveur,AuctionTest,e07,0.961,OK
+correction,serveur,AuctionTest,e08,1.162,OK
+correction,serveur,AuctionTest,e09,0.952,OK
+correction,serveur,AuctionTest,e10,0.919,OK
+correction,serveur,AuctionTest,e11,0.977,OK
+correction,serveur,AuctionTest,e12,0.938,OK
+correction,serveur,AuctionTest,e13,0.855,OK
+correction,serveur,AuctionTest,e14,1.794,OK
+correction,serveur,AuctionTest,e15,2.385,OK
+correction,serveur,AuctionTest,r1Overflow,0.894,OK
+correction,serveur,AuctionTest,r1ConcurrentCredit,0.836,OK
+correction,serveur,LineupPostgresTest,lifecycle,1.652,OK
+correction,serveur,LineupRulesTest,limits,0.002,OK
+correction,serveur,LineupRulesTest,unicode,0.0,OK
+correction,serveur,LineupRulesTest,identityOwnershipAndRoles,0.0,OK
+correction,serveur,LineupRulesTest,structure,0.0,OK
+correction,serveur,MarketCoreTest,acquisitionGuard,1.306,OK
+correction,serveur,MarketCoreTest,a1,0.711,OK
+correction,serveur,MarketCoreTest,a2,0.741,OK
+correction,serveur,MarketCoreTest,a3,1.009,OK
+correction,serveur,MarketCoreTest,a4,1.109,OK
+correction,serveur,MarketCoreTest,b1,0.841,OK
+correction,serveur,MarketCoreTest,b2,0.95,OK
+correction,serveur,MarketCoreTest,b3,0.853,OK
+correction,serveur,MarketCoreTest,b4,0.888,OK
+correction,serveur,MarketCoreTest,b5,0.908,OK
+correction,serveur,MarketCoreTest,c1,0.786,OK
+correction,serveur,MarketCoreTest,c2,1.049,OK
+correction,serveur,MarketCoreTest,c3,0.759,OK
+correction,serveur,MarketCoreTest,c4,0.754,OK
+correction,serveur,MarketCoreTest,bidAtAdmission,0.751,OK
+correction,serveur,MarketCoreTest,outbidAndIntegrity,0.75,OK
+correction,serveur,MarketNavigationTest,n04AndN05CatalogSearchAndSingleCopyFilters,0.878,OK
+correction,Ktor + Chrome,MarketNavigationTest,localBrowser,6.854,OK
+correction,serveur,MarketNavigationTest,n06PricesAndSorting,0.998,OK
+correction,serveur,MarketNavigationTest,n01BalanceAndAuth,1.047,OK
+correction,serveur,MarketNavigationTest,n02FourTabsMatrix,1.867,OK
+correction,serveur,MarketNavigationTest,n14VolumeAndSqlPlans,1.259,OK
+correction,serveur,MarketNavigationTest,n12AndN13DiodesAndNotices,1.051,OK
+correction,serveur,MarketNavigationTest,n09AndN11HttpSummaryAndAccessLoss,1.15,OK
+correction,serveur,MarketNavigationTest,n03Favorites,1.133,OK
+correction,serveur,MarketNavigationTest,n07PaginationSnapshotAndSecurity,0.987,OK
+correction,serveur,MarketNavigationTest,continuationAcrossWindows,1.053,OK
+correction,serveur,MarketNavigationTest,n03RepeatClosureRace,5.424,OK
+correction,serveur,MarketPostgresTest,destructionAndFusion,0.657,OK
+correction,serveur,MarketPostgresTest,concurrentUniqueness,0.825,OK
+correction,serveur,MarketPostgresTest,setsAndCleanup,0.837,OK
+correction,serveur,MarketPostgresTest,concurrentBackfill,2.094,OK
+correction,serveur,MarketPostgresTest,balancesAndRollbackGuard,0.714,OK
+correction,serveur,MarketPostgresTest,installationsAndCleanRollback,3.097,OK
+correction,serveur,MarketPostgresTest,plans,3.18,OK
+correction,serveur,MarketPostgresTest,specializationAndDates,0.667,OK
+correction,serveur,MarketPostgresTest,atomicFailures,0.97,OK
+correction,serveur,MarketPostgresTest,ownersAndPlacements,0.66,OK
+correction,serveur,MarketPostgresTest,privateObjectsAndIndependentRollbackGuards,0.79,OK
+correction,serveur,MarketPostgresTest,effectiveRoles,0.674,OK
+correction,serveur,TechniqueTransferTest,badgesFollowAllTechniques,0.0,OK
+correction,serveur,TechniqueTransferTest,eligibilityAndIdentity,0.0,OK
+correction,serveur,TechniqueTransferTest,equalRankRequiresUpgradeOnlyAcrossModels,0.0,OK
+correction,serveur,TechniqueTransferTest,conservesEveryManuscript,0.0,OK
+correction,serveur,TradeTest,t07BeforeDeadline,1.009,OK
+correction,serveur,TradeTest,t12Mixed,0.913,OK
+correction,serveur,TradeTest,t12ForeignLock,0.815,OK
+correction,serveur,TradeTest,t10ExplicitDecision,1.0,OK
+correction,serveur,TradeTest,a04,0.999,OK
+correction,serveur,TradeTest,t01,0.855,OK
+correction,serveur,TradeTest,t02,0.77,OK
+correction,serveur,TradeTest,t03,1.002,OK
+correction,serveur,TradeTest,t04,0.845,OK
+correction,serveur,TradeTest,t05,0.833,OK
+correction,serveur,TradeTest,t06,0.872,OK
+correction,serveur,TradeTest,t07,0.98,OK
+correction,serveur,TradeTest,t08,0.946,OK
+correction,serveur,TradeTest,t09,0.959,OK
+correction,serveur,TradeTest,t10,1.098,OK
+correction,serveur,TradeTest,t11,1.009,OK
+correction,serveur,TradeTest,t12,1.008,OK
+correction,serveur,TradeTest,t13,0.915,OK
+correction,serveur,TradeTest,t14,1.135,OK
+correction,serveur,TradeTest,t15,1.002,OK
+correction,serveur,TradeTest,t16,1.824,OK
+correction,serveur,TradeTest,t07ExpiredDestruction,0.909,OK
+verified,serveur,AuctionTest,r1Aggregate,3.583,OK
+verified,serveur,AuctionTest,r1Credit,2.498,OK
+verified,serveur,AuctionTest,r2,1.322,OK
+verified,serveur,AuctionTest,r3,1.206,OK
+verified,serveur,AuctionTest,e01,1.196,OK
+verified,serveur,AuctionTest,e02,1.04,OK
+verified,serveur,AuctionTest,e03,1.08,OK
+verified,serveur,AuctionTest,e04,0.98,OK
+verified,serveur,AuctionTest,e05,0.999,OK
+verified,serveur,AuctionTest,e06,1.197,OK
+verified,serveur,AuctionTest,e07,0.994,OK
+verified,serveur,AuctionTest,e08,0.953,OK
+verified,serveur,AuctionTest,e09,0.943,OK
+verified,serveur,AuctionTest,e10,0.925,OK
+verified,serveur,AuctionTest,e11,0.99,OK
+verified,serveur,AuctionTest,e12,0.93,OK
+verified,serveur,AuctionTest,e13,0.892,OK
+verified,serveur,AuctionTest,e14,2.066,OK
+verified,serveur,AuctionTest,e15,2.197,OK
+verified,serveur,AuctionTest,r1Overflow,0.857,OK
+verified,serveur,AuctionTest,r1ConcurrentCredit,0.976,OK
+verified,serveur,LineupPostgresTest,lifecycle,2.137,OK
+verified,serveur,LineupRulesTest,limits,0.0,OK
+verified,serveur,LineupRulesTest,unicode,0.0,OK
+verified,serveur,LineupRulesTest,identityOwnershipAndRoles,0.0,OK
+verified,serveur,LineupRulesTest,structure,0.001,OK
+verified,serveur,MarketCoreTest,acquisitionGuard,1.401,OK
+verified,serveur,MarketCoreTest,a1,0.99,OK
+verified,serveur,MarketCoreTest,a2,1.039,OK
+verified,serveur,MarketCoreTest,a3,0.919,OK
+verified,serveur,MarketCoreTest,a4,1.169,OK
+verified,serveur,MarketCoreTest,b1,1.427,OK
+verified,serveur,MarketCoreTest,b2,0.858,OK
+verified,serveur,MarketCoreTest,b3,0.887,OK
+verified,serveur,MarketCoreTest,b4,0.972,OK
+verified,serveur,MarketCoreTest,b5,0.861,OK
+verified,serveur,MarketCoreTest,c1,0.847,OK
+verified,serveur,MarketCoreTest,c2,0.978,OK
+verified,serveur,MarketCoreTest,c3,0.89,OK
+verified,serveur,MarketCoreTest,c4,0.941,OK
+verified,serveur,MarketCoreTest,bidAtAdmission,0.839,OK
+verified,serveur,MarketCoreTest,outbidAndIntegrity,0.804,OK
+verified,serveur,MarketNavigationTest,n04AndN05CatalogSearchAndSingleCopyFilters,1.121,OK
+verified,Ktor + Chrome,MarketNavigationTest,localBrowser,5.584,OK
+verified,serveur,MarketNavigationTest,n06PricesAndSorting,0.87,OK
+verified,serveur,MarketNavigationTest,n01BalanceAndAuth,0.803,OK
+verified,serveur,MarketNavigationTest,n02FourTabsMatrix,1.028,OK
+verified,serveur,MarketNavigationTest,n14VolumeAndSqlPlans,1.004,OK
+verified,serveur,MarketNavigationTest,n12AndN13DiodesAndNotices,0.929,OK
+verified,serveur,MarketNavigationTest,n09AndN11HttpSummaryAndAccessLoss,1.105,OK
+verified,serveur,MarketNavigationTest,n03Favorites,0.968,OK
+verified,serveur,MarketNavigationTest,n07PaginationSnapshotAndSecurity,0.851,OK
+verified,serveur,MarketNavigationTest,continuationAcrossWindows,1.118,OK
+verified,serveur,MarketNavigationTest,n03RepeatClosureRace,4.986,OK
+verified,serveur,MarketPostgresTest,destructionAndFusion,0.678,OK
+verified,serveur,MarketPostgresTest,concurrentUniqueness,0.847,OK
+verified,serveur,MarketPostgresTest,setsAndCleanup,0.679,OK
+verified,serveur,MarketPostgresTest,concurrentBackfill,2.133,OK
+verified,serveur,MarketPostgresTest,balancesAndRollbackGuard,0.705,OK
+verified,serveur,MarketPostgresTest,installationsAndCleanRollback,3.45,OK
+verified,serveur,MarketPostgresTest,plans,3.137,OK
+verified,serveur,MarketPostgresTest,specializationAndDates,0.663,OK
+verified,serveur,MarketPostgresTest,atomicFailures,1.019,OK
+verified,serveur,MarketPostgresTest,ownersAndPlacements,0.619,OK
+verified,serveur,MarketPostgresTest,privateObjectsAndIndependentRollbackGuards,0.735,OK
+verified,serveur,MarketPostgresTest,effectiveRoles,0.599,OK
+verified,serveur,TechniqueTransferTest,badgesFollowAllTechniques,0.0,OK
+verified,serveur,TechniqueTransferTest,eligibilityAndIdentity,0.0,OK
+verified,serveur,TechniqueTransferTest,equalRankRequiresUpgradeOnlyAcrossModels,0.001,OK
+verified,serveur,TechniqueTransferTest,conservesEveryManuscript,0.0,OK
+verified,serveur,TradeTest,t07BeforeDeadline,0.827,OK
+verified,serveur,TradeTest,t12Mixed,0.903,OK
+verified,serveur,TradeTest,t12ForeignLock,0.86,OK
+verified,serveur,TradeTest,t10ExplicitDecision,0.912,OK
+verified,serveur,TradeTest,a04,1.051,OK
+verified,serveur,TradeTest,t01,0.985,OK
+verified,serveur,TradeTest,t02,0.862,OK
+verified,serveur,TradeTest,t03,1.017,OK
+verified,serveur,TradeTest,t04,0.899,OK
+verified,serveur,TradeTest,t05,0.867,OK
+verified,serveur,TradeTest,t06,1.008,OK
+verified,serveur,TradeTest,t07,0.939,OK
+verified,serveur,TradeTest,t08,0.879,OK
+verified,serveur,TradeTest,t09,0.939,OK
+verified,serveur,TradeTest,t10,1.071,OK
+verified,serveur,TradeTest,t11,1.033,OK
+verified,serveur,TradeTest,t12,0.931,OK
+verified,serveur,TradeTest,t13,0.926,OK
+verified,serveur,TradeTest,t14,0.977,OK
+verified,serveur,TradeTest,t15,0.89,OK
+verified,serveur,TradeTest,t16,1.96,OK
+verified,serveur,TradeTest,t07ExpiredDestruction,0.849,OK
+verified,node,frontend/tests/*.test.mjs,"large ids survive response, route and request without rounding",0.0013918,OK
+verified,node,frontend/tests/*.test.mjs,"Ordre total, égalités stables et absence de cumul artificiel",0.0023022,OK
+verified,node,frontend/tests/*.test.mjs,"Éligibilité indépendante du stock, des favoris et de la progression",0.0002976,OK
+verified,node,frontend/tests/*.test.mjs,Le premier trou est comblé sans décaler les cartes suivantes,0.0011167,OK
+verified,node,frontend/tests/*.test.mjs,variant techniques display even when the model has no extra techniques,0.0018729,OK
+verified,node,frontend/tests/*.test.mjs,variant and model techniques are deduplicated and retain instance progress,0.0003273,OK
+verified,node,frontend/tests/*.test.mjs,exact bigint balance and price bounds never round via Number,0.0014998,OK
+verified,node,frontend/tests/*.test.mjs,"sortMarketCards orders by rarity DESC, Full Art, Foil, Prismatic, modelId ASC with missing rarity last",0.0012899,OK
+verified,node,frontend/tests/*.test.mjs,buildMarketAdsQuery transmits public filters only on MARKET and strips prices on TRADE,0.0004315,OK
+verified,node,frontend/tests/*.test.mjs,"monotone clock sync and countdown transitions across scheduled, active, and decision",0.0003167,OK
+verified,node,frontend/tests/*.test.mjs,alert key extraction distinguishes new outbids and offer transitions without relying on ad version,0.0003532,OK
+verified,node,frontend/tests/*.test.mjs,sessionStorage prefs and localStorage read markers are strictly isolated per account,0.0004781,OK
+verified,node,frontend/tests/*.test.mjs,D1 · Dédupliquer deux pages qui se chevauchent après reconstruction,0.0073458,OK
+verified,node,frontend/tests/*.test.mjs,D2 · Un détail encore autorisé reste ouvert au passage en décision,0.0018514,OK
+verified,node,frontend/tests/*.test.mjs,D3 · Une synchronisation couvre aussi la troisième page affichée,0.0044308,OK
+verified,node,frontend/tests/*.test.mjs,D4 · Une ancienne page ne restaure pas une annonce purgée,0.0006655,OK
+verified,node,frontend/tests/*.test.mjs,D5 · Une ancienne synchronisation ne remplace pas la version 3 par la 2,0.0009378,OK
+verified,node,frontend/tests/*.test.mjs,D4 · purge après réception puis nouvelle lecture autorisée,0.0006642,OK
+verified,node,frontend/tests/*.test.mjs,"D5 · versions exactes, phase et favori à version égale",0.001456,OK
+verified,node,frontend/tests/*.test.mjs,Rang puis sortie de filtre sans perte de droits,0.0009034,OK
+verified,node,frontend/tests/*.test.mjs,"D2 · relecture avant le détail, phase calculée à version stable",0.0063117,OK
+verified,node,frontend/tests/*.test.mjs,D5 · réponses dans l’ordre et lecture du compte précédent,0.0015067,OK
+verified,node,frontend/tests/*.test.mjs,Bornes simultanées et reprise automatique après incident,0.0017804,OK
+verified,node,frontend/tests/*.test.mjs,Favori sans révision métier et réponse après aller-retour du compte,0.0012459,OK
+verified,node,frontend/tests/*.test.mjs,Page sans nouvel identifiant puis continuation,0.0007227,OK
+verified,node,frontend/tests/*.test.mjs,direct replacement removes the source and the displaced copy,0.0025925,OK
+verified,node,frontend/tests/*.test.mjs,swap only checks the dragged copy and can displace an incompatible keeper,0.0003166,OK
+verified,node,frontend/tests/*.test.mjs,"virtual removal, adjacency, cancellation and stable dirty state",0.0003387,OK
+verified,Chrome simulé,market.browser.mjs,parcours,13.38392,OK
+verified,Chrome simulé,fusion.browser.mjs,parcours,41.0698372,OK

@@ -1,0 +1,593 @@
+<script setup lang="ts">
+import MarketSeller from './MarketSeller.vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { useElementStore } from '../stores/elementStore';
+import { useMarketStore } from '../stores/marketStore';
+import { usePlayerStore } from '../stores/playerStore';
+import { usePositionStore } from '../stores/positionStore';
+import { useTechniqueStore } from '../stores/techniqueStore';
+import type { AuctionDetailResponse, MarketDetailCard, TradeDetailResponse } from '../types/market';
+import type { Technique as TechniqueType } from '../types/technique';
+import type { TechniqueLearnt } from '../types/techniqueLearnt';
+import { computeCountdown, formatExactAmount, sortMarketCards } from '../utils/market';
+import { compareTechniques } from '../utils/techniqueOrder';
+import FavoriteStar from './FavoriteStar.vue';
+import MarketCardThumb from './MarketCardThumb.vue';
+import MarketWishesTooltip from './MarketWishesTooltip.vue';
+import Technique from './Technique.vue';
+import TechniqueLearntDisplay from './TechniqueLearntDisplay.vue';
+
+const emit = defineEmits<{ close: [] }>();
+
+const marketStore = useMarketStore();
+const playerStore = usePlayerStore();
+const elementStore = useElementStore();
+const positionStore = usePositionStore();
+const techniqueStore = useTechniqueStore();
+
+const closeBtn = ref<HTMLButtonElement | null>(null);
+const inspectedTradeCardIndex = ref<number | null>(null);
+
+const detailState = computed(() => marketStore.openDetail);
+
+const auctionData = computed<AuctionDetailResponse | null>(() =>
+  detailState.value?.type === 'AUCTION' ? detailState.value.data : null,
+);
+
+const tradeData = computed<TradeDetailResponse | null>(() =>
+  detailState.value?.type === 'TRADE' ? detailState.value.data : null,
+);
+
+const orderedTradeCards = computed<MarketDetailCard[]>(() => {
+  if (!tradeData.value) return [];
+  return sortMarketCards(tradeData.value.cards, marketStore.rarityRankByModelId);
+});
+
+const inspectedTradeCard = computed<MarketDetailCard | null>(() => {
+  if (inspectedTradeCardIndex.value === null) return null;
+  return orderedTradeCards.value[inspectedTradeCardIndex.value] ?? null;
+});
+
+watch(
+  () => [detailState.value?.adId, detailState.value?.type],
+  () => {
+    inspectedTradeCardIndex.value = null;
+  },
+);
+
+// Mark participant alert keys read ONLY AFTER the detail payload has actually been rendered in DOM.
+watch(
+  () => [detailState.value?.adId, detailState.value?.type, detailState.value?.data?.version, detailState.value?.data?.state],
+  () => {
+    const st = detailState.value;
+    if (st && !st.loading && !st.error && st.data) {
+      marketStore.markDetailRenderedRead(st.data, st.type);
+    }
+  },
+  { flush: 'post', immediate: true },
+);
+
+const activeAdForCountdown = computed(() => {
+  const data = detailState.value?.data;
+  if (!data) return null;
+  return {
+    state: data.state,
+    beginAt: data.beginAt,
+    endAt: data.endAt,
+    decisionAt: data.decisionAt ?? null,
+  };
+});
+
+const countdown = computed(() =>
+  activeAdForCountdown.value ? computeCountdown(activeAdForCountdown.value, marketStore.serverNowMs) : null,
+);
+
+watch(
+  () => countdown.value?.boundaryCrossed,
+  (crossed) => {
+    const st = detailState.value;
+    if (crossed && st?.data) {
+      marketStore.notifyBoundaryCrossed(st.adId, `detail:${st.data.state}:${st.data.endAt}:${st.data.decisionAt ?? ''}`);
+    }
+  },
+);
+
+const phaseLabel = computed(() => {
+  const state = detailState.value?.data?.state;
+  if (state === 'SCHEDULED') return 'Programmée';
+  if (state === 'ACTIVE') return 'En cours';
+  if (state === 'AWAITING_DECISION') return 'Décision en attente';
+  return '';
+});
+
+function cardTechniques(card: MarketDetailCard): { technique: TechniqueType; learning: TechniqueLearnt }[] {
+  const model = marketStore.modelsById.get(card.modelId);
+  const variant = model ? playerStore.getPlayer(Number(model.playerId)) : undefined;
+  const learntMap = new Map(
+    card.techniques.map((t) => [
+      Number(t.techniqueId),
+      { id: Number(t.techniqueId), masteryLevel: t.masteryLevel, masteryProgress: t.masteryProgress },
+    ]),
+  );
+  const allIds = new Set<number>([
+    ...(variant?.techniquesIds ?? []),
+    ...(model?.techniquesIds.map((id) => Number(id)) ?? []),
+    ...learntMap.keys(),
+  ]);
+  const list = Array.from(allIds)
+    .map((id) => techniqueStore.getTechnique(id))
+    .filter((t): t is TechniqueType => Boolean(t))
+    .sort(compareTechniques);
+
+  return list.map((technique) => ({
+    technique,
+    learning: learntMap.get(technique.id) ?? { id: technique.id, masteryLevel: 0, masteryProgress: 0 },
+  }));
+}
+
+function cardMeta(card: MarketDetailCard) {
+  const model = marketStore.modelsById.get(card.modelId);
+  const variant = model ? playerStore.getPlayer(Number(model.playerId)) : undefined;
+  const element = variant ? elementStore.getElement(variant.player.elementId) : undefined;
+  const pos1 = variant ? positionStore.getPosition(variant.positionId) : undefined;
+  const pos2 = variant?.secondPositionId ? positionStore.getPosition(variant.secondPositionId) : undefined;
+  return {
+    title: model?.title || variant?.nickname || variant?.player.name || `Modèle #${card.modelId}`,
+    playerName: variant?.player.name ?? '',
+    elementLabel: element?.label ?? '',
+    pos1Label: pos1?.label ?? '',
+    pos2Label: pos2?.label ?? '',
+  };
+}
+
+function formatBidTime(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+}
+
+function offerStateLabel(state: string): string {
+  if (state === 'VALIDATED') return 'Validée';
+  if (state === 'REJECTED') return 'Refusée';
+  if (state === 'PENDING') return 'En attente';
+  return state;
+}
+
+function handleKeydown(e: KeyboardEvent) {
+  if (e.key === 'Escape' && !document.querySelector('dialog[open]')) {
+    e.preventDefault();
+    emit('close');
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', handleKeydown);
+  closeBtn.value?.focus();
+});
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', handleKeydown);
+});
+
+function handleFavorite() {
+  const data = detailState.value?.data;
+  if (!data || data.isMine) return;
+  void marketStore.toggleFavorite(data.id, data.isFavorite);
+}
+
+function handleRetry() {
+  if (!detailState.value) return;
+  void marketStore.openAdDetail(detailState.value.adId, detailState.value.type);
+}
+</script>
+
+<template>
+  <!-- Blurred backdrop matching Collection.vue + PlayerCardDetail.vue, without a colored enclosing box -->
+  <div
+    v-if="detailState"
+    role="dialog"
+    aria-modal="true"
+    :aria-label="detailState.type === 'AUCTION' ? 'Détail de l’enchère' : 'Détail de l’échange'"
+    data-testid="market-detail-modal"
+    class="fixed inset-0 z-[200] overflow-y-auto bg-black/80 p-4 backdrop-blur-sm md:p-8"
+    @click.self="emit('close')"
+  >
+    <div class="mx-auto max-w-6xl text-left text-white" @click.stop>
+      <!-- Top minimal bar directly over blur -->
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <button
+          ref="closeBtn"
+          type="button"
+          data-testid="close-detail"
+          aria-label="Fermer le détail"
+          class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-gray-900/80 px-4 py-2 text-sm font-bold text-gray-200 transition-colors hover:border-yellow-400 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-400"
+          @click="emit('close')"
+        >
+          <span aria-hidden="true">&#10094;</span>
+          <span>Retour au marché</span>
+        </button>
+
+        <div v-if="detailState.data" class="flex flex-wrap items-center gap-4">
+          <!-- Seller pseudonym ONLY if public (never show placeholder for anonymous!) -->
+          <span
+            v-if="detailState.data.sellerName"
+            data-testid="detail-seller-name"
+            class="rounded-full border border-white/15 bg-gray-900/80 px-3.5 py-1.5 text-sm font-semibold text-gray-100"
+          >
+            {{ detailState.data.sellerName }}
+          </span>
+
+          <span class="rounded-full border border-white/15 bg-gray-900/80 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-yellow-300">
+            {{ phaseLabel }}
+          </span>
+
+          <span
+            v-if="countdown"
+            data-testid="detail-countdown"
+            class="rounded-full border border-white/15 bg-gray-900/80 px-3.5 py-1.5 font-mono text-sm font-bold text-gray-100"
+          >
+            <span v-if="countdown.prefix" class="mr-1.5 font-sans text-xs text-gray-400">{{ countdown.prefix }}</span>
+            {{ countdown.formatted }}
+          </span>
+
+          <!-- Favorite toggle + public aggregate counter -->
+          <div class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-gray-900/80 px-3 py-1">
+            <button
+              type="button"
+              :disabled="detailState.data.isMine || marketStore.favoriteInFlight.has(detailState.data.id)"
+              :aria-pressed="detailState.data.isFavorite"
+              :aria-label="
+                detailState.data.isMine
+                  ? 'Favoris de votre annonce'
+                  : detailState.data.isFavorite
+                    ? 'Retirer des favoris'
+                    : 'Ajouter aux favoris'
+              "
+              data-testid="detail-favorite-toggle"
+              class="inline-flex items-center justify-center disabled:cursor-default disabled:opacity-60"
+              @click="handleFavorite"
+            >
+              <FavoriteStar :active="detailState.data.isFavorite" class="!h-6 !w-6" />
+            </button>
+            <span data-testid="detail-favorite-count" class="font-mono text-sm font-bold text-gray-100">
+              {{ formatExactAmount(detailState.data.favoriteCount) }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading state -->
+      <div v-if="detailState.loading" class="flex min-h-[320px] flex-col items-center justify-center gap-3 text-gray-200">
+        <div class="h-10 w-10 animate-spin rounded-full border-4 border-yellow-400/30 border-t-yellow-400" />
+        <p class="text-sm font-semibold">Chargement de la fiche…</p>
+      </div>
+
+      <!-- Error state -->
+      <div
+        v-else-if="detailState.error"
+        role="alert"
+        class="mx-auto max-w-lg rounded-2xl border border-red-500/50 bg-gray-900/90 p-6 text-center"
+      >
+        <p class="mb-4 text-sm font-semibold text-red-300">{{ detailState.error }}</p>
+        <button
+          type="button"
+          class="rounded-full bg-yellow-500 px-5 py-2 text-sm font-bold text-gray-950 hover:bg-yellow-400"
+          @click="handleRetry"
+        >
+          Réessayer
+        </button>
+      </div>
+
+      <!-- AUCTION READ-ONLY DETAIL (reusable base for Lot 07) -->
+      <div v-else-if="auctionData" class="grid items-start gap-8 lg:grid-cols-12" data-testid="auction-detail-content">
+        <!-- Left: Enlarged card + direct technique progression -->
+        <div class="flex flex-col items-center gap-6 lg:col-span-5">
+          <div class="w-[220px] sm:w-[250px]">
+            <MarketCardThumb
+              :model-id="auctionData.card.modelId"
+              :is-foil="auctionData.card.isFoil"
+              :is-prismatic="auctionData.card.isPrismatic"
+              :is-full-art="auctionData.card.isFullArt"
+              :is-upgraded="auctionData.card.isUpgraded"
+              :is-maxed="auctionData.card.isMaxed"
+              :detailed="true"
+              :disable-hover="true"
+            />
+          </div>
+
+          <div class="w-full max-w-md rounded-2xl bg-gray-900/90 p-4">
+            <div class="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-gray-700 pb-2">
+              <div>
+                <h2 class="text-lg font-extrabold text-yellow-200">{{ cardMeta(auctionData.card).title }}</h2>
+                <p v-if="cardMeta(auctionData.card).playerName" class="text-xs text-gray-400">
+                  {{ cardMeta(auctionData.card).playerName }}
+                  <span v-if="cardMeta(auctionData.card).pos1Label"> · {{ cardMeta(auctionData.card).pos1Label }}</span>
+                  <span v-if="cardMeta(auctionData.card).pos2Label"> / {{ cardMeta(auctionData.card).pos2Label }}</span>
+                </p>
+              </div>
+              <span class="rounded-lg bg-gray-800 px-2.5 py-1 text-xs font-semibold text-gray-300">
+                Matchs : {{ formatExactAmount(auctionData.card.matchesPlayed) }}
+              </span>
+            </div>
+
+            <!-- Techniques & direct progression (no extra click) -->
+            <div class="space-y-2.5">
+              <p v-if="cardTechniques(auctionData.card).length === 0" class="text-xs text-gray-400">
+                Aucune technique associée.
+              </p>
+              <div
+                v-for="{ technique, learning } in cardTechniques(auctionData.card)"
+                :key="technique.id"
+                class="flex flex-col gap-1.5 rounded-xl bg-gray-800/70 p-2"
+              >
+                <Technique :technique="technique" :forced-learnt="learning.masteryLevel > 0" class="pointer-events-none" />
+                <div class="flex items-center justify-between px-2">
+                  <span class="text-[11px] uppercase tracking-wider text-gray-400">Progression</span>
+                  <TechniqueLearntDisplay :technique-learnt="learning" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Main price, reserve status, read-only bid history -->
+        <div class="space-y-5 lg:col-span-7">
+          <div class="rounded-2xl bg-gray-900/90 p-5">
+            <div class="flex flex-wrap items-baseline justify-between gap-4">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-gray-400">
+                  {{ auctionData.currentPrice ? 'Prix actuel' : 'Prix de départ' }}
+                </p>
+                <p
+                  data-testid="detail-main-price"
+                  class="mt-1 font-mono text-3xl font-black"
+                  :class="auctionData.isLeading ? 'text-yellow-300' : 'text-white'"
+                >
+                  {{ formatExactAmount(auctionData.currentPrice ?? auctionData.startingPrice) }}
+                  <span class="text-base font-bold text-yellow-400">golds</span>
+                </p>
+              </div>
+
+              <div class="flex flex-col items-end gap-1.5">
+                <span
+                  class="rounded-full px-3 py-1 text-xs font-bold"
+                  :class="
+                    auctionData.reserveReached
+                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40'
+                      : 'bg-gray-800 text-gray-300 border border-gray-600'
+                  "
+                >
+                  {{ auctionData.reserveReached ? 'Prix de réserve atteint' : 'Prix de réserve non atteint' }}
+                </span>
+                <!-- Private seller settings ONLY when returned for seller -->
+                <span v-if="auctionData.isMine && auctionData.reservePrice" class="font-mono text-xs text-yellow-300">
+                  Réserve : {{ formatExactAmount(auctionData.reservePrice) }} golds
+                  · Refus auto : {{ auctionData.autoReject ? 'Oui' : 'Non' }}
+                </span>
+              </div>
+            </div>
+
+            <!-- Hook slot for Lot 07 interactive bidding & decisions -->
+            <MarketSeller v-if="auctionData.isMine" :key="auctionData.id" :detail="auctionData"/>
+            <slot v-else name="auction-actions" :detail="auctionData">
+              <p class="mt-4 rounded-xl border border-gray-700/80 bg-gray-800/50 px-3.5 py-2 text-xs text-gray-400">
+                Lecture seule
+              </p>
+            </slot>
+          </div>
+
+          <!-- Read-only bid bubbles (newest first) -->
+          <div class="rounded-2xl bg-gray-900/90 p-5">
+            <h3 class="mb-3 text-xs font-bold uppercase tracking-wider text-gray-400">Historique des enchères</h3>
+            <p v-if="auctionData.bids.length === 0" class="text-sm text-gray-400">
+              Aucune enchère enregistrée pour le moment.
+            </p>
+            <div v-else class="custom-scrollbar flex max-h-80 flex-col gap-2.5 overflow-y-auto pr-1">
+              <div
+                v-for="(bid, idx) in auctionData.bids"
+                :key="`${bid.amount}-${bid.createdAt}-${idx}`"
+                class="flex"
+                :class="bid.isMine ? 'justify-end' : 'justify-start'"
+              >
+                <div
+                  class="max-w-[80%] rounded-2xl px-4 py-2.5"
+                  :class="
+                    bid.isMine
+                      ? 'bg-yellow-500/25 border border-yellow-400/60 text-yellow-100'
+                      : 'bg-gray-800 border border-gray-700 text-gray-100'
+                  "
+                >
+                  <div class="flex items-baseline gap-3">
+                    <span class="font-mono text-base font-extrabold">{{ formatExactAmount(bid.amount) }} golds</span>
+                    <span class="text-[11px] text-gray-400">{{ formatBidTime(bid.createdAt) }}</span>
+                  </div>
+                  <p v-if="bid.username" class="mt-0.5 text-xs font-semibold text-gray-300">
+                    {{ bid.username }}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRADE READ-ONLY DETAIL (reusable base for Lot 08) -->
+      <div v-else-if="tradeData" class="space-y-6" data-testid="trade-detail-content">
+        <!-- Wishes strip directly over blur -->
+        <div v-if="tradeData.wishes.length > 0" class="flex flex-wrap items-center gap-3 rounded-2xl bg-gray-900/85 p-4">
+          <div class="flex items-center gap-2">
+            <MarketWishesTooltip :wishes="tradeData.wishes" placement="bottom" />
+            <span class="text-xs font-bold uppercase tracking-wider text-purple-300">Souhaits du vendeur</span>
+          </div>
+          <div class="flex flex-wrap items-start gap-3">
+            <div
+              v-for="(wish, idx) in tradeData.wishes"
+              :key="`detail-wish-${wish.modelId}-${idx}`"
+              class="flex flex-col items-center gap-1"
+            >
+              <MarketCardThumb
+                :model-id="wish.modelId"
+                :is-foil="wish.isFoil"
+                :is-prismatic="wish.isPrismatic"
+                :is-full-art="wish.isFullArt"
+                :is-upgraded="wish.isUpgraded"
+                :is-maxed="wish.isMaxed"
+                :is-wish="true"
+                :mini="true"
+              />
+              <div
+                v-if="BigInt(wish.quantity) > 1n"
+                class="rounded-full border border-black bg-white px-2.5 py-0.5 shadow-sm"
+              >
+                <span class="text-xs font-bold text-gray-900">x{{ formatExactAmount(wish.quantity) }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Full lot grid (ALL cards including hidden cards #4..#16, with Collection hover zoom!) -->
+        <div>
+          <div class="mb-3 flex items-center justify-between">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-gray-200">
+              Lot proposé ({{ orderedTradeCards.length }} {{ orderedTradeCards.length > 1 ? 'cartes' : 'carte' }})
+            </h2>
+            <span class="text-xs text-gray-400">Cliquez sur une carte pour inspecter ses techniques et caractéristiques</span>
+          </div>
+
+          <div
+            data-testid="trade-detail-lot-grid"
+            class="grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6"
+          >
+            <button
+              v-for="(card, idx) in orderedTradeCards"
+              :key="`lot-${idx}-${card.modelId}`"
+              type="button"
+              :data-testid="`trade-lot-card-${idx}`"
+              class="relative rounded-xl p-1 text-left transition-transform focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-400"
+              :class="inspectedTradeCardIndex === idx ? 'ring-2 ring-yellow-400' : ''"
+              @click="inspectedTradeCardIndex = inspectedTradeCardIndex === idx ? null : idx"
+            >
+              <MarketCardThumb
+                :model-id="card.modelId"
+                :is-foil="card.isFoil"
+                :is-prismatic="card.isPrismatic"
+                :is-full-art="card.isFullArt"
+                :is-upgraded="card.isUpgraded"
+                :is-maxed="card.isMaxed"
+              />
+            </button>
+          </div>
+        </div>
+
+        <!-- Inspected copy panel (works for any card, including the 16th hidden card!) -->
+        <div
+          v-if="inspectedTradeCard"
+          data-testid="inspected-trade-card"
+          class="rounded-2xl border border-yellow-400/50 bg-gray-900/95 p-5"
+        >
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-gray-700 pb-3">
+            <div>
+              <h3 class="text-lg font-extrabold text-yellow-200">{{ cardMeta(inspectedTradeCard).title }}</h3>
+              <p class="text-xs text-gray-400">
+                {{ cardMeta(inspectedTradeCard).playerName }}
+                <span v-if="cardMeta(inspectedTradeCard).pos1Label"> · {{ cardMeta(inspectedTradeCard).pos1Label }}</span>
+                <span v-if="cardMeta(inspectedTradeCard).pos2Label"> / {{ cardMeta(inspectedTradeCard).pos2Label }}</span>
+                · Matchs : {{ formatExactAmount(inspectedTradeCard.matchesPlayed) }}
+              </p>
+            </div>
+            <button
+              type="button"
+              class="rounded-lg border border-gray-600 px-3 py-1 text-xs font-semibold text-gray-300 hover:border-yellow-400 hover:text-white"
+              @click="inspectedTradeCardIndex = null"
+            >
+              Fermer l'inspection
+            </button>
+          </div>
+
+          <div class="grid gap-3 md:grid-cols-2">
+            <p v-if="cardTechniques(inspectedTradeCard).length === 0" class="text-xs text-gray-400">
+              Aucune technique associée à ce modèle.
+            </p>
+            <div
+              v-for="{ technique, learning } in cardTechniques(inspectedTradeCard)"
+              :key="technique.id"
+              class="flex flex-col gap-1.5 rounded-xl bg-gray-800/70 p-2.5"
+            >
+              <Technique :technique="technique" :forced-learnt="learning.masteryLevel > 0" class="pointer-events-none" />
+              <div class="flex items-center justify-between px-2">
+                <span class="text-[11px] uppercase tracking-wider text-gray-400">Progression</span>
+                <TechniqueLearntDisplay :technique-learnt="learning" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <MarketSeller v-if="tradeData.isMine" :key="tradeData.id" :detail="tradeData"/>
+        <!-- Read-only offers list + hook slot for Lot 08 -->
+        <slot name="trade-offers" :detail="tradeData">
+          <div class="rounded-2xl bg-gray-900/90 p-5">
+            <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-gray-400">
+                Offres enregistrées ({{ tradeData.offers.length }})
+              </h3>
+              <span v-if="!tradeData.isMine" class="text-xs text-gray-400">
+                Lecture seule
+              </span>
+            </div>
+
+            <p v-if="tradeData.offers.length === 0" class="text-sm text-gray-400">
+              Aucune offre reçue pour le moment.
+            </p>
+            <div v-else class="space-y-3">
+              <div
+                v-for="offer in tradeData.offers"
+                :key="offer.id"
+                class="flex flex-wrap items-center justify-between gap-3 rounded-xl border p-3"
+                :class="
+                  offer.isMine
+                    ? 'border-yellow-400/60 bg-yellow-500/15'
+                    : offer.state === 'VALIDATED'
+                      ? 'border-emerald-500/40 bg-emerald-950/30'
+                      : offer.state === 'REJECTED'
+                        ? 'border-red-500/35 bg-red-950/25'
+                        : 'border-gray-700 bg-gray-800/70'
+                "
+              >
+                <div class="flex items-center gap-3">
+                  <span class="rounded-full bg-gray-900/80 px-2.5 py-0.5 text-xs font-bold text-gray-200">
+                    {{ offerStateLabel(offer.state) }}
+                  </span>
+                  <span v-if="offer.username" class="text-sm font-semibold text-gray-100">
+                    {{ offer.username }}
+                  </span>
+                  <span class="text-xs text-gray-400">
+                    {{ offer.cards.length }} {{ offer.cards.length > 1 ? 'cartes' : 'carte' }}
+                  </span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <MarketCardThumb
+                    v-for="(oc, oidx) in offer.cards.slice(0, 4)"
+                    :key="`${offer.id}-${oidx}-${oc.modelId}`"
+                    :model-id="oc.modelId"
+                    :is-foil="oc.isFoil"
+                    :is-prismatic="oc.isPrismatic"
+                    :is-full-art="oc.isFullArt"
+                    :is-upgraded="oc.isUpgraded"
+                    :is-maxed="oc.isMaxed"
+                    :mini="true"
+                  />
+                  <span
+                    v-if="offer.cards.length > 4"
+                    class="self-center rounded-full bg-gray-900 px-2 py-0.5 text-xs font-bold text-yellow-300"
+                  >
+                    +{{ offer.cards.length - 4 }}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </slot>
+      </div>
+    </div>
+  </div>
+</template>

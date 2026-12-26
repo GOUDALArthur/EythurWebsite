@@ -18,7 +18,7 @@ const props = withDefaults(
     selected?: boolean;
     donor?: boolean;
     silent?: boolean;
-    disabled?: boolean;
+    reason?: string; disabled?: boolean;
     selectable?: boolean;
   }>(),
   { selectable: false },
@@ -41,7 +41,7 @@ function activate() {
     :tabindex="selectable && !disabled ? 0 : undefined"
     :aria-disabled="disabled"
     :aria-selected="donor || selected"
-    :title="disabled && !silent ? 'Poste incompatible' : undefined"
+    :title="reason || (disabled && !silent ? 'Poste incompatible' : undefined)"
     :class="{
       'opacity-40 cursor-not-allowed': disabled,
       'hover:bg-yellow-500/20 cursor-pointer': selectable && !disabled,
@@ -68,7 +68,7 @@ function activate() {
         />
       </svg>
     </td>
-    <td class="pr-3 py-2 font-medium text-left text-yellow-500">#{{ item.instanceNumber }}
+    <td class="pr-3 py-2 font-medium text-left text-yellow-500">#{{ item.instanceNumber }} <span v-if="reason" :aria-label="reason">{{ reason }}</span>
       <div class="flex text-xs gap-1">
         <span v-if="item.isFoil" role="img" aria-label="Foil" title="Foil" class="text-cyan-300">✦</span>
         <span v-if="item.isPrismatic" role="img" aria-label="Prismatique" title="Prismatique" class="text-fuchsia-300">◈</span>

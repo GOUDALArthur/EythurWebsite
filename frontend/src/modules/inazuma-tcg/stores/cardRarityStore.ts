@@ -18,9 +18,13 @@ export const useCardRarityStore = defineStore('cardRarity', () => {
         isLoaded.value = true
     }
 
-    function getCardRarity(id: number) {
-        return cardRaritiesMap.value.get(id)
+    function getCardRarities() {
+        return cardRaritiesMap.value
     }
 
-    return { fetchCardRarities, getCardRarity, isLoaded }
+    function getCardRarity(id: number | null | undefined) {
+        return id == null ? undefined : cardRaritiesMap.value.get(id)
+    }
+
+    return { fetchCardRarities, getCardRarities, getCardRarity, isLoaded }
 })

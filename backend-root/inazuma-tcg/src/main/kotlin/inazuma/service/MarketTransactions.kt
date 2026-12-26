@@ -36,6 +36,10 @@ internal class MarketTx(
     val evolution: Boolean,
     private val clock: (() -> Instant)?
 ) {
+    companion object {
+        internal val queryObserver = ThreadLocal<(String, Array<out Any?>) -> Unit>()
+    }
+
     val events = linkedSetOf<Invalidation>()
 
     val closing = mutableSetOf<Long>()
@@ -62,6 +66,7 @@ internal class MarketTx(
             args.forEachIndexed { index, value ->
                 statement.setObject(index + 1, if (value is Instant) java.sql.Timestamp.from(value) else value)
             }
+            queryObserver.get()?.invoke(sql, args)
             statement.executeQuery().use { rows -> buildList { while (rows.next()) add(read(rows)) } }
         }
 
@@ -108,13 +113,14 @@ internal fun <T> marketWrite(
     graph: Boolean = false,
     evolution: Boolean = false,
     clock: (() -> Instant)? = null,
+    isolation: Int = Connection.TRANSACTION_READ_COMMITTED,
     action: MarketTx.() -> T
 ): T {
     val db = InazumaDatabaseFactory.db
     check(TransactionManager.managerFor(db)?.currentOrNull() == null)
     for (attempt in 1..3) {
         val committed = try {
-            transaction(Connection.TRANSACTION_READ_COMMITTED, false, db) {
+            transaction(isolation, false, db) {
                 repetitionAttempts = 1
                 val jdbc = connection.connection as Connection
                 jdbc.createStatement().use { it.execute("SET LOCAL lock_timeout='8s'") }

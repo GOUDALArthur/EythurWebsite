@@ -1,7 +1,9 @@
 package com.example.inazuma
 
 import com.example.inazuma.controller.auctionRoutes
+import com.example.inazuma.controller.marketQueryRoutes
 import com.example.inazuma.controller.tradeRoutes
+import com.example.inazuma.service.MarketQueryService
 import com.example.inazuma.service.TradeDetail
 import com.example.inazuma.service.TradeService
 import com.example.inazuma.service.AuctionDetail
@@ -116,6 +118,7 @@ fun Application.inazumaModule(usernames: (Set<UUID>) -> Map<UUID, String>, isAdm
     val trades = TradeService(marketRules, deadlines, notices, commands)
     val tradeDetail = TradeDetail(marketRules, deadlines, usernames)
     val detail = AuctionDetail(marketRules, deadlines, usernames)
+    val marketQuery = MarketQueryService(marketRules, deadlines, commands)
     val worker = deadlines.start(this)
     environment.monitor.subscribe(ApplicationStopping) { runBlocking { worker.cancelAndJoin() } }
     environment.monitor.subscribe(ApplicationStopped) { pool.close() }
@@ -124,6 +127,7 @@ fun Application.inazumaModule(usernames: (Set<UUID>) -> Map<UUID, String>, isAdm
         authenticate("auth-jwt") {
             auctionRoutes(auctions, detail)
             tradeRoutes(trades, tradeDetail)
+            marketQueryRoutes(marketQuery)
             lineupRoutes(lineups)
             boosterRoutes(boosterService = boosterService)
             cardStuffRoutes(cardStuffService = cardStuffService)

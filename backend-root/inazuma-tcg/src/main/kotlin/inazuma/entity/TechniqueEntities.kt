@@ -22,6 +22,9 @@ object Techniques : LongIdTable("technique") {
     val name = varchar("name", 255)
     val description = varchar("description", 1000)
     val power = integer("power")
+    val blockade = bool("blockade").default(false)
+    val longShot = bool("long_shot").default(false)
+    val chain = bool("chain").default(false)
 
     val element = reference("element_id", Elements)
     val type = reference("type_id", TechniqueTypes)
@@ -55,6 +58,9 @@ class Technique(id: EntityID<Long>) : LongEntity(id) {
     var name by Techniques.name
     var description by Techniques.description
     var power by Techniques.power
+    var blockade by Techniques.blockade
+    var longShot by Techniques.longShot
+    var chain by Techniques.chain
 
     var element by Element referencedOn Techniques.element
     var type by TechniqueType referencedOn Techniques.type

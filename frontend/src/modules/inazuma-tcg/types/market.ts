@@ -1,0 +1,214 @@
+export type MarketTab = 'MARKET' | 'MY_ADS' | 'MY_OFFERS' | 'FAVORITES';
+export type MarketSort = 'TIME_ASC' | 'TIME_DESC' | 'PRICE_ASC' | 'PRICE_DESC' | 'LOT_ASC' | 'LOT_DESC';
+export type MarketAdType = 'AUCTION' | 'TRADE';
+export type MarketAdState = 'SCHEDULED' | 'ACTIVE' | 'AWAITING_DECISION';
+export type MarketOwnershipFilter = 'OWNED' | 'MISSING';
+
+export interface MarketFilterState {
+  type: MarketAdType | null;
+  minPrice: string;
+  maxPrice: string;
+  modelId: string | null;
+  playerIds: string[];
+  teamIds: string[];
+  positionIds: string[];
+  elementIds: string[];
+  rarityIds: string[];
+  expansionIds: string[];
+  isFoil: boolean;
+  isPrismatic: boolean;
+  isFullArt: boolean;
+  isUpgraded: boolean;
+  isMaxed: boolean;
+  ownership: MarketOwnershipFilter | null;
+}
+
+export interface MarketBalance {
+  gold: string;
+  lockedGold: string;
+  availableGold: string;
+  serverTime: string;
+}
+
+export interface MarketCatalogModel {
+  id: string;
+  title: string | null;
+  general: number;
+  strike: number;
+  attack: number;
+  defense: number;
+  speed: number;
+  physical: number;
+  agility: number;
+  imageUrl: string;
+  isAvailable: boolean;
+  canBeFullArt: boolean;
+  playerId: string;
+  rarityId: string | null;
+  expansionId: string;
+  teams: { teamId: string; teamOrder: number | null }[];
+  techniquesIds: string[];
+}
+
+export interface MarketExpansion {
+  id: string;
+  name: string;
+}
+
+export interface MarketCatalog {
+  models: MarketCatalogModel[];
+  expansions: MarketExpansion[];
+  ownedModelIds: string[];
+}
+
+export interface MarketPreviewCard {
+  modelId: string;
+  isFoil: boolean;
+  isPrismatic: boolean;
+  isFullArt: boolean;
+  isUpgraded: boolean;
+  isMaxed: boolean;
+}
+
+export interface MarketWish {
+  modelId: string;
+  quantity: string;
+  isFoil: boolean;
+  isPrismatic: boolean;
+  isFullArt: boolean;
+  isUpgraded: boolean;
+  isMaxed: boolean;
+}
+
+export interface MarketAdSummary {
+  id: string;
+  version: string;
+  type: MarketAdType;
+  state: MarketAdState;
+  beginAt: string;
+  endAt: string;
+  decisionAt?: string | null;
+  isMine: boolean;
+  isFavorite: boolean;
+  canFavorite: boolean;
+  ineligibleByHistory: boolean;
+  displayPrice?: string | null;
+  hasWishes: boolean;
+  wishes?: MarketWish[];
+  cardCount: number;
+  previewCards: MarketPreviewCard[];
+  sellerActionRequired: boolean;
+  participantAlertKeys: string[];
+}
+
+export interface MarketAdsPage {
+  serverTime: string;
+  tab: MarketTab;
+  sort: MarketSort;
+  items: MarketAdSummary[];
+  nextCursor: string | null;
+  reconstructed: boolean;
+}
+
+export interface MarketParticipantAlert {
+  adId: string;
+  keys: string[];
+}
+
+export interface MarketAlertsResponse {
+  serverTime: string;
+  sellerAdIds: string[];
+  participantEvents: MarketParticipantAlert[];
+  hasPendingNotices: boolean;
+}
+
+export interface MarketDetailTechnique {
+  techniqueId: string;
+  masteryLevel: number;
+  masteryProgress: number;
+}
+
+export interface MarketDetailCard {
+  modelId: string;
+  matchesPlayed: string;
+  isFoil: boolean;
+  isPrismatic: boolean;
+  isFullArt: boolean;
+  isUpgraded: boolean;
+  isMaxed: boolean;
+  techniques: MarketDetailTechnique[];
+  userCardId?: string;
+}
+
+export interface AuctionBidEntry {
+  amount: string;
+  createdAt: string;
+  isMine: boolean;
+  username?: string;
+}
+
+export interface AuctionDetailResponse {
+  id: string;
+  version: string;
+  state: MarketAdState;
+  serverTime: string;
+  beginAt: string;
+  endAt: string;
+  decisionAt?: string;
+  card: MarketDetailCard;
+  favoriteCount: string;
+  isFavorite: boolean;
+  isMine: boolean;
+  isLeading: boolean;
+  myAnonymous?: boolean;
+  startingPrice: string;
+  currentPrice: string | null;
+  minimum: string | null;
+  step: string;
+  reserveReached: boolean;
+  canBid: boolean;
+  canCancel: boolean;
+  canDecide: boolean;
+  reservePrice?: string;
+  autoReject?: boolean;
+  sellerName?: string;
+  bids: AuctionBidEntry[];
+}
+
+export interface TradeOfferDetail {
+  id: string;
+  version: string;
+  state: 'PENDING' | 'VALIDATED' | 'REJECTED' | 'ACCEPTED';
+  createdAt: string;
+  updatedAt: string;
+  isMine: boolean;
+  myAnonymous?: boolean;
+  username?: string;
+  canEdit: boolean;
+  canWithdraw: boolean;
+  canValidate: boolean;
+  canAccept: boolean;
+  canReject: boolean;
+  cards: MarketDetailCard[];
+}
+
+export interface TradeDetailResponse {
+  id: string;
+  version: string;
+  state: MarketAdState;
+  serverTime: string;
+  beginAt: string;
+  endAt: string;
+  decisionAt?: string;
+  isMine: boolean;
+  isParticipating: boolean;
+  favoriteCount: string;
+  isFavorite: boolean;
+  sellerName?: string;
+  canOffer: boolean;
+  canCancel: boolean;
+  canEditWishes: boolean;
+  cards: MarketDetailCard[];
+  wishes: MarketWish[];
+  offers: TradeOfferDetail[];
+}

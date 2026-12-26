@@ -55,9 +55,14 @@ internal fun Route.tradeRoutes(service: TradeService, detail: TradeDetail) {
                             if (action == TradeAction.WISHES) add("wishes")
                         }
                         val body = call.body("version",*fields.toTypedArray())
+                        val anonymous = when (action) {
+                            TradeAction.EDIT -> body.optionalFlag("anonymous")
+                            TradeAction.CREATE -> body.flag("anonymous")
+                            else -> false
+                        }
                         service.mutate(actor,body.key(),call.parameters["id"].positive(),body["version"]?.text().positive(),
                             action,offer?.let { Target(it,body["offerVersion"]?.text().positive()) },
-                            if (selection) body.selection() else emptyList(),body.flag("anonymous"),
+                            if (selection) body.selection() else emptyList(),anonymous,
                             if (action == TradeAction.WISHES) body.wishes() else emptyList())
                     }
                 }

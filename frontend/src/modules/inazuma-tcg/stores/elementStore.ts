@@ -18,9 +18,13 @@ export const useElementStore = defineStore('element', () => {
         isLoaded.value = true
     }
 
+    function getElements() {
+        return elementsMap.value
+    }
+
     function getElement(id: number) {
         return elementsMap.value.get(id)
     }
 
-    return { fetchElements, getElement, isLoaded }
+    return { fetchElements, getElements, getElement, isLoaded }
 })

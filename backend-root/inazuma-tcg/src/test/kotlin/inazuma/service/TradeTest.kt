@@ -578,6 +578,159 @@ internal class TradeTest : MarketScenario() {
         } finally { server.stop(0,2000) }
     }
 
+    @Test fun a04() = test {
+        val algorithm = Algorithm.HMAC256(UUID.randomUUID().toString())
+        val resolvedLog = CopyOnWriteArrayList<Set<UUID>>()
+        val projection = TradeDetail(rules,deadlines,{ ids ->
+            resolvedLog.add(ids)
+            mapOf(a to "Alpha",b to "Beta",c to "Gamma")
+        },clock)
+        val server = embeddedServer(Netty,host="127.0.0.1",port=0) {
+            install(ContentNegotiation) { json() }
+            install(Authentication) {
+                jwt("auth-jwt") {
+                    verifier(JWT.require(algorithm).build())
+                    validate { JWTPrincipal(it.payload) }
+                }
+            }
+            routing { authenticate("auth-jwt") {
+                auctionRoutes(engine,detail)
+                tradeRoutes(trade,projection)
+            } }
+        }.start(wait=false)
+        try {
+            val port = runBlocking { server.resolvedConnectors().single().port }
+            val client = HttpClient.newHttpClient()
+            fun rawHttp(actor: UUID, path: String, body: String? = null, status: Int = 200): Pair<String, JsonObject> {
+                val req = HttpRequest.newBuilder(URI("http://127.0.0.1:$port/api/inazuma/market/$path"))
+                    .header("Authorization","Bearer "+JWT.create().withSubject(actor.toString()).sign(algorithm))
+                if (body != null) req.header("Content-Type","application/json").POST(HttpRequest.BodyPublishers.ofString(body))
+                val response = client.send(req.build(),HttpResponse.BodyHandlers.ofString())
+                val raw = response.body()
+                assertEquals(status,response.statusCode(),raw)
+                return raw to Json.parseToJsonElement(raw).jsonObject
+            }
+            fun op(user: UUID) = rawHttp(user,"operations","{}").second["operationId"]!!.jsonPrimitive.content
+            fun offerOf(doc: JsonObject) = doc["offers"]!!.jsonArray.single().jsonObject
+
+            // 1. Publish active trade by a (public) and create anonymous PENDING offer by b
+            rawHttp(a,"trades","""{"operationId":"${op(a)}","cards":["10"],"durationMinutes":30,"anonymous":false}""")
+            rawHttp(b,"trades/1/offers","""{"operationId":"${op(b)}","cards":["21"],"version":"1","anonymous":true}""")
+            val initialAuthor = offerOf(rawHttp(b,"trades/1").second)
+            val createdId = initialAuthor["id"]!!.jsonPrimitive.content
+            val createdAt = initialAuthor["createdAt"]!!.jsonPrimitive.content
+            assertEquals(JsonPrimitive(true),initialAuthor["myAnonymous"])
+            assertEquals(JsonPrimitive("1"),initialAuthor["version"])
+
+            // 2. Edit anonymous offer replacing card 21 -> 22 while OMITTING anonymous
+            time = start.plusSeconds(10)
+            resolvedLog.clear()
+            val omitAnonKey = op(b)
+            val omitAnonBody = """{"operationId":"$omitAnonKey","version":"2","offerVersion":"1","cards":["22"]}"""
+            rawHttp(b,"trades/1/offers/$createdId/edit",omitAnonBody)
+            val afterOmitAuthor = offerOf(rawHttp(b,"trades/1").second)
+            val (afterOmitThirdRaw, afterOmitThirdDoc) = rawHttp(c,"trades/1")
+            val afterOmitThird = offerOf(afterOmitThirdDoc)
+            assertEquals(JsonPrimitive(true),afterOmitAuthor["myAnonymous"],
+                "A04: omitting anonymous on an anonymous offer must preserve anonymity (thirdRaw=$afterOmitThirdRaw)")
+            assertNull(afterOmitThird["username"],afterOmitThirdRaw)
+            assertFalse("Beta" in afterOmitThirdRaw,afterOmitThirdRaw)
+            assertTrue(resolvedLog.all { b !in it },"Must not resolve anonymous author name: $resolvedLog")
+            assertEquals(createdId,afterOmitAuthor["id"]!!.jsonPrimitive.content)
+            assertEquals(createdAt,afterOmitAuthor["createdAt"]!!.jsonPrimitive.content)
+            assertEquals(JsonPrimitive(time.toString()),afterOmitAuthor["updatedAt"])
+            assertEquals(JsonPrimitive("2"),afterOmitAuthor["version"])
+            assertEquals(JsonPrimitive("3"),afterOmitThirdDoc["version"])
+
+            // 3. Replay identical omitted request -> 200 ok; divergent explicit false with same key -> 409 command_conflict
+            assertEquals(buildJsonObject { put("ok",true) },
+                rawHttp(b,"trades/1/offers/$createdId/edit",omitAnonBody).second)
+            val divergentExplicitFalse = """{"operationId":"$omitAnonKey","version":"2","offerVersion":"1","cards":["22"],"anonymous":false}"""
+            assertEquals(JsonPrimitive("command_conflict"),
+                rawHttp(b,"trades/1/offers/$createdId/edit",divergentExplicitFalse,409).second["code"])
+
+            // 4. Reject null and invalid types for anonymous on edit (and create)
+            for (bad in listOf("null","\"true\"","1","[]")) {
+                assertEquals(JsonPrimitive("invalid_request"),
+                    rawHttp(b,"trades/1/offers/$createdId/edit",
+                        """{"operationId":"${op(b)}","version":"3","offerVersion":"2","cards":["200"],"anonymous":$bad}""",400).second["code"])
+            }
+
+            // 5. Reject visibility-only or card-order-only edit
+            assertEquals(JsonPrimitive("unchanged"),
+                rawHttp(b,"trades/1/offers/$createdId/edit",
+                    """{"operationId":"${op(b)}","version":"3","offerVersion":"2","cards":["22"],"anonymous":false}""",409).second["code"])
+            assertEquals(JsonPrimitive("unchanged"),
+                rawHttp(b,"trades/1/offers/$createdId/edit",
+                    """{"operationId":"${op(b)}","version":"3","offerVersion":"2","cards":["22"]}""",409).second["code"])
+
+            // 6. Explicit switch anonymous -> identified with card replacement
+            time = start.plusSeconds(20)
+            val explicitFalseKey = op(b)
+            val explicitFalseBody = """{"operationId":"$explicitFalseKey","version":"3","offerVersion":"2","cards":["200","201"],"anonymous":false}"""
+            rawHttp(b,"trades/1/offers/$createdId/edit",explicitFalseBody)
+            val afterFalseAuthor = offerOf(rawHttp(b,"trades/1").second)
+            val (afterFalseThirdRaw, afterFalseThirdDoc) = rawHttp(c,"trades/1")
+            val afterFalseThird = offerOf(afterFalseThirdDoc)
+            assertEquals(JsonPrimitive(false),afterFalseAuthor["myAnonymous"])
+            assertEquals(JsonPrimitive("Beta"),afterFalseThird["username"],afterFalseThirdRaw)
+            assertEquals(createdId,afterFalseAuthor["id"]!!.jsonPrimitive.content)
+            assertEquals(createdAt,afterFalseAuthor["createdAt"]!!.jsonPrimitive.content)
+            assertEquals(JsonPrimitive(time.toString()),afterFalseAuthor["updatedAt"])
+            assertEquals(JsonPrimitive("3"),afterFalseAuthor["version"])
+            assertEquals(JsonPrimitive("4"),afterFalseThirdDoc["version"])
+            // Divergent omission using explicit-false key -> 409 command_conflict
+            assertEquals(JsonPrimitive("command_conflict"),
+                rawHttp(b,"trades/1/offers/$createdId/edit",
+                    """{"operationId":"$explicitFalseKey","version":"3","offerVersion":"2","cards":["200","201"]}""",409).second["code"])
+            // Reversed order alone rejected even with anonymous toggle
+            assertEquals(JsonPrimitive("unchanged"),
+                rawHttp(b,"trades/1/offers/$createdId/edit",
+                    """{"operationId":"${op(b)}","version":"4","offerVersion":"3","cards":["201","200"],"anonymous":true}""",409).second["code"])
+
+            // 7. Omission on an IDENTIFIED offer preserves identified=false
+            time = start.plusSeconds(30)
+            rawHttp(b,"trades/1/offers/$createdId/edit",
+                """{"operationId":"${op(b)}","version":"4","offerVersion":"3","cards":["202"]}""")
+            val afterOmitIdAuthor = offerOf(rawHttp(b,"trades/1").second)
+            val afterOmitIdThird = offerOf(rawHttp(c,"trades/1").second)
+            assertEquals(JsonPrimitive(false),afterOmitIdAuthor["myAnonymous"])
+            assertEquals(JsonPrimitive("Beta"),afterOmitIdThird["username"])
+            assertEquals(JsonPrimitive("4"),afterOmitIdAuthor["version"])
+            assertEquals(JsonPrimitive(time.toString()),afterOmitIdAuthor["updatedAt"])
+
+            // 8. Explicit switch identified -> anonymous with card replacement
+            time = start.plusSeconds(40)
+            resolvedLog.clear()
+            rawHttp(b,"trades/1/offers/$createdId/edit",
+                """{"operationId":"${op(b)}","version":"5","offerVersion":"4","cards":["203"],"anonymous":true}""")
+            val afterTrueAuthor = offerOf(rawHttp(b,"trades/1").second)
+            val (afterTrueThirdRaw, afterTrueThirdDoc) = rawHttp(c,"trades/1")
+            val afterTrueThird = offerOf(afterTrueThirdDoc)
+            assertEquals(JsonPrimitive(true),afterTrueAuthor["myAnonymous"])
+            assertNull(afterTrueThird["username"],afterTrueThirdRaw)
+            assertFalse("Beta" in afterTrueThirdRaw,afterTrueThirdRaw)
+            assertTrue(resolvedLog.all { b !in it })
+            assertEquals(JsonPrimitive("5"),afterTrueAuthor["version"])
+            assertEquals(JsonPrimitive("6"),afterTrueThirdDoc["version"])
+
+            // 9. Creation omitting anonymous still defaults to identified (false)
+            rawHttp(c,"trades/1/offers","""{"operationId":"${op(c)}","cards":["30"],"version":"6"}""")
+            val createdDefault = rawHttp(d,"trades/1").second["offers"]!!.jsonArray
+                .map { it.jsonObject }.single { it["username"] == JsonPrimitive("Gamma") }
+            assertEquals(JsonPrimitive("Gamma"),createdDefault["username"])
+
+            // 10. Withdraw offer & cancel trade, then replay previous edit key -> 200 ok; divergent -> 409 command_conflict
+            rawHttp(b,"trades/1/offers/$createdId/withdraw",
+                """{"operationId":"${op(b)}","version":"7","offerVersion":"5"}""")
+            rawHttp(a,"trades/1/cancel","""{"operationId":"${op(a)}","version":"8"}""")
+            assertEquals(buildJsonObject { put("ok",true) },
+                rawHttp(b,"trades/1/offers/$createdId/edit",omitAnonBody).second)
+            assertEquals(JsonPrimitive("command_conflict"),
+                rawHttp(b,"trades/1/offers/$createdId/edit",divergentExplicitFalse,409).second["code"])
+        } finally { server.stop(0,2000) }
+    }
+
     @Test fun t15() = test {
         trade.publish(a,key(),listOf(10,11),30)
         offer()

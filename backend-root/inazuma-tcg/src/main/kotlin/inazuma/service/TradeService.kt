@@ -20,7 +20,8 @@ internal data class Wish(val model: Long, val quantity: Long, val foil: Boolean 
 
 internal enum class TradeAction { WISHES, CREATE, EDIT, WITHDRAW, VALIDATE, REJECT, ACCEPT, CANCEL }
 internal data class Target(val id: Long, val version: Long)
-internal data class TradeOffer(val id: Long, val version: Long, val author: UUID, val state: OfferState) {
+internal data class TradeOffer(val id: Long, val version: Long, val author: UUID, val state: OfferState,
+                               val anonymous: Boolean = false) {
     fun permits(action: TradeAction, actor: UUID, seller: UUID, phase: AdState): Boolean {
         val pending = phase == AdState.ACTIVE && state == OfferState.PENDING
         val live = pending || (phase != AdState.SCHEDULED && state == OfferState.VALIDATED)
@@ -115,20 +116,21 @@ internal class TradeService(
     }
 
     fun mutate(actor: UUID, key: UUID, id: Long, version: Long, action: TradeAction,
-               target: Target? = null, lot: List<Long> = emptyList(), anonymous: Boolean = false,
+               target: Target? = null, lot: List<Long> = emptyList(), anonymous: Boolean? = null,
                wishes: List<Wish> = emptyList()): JsonObject {
         val targeted = action !in setOf(TradeAction.CREATE, TradeAction.WISHES, TradeAction.CANCEL)
         val composing = action == TradeAction.CREATE || action == TradeAction.EDIT
-        if (targeted != (target != null) || (!composing && (lot.isNotEmpty() || anonymous)) ||
+        if (targeted != (target != null) || (!composing && (lot.isNotEmpty() || anonymous == true)) ||
             (action != TradeAction.WISHES && wishes.isNotEmpty())) throw MarketConflict("invalid_request")
         val selection = if (composing) rules.lotIds(lot) else emptyList()
         val lines = merge(wishes)
+        val visibility: Boolean? = if (action == TradeAction.EDIT) anonymous else (anonymous ?: false)
         val normalized = buildJsonObject {
             put("id",id.toString())
             put("version",version.toString())
             target?.let { put("offer",it.id.toString()); put("offerVersion",it.version.toString()) }
             putJsonArray("cards") { selection.forEach { add(it.toString()) } }
-            put("anonymous",anonymous)
+            put("anonymous",visibility)
             put("wishes",JsonArray(lines.map(Wish::json)))
         }
         try {
@@ -138,8 +140,8 @@ internal class TradeService(
                     if (root.type != MarketType.TRADE) throw MarketConflict("missing_ad")
                     val seller = tradeSeller(id,actor,root.state)
                     val offer = target?.let {
-                        query("SELECT version,user_id,state_id FROM trade_offer WHERE ad_id=? AND id=?",id,it.id) { row ->
-                            TradeOffer(it.id,row.getLong(1),row.getObject(2,UUID::class.java),OfferState.from(row.getLong(3)))
+                        query("SELECT version,user_id,state_id,is_anonymous FROM trade_offer WHERE ad_id=? AND id=?",id,it.id) { row ->
+                            TradeOffer(it.id,row.getLong(1),row.getObject(2,UUID::class.java),OfferState.from(row.getLong(3)),row.getBoolean(4))
                         }.singleOrNull() ?: throw MarketConflict("selection_changed")
                     }
                     val allowed = when (action) {
@@ -153,7 +155,7 @@ internal class TradeService(
                     when (action) {
                         TradeAction.WISHES -> { replace(id,lines); revise(id) }
                         TradeAction.CANCEL -> finish(id,seller,null,cancelled = true)
-                        TradeAction.CREATE, TradeAction.EDIT -> propose(root,seller,actor,offer,selection,anonymous)
+                        TradeAction.CREATE, TradeAction.EDIT -> propose(root,seller,actor,offer,selection,visibility)
                         TradeAction.VALIDATE -> {
                             cards.validate(this,id,offer!!.id,offer.version)
                             events += Invalidation("validated",offer.author,id)
@@ -176,7 +178,7 @@ internal class TradeService(
     }
 
     private fun MarketTx.propose(root: Deadline, seller: UUID, actor: UUID, offer: TradeOffer?,
-                                 selection: List<Long>, anonymous: Boolean) {
+                                 selection: List<Long>, anonymous: Boolean?) {
         val id = root.id
         if (ids("SELECT 1 FROM user_data WHERE user_id=?",actor).isEmpty()) throw MarketConflict("missing_profile")
         cards.checkProposal(this,id,actor,selection)
@@ -184,13 +186,14 @@ internal class TradeService(
         val at = root.effectiveAt
         val offerId = if (offer == null) {
             ids("""INSERT INTO trade_offer(ad_id,user_id,state_id,created_at,updated_at,is_anonymous)
-                VALUES(?,?,1,?,?,?) RETURNING id""",id,actor,at,at,anonymous).single()
+                VALUES(?,?,1,?,?,?) RETURNING id""",id,actor,at,at,anonymous ?: false).single()
         } else {
             if (ids("SELECT user_card_id FROM to_form WHERE trade_offer_id=? ORDER BY user_card_id",offer.id) == selection)
                 throw MarketConflict("unchanged")
+            val nextAnonymous = anonymous ?: offer.anonymous
             ids("DELETE FROM to_form WHERE trade_offer_id=? RETURNING user_card_id",offer.id)
             ids("""UPDATE trade_offer SET version=version+1,updated_at=greatest(updated_at,?),is_anonymous=?
-                WHERE id=? RETURNING id""",at,anonymous,offer.id).single()
+                WHERE id=? RETURNING id""",at,nextAnonymous,offer.id).single()
         }
         ids("INSERT INTO to_form SELECT ?,id FROM user_card WHERE id IN (${selection.joinToString()}) RETURNING user_card_id",offerId)
         revise(id)

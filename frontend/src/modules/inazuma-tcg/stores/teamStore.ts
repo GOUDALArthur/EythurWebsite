@@ -18,9 +18,13 @@ export const useTeamStore = defineStore('team', () => {
         isLoaded.value = true
     }
 
+    function getTeams() {
+        return teamsMap.value
+    }
+
     function getTeam(id: number) {
         return teamsMap.value.get(id)
     }
 
-    return { fetchTeams, getTeam, isLoaded }
+    return { fetchTeams, getTeams, getTeam, isLoaded }
 })

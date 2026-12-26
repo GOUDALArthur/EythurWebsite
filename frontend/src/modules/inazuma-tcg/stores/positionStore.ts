@@ -18,9 +18,13 @@ export const usePositionStore = defineStore('position', () => {
         isLoaded.value = true
     }
 
+    function getPositions() {
+        return positionsMap.value
+    }
+
     function getPosition(id: number) {
         return positionsMap.value.get(id)
     }
 
-    return { fetchPositions, getPosition, isLoaded }
+    return { fetchPositions, getPositions, getPosition, isLoaded }
 })

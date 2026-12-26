@@ -1,6 +1,6 @@
 # Marché des transferts · Suivi des lots
 
-**Prochaine action** — Relire la [recette 04](marche-lot-04/marche-04-recette.md) et les [preuves](marche-lot-04/marche-04-tests.csv), notamment les deux échéances et la confidentialité. Arrêt après restitution du 04. Aucune bascule distante.
+**Prochaine action** — Compléter la [recette 06](marche-lot-06/marche-06-recette.md) sur les cas encore partiels. Arrêt au 06.
 
 ## Comment reprendre le travail
 
@@ -19,9 +19,9 @@ Le travail suit l’ordre numérique. Les dépendances du tableau indiquent les 
 | 01 | [Schéma PostgreSQL](marche-lot-01/marche-01-database.md) | 00 | 2 à 9, 20 à 22 | [Migrations et retour testés sur deux chemins isolés](marche-lot-01/marche-01-recette.md) | Validé |
 | 02 | [Fondations métier](marche-lot-02/marche-02-core.md) | 01 | 2, 4 à 9, 19, 20 | Dépenses, verrous, transferts, échéances et événements communs testés avec les parcours existants | Validé |
 | 03 | [Enchères](marche-lot-03/marche-03-encheres.md) | 02 | 4, 5, 7 à 9, 19 à 22 | [Moteur, règlement atomique, rejeu, confidentialité et mesures E01–E15](marche-lot-03/marche-03-recette.md) et [réserves levées](marche-lot-04/marche-04-recette.md) | Validé |
-| 04 | [Échanges](marche-lot-04/marche-04-echanges.md) | 02 | 4, 6 à 9, 18 à 22 | [Échéances, droits et transfert atomique vérifiés](marche-lot-04/marche-04-recette.md) | À relire |
-| 05 | `marche-05-navigation.md` | 03, 04 | 8, 10 à 13, 19 | Navigation, listes, favoris, tris, filtres et retour à la bonne position vérifiés sur les données du marché | À préparer |
-| 06 | `marche-06-publication.md` | 05 | 4 à 8, 17, 21, 22 | Publication d’une enchère et d’un échange depuis l’interface, brouillon et annulation de confirmation vérifiés | À préparer |
+| 04 | [Échanges](marche-lot-04/marche-04-echanges.md) | 02 | 4, 6 à 9, 18 à 22 | [Échéances, droits et transfert atomique vérifiés](marche-lot-04/marche-04-recette.md) et [correctif A04](marche-lot-05/marche-05-recette.md) | Validé |
+| 05 | [Navigation et consultation](marche-lot-05/marche-05-navigation.md) | 03, 04 | 8, 10 à 13, 19 | [Listes, favoris, filtres, tris, diodes, détail lecture seule et captures N01–N15](marche-lot-05/marche-05-recette.md) et [reprise C1–C4](marche-lot-05-reprise/marche-05-reprise-recette.md) | Validé en revue externe |
+| 06 | [Publication](marche-lot-06/marche-06-publication.md) | 05 | 4 à 8, 17, 21, 22 | Publication d’une enchère et d’un échange depuis l’interface, brouillon et annulation de confirmation vérifiés | Partiel |
 | 07 | `marche-07-ui-encheres.md` | 06 | 5, 8, 14, 16, 19, 21, 22 | Deux comptes peuvent mener une enchère jusqu’au règlement ou au refus | À préparer |
 | 08 | `marche-08-ui-echanges.md` | 06 | 6 à 8, 15, 16, 18, 19, 21, 22 | Offre, édition, décisions dans les infobulles et transfert des deux lots vérifiés | À préparer |
 | 09 | `marche-09-realtime.md` | 07, 08 | 8 à 11, 13 à 16, 18 à 22 | Deux sessions restent synchronisées, la liste reste stable et les avis survivent à la suppression de l’annonce | À préparer |
@@ -100,6 +100,15 @@ Ajouter une entrée par exécution. Garder ce format court pour faciliter la rep
 - **Contrôles** — 79/79 serveur dont 21 TradeTest pour T01–T16, zéro ignoré. Node 9/9, Vue/Vite et Chrome simulé réussis. T16 même annonce, 616,45 demandes/s et 205,48 succès/s. Arbitrage de 40 offres, médiane 13,229 ms.
 - **Limites et reprise** — PostgreSQL local jetable, JWT et noms synthétiques, aucune diffusion réseau ajoutée. Revoir la recette et les preuves avant tout travail ultérieur. Lot 05 non engagé.
 
+### Lot 04 · Correctif préalable A04 et Lot 05 · Navigation et consultation
+
+- **Lot, date et état** — 26 décembre 2026 : **Lot 04 Validé localement** (après correctif isolé A04) · **Lot 05 À relire** sur `HEAD 6423c04` et modifications locales conservées. [Synthèse](marche-lot-05/marche-05-synthese.md), [recette](marche-lot-05/marche-05-recette.md), [relevé](marche-lot-05/marche-05-tests.csv), [sources](marche-lot-05/marche-05-sources.zip), [visuels](marche-lot-05/marche-05-visuels.zip).
+- **A04 isolé** — Reproduit en HTTP réel avant correction (`a04_red`, fuite `"username":"Beta"` et `myAnonymous: false` sur omission). Corrigé par `optionalFlag("anonymous")` sur `EDIT`, conservation de la valeur lue sous verrou si omise, empreinte distinguant `null` (conserver) de `false` (identifié explicite) sans altérer les autres opérations, rejet `400` des types invalides/`null`, rejeu avant relecture. Preuve `TradeTest.a04` OK.
+- **Décisions et références dans l’architecture** — Révision 05 §4 : routes `/api/inazuma/market/balance`, `/catalog`, `/alerts`, `/ads`, `/ads/{id}/favorite` (accusé minimal `{"ok":true}` sans incrément de version), CTE de phase effective sans transaction de réveil par carte, `EXISTS` corrélé sur `to_sell`, instantanés temporaires opaques bornés avec reconstruction ancre/voisins, store Pinia par compte, `sessionStorage` filtres/tris, `localStorage` lectures participant, purge immédiate et modale lecture seule réutilisable par 07/08.
+- **Contrôles exécutés et résultats observés** — Référence `HEAD 6423c04` : 79/79 serveur et 9/9 Node. Passage `verified` : **89/89** serveur (8 suites dont 9 `MarketNavigationTest` et 22 `TradeTest`), zéro ignoré, `:site-backend:compileKotlin` OK, cluster PostgreSQL 17.12 vérifié et nettoyé. Node **15/15**, `vue-tsc` + Vite hors `dist/` OK. Chrome `market.browser.mjs` (N01–N15 + 10 captures inspectées et 6 défauts visuels corrigés) et `fusion.browser.mjs` OK, zéro erreur console. N14 (150 annonces) : 1re page 37,31 ms (5 SQL), page suivante 8,90 ms (4 SQL), plan filtré `EXPLAIN ANALYZE` 0,868 ms.
+- **Points non vérifiés, impact et lots concernés** — Parcours navigateur exécutés avec simulation API locale (calée sur JSON réels des tests HTTP) ; Auth Supabase réelle compilée uniquement ; aucun accès distant, migrations intactes, `dist/` intact, aucun commit/déploiement. Publication au lot 06, enchères interactives au 07, offres/décisions au 08, SSE et récapitulatifs au 09.
+- **Prochaine action précise** — Relire la recette 05, le relevé CSV et les captures avant d’ouvrir le lot 06. Arrêt après restitution du 05.
+
 ### Modèle à copier
 
 - **Lot, date et état** —
@@ -108,3 +117,13 @@ Ajouter une entrée par exécution. Garder ce format court pour faciliter la rep
 - **Contrôles exécutés et résultats observés** —
 - **Points non vérifiés, impact et lots concernés** —
 - **Prochaine action précise** —
+
+### 26 décembre 2026 · Reprise de la navigation
+
+Les cinq écarts D1–D5 ont été reproduits puis contrôlés avec Pinia et Chrome. La relecture groupée distingue les droits et les quatre appartenances. Le parcours se poursuit par clé complète après une fenêtre bornée. Le contrôle N14 utilise le SQL exécuté. Le parcours Chrome sur Ktor et PostgreSQL est distingué des scénarios simulés. A04 conservé. La première livraison et les décisions antérieures restent disponibles. Arrêt après restitution, aucun travail sur le 06.
+
+### 26 décembre 2026 · Validation externe de la reprise 05 et lot 06
+
+La reprise 05 est validée en revue externe. La première livraison et ses réserves restent dans le journal. L'ancien échec isolé N03 reste sans cause identifiée. La référence locale a été rejouée avant les modifications du 06, avec les ajouts hors Git.
+
+Le lot 06 est partiel. Les publications, le rejeu, la modification des souhaits et l’annulation ont été exercés sur le banc local. Voir la [synthèse](marche-lot-06/marche-06-synthese.md), la [recette](marche-lot-06/marche-06-recette.md) et le [relevé](marche-lot-06/marche-06-tests.csv) pour les limites de preuve. Aucune intervention sur les migrations ou les services distants.

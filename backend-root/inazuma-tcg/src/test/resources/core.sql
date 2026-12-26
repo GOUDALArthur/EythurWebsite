@@ -13,7 +13,8 @@ CREATE TABLE card_team(id_card bigint,id_team bigint,team_order smallint);
 CREATE TABLE technique_card(id bigint PRIMARY KEY,image_url text,is_available boolean,technique_id bigint,
     rarity_id bigint,expansion_id bigint);
 ALTER TABLE technique ADD name text DEFAULT 'test',ADD description text DEFAULT '',ADD power int DEFAULT 1,
-    ADD element_id bigint DEFAULT 1,ADD type_id bigint DEFAULT 1,ADD mastery_id bigint DEFAULT 1;
+    ADD element_id bigint DEFAULT 1,ADD type_id bigint DEFAULT 1,ADD mastery_id bigint DEFAULT 1,
+    ADD blockade boolean DEFAULT false,ADD long_shot boolean DEFAULT false,ADD chain boolean DEFAULT false;
 INSERT INTO booster_level VALUES(1,'basic',1,''),(2,'plus',2,'');
 INSERT INTO booster_family VALUES(1,'test','');
 INSERT INTO booster VALUES(1,'basic','',10,1,1,1,1,0,1,1,1,1,1),(2,'plus','',31,2,1,1,1,0,1,1,1,2,1);
