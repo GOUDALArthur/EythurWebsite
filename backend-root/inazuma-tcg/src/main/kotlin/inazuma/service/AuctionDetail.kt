@@ -144,6 +144,7 @@ internal class AuctionDetail(
                 if (mine) {
                     put("reservePrice", ad.reserve.toString())
                     put("autoReject", ad.autoReject)
+                    put("resaleCooldownHours", rules.cooldown.toHours())
                 }
                 if (!ad.anonymous) names[ad.seller]?.let { put("sellerName", it) }
                 putJsonArray("bids") {

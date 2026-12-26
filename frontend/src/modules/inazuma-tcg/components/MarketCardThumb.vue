@@ -89,7 +89,7 @@ const showMaxBadge = computed(() => props.isMaxed);
       <div v-if="showUpBadge" class="badge-slot">
         <BadgeUpgrade class="badge-scale" :class="{ 'badge-scale--mini': mini }" />
       </div>
-      <div v-if="showMaxBadge" class="badge-slot" :class="{ '-ml-3': showUpBadge }">
+      <div v-if="showMaxBadge" class="badge-slot" :class="showUpBadge ? (mini ? '-ml-0.5' : '-ml-1') : ''">
         <BadgeMax class="badge-scale" :class="{ 'badge-scale--mini': mini }" />
       </div>
     </div>

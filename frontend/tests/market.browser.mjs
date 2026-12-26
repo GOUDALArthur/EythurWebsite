@@ -120,41 +120,78 @@ try {
   const port = process.env.MARKET_KTOR_PORT;
   const integrationCalls = [];
   let lost;
+  let tokenA = '';
+  let tokenB = '';
   if (port) {
     assert.match(port, /^[0-9]+$/);
-    const token = (await import('node:fs')).readFileSync(0,'utf8').trim();
-    await page.exposeFunction('localMarket', async (endpoint,options) => {
+    const lines = (await import('node:fs')).readFileSync(0, 'utf8').trim().split(/\r?\n/);
+    tokenA = lines[0].trim();
+    tokenB = (lines[1] || '').trim();
+    const callKtor = async (tok, endpoint, options = {}) => {
       assert.ok(endpoint.startsWith('/inazuma/market/'));
       const response = await fetch(`http://127.0.0.1:${port}/api${endpoint}`, {
-        method:options.method, body:options.body,
-        headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'}, redirect:'error',
+        method: options.method || 'GET',
+        body: options.body,
+        headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' },
+        redirect: 'error',
       });
-      assert.equal(response.status,200,endpoint);
       const body = await response.json();
-      integrationCalls.push(endpoint);
-      if(options.method==='POST'&&!endpoint.endsWith('/operations')){
-        assert.deepEqual(body,{ok:true});
-        const data=JSON.parse(options.body);
-        console.log('P06',endpoint,JSON.stringify({...data,operationId:undefined}));
-        if(endpoint.endsWith('/auctions')){
-          if(!lost){lost=options.body;throw Error('Perte simulée après réponse Ktor')}
-          assert.equal(options.body,lost)
+      return { status: response.status, body };
+    };
+    await page.exposeFunction('localMarket', async (endpoint, options) => {
+      const { status, body } = await callKtor(tokenA, endpoint, options);
+      integrationCalls.push({ method: options.method || 'GET', endpoint, status });
+      if (status !== 200) {
+        return { __httpError: true, status, code: body.code, message: body.error || 'Opération indisponible' };
+      }
+      if (options.method === 'POST' && !endpoint.endsWith('/operations')) {
+        assert.deepEqual(body, { ok: true });
+        const data = JSON.parse(options.body);
+        console.log('P06', endpoint, JSON.stringify({ ...data, operationId: undefined }));
+        if (endpoint.endsWith('/auctions') && data.startingPrice === '9007199254740993') {
+          if (!lost) {
+            lost = options.body;
+            throw Error('Perte simulée après réponse Ktor');
+          }
+          assert.equal(options.body, lost);
         }
-        if(data.cards) {
-          assert.equal(typeof data.durationMinutes,'number');
-          assert.ok(data.cards.every(id=>typeof id==='string'));
+        if (data.cards) {
+          assert.equal(typeof data.durationMinutes, 'number');
+          assert.ok(data.cards.every((id) => typeof id === 'string'));
         }
       }
       return body;
     });
+    await page.exposeFunction('localMarketSecondAccount', async (endpoint, options) => {
+      assert.ok(tokenB, 'Second account JWT required');
+      const { status, body } = await callKtor(tokenB, endpoint, options);
+      assert.equal(status, 200, `Second account ${endpoint}: ${JSON.stringify(body)}`);
+      return body;
+    });
   }
-  await page.goto('http://127.0.0.1:5491/market-fixture.html');
 
-  // Mount real Vue app with real router (Home + Market + InazumaLayout) and synthetic API matching backend JSON contracts
-  await page.evaluate(async () => {
-    await import('/src/lib/styles/style.css');
-    const origin = location.origin;
-    const img = (rel) => `${origin}/images/inz-tcg/${rel}`;
+  async function waitTabSettled(tabId) {
+    await page.waitForSelector(`[data-testid="tab-${tabId}"][aria-selected="true"]`);
+    await page.evaluate(async (expectedId) => {
+      const tabs = [...document.querySelectorAll('[role="tab"]')];
+      for (const t of tabs) {
+        const isExpected = t.dataset.testid === `tab-${expectedId}`;
+        if (t.getAttribute('aria-selected') !== String(isExpected)) {
+          throw new Error(`Unexpected aria-selected on ${t.dataset.testid}`);
+        }
+      }
+      await Promise.all(
+        tabs.flatMap((t) => t.getAnimations().map((a) => a.finished.catch(() => {}))),
+      );
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    }, tabId);
+  }
+
+  async function mountMarketApp(targetPage, initialRoute = '/inazuma/home') {
+    await targetPage.evaluate(async (startRoute) => {
+      await import('/src/lib/styles/style.css');
+      const origin = location.origin;
+      const img = (rel) => `${origin}/images/inz-tcg/${rel}`;
 
     const catalogModels = [
       {
@@ -389,7 +426,14 @@ try {
     }
 
     window.__marketApi = async (endpoint, options = {}) => {
-      if (window.localMarket && endpoint.startsWith("/inazuma/market/")) return window.localMarket(endpoint,{method:options.method,body:options.body});
+      if (window.localMarket && endpoint.startsWith('/inazuma/market/')) {
+        const res = await window.localMarket(endpoint, { method: options.method, body: options.body });
+        if (res && res.__httpError) {
+          const { ApiError } = await import('/src/lib/api/api.ts');
+          throw new ApiError(res.message, res.status, res.code);
+        }
+        return res;
+      }
       state.calls.push({ endpoint, method: options.method || 'GET', body: options.body || null });
       const actor = getActor();
 
@@ -737,99 +781,257 @@ try {
     window.__router = router;
     window.__authStoreRef = useAuthStore(pinia);
     window.__marketStoreRef = useMarketStore(pinia);
-    await router.push('/inazuma/home');
+    await router.push(startRoute);
     app.mount('#app');
-  });
+  }, initialRoute);
+  }
+
+  await page.goto('http://127.0.0.1:5491/market-fixture.html');
+  await mountMarketApp(page, '/inazuma/home');
 
   if (port) {
     await page.click('[data-testid="home-market-button"]');
     await page.locator('[data-ad-id="1"]').click();
     await page.waitForSelector('[data-testid="auction-detail-content"]');
     await page.evaluate(() => window.__marketStoreRef.syncMarket());
-    assert.equal(await page.evaluate(()=>window.__marketStoreRef.openDetail.data.id),'1');
-    assert.equal(await page.locator('[data-ad-id="1"]').count(),1);
-    assert.ok(integrationCalls.some(url => url.includes('&ids=1')));
-    assert.ok(integrationCalls.filter(url => url.endsWith('/auctions/1')).length >= 2);
-    await capture('15-ktor.png',{viewport:'1440x900',simulated:false,api:'Ktor / PostgreSQL, session locale, référentiels simulés'});
+    assert.equal(await page.evaluate(() => window.__marketStoreRef.openDetail.data.id), '1');
+    assert.equal(await page.locator('[data-ad-id="1"]').count(), 1);
+    assert.ok(integrationCalls.some((c) => c.endpoint.includes('&ids=1')));
+    assert.ok(integrationCalls.filter((c) => c.endpoint.endsWith('/auctions/1')).length >= 2);
+    await capture('15-ktor.png', { viewport: '1440x900', simulated: false, api: 'Ktor / PostgreSQL, session locale, référentiels simulés' });
     await page.click('[data-testid="close-detail"]');
     page.setDefaultTimeout(6000);
-    const button=name=>page.getByRole('button',{name,exact:true});
-    const shot=async(name)=>capture('P-'+name+'.png',{state:name,viewport:page.viewportSize(),simulated:false,api:'Ktor + PostgreSQL, session et référentiels simulés'});
-    const tab=id=>page.click('[data-testid="tab-'+id+'"]');
-    const card=async()=>{
+
+    const button = (name) => page.getByRole('button', { name, exact: true });
+    const shot = async (name, extra = {}) =>
+      capture('P-' + name + '.png', {
+        state: name,
+        viewport: page.viewportSize(),
+        simulated: false,
+        api: 'Ktor + PostgreSQL, session et référentiels simulés',
+        ...extra,
+      });
+    const tab = async (id) => {
+      await page.click('[data-testid="tab-' + id + '"]');
+      await waitTabSettled(id);
+    };
+    const card = async () => {
       await button('＋ Carte').click();
       await page.locator('dialog[open] .grid button').first().click();
       await page.locator('dialog[open] tr').first().waitFor();
     };
-    const publish=async(id)=>{
-      await button('Publier').click();
-      await shot('confirmation-'+id);
-      await button('Confirmer').evaluate(el=>{el.click();el.click()});
-      if(id===2){
-        await button('Reprendre le même envoi').waitFor();
-        await tab('MARKET');
-        await tab('PUBLISH');
-        await button('Reprendre le même envoi').click();
-      }
-      await page.locator('[data-ad-id="'+id+'"]').waitFor();
-      await shot('annonces-'+id);
-    };
-    await tab('MY_ADS');
+
+    // R2 integrated: enter PUBLISH, verify hidden MARKET anchor/scroll is preserved when clicking real Actualiser button!
     await tab('PUBLISH');
+    await page.evaluate(() => {
+      window.__marketStoreRef.saveScrollAnchor('MARKET', { anchorId: '1', anchorOffset: 118, anchorNeighbors: ['2'], scrollY: 180 });
+    });
     await shot('choix');
+    const callsBeforeRefresh = integrationCalls.length;
+    await page.click('[data-testid="market-refresh"]');
+    await page.waitForTimeout(250);
+    const refreshEndpoints = integrationCalls.slice(callsBeforeRefresh).map((c) => c.endpoint);
+    assert.ok(refreshEndpoints.some((e) => e.endsWith('/inventory')), `Actualiser doit lire inventory: ${refreshEndpoints}`);
+    assert.ok(refreshEndpoints.some((e) => e.endsWith('/operations')), `Actualiser doit lire operations: ${refreshEndpoints}`);
+    assert.ok(!refreshEndpoints.some((e) => e.includes('/ads?tab=MARKET')), `Actualiser ne doit pas réinitialiser MARKET: ${refreshEndpoints}`);
+    const preservedMarket = await page.evaluate(() => {
+      const m = window.__marketStoreRef.tabMemory.MARKET;
+      return { ids: m.slots.map((s) => s.id), anchorId: m.anchorId, scrollY: m.scrollY };
+    });
+    assert.deepEqual(preservedMarket.ids, ['1', '2']);
+    assert.equal(preservedMarket.anchorId, '1');
+    assert.equal(preservedMarket.scrollY, 180);
+
+    // P01, P02, P04, P08 pre-confirmation zero side-effects
     await button('Enchère').click();
     await card();
     await page.locator('dialog[open] tr').last().scrollIntoViewIfNeeded();
     await shot('motifs');
     await page.locator('dialog[open] tr').first().click();
     await page.getByLabel('Prix de départ').fill('9007199254740993');
-    await page.getByLabel('Prix de réserve',{exact:true}).fill('9223372036854775807');
+    await page.getByLabel('Prix de réserve', { exact: true }).fill('9223372036854775807');
     await page.getByLabel('Publier anonymement').check();
     await shot('prix');
     await button('Publier').click();
     await button('Annuler').click();
-    await tab('MARKET');
+    // Prove P08 pre-confirmation: 0 ads created, 0 newly locked cards, d's PENDING offer on ad 2 intact!
+    const preConfirmCheck = await page.evaluate(async () => {
+      const myAds = await window.localMarket('/inazuma/market/ads?tab=MY_ADS', {});
+      const inv = await window.localMarket('/inazuma/market/inventory', {});
+      const trade2 = await window.localMarket('/inazuma/market/trades/2', {});
+      return {
+        myAdsCount: myAds.items.length,
+        lockedCount: inv.cards.filter((c) => c.locked).length,
+        pendingOfferCount: trade2.offers.filter((o) => o.isMine && o.state === 'PENDING').length,
+      };
+    });
+    assert.deepEqual(preConfirmCheck, { myAdsCount: 0, lockedCount: 1, pendingOfferCount: 1 });
+
+    // P08 draft persistence + P12/R3 lost response + REAL document reload + exact replay (Ad 3)
+    await button('Publier').click();
+    await shot('confirmation-3');
+    await button('Confirmer').evaluate((el) => {
+      el.click();
+      el.click();
+    });
+    await button('Reprendre le même envoi').waitFor();
+    const postsBeforeReload = integrationCalls.filter((c) => c.method === 'POST' && c.endpoint.endsWith('/auctions')).length;
+    assert.equal(postsBeforeReload, 1);
+
+    // REAL document reload! sessionStorage survives, ZERO automatic POST on mount!
+    await page.reload();
+    await mountMarketApp(page, '/inazuma/market');
     await tab('PUBLISH');
-    await page.getByLabel('Prix de départ').waitFor();
-    assert.equal(await page.getByLabel('Prix de départ').inputValue(),'9007199254740993');
-    await publish(2);
-    await page.setViewportSize({width:375,height:812});
+    await button('Reprendre le même envoi').waitFor();
+    assert.equal(
+      integrationCalls.filter((c) => c.method === 'POST' && c.endpoint.endsWith('/auctions')).length,
+      1,
+      'Aucun renvoi automatique après rechargement réel',
+    );
+    await shot('reprise-rechargement');
+    await button('Reprendre le même envoi').click();
+    await page.locator('[data-ad-id="3"]').waitFor();
+    await waitTabSettled('MY_ADS');
+    await shot('annonces-3');
+
+    // Load MARKET (now containing 3, 1, 2) BEFORE publishing Ad 4 so R1 tests genuine discovery of a newly created ad!
+    await tab('MARKET');
+    await page.locator('[data-ad-id="3"]').waitFor();
+    assert.equal(await page.locator('[data-ad-id="3"]').count(), 1, 'Aucun doublon sur MARKET');
+
+    // P04 equal prices with autoReject=false + R1 integrated return to MARKET + P15 reserve reached by second account b during cancellation dialog (Ad 4)!
     await tab('PUBLISH');
     await button('Enchère').click();
-    assert.equal(await page.getByLabel('Prix de départ').inputValue(),'');
-    await button('Échange').click();
-    assert.equal(await page.getByLabel('Publier anonymement').isChecked(),true);
+    assert.equal(await page.getByLabel('Prix de départ').inputValue(), '');
     await card();
-    for(let i=0;i<16;i++)await page.locator('dialog[open] tr[aria-disabled=false][aria-selected=false]').first().click();
-    assert.equal(await page.locator('dialog[open] tr[aria-disabled=false][aria-selected=false]').count(),0);
+    await page.locator('dialog[open] tr[aria-disabled=false]').first().click();
+    await page.getByLabel('Prix de départ').fill('100');
+    await page.getByLabel('Prix de réserve', { exact: true }).fill('100');
+    const autoRejectBox = page.getByLabel("Refuser automatiquement la vente si le prix de réserve n'est pas atteint");
+    assert.equal(await autoRejectBox.isChecked(), true);
+    await autoRejectBox.uncheck();
+    assert.equal(await autoRejectBox.isChecked(), false);
+    await button('Publier').click();
+    await button('Confirmer').click();
+    await page.locator('[data-ad-id="4"]').waitFor();
+    await waitTabSettled('MY_ADS');
+
+    // R1 integrated: return to MARKET (which was loaded BEFORE Ad 4 existed) -> discreet pending refresh banner, then apply on demand!
+    await tab('MARKET');
+    await page.waitForSelector('[data-testid="market-pending-refresh"]');
+    await shot('retour-public');
+    await page.click('[data-testid="market-pending-refresh"] button');
+    await page.locator('[data-ad-id="4"]').waitFor();
+    assert.equal(await page.locator('[data-testid="market-pending-refresh"]').count(), 0);
+    assert.equal(await page.locator('[data-ad-id="4"]').count(), 1, 'Aucun doublon après actualisation');
+    await tab('MY_ADS');
+
+    // Open Ad 4 detail, open cancel dialog (check certain cooldown "72 h" and NO "peut s’appliquer"),
+    // then have second account b place bid=100 reaching reserve while dialog stays open!
+    await page.locator('[data-ad-id="4"]').click();
+    await page.waitForSelector('[data-testid="auction-detail-content"]');
+    await button('Annuler l’annonce').click();
+    const cancelText = await page.locator('dialog[open]').innerText();
+    assert.ok(cancelText.includes('72 h'), `Délai certain attendu: ${cancelText}`);
+    assert.ok(!cancelText.includes('peut s’appliquer') && !cancelText.includes("peut s'appliquer"));
+    await shot('annulation-delai');
+    await page.evaluate(async () => {
+      const op = await window.localMarketSecondAccount('/inazuma/market/operations', { method: 'POST', body: '{}' });
+      await window.localMarketSecondAccount('/inazuma/market/auctions/4/bids', {
+        method: 'POST',
+        body: JSON.stringify({ operationId: op.operationId, version: '1', amount: '100', anonymous: false }),
+      });
+    });
+    await button('Confirmer').click();
+    await page.waitForSelector('[data-testid="seller-alert"]');
+    await page.waitForFunction(() => !document.querySelector('dialog[open]'));
+    assert.equal(await button('Annuler l’annonce').count(), 0, 'Le bouton Annuler doit disparaître après réserve atteinte');
+    await shot('conflit-reserve');
+    await page.click('[data-testid="close-detail"]');
+
+    // Mobile 375x812: 16-card trade + all 3 cosmetics + hidden Full Art + UP+MAX double badge + qty 2 & qty 1 + schedule (Ad 5)
+    await page.setViewportSize({ width: 375, height: 812 });
+    await tab('PUBLISH');
+    await button('Échange').click();
+    assert.equal(await page.getByLabel('Publier anonymement').isChecked(), true);
+    await card();
+    for (let i = 0; i < 16; i++) {
+      await page.locator('dialog[open] tr[aria-disabled=false][aria-selected=false]').first().click();
+    }
+    assert.equal(await page.locator('dialog[open] tr[aria-disabled=false][aria-selected=false]').count(), 0);
     await page.locator('dialog[open] tr[aria-selected=true]').first().click();
     await page.locator('dialog[open] tr[aria-disabled=false][aria-selected=false]').first().click();
     await page.getByText('Terminer · 16/16').click();
-    await capture('P-lot.png',{fullPage:true,viewport:page.viewportSize(),state:'Lot de 16',simulated:false});
+    await capture('P-lot.png', { fullPage: true, viewport: page.viewportSize(), state: 'Lot de 16 complet', simulated: false, api: 'Ktor + PostgreSQL, session et référentiels simulés' });
+    await button('Publier').scrollIntoViewIfNeeded();
+    await shot('lot-pied', { state: 'Bas du lot de 16 et pied de formulaire à taille lisible' });
+
+    // Wish 1: model 101 (canBeFullArt=true) with all 3 cosmetics + UP+MAX double badge + qty 2
     await button('Ajouter un souhait').click();
-    await page.locator('dialog[open] .grid button').first().click();
-    await page.locator('dialog[open] button').filter({hasText:'UP'}).click();
-    await page.locator('dialog[open] button').filter({hasText:'MAX'}).click();
-    assert.equal(await page.getByText('Erreur données').count(),0);
+    await page.locator('dialog[open] .grid button').filter({ hasText: 'Gardien Legendaire' }).first().click();
+    await page.locator('dialog[open] button', { hasText: 'Foil' }).click();
+    await page.locator('dialog[open] button', { hasText: 'Prismatique' }).click();
+    await page.locator('dialog[open] button', { hasText: 'Full Art' }).click();
+    await page.locator('dialog[open] button').filter({ hasText: 'UP' }).click();
+    await page.locator('dialog[open] button').filter({ hasText: 'MAX' }).click();
+    await page.locator('dialog[open] button', { hasText: '+' }).click();
+    assert.equal(await page.getByText('Erreur données').count(), 0);
     await shot('badges');
-    await page.locator('dialog[open] button').filter({hasText:'UP'}).click();
-    assert.equal(await page.locator('dialog[open] button[aria-pressed=true]').count(),0);
-    await page.locator('dialog[open] button').filter({hasText:'MAX'}).click();
+    // Active click on UP clears BOTH UP and MAX without touching cosmetics or quantity!
+    await page.locator('dialog[open] button').filter({ hasText: 'UP' }).click();
+    assert.equal(await page.locator('dialog[open] button[aria-pressed=true]').count(), 3, 'Les 3 cosmétiques restent actifs');
+    assert.equal((await page.locator('[data-testid="wish-quantity"]').innerText()).trim(), '2');
+    await page.locator('dialog[open] button').filter({ hasText: 'MAX' }).click();
     await button('Valider').click();
+
+    // Wish 2: model 104 (canBeFullArt=false) -> Full Art button hidden, qty 1
+    await button('Ajouter un souhait').click();
+    await page.locator('dialog[open] .grid button').filter({ hasText: 'Modele Sans Rarete' }).first().click();
+    assert.equal(await page.locator('dialog[open] button', { hasText: 'Full Art' }).count(), 0, 'Full Art masqué si indisponible');
+    await button('Valider').click();
+
+    // Schedule + automatic reduction from 24:00
+    await page.getByLabel('Durée (HH:MM)').fill('24:00');
     await page.getByLabel('Programmer le début').check();
-    const date=await page.evaluate(()=>{
-      const d=new Date(window.__marketStoreRef.serverNowMs+3600000);
-      return new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,16);
+    const date = await page.evaluate(() => {
+      const d = new Date(window.__marketStoreRef.serverNowMs + 3600000);
+      const p = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
     });
     await page.locator('input[type=datetime-local]').fill(date);
+    assert.equal(await page.getByLabel('Durée (HH:MM)').inputValue(), '23:00', 'Réduction automatique de 24:00 à 23:00');
     await button('Publier').scrollIntoViewIfNeeded();
     await shot('programme');
-    await publish(3);
-    await page.locator('[data-ad-id="3"]').click();
+    await button('Publier').click();
+    await shot('confirmation-5');
+    await button('Confirmer').click();
+    await page.locator('[data-ad-id="5"]').waitFor();
+    await waitTabSettled('MY_ADS');
+    await shot('annonces-5');
+
+    // P05/P06/P14: verify qty 2 shows x2 and qty 1 omits pill in detail, edit wishes & check grid tooltip, then empty wishes
+    await page.locator('[data-ad-id="5"]').click();
+    await page.waitForSelector('[data-testid="trade-detail-content"]');
+    const wishPills = await page.locator('[data-testid="trade-detail-content"] span', { hasText: /^x\d+$/ }).allInnerTexts();
+    assert.deepEqual(wishPills, ['x2'], 'Quantité 2 affichée (x2), quantité 1 sans pastille');
     await button('Modifier les souhaits').click();
     await page.locator('.seller').scrollIntoViewIfNeeded();
     await shot('edition');
+    // Remove qty-1 wish first, save -> verify grid tooltip still exists with x2
     await page.locator('.seller').getByText('×1').click();
+    await button('Supprimer').click();
+    await button('Enregistrer les souhaits').click();
+    await button('Modifier les souhaits').waitFor();
+    await page.click('[data-testid="close-detail"]');
+    await page.locator('[data-ad-id="5"] button[aria-label="Voir les souhaits d\'échange"]').click();
+    await page.waitForSelector('.wishes-popover');
+    await shot('souhaits-infobulle');
+    await page.locator('[data-ad-id="5"] button[aria-label="Voir les souhaits d\'échange"]').click();
+
+    // Now empty wishes completely -> verify tooltip icon removed on grid!
+    await page.locator('[data-ad-id="5"]').click();
+    await button('Modifier les souhaits').click();
+    await page.locator('.seller').getByText('×2').click();
     await button('Supprimer').click();
     await button('Enregistrer les souhaits').click();
     await button('Modifier les souhaits').waitFor();
@@ -837,20 +1039,34 @@ try {
     await shot('annulation');
     await button('Annuler').click();
     await page.click('[data-testid="close-detail"]');
+    assert.equal(await page.locator('[data-ad-id="5"] button[aria-label="Voir les souhaits d\'échange"]').count(), 0);
+
+    // Keyboard & touch quick trade (Ad 6) + cancel confirmed -> purged cleanly without unexpected access-loss notice
     await tab('PUBLISH');
-    await button('Échange').click();
-    await card();
-    await page.locator('dialog[open] tr[aria-disabled=false]').first().click();
-    await page.getByText('Terminer · 1/16').click();
-    await publish(4);
-    await page.locator('[data-ad-id="4"]').click();
+    await button('Échange').focus();
+    await page.keyboard.press('Enter');
+    await button('＋ Carte').focus();
+    await page.keyboard.press('Enter');
+    await page.locator('dialog[open] .grid button').first().focus();
+    await page.keyboard.press('Enter');
+    const firstRow = page.locator('dialog[open] tr[aria-disabled=false]').first();
+    await firstRow.waitFor();
+    await firstRow.focus();
+    await page.keyboard.press('Enter');
+    await page.getByText('Terminer · 1/16').tap();
+    await button('Publier').tap();
+    await button('Confirmer').click();
+    await page.locator('[data-ad-id="6"]').waitFor();
+    await waitTabSettled('MY_ADS');
+    await page.locator('[data-ad-id="6"]').click();
     await button('Annuler l’annonce').click();
     await button('Confirmer').click();
-    await page.locator('[data-ad-id="4"]').waitFor({state:'detached'});
-    assert.equal(await page.locator('[data-testid="market-detail-modal"]').count(),0);
-    assert.deepEqual(pageErrors,[]);
-    assert.deepEqual(consoleErrors,[]);
-    writeFileSync(resolve(visualDir,'ktor.json'),JSON.stringify(visualsIndex));
+    await page.locator('[data-ad-id="6"]').waitFor({ state: 'detached' });
+    assert.equal(await page.locator('[data-testid="market-detail-modal"]').count(), 0);
+    assert.equal(await page.locator('[data-testid="market-closed-notice"]').count(), 0, 'Pas d’avis de perte d’accès imprévue sur annulation volontaire');
+    assert.deepEqual(pageErrors, []);
+    assert.deepEqual(consoleErrors, []);
+    writeFileSync(resolve(visualDir, 'ktor.json'), JSON.stringify(visualsIndex, null, 2));
     console.log('Market Ktor browser checks passed');
   } else {
   // --- N01 & N13: Home screen with Market button + yellow diode (without acking notices!) ---
@@ -1386,6 +1602,284 @@ try {
   await page.waitForSelector('[data-testid="market-grid"]');
   assert.equal(await page.evaluate(()=>window.__writes),1);
   assert.equal(await page.evaluate(()=>sessionStorage.getItem('market.publish.v1.acct-alpha')),null);
+
+  // --- Reprise 06 simulated browser verifications: R1, R2, R3, R4 (Europe/Paris), P02 live cooldown, P08 corrupt draft, P14 loss of canEditWishes ---
+  // 1) R2 simulated: 2-page MARKET with anchor & scroll -> PUBLISH -> click real Actualiser with changed stock (card locked during confirmation -> neutralized!), error then recovery, return to MARKET anchor!
+  await page.evaluate(() => {
+    window.__lock = false;
+    window.__invFailOnce = false;
+    window.__marketApiOrig = window.__marketApi;
+    window.__marketApi = async (path, options) => {
+      if (path.endsWith('/inventory')) {
+        if (window.__invFailOnce) {
+          window.__invFailOnce = false;
+          throw new Error('Panne inventaire');
+        }
+        const now = window.__marketStoreRef.serverNowMs || Date.parse(window.__marketState.serverTime);
+        const copy = (id, modelId, locked = false, availableAt = null) => ({
+          cardId: String(id),
+          modelId,
+          locked,
+          availableAt,
+          instanceNumber: id,
+          isFavorite: false,
+          isFoil: false,
+          isFullArt: false,
+          isPrismatic: false,
+          isMaxed: false,
+          isUpgraded: false,
+        });
+        return {
+          lot: 16,
+          cards: [
+            copy(1, '101', !!window.__lock),
+            copy(2, '102', true),
+            copy(8, '102', false, window.__shortCooldownIso || null),
+            ...[3, 4, 5, 6, 7].map((n) => copy(n, '103', n !== 7)),
+          ],
+        };
+      }
+      if (path.endsWith('/auctions') && window.__delayAuctionPost) {
+        return await window.__delayAuctionPost(options.body);
+      }
+      if (path.endsWith('/cancel') && window.__failCancelOnce) {
+        window.__failCancelOnce = false;
+        throw new Error('Réponse perdue sur annulation');
+      }
+      return window.__marketApiOrig(path, options);
+    };
+  });
+
+  await clickTab('MARKET');
+  await page.evaluate(async () => {
+    await window.__marketStoreRef.loadTab('MARKET', { reset: true });
+    await window.__marketStoreRef.loadMore('MARKET');
+  });
+  await page.locator('[data-ad-id="15"]').scrollIntoViewIfNeeded();
+  const marketScrollBefore = await page.evaluate(() => window.scrollY);
+  assert.ok(marketScrollBefore > 200, `Expected real scroll before Publish, got ${marketScrollBefore}`);
+  // Click tab-PUBLISH without Playwright auto-scrolling back to y=0 first so captureAnchor records real scrollY
+  await page.locator('[data-testid="tab-PUBLISH"]').evaluate((el) => el.click());
+  await page.waitForSelector('[data-testid="tab-PUBLISH"][aria-selected="true"]');
+  const capturedBeforeRefresh = await page.evaluate(() => ({
+    anchorId: window.__marketStoreRef.tabMemory.MARKET.anchorId,
+    scrollY: window.__marketStoreRef.tabMemory.MARKET.scrollY,
+    count: window.__marketStoreRef.tabMemory.MARKET.slots.length,
+  }));
+  assert.ok(capturedBeforeRefresh.anchorId && capturedBeforeRefresh.scrollY > 200);
+  await btn('Enchère').click();
+  await pick(0);
+  await page.getByLabel('Prix de départ').fill('555');
+  await page.getByLabel('Prix de réserve', { exact: true }).fill('777');
+  await btn('Publier').click();
+  await page.locator('dialog[open]').waitFor();
+  // Server locks card 1; click real Actualiser button -> confirmation neutralized, card flagged locked, fields preserved, hidden MARKET untouched!
+  await page.evaluate(() => { window.__lock = true; });
+  await page.locator('[data-testid="market-refresh"]').evaluate((el) => el.click());
+  await page.waitForFunction(() => !document.querySelector('dialog[open]'));
+  await page.waitForFunction(() => document.querySelector('.publish small')?.textContent?.includes('Verrouillé'));
+  assert.equal(await page.getByLabel('Prix de départ').inputValue(), '555');
+  assert.equal(await page.getByLabel('Prix de réserve', { exact: true }).inputValue(), '777');
+  await capture('S-r2-inventaire-actualise.png', {
+    screen: 'Actualisation de l’inventaire en publication (R2)',
+    viewport: '1440x900',
+    state: 'Exemplaire devenu verrouillé identifié, confirmation neutralisée, saisie et grille cachée préservées',
+    scenarios: ['R2', 'P11'],
+    simulated: true,
+  });
+  // Error on Actualiser then recovery
+  await page.evaluate(() => { window.__invFailOnce = true; window.__lock = false; });
+  await page.click('[data-testid="market-refresh"]');
+  await page.waitForSelector('[data-testid="publish-retry-read"]');
+  await page.click('[data-testid="market-refresh"]');
+  await page.waitForSelector('[data-testid="publish-retry-read"]', { state: 'detached' });
+  assert.equal(await btn('Publier').isDisabled(), false);
+  // Return to hidden MARKET: 2 pages, exact anchor & scrollY intact!
+  const hiddenState = await page.evaluate(() => {
+    const m = window.__marketStoreRef.tabMemory.MARKET;
+    return { count: m.slots.length, anchorId: m.anchorId, scrollY: m.scrollY };
+  });
+  assert.equal(hiddenState.count, capturedBeforeRefresh.count);
+  assert.equal(hiddenState.anchorId, capturedBeforeRefresh.anchorId);
+  assert.equal(hiddenState.scrollY, capturedBeforeRefresh.scrollY);
+  await clickTab('MARKET');
+  const restoredScroll = await page.evaluate(() => window.scrollY);
+  assert.ok(Math.abs(restoredScroll - capturedBeforeRefresh.scrollY) < 250, `Expected restored scroll near ${capturedBeforeRefresh.scrollY}, got ${restoredScroll}`);
+  await clickTab('PUBLISH');
+
+  // 2) P02 live cooldown expiration in open UserCardList (while locked card stays locked!)
+  await page.evaluate(() => {
+    window.__shortCooldownIso = new Date(window.__marketStoreRef.serverNowMs + 1600).toISOString();
+  });
+  await page.click('[data-testid="market-refresh"]');
+  await page.waitForTimeout(150);
+  await btn('Échange').click();
+  await pick(1); // model 102 has card 2 (locked) + card 8 (1.6s cooldown)
+  assert.equal(await page.locator('dialog[open] tr[aria-disabled=true]').count(), 2);
+  await page.waitForFunction(() => document.querySelectorAll('dialog[open] tr[aria-disabled=false]').length === 1, null, { timeout: 5000 });
+  assert.equal(await page.locator('dialog[open] tr[aria-disabled=true]').count(), 1, 'Le verrou persistant reste indisponible');
+  await page.locator('dialog[open] tr[aria-disabled=false]').first().click();
+  await page.getByText('Terminer · 1/16').click();
+
+  // 3) R3 simulated in Chrome: depart PUBLISH before ack -> resolve {ok:true} -> reopen PUBLISH (no replay!) + A->B->A during in-flight POST!
+  await btn('Enchère').click();
+  await pick(0);
+  await page.getByLabel('Prix de départ').fill('123');
+  await page.getByLabel('Prix de réserve', { exact: true }).fill('123');
+  await page.evaluate(() => {
+    window.__ackDeferred = Promise.withResolvers();
+    window.__delayAuctionPost = () => window.__ackDeferred.promise;
+  });
+  await btn('Publier').click();
+  await btn('Confirmer').click();
+  await page.waitForTimeout(100);
+  await clickTab('MARKET');
+  await page.evaluate(() => window.__ackDeferred.resolve({ ok: true }));
+  await page.waitForTimeout(150);
+  await clickTab('PUBLISH');
+  assert.equal(await page.locator('[data-testid="publish-pending-replay"]').count(), 0, 'R3: aucun renvoi proposé après accusé tardif');
+
+  // Seller cancel replay banner identifies action clearly + P14 loss of canEditWishes during wish edition
+  await clickTab('MY_ADS');
+  await page.locator('[data-ad-id="3"]').click();
+  await page.waitForSelector('[data-testid="trade-detail-content"]');
+  await page.evaluate(() => { window.__failCancelOnce = true; });
+  await btn('Annuler l’annonce').click();
+  await btn('Confirmer').click();
+  await page.waitForSelector('[data-testid="seller-pending-replay"]');
+  const sellerReplayText = await page.locator('[data-testid="seller-pending-replay"]').innerText();
+  assert.ok(sellerReplayText.includes('Annulation de l’annonce'), `Action vendeur explicite attendue: ${sellerReplayText}`);
+  await btn('Abandonner la reprise').click();
+  await btn('Modifier les souhaits').click();
+  await page.waitForSelector('button:has-text("Enregistrer les souhaits")');
+  await page.evaluate(() => {
+    window.__marketStoreRef.openDetail.data = { ...window.__marketStoreRef.openDetail.data, canEditWishes: false };
+  });
+  await page.waitForSelector('button:has-text("Enregistrer les souhaits")', { state: 'detached' });
+  assert.equal(await btn('Modifier les souhaits').count(), 0);
+  await page.click('[data-testid="close-detail"]');
+
+  // 4) P08 corrupt draft recovery in browser
+  await page.evaluate(() => {
+    sessionStorage.setItem('market.publish.v1.acct-alpha', '{corrompu');
+  });
+  await clickTab('PUBLISH');
+  await page.waitForSelector('[data-testid="publish-alert"]');
+  assert.ok((await page.locator('[data-testid="publish-alert"]').innerText()).includes('Brouillon illisible'));
+
+  // 5) R4 in dedicated Europe/Paris Playwright context (25 Oct 2026 single & double occurrence + 29 Mar 2026 gap)
+  const parisCtx = await browser.newContext({
+    viewport: { width: 1440, height: 900 },
+    timezoneId: 'Europe/Paris',
+    hasTouch: true,
+    reducedMotion: 'reduce',
+  });
+  const parisPage = await parisCtx.newPage();
+  parisPage.setDefaultTimeout(6000);
+  parisPage.on('pageerror', (e) => pageErrors.push(e.message));
+  await parisPage.route('**/market-fixture.html*', (r) =>
+    r.fulfill({
+      contentType: 'text/html',
+      body: '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body class="bg-gray-900 text-white"><div id="app"></div></body></html>',
+    }),
+  );
+  await parisPage.route('**/images/inz-tcg/**', (route) => {
+    const url = new URL(route.request().url());
+    const rel = url.pathname.replace(/^\/images\/inz-tcg\//, '');
+    return route.fulfill({ path: resolve(assetsRoot, rel) });
+  });
+  await parisPage.goto('http://127.0.0.1:5491/market-fixture.html');
+  await mountMarketApp(parisPage, '/inazuma/market');
+  await parisPage.evaluate(() => {
+    window.__postedBeginAt = [];
+    const baseApi = window.__marketApi;
+    window.__marketApi = async (path, options) => {
+      if (path.endsWith('/inventory')) {
+        return {
+          lot: 16,
+          cards: [{ cardId: '1', modelId: '101', locked: false, availableAt: null, instanceNumber: 1, isFavorite: false, isFoil: false, isFullArt: false, isPrismatic: false, isMaxed: false, isUpgraded: false }],
+        };
+      }
+      if (path.endsWith('/operations')) {
+        return {
+          operationId: '01950000-0000-8000-8000-000000000042',
+          serverTime: window.__parisNow || '2026-10-25T01:10:00.000Z',
+          validMinutes: 60,
+          minimumMinutes: 30,
+          startLimitMinutes: 720,
+          endLimitMinutes: 1440,
+        };
+      }
+      if (path.endsWith('/auctions')) {
+        window.__postedBeginAt.push(JSON.parse(options.body));
+        return { ok: true };
+      }
+      return baseApi(path, options);
+    };
+  });
+  // Case A: 2026-10-25 01:10 UTC (02:10 CET) -> 02:30 resolves automatically to 01:30 UTC (max 23:40), NO extra radio control!
+  await parisPage.evaluate(() => { window.__parisNow = '2026-10-25T01:10:00.000Z'; });
+  await parisPage.click('[data-testid="tab-PUBLISH"]');
+  await parisPage.getByRole('button', { name: 'Enchère', exact: true }).click();
+  await parisPage.getByRole('button', { name: '＋ Carte', exact: true }).click();
+  await parisPage.locator('dialog[open] .grid button').first().click();
+  await parisPage.getByLabel('Prix de départ').fill('100');
+  await parisPage.getByLabel('Prix de réserve', { exact: true }).fill('100');
+  await parisPage.getByLabel('Durée (HH:MM)').fill('24:00');
+  await parisPage.getByLabel('Programmer le début').check();
+  await parisPage.locator('input[type=datetime-local]').fill('2026-10-25T02:30');
+  assert.equal(await parisPage.locator('[data-testid="schedule-occurrence-picker"]').count(), 0);
+  assert.equal(await parisPage.getByLabel('Durée (HH:MM)').inputValue(), '23:40');
+  await parisPage.getByRole('button', { name: 'Publier', exact: true }).click();
+  await parisPage.getByRole('button', { name: 'Confirmer', exact: true }).click();
+  await parisPage.waitForFunction(() => window.__postedBeginAt.length === 1);
+  assert.equal(await parisPage.evaluate(() => window.__postedBeginAt[0].beginAt), '2026-10-25T01:30:00.000Z');
+  assert.equal(await parisPage.evaluate(() => window.__postedBeginAt[0].durationMinutes), 1420);
+
+  // Case B: 2026-10-24 22:00 UTC (00:00 CEST) -> 02:30 has 2 valid occurrences -> UTC+2 / UTC+1 picker shown!
+  await parisPage.evaluate(() => { window.__parisNow = '2026-10-24T22:00:00.000Z'; });
+  await parisPage.click('[data-testid="tab-PUBLISH"]');
+  await parisPage.getByRole('button', { name: 'Enchère', exact: true }).click();
+  await parisPage.getByRole('button', { name: '＋ Carte', exact: true }).click();
+  await parisPage.locator('dialog[open] .grid button').first().click();
+  await parisPage.getByLabel('Prix de départ').fill('100');
+  await parisPage.getByLabel('Prix de réserve', { exact: true }).fill('100');
+  await parisPage.getByLabel('Durée (HH:MM)').fill('24:00');
+  await parisPage.getByLabel('Programmer le début').check();
+  await parisPage.locator('input[type=datetime-local]').fill('2026-10-25T02:30');
+  await parisPage.waitForSelector('[data-testid="schedule-occurrence-picker"]');
+  assert.equal(await parisPage.getByRole('button', { name: 'Publier', exact: true }).isDisabled(), true);
+  await parisPage.locator('[data-utc="2026-10-25T01:30:00.000Z"]').click();
+  assert.equal(await parisPage.getByLabel('Durée (HH:MM)').inputValue(), '20:30');
+  await parisPage.screenshot({ path: resolve(visualDir, 'S-r4-repli-horaire.png') });
+  visualsIndex.push({
+    file: 'S-r4-repli-horaire.png',
+    screen: 'Programmation pendant le repli horaire (Europe/Paris, R4)',
+    viewport: '1440x900',
+    state: 'Double occurrence 02:30 UTC+2 / UTC+1 sélectionnable et durée réduite à 20:30',
+    scenarios: ['R4', 'P07'],
+    simulated: true,
+  });
+  await parisPage.getByRole('button', { name: 'Publier', exact: true }).click();
+  assert.ok((await parisPage.locator('[data-testid="confirm-start"]').innerText()).includes('UTC+1'));
+  await parisPage.getByRole('button', { name: 'Confirmer', exact: true }).click();
+  await parisPage.waitForFunction(() => window.__postedBeginAt.length === 2);
+  assert.equal(await parisPage.evaluate(() => window.__postedBeginAt[1].beginAt), '2026-10-25T01:30:00.000Z');
+  assert.equal(await parisPage.evaluate(() => window.__postedBeginAt[1].durationMinutes), 1230);
+
+  // Case C: 2026-03-29 00:15 UTC (01:15 CET) -> 02:30 spring-forward gap refused!
+  await parisPage.evaluate(() => { window.__parisNow = '2026-03-29T00:15:00.000Z'; });
+  await parisPage.click('[data-testid="tab-PUBLISH"]');
+  await parisPage.getByRole('button', { name: 'Enchère', exact: true }).click();
+  await parisPage.getByRole('button', { name: '＋ Carte', exact: true }).click();
+  await parisPage.locator('dialog[open] .grid button').first().click();
+  await parisPage.getByLabel('Prix de départ').fill('100');
+  await parisPage.getByLabel('Prix de réserve', { exact: true }).fill('100');
+  await parisPage.getByLabel('Programmer le début').check();
+  await parisPage.locator('input[type=datetime-local]').fill('2026-03-29T02:30');
+  assert.ok((await parisPage.locator('[data-testid="publish-invalid"]').innerText()).includes('n’existe pas'));
+  assert.equal(await parisPage.getByRole('button', { name: 'Publier', exact: true }).isDisabled(), true);
+  await parisCtx.close();
 
   // Unauthenticated state check
   await page.evaluate(() => window.__setTestUser(null));

@@ -171,6 +171,7 @@ export interface AuctionDetailResponse {
   canDecide: boolean;
   reservePrice?: string;
   autoReject?: boolean;
+  resaleCooldownHours?: number;
   sellerName?: string;
   bids: AuctionBidEntry[];
 }
@@ -208,6 +209,7 @@ export interface TradeDetailResponse {
   canOffer: boolean;
   canCancel: boolean;
   canEditWishes: boolean;
+  resaleCooldownHours?: number;
   cards: MarketDetailCard[];
   wishes: MarketWish[];
   offers: TradeOfferDetail[];

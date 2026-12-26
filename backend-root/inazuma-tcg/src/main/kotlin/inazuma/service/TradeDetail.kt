@@ -148,6 +148,7 @@ internal class TradeDetail(private val rules: MarketRules, private val deadlines
                 put("canOffer",root.state == AdState.ACTIVE && eligible && !participating)
                 put("canCancel",mine)
                 put("canEditWishes",mine && root.state != AdState.AWAITING_DECISION)
+                if (mine) put("resaleCooldownHours", rules.cooldown.toHours())
                 put("cards",JsonArray(lots.getValue(0L).map { JsonObject(it - "userCardId") }))
                 put("wishes",JsonArray(wishes))
                 put("offers",JsonArray(offers))

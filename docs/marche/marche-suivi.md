@@ -1,6 +1,6 @@
 # Marché des transferts · Suivi des lots
 
-**Prochaine action** — Compléter la [recette 06](marche-lot-06/marche-06-recette.md) sur les cas encore partiels. Arrêt au 06.
+**Prochaine action** — Relire la [synthèse de reprise 06](marche-lot-06-reprise/marche-06-reprise-synthese.md), la [recette](marche-lot-06-reprise/marche-06-reprise-recette.md), le [relevé](marche-lot-06-reprise/marche-06-reprise-tests.csv) et les archives avant d’ouvrir le lot 07. Arrêt après restitution de la reprise 06.
 
 ## Comment reprendre le travail
 
@@ -21,7 +21,7 @@ Le travail suit l’ordre numérique. Les dépendances du tableau indiquent les 
 | 03 | [Enchères](marche-lot-03/marche-03-encheres.md) | 02 | 4, 5, 7 à 9, 19 à 22 | [Moteur, règlement atomique, rejeu, confidentialité et mesures E01–E15](marche-lot-03/marche-03-recette.md) et [réserves levées](marche-lot-04/marche-04-recette.md) | Validé |
 | 04 | [Échanges](marche-lot-04/marche-04-echanges.md) | 02 | 4, 6 à 9, 18 à 22 | [Échéances, droits et transfert atomique vérifiés](marche-lot-04/marche-04-recette.md) et [correctif A04](marche-lot-05/marche-05-recette.md) | Validé |
 | 05 | [Navigation et consultation](marche-lot-05/marche-05-navigation.md) | 03, 04 | 8, 10 à 13, 19 | [Listes, favoris, filtres, tris, diodes, détail lecture seule et captures N01–N15](marche-lot-05/marche-05-recette.md) et [reprise C1–C4](marche-lot-05-reprise/marche-05-reprise-recette.md) | Validé en revue externe |
-| 06 | [Publication](marche-lot-06/marche-06-publication.md) | 05 | 4 à 8, 17, 21, 22 | Publication d’une enchère et d’un échange depuis l’interface, brouillon et annulation de confirmation vérifiés | Partiel |
+| 06 | [Publication](marche-lot-06/marche-06-publication.md) | 05 | 4 à 8, 17, 21, 22 | Publication d’une enchère et d’un échange depuis l’interface, brouillon, gestion vendeur et [reprise R1–R4 / P01–P16](marche-lot-06-reprise/marche-06-reprise-recette.md) vérifiés | À relire |
 | 07 | `marche-07-ui-encheres.md` | 06 | 5, 8, 14, 16, 19, 21, 22 | Deux comptes peuvent mener une enchère jusqu’au règlement ou au refus | À préparer |
 | 08 | `marche-08-ui-echanges.md` | 06 | 6 à 8, 15, 16, 18, 19, 21, 22 | Offre, édition, décisions dans les infobulles et transfert des deux lots vérifiés | À préparer |
 | 09 | `marche-09-realtime.md` | 07, 08 | 8 à 11, 13 à 16, 18 à 22 | Deux sessions restent synchronisées, la liste reste stable et les avis survivent à la suppression de l’annonce | À préparer |
@@ -127,3 +127,12 @@ Les cinq écarts D1–D5 ont été reproduits puis contrôlés avec Pinia et Chr
 La reprise 05 est validée en revue externe. La première livraison et ses réserves restent dans le journal. L'ancien échec isolé N03 reste sans cause identifiée. La référence locale a été rejouée avant les modifications du 06, avec les ajouts hors Git.
 
 Le lot 06 est partiel. Les publications, le rejeu, la modification des souhaits et l’annulation ont été exercés sur le banc local. Voir la [synthèse](marche-lot-06/marche-06-synthese.md), la [recette](marche-lot-06/marche-06-recette.md) et le [relevé](marche-lot-06/marche-06-tests.csv) pour les limites de preuve. Aucune intervention sur les migrations ou les services distants.
+
+### Lot 06 · Reprise ciblée (R1–R4 et compléments P01–P16)
+
+- **Lot, date et état** — 06 (reprise ciblée), 26 décembre 2026, **À relire** sur `HEAD 22e9c87c1692d7924fc18162c6731f218c1fb5b1` (lot 05 validé et livraison initiale 06 conservés).
+- **Fichiers livrés** — Sous `docs/marche/marche-lot-06-reprise/` : [synthèse](marche-lot-06-reprise/marche-06-reprise-synthese.md), [recette](marche-lot-06-reprise/marche-06-reprise-recette.md), [relevé CSV](marche-lot-06-reprise/marche-06-reprise-tests.csv), `diagnostic-06-reprise.mjs` (original `diagnostic-06.mjs` intact), `marche-06-reprise-sources.zip` et `marche-06-reprise-visuels.zip`, ainsi que ce suivi et [marche-architecture.md](marche-architecture.md).
+- **Décisions et références dans l’architecture** — Révision 06-reprise §4 : `pendingRefresh` par onglet et bascule d’`activeTab` avant synchronisation (`R1`), rafraîchissement dédié du formulaire sans toucher la grille masquée (`R2`), traitement des issues certaines dissocié du cycle de vie avec isolation par `(compte, périmètre, operationId)` (`R3`), résolution multi-occurrence des dates locales aux changements d’heure (`R4`) et exposition vendeur de `resaleCooldownHours`.
+- **Contrôles exécutés et résultats observés** — Avant modification : 9/9 Node et 0/4 `diagnostic-06.mjs` (R1–R4 reproduits). Passage `verified` : **94/94 JVM** sur PostgreSQL 17.12 jetable vérifié (dont `localBrowser` Chrome → Ktor → PostgreSQL et `p14AndP15SellerConflictsAndCooldown`), **44/44 Node** (dont `marketMutation.test.mjs`, R1/R2/R4), **4/4** sur `diagnostic-06-reprise.mjs` (3/4 + 1 ignoré R2 sur `diagnostic-06.mjs` intact), `:site-backend:compileKotlin` OK, `vue-tsc -b && vite build` hors `dist/` OK (5,34 s), Chrome simulé `market.browser.mjs` (18,44 s) et `fusion.browser.mjs` (42,27 s couvrant Collection, Fusion, transfert et compositions) OK, captures bureau/mobile inspectées et anomalies visuelles corrigées. Cluster PostgreSQL arrêté et ports libérés.
+- **Points non vérifiés, impact et lots concernés** — Session JWT synthétique locale et référentiels hors marché simulés en navigateur ; aucun accès distant, aucune migration modifiée, aucun commit/déploiement. L’ancien échec isolé N03 reste consigné sans nouvelle occurrence. Enchères interactives au lot 07, offres/arbitrages d’échange au lot 08, SSE/avis au lot 09.
+- **Prochaine action précise** — Relire la reprise 06 et ses deux archives avant d’ouvrir le lot 07. Arrêt après restitution.

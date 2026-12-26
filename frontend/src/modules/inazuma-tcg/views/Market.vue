@@ -3,6 +3,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useAuthStore } from '@/modules/auth/stores/authStore';
 import MarketPublish from '../components/MarketPublish.vue';
 const publishing = ref(false);
+const publishRef = ref<InstanceType<typeof MarketPublish> | null>(null);
 import BackButton from '../components/BackButton.vue';
 import MarketAdCard from '../components/MarketAdCard.vue';
 import MarketAdDetailModal from '../components/MarketAdDetailModal.vue';
@@ -162,6 +163,13 @@ function handleToggleFavorite(ad: MarketAdSummary) {
 }
 
 function handleManualRefresh() {
+  if (publishing.value) {
+    void publishRef.value?.refresh();
+    void marketStore.loadBalance();
+    void marketStore.loadAlerts();
+    void marketStore.loadCatalog(true);
+    return;
+  }
   void marketStore.syncMarket({ forceFullRefresh: true });
 }
 
@@ -231,13 +239,21 @@ async function bootstrapAccount(userId: string | null) {
 
 function onVisibilityChange() {
   if (document.visibilityState === 'visible' && authStore.user?.id) {
-    void marketStore.syncMarket({ validate: true });
+    if (publishing.value) {
+      void publishRef.value?.refresh();
+    } else {
+      void marketStore.syncMarket({ validate: true });
+    }
   }
 }
 
 function onOnline() {
   if (authStore.user?.id) {
-    void marketStore.syncMarket({ validate: true });
+    if (publishing.value) {
+      void publishRef.value?.refresh();
+    } else {
+      void marketStore.syncMarket({ validate: true });
+    }
   }
 }
 
@@ -309,7 +325,7 @@ onBeforeUnmount(() => {
           <button
             type="button"
             data-testid="market-refresh"
-            :disabled="marketStore.isLoadingList"
+            :disabled="publishing ? Boolean(publishRef?.loading) : marketStore.isLoadingList"
             class="rounded-full border border-gray-600 bg-gray-800 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-gray-200 transition-colors hover:border-yellow-400 hover:text-yellow-200 disabled:opacity-50"
             @click="handleManualRefresh"
           >
@@ -405,8 +421,12 @@ onBeforeUnmount(() => {
         </div>
 
         <!-- Search, filters (MARKET tab only) and Sort (all 4 tabs) -->
-        <MarketPublish v-if="publishing && marketStore.accountId" :key="marketStore.accountId"
-          @published="onPublished" />
+        <MarketPublish
+          v-if="publishing && marketStore.accountId"
+          ref="publishRef"
+          :key="marketStore.accountId"
+          @published="onPublished"
+        />
         <template v-if="!publishing">
         <MarketFilterBar :tab="activeTab" />
 

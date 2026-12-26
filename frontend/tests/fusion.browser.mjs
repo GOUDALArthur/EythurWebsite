@@ -128,7 +128,14 @@ try {
           return structuredClone(copies);
         }
         if (url.endsWith('lineups/inventory'))
-          return { cards: structuredClone(copies), cells: [], targets: {}, techniques: {} };
+          return {
+            cards: structuredClone(copies).map((c) => ({ ...c, eligibility: { player: 1 } })),
+            cells: [{ id: 1, x: 50, y: 50, isEditable: true, zone: { id: 1, label: 'Terrain' }, type: { id: 1, label: 'Field' } }],
+            targets: Object.fromEntries(copies.map((c) => [c.id, [1]])),
+            techniques: {},
+          };
+        if (url.endsWith('lineups/new'))
+          return { team: null, draft: { title: 'Equipe Test', slots: [] }, reasons: [], complete: false };
         if (url.endsWith('onlyAvailable=true') || url.endsWith('players/1/cards')) return models;
         if (url.includes('players/cards/'))
           return structuredClone(copies.filter((c) => c.modelId === Number(url.at(-1))));
@@ -164,6 +171,7 @@ try {
       };
       const { default: Fusion } = await import(base + 'views/Fusion.vue');
       const { default: Collection } = await import(base + 'views/Collection.vue');
+      const { default: LineupEditor } = await import(base + 'views/LineupEditor.vue');
       const dep = (name) =>
         import(performance.getEntriesByType('resource').find((r) => r.name.includes('/' + name + '.js?')).name);
       const { createApp, h } = await dep('vue');
@@ -174,6 +182,7 @@ try {
         routes: [
           { path: '/', name: 'InazumaFusion', component: Fusion },
           { name: 'InazumaMyCollection', path: '/inazuma/collection/me', component: Collection },
+          { name: 'InazumaLineupEditor', path: '/inazuma/lineups/:id', component: LineupEditor },
         ],
       });
       await router.push('/' + location.search);
@@ -593,6 +602,9 @@ try {
   await button('Retour aux exemplaires').click();
   await button('Fusionner').click();
   await page.waitForSelector('dialog[open] tr[aria-disabled=true]');
+  // P16 shared component check: LineupEditor opens PlayerCardSelector + UserCardList + UserCardRow cleanly
+  await page.evaluate(() => window.router.push({ name: 'InazumaLineupEditor', params: { id: 'new' } }));
+  await page.waitForSelector('input');
   assert.deepEqual(errors, []);
   console.log('Fusion browser checks passed');
 } finally {

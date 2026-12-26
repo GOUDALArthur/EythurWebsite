@@ -50,6 +50,7 @@ export interface TabMemory {
   slots: GridSlot[];
   nextCursor: string | null;
   loaded: boolean;
+  pendingRefresh: boolean;
   scrollY: number;
   anchorId: string | null;
   anchorOffset: number;
@@ -78,6 +79,7 @@ function emptyTabMemory(): TabMemory {
     slots: [],
     nextCursor: null,
     loaded: false,
+    pendingRefresh: false,
     scrollY: 0,
     anchorId: null,
     anchorOffset: 0,
@@ -123,7 +125,7 @@ export const useMarketStore = defineStore('market', () => {
   const isLoadingList = ref(false);
   const isLoadingMore = ref(false);
   const listError = ref<string | null>(null);
-  const hasPendingRefresh = ref(false);
+  const hasPendingRefresh = computed(() => tabMemory.value[activeTab.value].pendingRefresh);
   const closedNotice = ref<string | null>(null);
 
   const openDetail = ref<OpenDetailState | null>(null);
@@ -270,7 +272,6 @@ export const useMarketStore = defineStore('market', () => {
     isLoadingList.value = false;
     isLoadingMore.value = false;
     listError.value = null;
-    hasPendingRefresh.value = false;
     closedNotice.value = null;
     openDetail.value = null;
     favoriteInFlight.value = new Set();
@@ -454,7 +455,7 @@ export const useMarketStore = defineStore('market', () => {
     listError.value = null;
     if (options.reset) {
       tabMemory.value[tab].loaded = false;
-      hasPendingRefresh.value = false;
+      tabMemory.value[tab].pendingRefresh = false;
       tabMemory.value[tab].slots = [];
       tabMemory.value[tab].nextCursor = null;
     }
@@ -478,13 +479,13 @@ export const useMarketStore = defineStore('market', () => {
       mem.slots = slots;
       mem.nextCursor = page.nextCursor;
       mem.loaded = true;
+      mem.pendingRefresh = false;
       if (options.reset) {
         mem.scrollY = 0;
         mem.anchorId = null;
         mem.anchorOffset = 0;
         mem.anchorNeighbors = [];
       }
-      hasPendingRefresh.value = false;
     } catch (e) {
       if (gen !== listGen || acct !== accountId.value) return;
       if (e instanceof DOMException && e.name === 'AbortError') return;
@@ -550,13 +551,12 @@ export const useMarketStore = defineStore('market', () => {
   async function setTab(tab: MarketTab) {
     const choice = ++tabGen;
     if (activeTab.value === tab && tabMemory.value[tab].loaded) return;
-    if (tabMemory.value[tab].loaded) {
-      await syncMarket({ validate: true });
-      if (choice !== tabGen) return;
-    }
     activeTab.value = tab;
     listError.value = null;
-    if (!tabMemory.value[tab].loaded) {
+    if (tabMemory.value[tab].loaded) {
+      await syncMarket({ validate: true, tab });
+      if (choice !== tabGen) return;
+    } else {
       await loadTab(tab, { reset: true });
     }
   }
@@ -842,7 +842,7 @@ export const useMarketStore = defineStore('market', () => {
    * - Immediately purges ads that lost access and closes open detail ONCE.
    * - Keeps open detail alive and refreshed in place if access is retained.
    */
-  async function syncMarket(options: { forceFullRefresh?: boolean; validate?: boolean } = {}) {
+  async function syncMarket(options: { forceFullRefresh?: boolean; validate?: boolean; tab?: MarketTab } = {}) {
     if (!accountId.value) return;
     const acct = accountId.value;
     if (options.validate) awaitingValidation.value = true;
@@ -893,8 +893,9 @@ export const useMarketStore = defineStore('market', () => {
       );
     }
 
+    const tab = options.tab ?? activeTab.value;
     if (options.forceFullRefresh) {
-      tasks.push(loadTab(activeTab.value, { reset: true }));
+      tasks.push(loadTab(tab, { reset: true }));
     }
     const gen = listGen;
     const valid = () => sync === syncGen && gen === listGen && acct === accountId.value;
@@ -903,14 +904,30 @@ export const useMarketStore = defineStore('market', () => {
         slot.kind === 'ad' ? [[slot.id, index] as const] : [])),
     }));
     const ids = [...new Set(positions.flatMap(({ indices }) => [...indices.keys()]))];
-    const tab = activeTab.value;
-    if (!options.forceFullRefresh && tabMemory.value[tab].loaded) {
+    const hasInvalidPriceFilter =
+      tab === 'MARKET' &&
+      filters.value.type !== 'TRADE' &&
+      Boolean(validatePriceBounds(filters.value.minPrice, filters.value.maxPrice));
+    if (!options.forceFullRefresh && tabMemory.value[tab].loaded && !hasInvalidPriceFilter) {
       tasks.push(fetchMarketAds({
         tab, sort: sorts.value[tab], filters: tab === 'MARKET' ? filters.value : undefined, limit: 24,
       }).then(page => {
         if (!valid() || activeTab.value !== tab) return;
-        const slots = tabMemory.value[tab].slots;
-        if (page.items.some((ad, index) => slots[index]?.id !== ad.id)) hasPendingRefresh.value = true;
+        updateClock(page.serverTime);
+        const mem = tabMemory.value[tab];
+        const slots = mem.slots;
+        if (slots.length === 0) {
+          if (page.items.length > 0) {
+            mergePage(mem.slots, page.items, start);
+            mem.nextCursor = page.nextCursor;
+          }
+          mem.pendingRefresh = false;
+          return;
+        }
+        const headChanged =
+          page.items.some((ad, index) => slots[index]?.kind !== 'ad' || slots[index]?.id !== ad.id) ||
+          page.items.length < Math.min(slots.length, 24);
+        if (headChanged) mem.pendingRefresh = true;
       }).catch(transientFailure));
     }
     tasks.push((async () => {
@@ -924,8 +941,10 @@ export const useMarketStore = defineStore('market', () => {
           if (changedSince(id, start)) continue;
           const ad = found.get(id);
           if (!ad) {
+            for (const { scope, indices } of positions) {
+              if (indices.has(id)) tabMemory.value[scope].pendingRefresh = true;
+            }
             purgeInaccessibleAd(id, { notifyIfOpen: true });
-            hasPendingRefresh.value = true;
             continue;
           }
           for (const { scope, indices } of positions) {
@@ -937,7 +956,7 @@ export const useMarketStore = defineStore('market', () => {
             if (result.members[scope].includes(id)) slot.ad = ad;
             else {
               slots[index] = { kind: 'neutral', id };
-              hasPendingRefresh.value = true;
+              tabMemory.value[scope].pendingRefresh = true;
             }
           }
         }
@@ -1023,7 +1042,21 @@ export const useMarketStore = defineStore('market', () => {
       ++tabGen;
       activeTab.value = 'MY_ADS';
       tabMemory.value.MY_ADS = emptyTabMemory();
-      await loadTab('MY_ADS', {reset:true});
+      await loadTab('MY_ADS', { reset: true });
+    },
+    invalidateAfterMutation(kind: 'publish' | 'cancel' | 'wishes', adId?: string) {
+      if (!accountId.value) return;
+      if (kind === 'publish') {
+        if (activeTab.value !== 'MY_ADS') {
+          tabMemory.value.MY_ADS = emptyTabMemory();
+        }
+        void syncMarket();
+        return;
+      }
+      if (kind === 'cancel' && adId) {
+        purgeInaccessibleAd(adId, { notifyIfOpen: false });
+      }
+      void syncMarket();
     },
     adHasDiode,
     loadBalance,

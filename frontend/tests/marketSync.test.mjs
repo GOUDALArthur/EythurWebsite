@@ -244,3 +244,128 @@ test('Page sans nouvel identifiant puis continuation', async () => {
   await s.loadMore()
   assert.deepEqual(ads(s).map(slot=>slot.id),['1','2'])
 })
+
+test('R1 · Grille publique vide découvre la nouvelle annonce après publication (MARKET -> MY_ADS -> MARKET)', async () => {
+  const s = init()
+  let live = false
+  const calls = []
+  globalThis.replyPage = ({tab, ids}) => {
+    if (ids) return page(live ? [ad(2)] : [])
+    calls.push(tab)
+    return page(live ? [ad(2)] : [])
+  }
+  await s.loadTab('MARKET')
+  assert.equal(ads(s).length, 0)
+  live = true
+  await s.showPublished()
+  assert.deepEqual(s.tabMemory.MY_ADS.slots.map(x => x.id), ['2'])
+  await s.setTab('MARKET')
+  assert.deepEqual(calls, ['MARKET', 'MY_ADS', 'MARKET'])
+  assert.deepEqual(ads(s).map(x => x.id), ['2'])
+  assert.equal(s.hasPendingRefresh, false)
+})
+
+test('R1 · Grille personnelle paginée triée et erreur de lecture isolée après succès de publication', async () => {
+  const s = init()
+  let failOnce = false
+  const seenSorts = []
+  globalThis.replyPage = ({tab, sort, cursor}) => {
+    if (tab === 'MY_ADS') seenSorts.push(sort)
+    if (failOnce) {
+      failOnce = false
+      throw new Error('Panne lecture MY_ADS')
+    }
+    if (cursor === 'p2') return page([ad(2)])
+    return page([ad(1)], 'p2')
+  }
+  await s.setTab('MY_ADS')
+  await s.setSort('PRICE_DESC', 'MY_ADS')
+  await s.loadMore('MY_ADS')
+  assert.deepEqual(s.tabMemory.MY_ADS.slots.map(x => x.id), ['1', '2'])
+
+  // Publication succeeds, then first page read fails -> listError is set, retry reads page 1 sorted
+  failOnce = true
+  await s.showPublished()
+  assert.equal(s.listError, 'Panne lecture MY_ADS')
+  assert.equal(s.tabMemory.MY_ADS.slots.length, 0)
+  globalThis.replyPage = ({tab, sort}) => {
+    if (tab === 'MY_ADS') seenSorts.push(sort)
+    return page([ad(99), ad(1)])
+  }
+  await s.loadTab('MY_ADS', {reset: true})
+  assert.equal(s.listError, null)
+  assert.deepEqual(s.tabMemory.MY_ADS.slots.map(x => x.id), ['99', '1'])
+  assert.equal(seenSorts.at(-1), 'PRICE_DESC')
+})
+
+test('R1 · Grille publique filtrée 3 pages : publication incluse signale le renouvellement, publication exclue ignorée, pas de doublon', async () => {
+  const s = init()
+  await s.updateFilters({ type: 'AUCTION', isFoil: true })
+  const items = Array.from({length: 72}, (_, i) => ad(i + 1))
+  let publishedIncluded = false
+  let publishedExcluded = false
+  globalThis.replyPage = ({tab, cursor, limit = 24, ids, filters}) => {
+    if (ids) {
+      const all = [...items, ...(publishedIncluded ? [ad(200)] : []), ...(publishedExcluded ? [ad(201)] : [])]
+      return page(all.filter(x => ids.includes(x.id)))
+    }
+    if (tab === 'MY_ADS') {
+      return page([...(publishedExcluded ? [ad(201)] : []), ...(publishedIncluded ? [ad(200)] : [])])
+    }
+    assert.equal(filters?.type, 'AUCTION')
+    assert.equal(filters?.isFoil, true)
+    const visible = publishedIncluded ? [ad(200), ...items] : items
+    const start = Number(cursor || 0)
+    return page(visible.slice(start, start + limit), start + limit < visible.length ? String(start + limit) : null)
+  }
+  await s.loadTab('MARKET', {reset: true})
+  await s.loadMore('MARKET')
+  await s.loadMore('MARKET')
+  assert.equal(ads(s).length, 72)
+  s.saveScrollAnchor('MARKET', {anchorId: '50', anchorOffset: 140, anchorNeighbors: ['49', '51'], scrollY: 1800})
+
+  // Case 1: published ad excluded by MARKET filter -> never shown and no pending refresh
+  publishedExcluded = true
+  await s.showPublished()
+  await s.setTab('MARKET')
+  assert.equal(ads(s).length, 72)
+  assert.equal(ads(s).some(x => x.id === '201'), false)
+  assert.equal(s.hasPendingRefresh, false)
+  assert.equal(s.tabMemory.MARKET.anchorId, '50')
+  assert.equal(s.tabMemory.MARKET.scrollY, 1800)
+
+  // Case 2: published ad matches MARKET filter -> anchor/slots preserved, pending refresh signaled ONLY on MARKET
+  publishedIncluded = true
+  await s.showPublished()
+  assert.equal(s.hasPendingRefresh, false, 'L’indicateur ne doit pas s’allumer sur MY_ADS')
+  await s.setTab('MARKET')
+  assert.equal(s.hasPendingRefresh, true, 'Renouvellement signalé sur MARKET')
+  assert.equal(ads(s).length, 72, 'Emplacements existants préservés avant actualisation')
+  assert.equal(s.tabMemory.MARKET.anchorId, '50')
+  assert.equal(s.tabMemory.MARKET.scrollY, 1800)
+
+  // Apply refresh on demand -> page 1 updated, zero duplicates, indicator cleared
+  await s.syncMarket({forceFullRefresh: true})
+  assert.equal(s.hasPendingRefresh, false)
+  assert.equal(ads(s)[0].id, '200')
+  assert.equal(new Set(ads(s).map(x => x.id)).size, ads(s).length, 'Aucun doublon après mise à jour')
+})
+
+test('R2 · Actualisation non destructive de la grille masquée (pages, ancre, défilement, filtres et tri conservés)', async () => {
+  const s = init()
+  await s.updateFilters({ isFoil: true })
+  await s.setSort('PRICE_DESC', 'MARKET')
+  globalThis.replyPage = ({cursor}) => cursor ? page([ad(2)]) : page([ad(1)], 'page2')
+  await s.loadTab('MARKET', {reset: true})
+  await s.loadMore('MARKET')
+  s.saveScrollAnchor('MARKET', {anchorId: '2', anchorOffset: 118, anchorNeighbors: ['1'], scrollY: 840})
+
+  // Refreshing balance/alerts/catalog from Publish must NEVER reset hidden MARKET memory
+  await Promise.all([s.loadBalance(), s.loadAlerts(), s.loadCatalog(true)])
+  const m = s.tabMemory.MARKET
+  assert.deepEqual(m.slots.map(x => x.id), ['1', '2'])
+  assert.equal(m.anchorId, '2')
+  assert.equal(m.scrollY, 840)
+  assert.equal(s.sorts.MARKET, 'PRICE_DESC')
+  assert.equal(s.filters.isFoil, true)
+})

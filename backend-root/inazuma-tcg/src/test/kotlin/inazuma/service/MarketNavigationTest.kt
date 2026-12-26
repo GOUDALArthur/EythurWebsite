@@ -442,49 +442,135 @@ internal class MarketNavigationTest : MarketScenario() {
     }
 
     @Test fun localBrowser() = navTest {
-        sql("""UPDATE user_card SET user_id='$d', player_card_id=101 WHERE id BETWEEN 40 AND 59;
+        sql("""UPDATE user_card SET user_id='$d', player_card_id=101 WHERE id BETWEEN 40 AND 60;
             INSERT INTO lineup(id,title,is_valid,user_id) VALUES(5,'Synthetic',true,'$d');
             INSERT INTO lineup_player VALUES(5,40,1);
-            UPDATE user_card SET is_locked=true WHERE id=58;
-            UPDATE user_card SET sale_available_at='${start.plusSeconds(3600)}' WHERE id=59;
-            UPDATE player_card SET image_url='/images/inz-tcg/cards/le_roi_des_gardiens_fullart.png',player_id=2,rarity_id=5 WHERE player_id=1; UPDATE player_card SET image_url='/images/inz-tcg/cards/le_roi_des_gardiens_fullart.png'""")
+            UPDATE user_card SET is_locked=true WHERE id=59;
+            UPDATE user_card SET sale_available_at='${start.plusSeconds(3600)}' WHERE id=60;
+            UPDATE player_card SET image_url='/images/inz-tcg/cards/le_roi_des_gardiens_fullart.png',player_id=2,rarity_id=5 WHERE player_id=1;
+            UPDATE player_card SET image_url='/images/inz-tcg/cards/le_roi_des_gardiens_fullart.png'""")
         val frontend = System.getenv("MARKET_BROWSER_FRONTEND")
         org.junit.Assume.assumeTrue("Local Chrome integration", frontend != null)
         sql("UPDATE player_card SET image_url='/images/inz-tcg/cards/le_roi_des_gardiens_fullart.png' WHERE id=101")
+        // Ad 1: active auction by a
         engine.publish(a, key(), Publication(listOf(100L), 100L, 500L, 60))
+        // Ad 2: active trade by a with a PENDING offer from d (card 41) to prove P08 pre-confirmation keeps offers intact
+        trade.publish(a, key(), listOf(101L), 60)
+        trade.mutate(d, key(), 2, 1, CREATE, lot = listOf(41L))
         withServer { port, alg, client ->
-            val builder = ProcessBuilder("node", "tests/market.browser.mjs").directory(java.io.File(frontend))
+            val nodeBin = System.getenv("MARKET_NODE_BIN") ?: "node"
+            val builder = ProcessBuilder(nodeBin, "tests/market.browser.mjs").directory(java.io.File(frontend))
             builder.environment()["MARKET_KTOR_PORT"] = port.toString()
             val child = builder.redirectErrorStream(true).start()
-            child.outputStream.bufferedWriter().use { it.write(JWT.create().withSubject(d.toString()).sign(alg)) }
+            child.outputStream.bufferedWriter().use {
+                it.write(JWT.create().withSubject(d.toString()).sign(alg))
+                it.newLine()
+                it.write(JWT.create().withSubject(b.toString()).sign(alg))
+            }
             val log = child.inputStream.bufferedReader().readText()
             println(log)
             assertEquals(0, child.waitFor(), log)
             assertTrue("Market Ktor browser checks passed" in log)
-            verify("(SELECT count(*)=17 FROM to_sell WHERE ad_id IN (2,3))")
-            verify("(SELECT count(*)=17 FROM user_card WHERE id BETWEEN 40 AND 57 AND is_locked)")
-            verify("(SELECT count(*)=2 FROM ad WHERE user_id='$d')")
+            // Ad 3 (auction by d with 1 card), Ad 4 (equal-price auction by d where b reached reserve!),
+            // Ad 5 (scheduled 16-card trade by d), Ad 6 (quick trade published & cancelled by d).
+            verify("(SELECT count(*)=3 FROM ad WHERE user_id='$d')")
+            verify("(SELECT count(*)=18 FROM to_sell WHERE ad_id IN (3,4,5))")
+            verify("(SELECT count(*)=18 FROM user_card WHERE id BETWEEN 40 AND 58 AND is_locked)")
+            verify("(SELECT NOT is_locked AND sale_available_at='${start + rules.cooldown}' FROM user_card WHERE id=58)")
             verify("EXISTS(SELECT FROM lineup_player WHERE card_id=40)")
-            val foreign = http(port, alg, client, b, "auctions/2").second
-            for (field in listOf("sellerName", "autoReject")) {
-                assertTrue(field !in foreign || foreign[field] == kotlinx.serialization.json.JsonNull)
+            // Foreign confidentiality check on anonymous auction 3
+            val foreign = http(port, alg, client, b, "auctions/3").second
+            for (field in listOf("sellerName", "autoReject", "resaleCooldownHours")) {
+                assertTrue(field !in foreign || foreign[field] == kotlinx.serialization.json.JsonNull, "Leaked $field: $foreign")
             }
             assertFalse("reservePrice" in foreign && foreign["reservePrice"] != kotlinx.serialization.json.JsonNull)
-            val listing = http(port, alg, client, d, "trades/3").second
+            // Auction 4: reserve reached by b during d's cancel confirmation -> still active, reserveReached=true, canCancel=false!
+            val contested = http(port, alg, client, d, "auctions/4").second
+            assertEquals(JsonPrimitive(true), contested["reserveReached"])
+            assertEquals(JsonPrimitive(false), contested["canCancel"])
+            assertEquals(JsonPrimitive(rules.cooldown.toHours()), contested["resaleCooldownHours"])
+            verify("(SELECT locked_gold=100 FROM user_data WHERE user_id='$b')")
+            // Trade 5: wishes emptied, scheduled for third party, 403/409 verified
+            val listing = http(port, alg, client, d, "trades/5").second
             assertTrue(listing["wishes"]!!.jsonArray.isEmpty())
-            assertEquals("SCHEDULED", http(port, alg, client, b, "trades/3").second["state"]!!.jsonPrimitive.content)
+            assertEquals(JsonPrimitive(rules.cooldown.toHours()), listing["resaleCooldownHours"])
+            assertEquals("SCHEDULED", http(port, alg, client, b, "trades/5").second["state"]!!.jsonPrimitive.content)
             for ((user, status) in listOf(b to 403, d to 409)) {
                 val stale = """{"operationId":"${key()}","version":"1","wishes":[]}"""
-                http(port, alg, client, user, "trades/3/wishes", stale, status)
+                http(port, alg, client, user, "trades/5/wishes", stale, status)
             }
             fun cancel(route: String, version: String) {
                 val command = """{"operationId":"${key()}","version":"$version"}"""
                 assertEquals("""{"ok":true}""", http(port, alg, client, d, route, command).first)
             }
-            cancel("trades/3/cancel", listing["version"]!!.jsonPrimitive.content)
-            cancel("auctions/2/cancel", "1")
-            verify("NOT EXISTS(SELECT FROM user_card WHERE id BETWEEN 40 AND 57 AND is_locked)")
+            cancel("trades/5/cancel", listing["version"]!!.jsonPrimitive.content)
+            cancel("auctions/3/cancel", "1")
+            // Auction 4 remains locked (cannot cancel after reserve reached); 17 cards from ads 3 & 5 are freed!
+            verify("(SELECT count(*)=1 FROM user_card WHERE id BETWEEN 40 AND 58 AND is_locked)")
+        }
+    }
 
+    @Test fun p14AndP15SellerConflictsAndCooldown() = navTest {
+        // 1) Publish auction (starting=100, reserve=200, autoReject=false) and trade
+        engine.publish(a, key(), Publication(listOf(100L), 100L, 200L, 60, autoReject = false))
+        trade.publish(a, key(), listOf(101L), 30, wishes = listOf(Wish(102L, 2L, foil = true)))
+
+        withServer { port, alg, client ->
+            fun op(u: UUID) = http(port, alg, client, u, "operations", "{}").second["operationId"]!!.jsonPrimitive.content
+
+            // Verify resaleCooldownHours is exposed to seller ONLY, never to third parties
+            val sellerAuc = http(port, alg, client, a, "auctions/1").second
+            assertEquals(JsonPrimitive(rules.cooldown.toHours()), sellerAuc["resaleCooldownHours"])
+            assertEquals(JsonPrimitive(true), sellerAuc["canCancel"])
+            val foreignAuc = http(port, alg, client, b, "auctions/1").second
+            assertTrue("resaleCooldownHours" !in foreignAuc)
+
+            val sellerTrade = http(port, alg, client, a, "trades/2").second
+            assertEquals(JsonPrimitive(rules.cooldown.toHours()), sellerTrade["resaleCooldownHours"])
+            assertEquals(JsonPrimitive(true), sellerTrade["canEditWishes"])
+            val foreignTrade = http(port, alg, client, b, "trades/2").second
+            assertTrue("resaleCooldownHours" !in foreignTrade)
+
+            // P15: Second account b reaches reserve while seller holds confirmation dialog at version=1
+            http(port, alg, client, b, "auctions/1/bids", """{"operationId":"${op(b)}","version":"1","amount":"200","anonymous":false}""")
+            // Stale seller cancel at version 1 -> 409 version_changed; card & b's gold stay locked!
+            val staleCancel = http(port, alg, client, a, "auctions/1/cancel", """{"operationId":"${op(a)}","version":"1"}""", expectedStatus = 409).second
+            assertEquals(JsonPrimitive("version_changed"), staleCancel["code"])
+            // Fresh-version cancel at version 2 -> 409 cannot_cancel (reserve reached!)
+            val forbiddenCancel = http(port, alg, client, a, "auctions/1/cancel", """{"operationId":"${op(a)}","version":"2"}""", expectedStatus = 409).second
+            assertEquals(JsonPrimitive("cannot_cancel"), forbiddenCancel["code"])
+            verify("(SELECT is_locked FROM user_card WHERE id=100) AND (SELECT locked_gold=200 FROM user_data WHERE user_id='$b')")
+            val afterReserve = http(port, alg, client, a, "auctions/1").second
+            assertEquals(JsonPrimitive(true), afterReserve["reserveReached"])
+            assertEquals(JsonPrimitive(false), afterReserve["canCancel"])
+
+            // P14: Trade enters AWAITING_DECISION while seller edits wishes -> edit rejected, canEditWishes=false
+            trade.mutate(b, key(), 2, 1, CREATE, lot = listOf(140L))
+            trade.mutate(c, key(), 2, 2, CREATE, lot = listOf(30L))
+            fun offerOf(u: UUID) = createStatement().use { st ->
+                st.executeQuery("SELECT id, version FROM trade_offer WHERE ad_id=2 AND user_id='$u'").use { assertTrue(it.next()); Target(it.getLong(1), it.getLong(2)) }
+            }
+            trade.mutate(a, key(), 2, 3, VALIDATE, offerOf(b))
+            trade.mutate(a, key(), 2, 4, VALIDATE, offerOf(c))
+            time = start.plusSeconds(1800)
+            // Seller attempts to submit wishes with stale version 5 after decision started -> rejected!
+            val staleWishes = http(port, alg, client, a, "trades/2/wishes", """{"operationId":"${op(a)}","version":"5","wishes":[]}""", expectedStatus = 409).second
+            assertTrue(staleWishes["code"]!!.jsonPrimitive.content in setOf("version_changed", "phase_changed", "closed"), staleWishes.toString())
+            val inDecision = http(port, alg, client, a, "trades/2").second
+            assertEquals(JsonPrimitive("AWAITING_DECISION"), inDecision["state"])
+            assertEquals(JsonPrimitive(false), inDecision["canEditWishes"])
+            assertEquals(JsonPrimitive(true), inDecision["canCancel"])
+            // Even with current version in decision -> 403 forbidden!
+            val decVer = inDecision["version"]!!.jsonPrimitive.content
+            val blockedWishes = http(port, alg, client, a, "trades/2/wishes", """{"operationId":"${op(a)}","version":"$decVer","wishes":[]}""", expectedStatus = 403).second
+            assertEquals(JsonPrimitive("forbidden"), blockedWishes["code"])
+
+            // Replay uniqueness for cancel on trade 2
+            val cancelKey = op(a)
+            val cancelBody = """{"operationId":"$cancelKey","version":"$decVer"}"""
+            assertEquals("""{"ok":true}""", http(port, alg, client, a, "trades/2/cancel", cancelBody).first)
+            assertEquals("""{"ok":true}""", http(port, alg, client, a, "trades/2/cancel", cancelBody).first)
+            verify("NOT EXISTS(SELECT FROM ad WHERE id=2) AND (SELECT NOT is_locked AND sale_available_at='${time+rules.cooldown}' FROM user_card WHERE id=101)")
         }
     }
 
