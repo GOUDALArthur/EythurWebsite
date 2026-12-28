@@ -23,6 +23,7 @@ const teamStore = useTeamStore();
 const filtersOpen = ref(false);
 const searchQuery = ref('');
 const searchFocused = ref(false);
+const searchBoxEl = ref<HTMLElement | null>(null);
 const minPriceInput = ref(marketStore.filters.minPrice);
 const maxPriceInput = ref(marketStore.filters.maxPrice);
 
@@ -187,10 +188,10 @@ function handleSortChange(e: Event) {
   void marketStore.setSort(value, props.tab);
 }
 
-function handleSearchBlur() {
-  window.setTimeout(() => {
-    searchFocused.value = false;
-  }, 180);
+function handleSearchFocusOut(e: FocusEvent) {
+  const next = e.relatedTarget as Node | null;
+  if (next && searchBoxEl.value?.contains(next)) return;
+  searchFocused.value = false;
 }
 </script>
 
@@ -199,7 +200,11 @@ function handleSearchBlur() {
     <div class="flex flex-wrap items-center justify-between gap-3">
       <!-- Public tab ONLY: Model search combobox + Filters toggle + Reset -->
       <div v-if="isPublicTab" class="flex min-w-[260px] flex-1 flex-wrap items-center gap-3">
-        <div class="relative min-w-[240px] flex-1 max-w-md">
+        <div
+          ref="searchBoxEl"
+          class="relative min-w-[240px] flex-1 max-w-md"
+          @focusout="handleSearchFocusOut"
+        >
           <label for="market-model-search" class="sr-only">Rechercher un modèle de carte</label>
           <input
             id="market-model-search"
@@ -212,7 +217,8 @@ function handleSearchBlur() {
             :aria-expanded="searchFocused"
             class="w-full rounded-xl border border-gray-600 bg-gray-900 px-3.5 py-2 text-sm text-white placeholder-gray-400 focus:border-yellow-400 focus:outline-none"
             @focus="searchFocused = true"
-            @blur="handleSearchBlur"
+            @click="searchFocused = true"
+            @input="searchFocused = true"
             @keydown.escape="searchFocused = false"
           />
 
@@ -228,8 +234,10 @@ function handleSearchBlur() {
             <li v-for="entry in matchingModels" :key="entry.model.id" role="option" :aria-selected="marketStore.filters.modelId === entry.model.id">
               <button
                 type="button"
-                class="flex w-full flex-col items-start rounded-lg px-3 py-2 text-left transition-colors hover:bg-yellow-500/15 focus:bg-yellow-500/20"
+                class="flex w-full flex-col items-start rounded-lg px-3 py-2 text-left transition-colors hover:bg-yellow-500/15 focus:bg-yellow-500/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-400"
                 @mousedown.prevent="selectModel(entry.model.id)"
+                @click="selectModel(entry.model.id)"
+                @keydown.escape.stop="searchFocused = false"
               >
                 <span class="text-sm font-bold text-yellow-200">{{ entry.displayName }}</span>
                 <span class="text-[11px] text-gray-400">{{ entry.subtitle }}</span>

@@ -121,6 +121,7 @@ function handleActivate() {
           :is-full-art="orderedFan[0].isFullArt"
           :is-upgraded="orderedFan[0].isUpgraded"
           :is-maxed="orderedFan[0].isMaxed"
+          :lazy="true"
         />
       </div>
 
@@ -139,6 +140,7 @@ function handleActivate() {
             :is-full-art="card.isFullArt"
             :is-upgraded="card.isUpgraded"
             :is-maxed="card.isMaxed"
+            :lazy="true"
           />
         </div>
 

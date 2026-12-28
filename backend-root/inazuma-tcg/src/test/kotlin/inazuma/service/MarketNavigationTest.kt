@@ -5,7 +5,12 @@ import com.auth0.jwt.algorithms.Algorithm
 import com.example.inazuma.controller.auctionRoutes
 import com.example.inazuma.controller.marketQueryRoutes
 import com.example.inazuma.controller.tradeRoutes
+import com.example.inazuma.controller.userCardRoutes
+import com.example.inazuma.repository.*
 import com.example.inazuma.service.TradeAction.*
+import io.ktor.server.config.MapApplicationConfig
+import io.ktor.server.request.receiveText
+import io.ktor.server.response.respond
 import io.ktor.serialization.kotlinx.json.*
 import io.ktor.server.application.*
 import io.ktor.server.auth.*
@@ -915,6 +920,418 @@ internal class MarketNavigationTest : MarketScenario() {
             assertEquals(JsonPrimitive("AWAITING_DECISION"), http(port, alg, client, b, "auctions/2").second["state"])
             assertEquals(JsonPrimitive("AWAITING_DECISION"), http(port, alg, client, a, "auctions/2").second["state"])
             assertEquals(JsonPrimitive("missing_ad"), http(port, alg, client, d, "auctions/2", expectedStatus = 404).second["code"])
+        }
+    }
+
+    // Lot 07: Real dual-session Chrome -> Ktor -> PostgreSQL integration (effective sale + seller refusal + 3rd actor outbid/privacy + U01-U15)
+    @Test fun lot07AuctionBrowser() = navTest {
+        val frontend = System.getenv("MARKET_BROWSER_FRONTEND")
+        org.junit.Assume.assumeTrue("Local Chrome Lot 07 integration", frontend != null)
+
+        // Setup synthetic balances, personal copies with real technique learnings, and seller lineup
+        sql("""
+            INSERT INTO technique(id, name, description, power, element_id, type_id, mastery_id)
+                VALUES (2, 'Main Magique', '', 98, 1, 1, 1) ON CONFLICT (id) DO NOTHING;
+            INSERT INTO player_technique(player_id, technique_id) VALUES (2, 1), (2, 2);
+            UPDATE player_card SET image_url='/images/inz-tcg/cards/le_roi_des_gardiens_fullart.png' WHERE id=101;
+            UPDATE player_card SET image_url='/images/inz-tcg/cards/l_attaquant_de_feu_fullart.jpg' WHERE id=102;
+            UPDATE player_card SET image_url='/images/inz-tcg/cards/le_capitaine_fullart.jpg' WHERE id=103;
+            UPDATE player_card SET image_url='/images/inz-tcg/cards/meneur_de_genie_fullart.jpg' WHERE id=104;
+            UPDATE player_card SET image_url='/images/inz-tcg/cards/l_ouragan_fullart.jpg' WHERE id=105;
+            UPDATE player_card SET image_url='/images/inz-tcg/cards/le_roi_des_gardiens_fullart.png' WHERE id NOT IN (101,102,103,104,105);
+
+            -- Seller a: gold=5000, card 100 (model 101, fullArt+foil+upgraded, matches=7, in lineup 5), card 101 (model 102)
+            UPDATE user_data SET gold=5000, locked_gold=0 WHERE user_id='$a';
+            UPDATE user_card SET user_id='$a', player_card_id=101, matches_played=7,
+                is_foil=true, is_prismatic=false, is_full_art=true, is_upgraded=true, is_maxed=false, is_favorite=true
+                WHERE id=100;
+            UPDATE user_card SET user_id='$a', player_card_id=102, matches_played=3,
+                is_foil=false, is_prismatic=true, is_full_art=false, is_upgraded=true, is_maxed=false
+                WHERE id=101;
+            INSERT INTO technique_learnt(user_card_id, technique_id, mastery_level, mastery_progress)
+                VALUES (100, 1, 2, 3), (100, 2, 1, 4) ON CONFLICT DO NOTHING;
+            INSERT INTO lineup(id, title, is_valid, user_id) VALUES (5, 'Equipe Seller', true, '$a');
+            INSERT INTO lineup_player(lineup_id, card_id, coordinates_id) VALUES (5, 100, 1);
+
+            -- Buyer 1 (b): gold=100000 total; will hold 30000 locked on a background auction -> 70 000 (30 000) available!
+            -- Also owns 2 personal copies of model 101 (cards 140, 144) with distinct technique learnings for U02!
+            UPDATE user_data SET gold=100000, locked_gold=0 WHERE user_id='$b';
+            UPDATE user_card SET player_card_id=103 WHERE user_id='$b' AND player_card_id=101 AND id NOT IN (140, 144);
+            UPDATE user_card SET user_id='$b', player_card_id=101, is_favorite=true, is_foil=true, is_upgraded=true, is_maxed=false WHERE id=140;
+            UPDATE user_card SET user_id='$b', player_card_id=101, is_favorite=false, is_prismatic=true, is_upgraded=false, is_maxed=false WHERE id=144;
+            INSERT INTO technique_learnt(user_card_id, technique_id, mastery_level, mastery_progress)
+                VALUES (140, 1, 3, 0), (140, 2, 2, 2), (144, 1, 1, 3) ON CONFLICT DO NOTHING;
+
+            -- Buyer 2 (c) & observer (d)
+            UPDATE user_data SET gold=50000, locked_gold=0 WHERE user_id='$c';
+            UPDATE user_data SET gold=50000, locked_gold=0 WHERE user_id='$d';
+        """)
+
+        // Ad 1: Seller a publishes Auction 1 (starting=100, reserve=200, autoReject=false, duration=30m, card 100)
+        engine.publish(a, key(), Publication(listOf(100L), 100L, 200L, 30, anonymous = false, autoReject = false))
+        // Ad 2: Seller a publishes Auction 2 (starting=100, reserve=300, autoReject=false, duration=40m, card 101)
+        engine.publish(a, key(), Publication(listOf(101L), 100L, 300L, 40, anonymous = false, autoReject = false))
+        // Ad 3: Background auction by d where Buyer 1 (b) leads at 30 000 so b has 70 000 (30 000)!
+        engine.publish(d, key(), Publication(listOf(40L), 30000L, 50000L, 120, anonymous = false, autoReject = true))
+        bid(b, 3, 1, 30000L)
+
+        val userCardService = UserCardService(
+            UserCardRepository(),
+            InventoryTechniqueService(InventoryTechniqueRepository()),
+            TechniqueCardRepository(),
+            TechniqueLearningRepository(),
+            users,
+            TechniqueLearningPricing(MapApplicationConfig(
+                "base-cost" to "10",
+                "uncommon-coefficient" to "1.5",
+                "rare-coefficient" to "2",
+                "epic-coefficient" to "3",
+                "legendary-coefficient" to "4"
+            ))
+        )
+        val lineupService = LineupService(16)
+
+        val algorithm = Algorithm.HMAC256(UUID.randomUUID().toString())
+        val server = embeddedServer(Netty, host = "127.0.0.1", port = 0) {
+            install(ContentNegotiation) { json() }
+            install(Authentication) {
+                jwt("auth-jwt") {
+                    verifier(JWT.require(algorithm).build())
+                    validate { JWTPrincipal(it.payload) }
+                }
+            }
+            routing {
+                authenticate("auth-jwt") {
+                    auctionRoutes(engine, auctionDetail)
+                    tradeRoutes(trade, tradeDetail)
+                    marketQueryRoutes(query)
+                    userCardRoutes(userCardService, lineupService)
+                }
+                // Test-only clock & sweep control for deterministic U10/U13/U14 transitions on disposable PG
+                post("/test-control/clock") {
+                    val body = Json.parseToJsonElement(call.receiveText()).jsonObject
+                    val offsetSec = body["offsetSeconds"]!!.jsonPrimitive.long
+                    val doSweep = body["sweep"]?.jsonPrimitive?.booleanOrNull ?: false
+                    time = start.plusSeconds(offsetSec)
+                    if (doSweep) runBlocking { deadlines.sweep() }
+                    call.respond(buildJsonObject {
+                        put("serverTime", time.toString())
+                        put("swept", doSweep)
+                    })
+                }
+            }
+        }.start(wait = false)
+
+        try {
+            val port = runBlocking { server.resolvedConnectors().single().port }
+            val client = HttpClient.newHttpClient()
+            val nodeBin = System.getenv("MARKET_NODE_BIN") ?: "node"
+            val builder = ProcessBuilder(nodeBin, "tests/auction.browser.mjs").directory(java.io.File(frontend))
+            builder.environment()["MARKET_KTOR_PORT"] = port.toString()
+            val child = builder.redirectErrorStream(true).start()
+            child.outputStream.bufferedWriter().use {
+                it.write(JWT.create().withSubject(a.toString()).sign(algorithm)) // seller Alpha
+                it.newLine()
+                it.write(JWT.create().withSubject(b.toString()).sign(algorithm)) // buyer1 Beta
+                it.newLine()
+                it.write(JWT.create().withSubject(c.toString()).sign(algorithm)) // buyer2 Gamma
+                it.newLine()
+                it.write(JWT.create().withSubject(d.toString()).sign(algorithm)) // observer Delta
+                it.newLine()
+                it.write(a.toString())
+                it.newLine()
+                it.write(b.toString())
+                it.newLine()
+                it.write(c.toString())
+                it.newLine()
+                it.write(d.toString())
+            }
+            val log = child.inputStream.bufferedReader().readText()
+            println(log)
+            assertEquals(0, child.waitFor(), log)
+            assertTrue("Lot 07 Ktor dual-session browser checks passed" in log)
+
+            // Final PostgreSQL assertions for Parcours 1 (effective sale at 180) & Parcours 2 (seller refusal at 100)
+            // 1) Both Auction 1 and Auction 2 are closed & deleted; background Auction 3 stays alive
+            verify("NOT EXISTS(SELECT FROM ad WHERE id IN (1, 2)) AND EXISTS(SELECT FROM ad WHERE id=3)")
+            // 2) Exactly ONE auction_sale row (for Auction 1 at price=180, exact card flags; ZERO for refused Auction 2!)
+            verify("""(SELECT count(*)=1 FROM auction_sale)
+                AND EXISTS(SELECT FROM auction_sale WHERE player_card_id=101 AND price=180
+                    AND is_foil AND NOT is_prismatic AND is_full_art AND is_upgraded AND NOT is_maxed)""")
+            // 3) Card 100 transferred to b, unlocked, favorite reset, matches_played=7 preserved, 72h cooldown, owner history [a, b], lineup 5 detached & invalidated!
+            verify("""(SELECT user_id='$b' AND NOT is_locked AND NOT is_favorite AND matches_played=7
+                    AND sale_available_at IS NOT NULL FROM user_card WHERE id=100)
+                AND (SELECT count(*)=2 FROM user_card_owner WHERE user_card_id=100 AND user_id IN ('$a','$b'))
+                AND NOT EXISTS(SELECT FROM lineup_player WHERE lineup_id=5 AND card_id=100)
+                AND (SELECT NOT is_valid FROM lineup WHERE id=5)""")
+            // 4) Card 101 (refused Auction 2) remains owned by a, unlocked, 72h resale cooldown applied!
+            verify("(SELECT user_id='$a' AND NOT is_locked AND sale_available_at IS NOT NULL FROM user_card WHERE id=101)")
+            // 5) Exact balances: b = 100000 - 180 = 99820 with locked_gold = 30000 (Auction 3 preserved, Auction 2's 100 released);
+            //    a = 5000 + 180 = 5180, locked_gold = 0; c = 50000, locked_gold = 0!
+            verify("(SELECT gold=99820 AND locked_gold=30000 FROM user_data WHERE user_id='$b')")
+            verify("(SELECT gold=5180 AND locked_gold=0 FROM user_data WHERE user_id='$a')")
+            verify("(SELECT gold=50000 AND locked_gold=0 FROM user_data WHERE user_id='$c')")
+            // 6) Verify zero direct access to closed ads
+            http(port, algorithm, client, a, "auctions/1", expectedStatus = 404)
+            http(port, algorithm, client, b, "auctions/2", expectedStatus = 404)
+        } finally {
+            server.stop(0, 2000)
+        }
+    }
+
+    // Lot 08 (X13/X14): 3 -> 2 -> 1 in AWAITING_DECISION, 0 before deadline closes immediately with seller cooldown,
+    // 0/1/2+ at end_at, no-offer vs rejected-offer seller cooldown comparison, and POST T/selection contract bounds.
+    @Test fun x13AndX14DecisionLifecycleAndCooldowns() = navTest {
+        // Trade 1 (card 100): 3 validated -> reject down to 2 -> withdraw down to 1 (stays open!) -> auto-accept at decision_at
+        trade.publish(a, key(), listOf(100L), 30)
+        // Trade 2 (card 101): 2 validated -> withdraw both in decision -> immediate closure + seller cooldown!
+        trade.publish(a, key(), listOf(101L), 30)
+        // Trade 3 (card 102): 0 offers at end_at -> NO seller cooldown!
+        trade.publish(a, key(), listOf(102L), 30)
+        // Trade 4 (card 103): 1 rejected offer at end_at -> seller cooldown APPLIED!
+        trade.publish(a, key(), listOf(103L), 30)
+        // Trade 5 (card 104): 2 validated still present at decision_at -> reject all + seller cooldown!
+        trade.publish(a, key(), listOf(104L), 30)
+
+        fun offerOf(adId: Long, u: UUID) = createStatement().use { st ->
+            st.executeQuery("SELECT id, version FROM trade_offer WHERE ad_id=$adId AND user_id='$u' AND state_id IN (1,2)")
+                .use { assertTrue(it.next()); Target(it.getLong(1), it.getLong(2)) }
+        }
+        fun adVer(adId: Long) = createStatement().use { st ->
+            st.executeQuery("SELECT version FROM ad WHERE id=$adId").use { assertTrue(it.next()); it.getLong(1) }
+        }
+
+        // Trade 1: 3 offers (b=140, c=30, d=40) all validated!
+        trade.mutate(b, key(), 1, adVer(1), CREATE, lot = listOf(140L))
+        trade.mutate(c, key(), 1, adVer(1), CREATE, lot = listOf(30L))
+        trade.mutate(d, key(), 1, adVer(1), CREATE, lot = listOf(40L))
+        trade.mutate(a, key(), 1, adVer(1), VALIDATE, offerOf(1, b))
+        trade.mutate(a, key(), 1, adVer(1), VALIDATE, offerOf(1, c))
+        trade.mutate(a, key(), 1, adVer(1), VALIDATE, offerOf(1, d))
+
+        // Trade 2: 2 offers (b=141, c=31) both validated!
+        trade.mutate(b, key(), 2, adVer(2), CREATE, lot = listOf(141L))
+        trade.mutate(c, key(), 2, adVer(2), CREATE, lot = listOf(31L))
+        trade.mutate(a, key(), 2, adVer(2), VALIDATE, offerOf(2, b))
+        trade.mutate(a, key(), 2, adVer(2), VALIDATE, offerOf(2, c))
+
+        // Trade 4: 1 offer by b (142), rejected before end_at
+        trade.mutate(b, key(), 4, adVer(4), CREATE, lot = listOf(142L))
+        trade.mutate(a, key(), 4, adVer(4), REJECT, offerOf(4, b))
+
+        // Trade 5: 2 offers (b=143, c=32) both validated!
+        trade.mutate(b, key(), 5, adVer(5), CREATE, lot = listOf(143L))
+        trade.mutate(c, key(), 5, adVer(5), CREATE, lot = listOf(32L))
+        trade.mutate(a, key(), 5, adVer(5), VALIDATE, offerOf(5, b))
+        trade.mutate(a, key(), 5, adVer(5), VALIDATE, offerOf(5, c))
+
+        // Verify POST T/selection rejects empty cards, >16 cards, or operationId in body
+        withServer { port, alg, client ->
+            http(port, alg, client, b, "trades/1/selection", """{"cards":[]}""", expectedStatus = 400)
+            http(port, alg, client, b, "trades/1/selection", """{"cards":["144"],"operationId":"${key()}"}""", expectedStatus = 400)
+            http(port, alg, client, a, "trades/1/selection", """{"cards":["100"]}""", expectedStatus = 403)
+        }
+
+        // Advance to end_at (+1800s) and sweep!
+        time = start.plusSeconds(1800)
+        runBlocking { deadlines.sweep() }
+
+        // Trade 3 (0 offers): closed, NO seller cooldown!
+        verify("NOT EXISTS(SELECT FROM ad WHERE id=3) AND (SELECT NOT is_locked AND sale_available_at IS NULL FROM user_card WHERE id=102)")
+        // Trade 4 (1 rejected offer): closed, seller cooldown APPLIED!
+        verify("NOT EXISTS(SELECT FROM ad WHERE id=4) AND (SELECT NOT is_locked AND sale_available_at='${time + rules.cooldown}' FROM user_card WHERE id=103)")
+
+        // Trade 1 in AWAITING_DECISION: 3 -> 2 (reject d) -> 1 (withdraw c): MUST STAY OPEN with NO immediate transfer!
+        trade.mutate(a, key(), 1, adVer(1), REJECT, offerOf(1, d))
+        verify("EXISTS(SELECT FROM ad WHERE id=1 AND state_id=3) AND (SELECT user_id='$a' FROM user_card WHERE id=100)")
+        trade.mutate(c, key(), 1, adVer(1), WITHDRAW, offerOf(1, c))
+        verify("EXISTS(SELECT FROM ad WHERE id=1 AND state_id=3) AND (SELECT user_id='$a' FROM user_card WHERE id=100)")
+        // Neither c nor d got a new cooldown on their cards!
+        verify("(SELECT NOT is_locked AND sale_available_at IS NULL FROM user_card WHERE id=30)")
+        verify("(SELECT NOT is_locked AND sale_available_at IS NULL FROM user_card WHERE id=40)")
+
+        // Trade 2 in AWAITING_DECISION: withdraw b (2 -> 1 stays open), then withdraw c (1 -> 0 closes IMMEDIATELY + seller cooldown!)
+        trade.mutate(b, key(), 2, adVer(2), WITHDRAW, offerOf(2, b))
+        verify("EXISTS(SELECT FROM ad WHERE id=2 AND state_id=3)")
+        trade.mutate(c, key(), 2, adVer(2), WITHDRAW, offerOf(2, c))
+        verify("NOT EXISTS(SELECT FROM ad WHERE id=2) AND (SELECT NOT is_locked AND sale_available_at='${time + rules.cooldown}' FROM user_card WHERE id=101)")
+
+        // Advance to decision_at (+3600s) and sweep!
+        time = start.plusSeconds(3600)
+        runBlocking { deadlines.sweep() }
+
+        // Trade 1: sole remaining validated offer (b, card 140) is AUTO-ACCEPTED!
+        verify("""NOT EXISTS(SELECT FROM ad WHERE id=1)
+            AND (SELECT user_id='$b' AND NOT is_locked AND sale_available_at='${time + rules.cooldown}' FROM user_card WHERE id=100)
+            AND (SELECT user_id='$a' AND NOT is_locked AND sale_available_at='${time + rules.cooldown}' FROM user_card WHERE id=140)
+            AND (SELECT count(*)=0 FROM auction_sale)""")
+        // Trade 5: 2 validated offers still present at decision_at -> ALL rejected, seller cooldown applied, b & c unlocked without new cooldown!
+        verify("""NOT EXISTS(SELECT FROM ad WHERE id=5)
+            AND (SELECT user_id='$a' AND NOT is_locked AND sale_available_at='${time + rules.cooldown}' FROM user_card WHERE id=104)
+            AND (SELECT user_id='$b' AND NOT is_locked AND sale_available_at IS NULL FROM user_card WHERE id=143)
+            AND (SELECT user_id='$c' AND NOT is_locked AND sale_available_at IS NULL FROM user_card WHERE id=32)""")
+    }
+
+    // Lot 08: Real dual-session Chrome -> Ktor -> PostgreSQL integration (Parcours 1 create/edit/validate/accept + Parcours 2 decision 2->1->auto-accept + SQL assertions)
+    @Test fun lot08TradeBrowser() = navTest {
+        val frontend = System.getenv("MARKET_BROWSER_FRONTEND")
+        org.junit.Assume.assumeTrue("Local Chrome Lot 08 integration", frontend != null)
+
+        sql("""
+            INSERT INTO technique(id, name, description, power, element_id, type_id, mastery_id)
+                VALUES (2, 'Main Magique', '', 98, 1, 1, 1) ON CONFLICT (id) DO NOTHING;
+            INSERT INTO player_technique(player_id, technique_id) VALUES (2, 1), (2, 2);
+            UPDATE player_card SET image_url='/images/inz-tcg/cards/le_roi_des_gardiens_fullart.png' WHERE id=101;
+            UPDATE player_card SET image_url='/images/inz-tcg/cards/l_attaquant_de_feu_fullart.jpg' WHERE id=102;
+            UPDATE player_card SET image_url='/images/inz-tcg/cards/le_capitaine_fullart.jpg' WHERE id=103;
+            UPDATE player_card SET image_url='/images/inz-tcg/cards/meneur_de_genie_fullart.jpg' WHERE id=104;
+            UPDATE player_card SET image_url='/images/inz-tcg/cards/l_ouragan_fullart.jpg' WHERE id=105;
+            UPDATE player_card SET image_url='/images/inz-tcg/cards/le_roi_des_gardiens_fullart.png' WHERE id NOT IN (101,102,103,104,105);
+
+            -- Fixed starting balances (asserted unchanged after trades: zero gold movement!)
+            UPDATE user_data SET gold=5000, locked_gold=0 WHERE user_id='$a';
+            UPDATE user_data SET gold=8000, locked_gold=0 WHERE user_id='$b';
+            UPDATE user_data SET gold=6000, locked_gold=0 WHERE user_id='$c';
+            UPDATE user_data SET gold=4000, locked_gold=0 WHERE user_id='$d';
+
+            -- Seller a cards for Trade 1 (100, 101, 102) and Trade 2 (103)
+            UPDATE user_card SET user_id='$a', player_card_id=101, matches_played=7,
+                is_foil=true, is_prismatic=false, is_full_art=true, is_upgraded=true, is_maxed=false, is_favorite=true
+                WHERE id=100;
+            UPDATE user_card SET user_id='$a', player_card_id=102, matches_played=2,
+                is_foil=false, is_prismatic=true, is_full_art=false, is_upgraded=false, is_maxed=false, is_favorite=false
+                WHERE id=101;
+            UPDATE user_card SET user_id='$a', player_card_id=103, matches_played=4,
+                is_foil=true, is_prismatic=false, is_full_art=false, is_upgraded=false, is_maxed=true, is_favorite=false
+                WHERE id=102;
+            UPDATE user_card SET user_id='$a', player_card_id=102, matches_played=1,
+                is_foil=true, is_prismatic=false, is_full_art=false, is_upgraded=true, is_maxed=false, is_favorite=false
+                WHERE id=103;
+            INSERT INTO technique_learnt(user_card_id, technique_id, mastery_level, mastery_progress)
+                VALUES (100, 1, 2, 3), (100, 2, 1, 4) ON CONFLICT DO NOTHING;
+            INSERT INTO lineup(id, title, is_valid, user_id) VALUES (5, 'Equipe Trade Seller', true, '$a');
+            INSERT INTO lineup_player(lineup_id, card_id, coordinates_id) VALUES (5, 100, 1);
+
+            -- Offerer 1 (b): clean known inventory of 5 cards across models 101, 102, 103
+            DELETE FROM technique_learnt WHERE user_card_id IN (SELECT id FROM user_card WHERE user_id='$b' AND id NOT IN (140,141,142,143,144));
+            DELETE FROM user_card WHERE user_id='$b' AND id NOT IN (140,141,142,143,144);
+            -- 140: model 101, in resale cooldown (+24h) -> MUST BE ELIGIBLE for trade offer!
+            UPDATE user_card SET player_card_id=101, is_locked=false, sale_available_at='${start.plusSeconds(86400)}', is_foil=true, is_upgraded=true WHERE id=140;
+            -- 141: model 101, previously owned by Seller a -> MUST BE INCOMPATIBLE!
+            UPDATE user_card SET player_card_id=101, is_locked=false, sale_available_at=NULL WHERE id=141;
+            INSERT INTO user_card_owner(user_card_id, user_id, acquired_at) VALUES (141, '$a', '${start.minusSeconds(3600)}') ON CONFLICT DO NOTHING;
+            -- 142: model 101, locked -> MUST BE LOCKED!
+            UPDATE user_card SET player_card_id=101, is_locked=true, sale_available_at=NULL WHERE id=142;
+            -- 143: model 102, free -> added during EDIT!
+            UPDATE user_card SET player_card_id=102, is_locked=false, sale_available_at=NULL, is_prismatic=true WHERE id=143;
+            -- 144: model 103, free -> used for Trade 2!
+            UPDATE user_card SET player_card_id=103, is_locked=false, sale_available_at=NULL, is_full_art=true WHERE id=144;
+        """)
+
+        // Trade 1: Seller a publishes 3 cards [100, 101, 102] with wishes qty=1 and qty=2
+        trade.publish(a, key(), listOf(100L, 101L, 102L), 60, anonymous = false,
+            wishes = listOf(Wish(102L, 1L, foil = true), Wish(103L, 2L, prismatic = true)))
+        // Trade 2: Seller a publishes 1 card [103], 30m duration
+        trade.publish(a, key(), listOf(103L), 30, anonymous = false)
+
+        val algorithm = Algorithm.HMAC256(UUID.randomUUID().toString())
+        val server = embeddedServer(Netty, host = "127.0.0.1", port = 0) {
+            install(ContentNegotiation) { json() }
+            install(Authentication) {
+                jwt("auth-jwt") {
+                    verifier(JWT.require(algorithm).build())
+                    validate { JWTPrincipal(it.payload) }
+                }
+            }
+            routing {
+                authenticate("auth-jwt") {
+                    auctionRoutes(engine, auctionDetail)
+                    tradeRoutes(trade, tradeDetail)
+                    marketQueryRoutes(query)
+                }
+                post("/test-control/clock") {
+                    val body = Json.parseToJsonElement(call.receiveText()).jsonObject
+                    val offsetSec = body["offsetSeconds"]!!.jsonPrimitive.long
+                    val doSweep = body["sweep"]?.jsonPrimitive?.booleanOrNull ?: false
+                    time = start.plusSeconds(offsetSec)
+                    if (doSweep) runBlocking { deadlines.sweep() }
+                    call.respond(buildJsonObject {
+                        put("serverTime", time.toString())
+                        put("swept", doSweep)
+                    })
+                }
+            }
+        }.start(wait = false)
+
+        try {
+            val port = runBlocking { server.resolvedConnectors().single().port }
+            val client = HttpClient.newHttpClient()
+            val nodeBin = System.getenv("MARKET_NODE_BIN") ?: "node"
+            val builder = ProcessBuilder(nodeBin, "tests/trade.browser.mjs").directory(java.io.File(frontend))
+            builder.environment()["MARKET_KTOR_PORT"] = port.toString()
+            val child = builder.redirectErrorStream(true).start()
+            child.outputStream.bufferedWriter().use {
+                it.write(JWT.create().withSubject(a.toString()).sign(algorithm))
+                it.newLine()
+                it.write(JWT.create().withSubject(b.toString()).sign(algorithm))
+                it.newLine()
+                it.write(JWT.create().withSubject(c.toString()).sign(algorithm))
+                it.newLine()
+                it.write(JWT.create().withSubject(d.toString()).sign(algorithm))
+                it.newLine()
+                it.write(a.toString())
+                it.newLine()
+                it.write(b.toString())
+                it.newLine()
+                it.write(c.toString())
+                it.newLine()
+                it.write(d.toString())
+            }
+            val log = child.inputStream.bufferedReader().readText()
+            println(log)
+            assertEquals(0, child.waitFor(), log)
+            assertTrue("Lot 08 Ktor dual-session trade browser checks passed" in log)
+
+            // Final PostgreSQL assertions for BOTH integrated trade journeys:
+            // 1) Both trades closed and physically deleted; zero auction_sale rows; zero gold changes!
+            verify("NOT EXISTS(SELECT FROM ad WHERE id IN (1, 2))")
+            verify("(SELECT count(*)=0 FROM auction_sale)")
+            verify("(SELECT gold=5000 AND locked_gold=0 FROM user_data WHERE user_id='$a')")
+            verify("(SELECT gold=8000 AND locked_gold=0 FROM user_data WHERE user_id='$b')")
+            verify("(SELECT gold=6000 AND locked_gold=0 FROM user_data WHERE user_id='$c')")
+            verify("(SELECT gold=4000 AND locked_gold=0 FROM user_data WHERE user_id='$d')")
+
+            // 2) Trade 1 atomic transfer: [100,101,102] -> b, [140,143] -> a; locks released; cooldowns on BOTH sides;
+            //    matches_played=7, techniques preserved, favorite reset, lineup 5 detached & invalidated, owner history recorded!
+            verify("""(SELECT count(*)=3 FROM user_card WHERE id IN (100,101,102)
+                    AND user_id='$b' AND NOT is_locked AND NOT is_favorite AND sale_available_at IS NOT NULL)
+                AND (SELECT matches_played=7 FROM user_card WHERE id=100)
+                AND (SELECT count(*)=2 FROM technique_learnt WHERE user_card_id=100)
+                AND NOT EXISTS(SELECT FROM lineup_player WHERE lineup_id=5 AND card_id=100)
+                AND (SELECT NOT is_valid FROM lineup WHERE id=5)
+                AND (SELECT count(*)=2 FROM user_card_owner WHERE user_card_id=100 AND user_id IN ('$a','$b'))
+                AND (SELECT count(*)=2 FROM user_card WHERE id IN (140,143)
+                    AND user_id='$a' AND NOT is_locked AND NOT is_favorite AND sale_available_at IS NOT NULL)""")
+
+            // 3) Trade 2 auto-accepted at decision_at: [103] -> b, [144] -> a; cooldowns on BOTH sides;
+            //    Gamma's rejected card 30 & Delta's rejected card 40 remain unlocked with NO new cooldown!
+            verify("""(SELECT user_id='$b' AND NOT is_locked AND sale_available_at IS NOT NULL FROM user_card WHERE id=103)
+                AND (SELECT user_id='$a' AND NOT is_locked AND sale_available_at IS NOT NULL FROM user_card WHERE id=144)
+                AND (SELECT user_id='$c' AND NOT is_locked AND sale_available_at IS NULL FROM user_card WHERE id=30)
+                AND (SELECT user_id='$d' AND NOT is_locked AND sale_available_at IS NULL FROM user_card WHERE id=40)""")
+
+            // 4) Return of card 100 back to previous owner a MUST be refused!
+            trade.publish(a, key(), listOf(105L), 30) // ad id=3
+            val ad3Ver = createStatement().use { st ->
+                st.executeQuery("SELECT version FROM ad WHERE id=3").use { assertTrue(it.next()); it.getLong(1) }
+            }
+            rejected("unavailable") { trade.mutate(b, key(), 3, ad3Ver, CREATE, lot = listOf(100L)) }
+
+            // 5) Direct HTTP access to closed trades 1 & 2 returns 404
+            http(port, algorithm, client, a, "trades/1", expectedStatus = 404)
+            http(port, algorithm, client, b, "trades/2", expectedStatus = 404)
+        } finally {
+            server.stop(0, 2000)
         }
     }
 }

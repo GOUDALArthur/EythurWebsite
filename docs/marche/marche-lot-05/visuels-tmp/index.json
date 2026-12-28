@@ -1,0 +1,174 @@
+[
+  {
+    "file": "00-accueil-diode.png",
+    "screen": "Accueil Inazuma TCG",
+    "viewport": "1440x900",
+    "state": "Bouton Marché des transferts avec diode jaune active (avis/alertes sans acquittement)",
+    "scenarios": [
+      "N01",
+      "N13"
+    ],
+    "simulated": true
+  },
+  {
+    "file": "01-grille-mixte-1440.png",
+    "screen": "Grille Marché public (mixte)",
+    "viewport": "1440x900",
+    "state": "Enchère bleue, échange lot 16 (+13) violet, annonce personnelle jaune avec diode contrastée, enchère grisée",
+    "scenarios": [
+      "N01",
+      "N09"
+    ],
+    "simulated": true
+  },
+  {
+    "file": "06-souhaits-infobulle.png",
+    "screen": "Infobulle des souhaits d’échange",
+    "viewport": "1440x900",
+    "state": "Souhaits affichés avec mini-cartes statiques et pastille x2 (annonce grisée visible à droite)",
+    "scenarios": [
+      "N09",
+      "N10"
+    ],
+    "simulated": true
+  },
+  {
+    "file": "02-recherche-filtres-1440.png",
+    "screen": "Recherche catalogue complet et filtres publics ouverts",
+    "viewport": "1440x900",
+    "state": "Recherche modèle sans rareté, panneau filtres cumulables et validation min > max",
+    "scenarios": [
+      "N04",
+      "N05",
+      "N06"
+    ],
+    "simulated": true
+  },
+  {
+    "file": "07-detail-enchere.png",
+    "screen": "Détail lecture seule d’une enchère",
+    "viewport": "1440x900",
+    "state": "Modale centrée sur fond flouté sans panneau coloré, techniques visibles, prix principal et bulles",
+    "scenarios": [
+      "N10"
+    ],
+    "simulated": true
+  },
+  {
+    "file": "10-echange-haut.png",
+    "viewport": "1440x900",
+    "simulated": true
+  },
+  {
+    "file": "08-detail-echange-16.png",
+    "screen": "Détail lecture seule d’un échange (lot de 16 cartes)",
+    "viewport": "1440x900",
+    "state": "16 cartes affichées, 16e carte masquée (sans rareté) inspectée avec progression de technique",
+    "scenarios": [
+      "N09",
+      "N10"
+    ],
+    "simulated": true
+  },
+  {
+    "file": "03-mes-annonces-diode.png",
+    "screen": "Onglet Mes annonces",
+    "viewport": "1440x900",
+    "state": "Annonce personnelle jaune avec diode active (contraste bordure sombre) et diode sur onglet",
+    "scenarios": [
+      "N02",
+      "N12"
+    ],
+    "simulated": true
+  },
+  {
+    "file": "04-mes-offres-diode.png",
+    "screen": "Onglet Mes offres",
+    "viewport": "1440x900",
+    "state": "Enchère dépassée avec diode jaune active (grand prix exact > 2^53) et échange déjà consulté sans diode",
+    "scenarios": [
+      "N02",
+      "N12"
+    ],
+    "simulated": true
+  },
+  {
+    "file": "11-retrait.png",
+    "viewport": "1440x900",
+    "simulated": true
+  },
+  {
+    "file": "05-favoris.png",
+    "screen": "Onglet Favoris",
+    "viewport": "1440x900",
+    "state": "Annonces suivies encore accessibles, tris seuls sans filtres publics",
+    "scenarios": [
+      "N02",
+      "N03"
+    ],
+    "simulated": true
+  },
+  {
+    "file": "09-grille-mobile-375.png",
+    "screen": "Grille Marché (largeur minimale mobile)",
+    "viewport": "375x812",
+    "state": "Rendu mobile sans débordement horizontal, cartes centrées et commandes tactiles",
+    "scenarios": [
+      "N09",
+      "N10"
+    ],
+    "simulated": true
+  },
+  {
+    "file": "12-mobile-8.png",
+    "viewport": "375x812",
+    "simulated": true
+  },
+  {
+    "file": "12-mobile-1.png",
+    "viewport": "375x812",
+    "simulated": true
+  },
+  {
+    "file": "12-mobile-2.png",
+    "viewport": "375x812",
+    "simulated": true
+  },
+  {
+    "file": "13-tactile.png",
+    "viewport": "375x812",
+    "simulated": true
+  },
+  {
+    "file": "14-decision-2.png",
+    "viewport": "1440x900",
+    "simulated": true
+  },
+  {
+    "file": "14-decision-8.png",
+    "viewport": "1440x900",
+    "simulated": true
+  },
+  {
+    "file": "S-r2-inventaire-actualise.png",
+    "screen": "Actualisation de l’inventaire en publication (R2)",
+    "viewport": "1440x900",
+    "state": "Exemplaire devenu verrouillé identifié, confirmation neutralisée, saisie et grille cachée préservées",
+    "scenarios": [
+      "R2",
+      "P11"
+    ],
+    "simulated": true
+  },
+  {
+    "file": "S-r4-repli-horaire.png",
+    "screen": "Programmation pendant le repli horaire (Europe/Paris, R4)",
+    "viewport": "1440x900",
+    "state": "Double occurrence 02:30 UTC+2 / UTC+1 sélectionnable et durée réduite à 20:30",
+    "scenarios": [
+      "R4",
+      "P07"
+    ],
+    "simulated": true
+  }
+]

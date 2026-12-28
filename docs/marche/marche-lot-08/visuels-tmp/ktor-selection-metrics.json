@@ -1,0 +1,58 @@
+[
+  {
+    "session": "OffererBeta",
+    "endpoint": "/inazuma/market/trades/1/selection",
+    "cardsCount": 2,
+    "reqBytes": 23,
+    "resBytes": 97,
+    "status": 200
+  },
+  {
+    "session": "OffererBeta",
+    "endpoint": "/inazuma/market/trades/1/selection",
+    "cardsCount": 1,
+    "reqBytes": 17,
+    "resBytes": 77,
+    "status": 200
+  },
+  {
+    "session": "OffererBeta",
+    "endpoint": "/inazuma/market/trades/1/selection",
+    "cardsCount": 1,
+    "reqBytes": 17,
+    "resBytes": 77,
+    "status": 200
+  },
+  {
+    "session": "OffererBeta",
+    "endpoint": "/inazuma/market/trades/1/selection",
+    "cardsCount": 1,
+    "reqBytes": 17,
+    "resBytes": 77,
+    "status": 200
+  },
+  {
+    "session": "OffererBeta",
+    "endpoint": "/inazuma/market/trades/1/selection",
+    "cardsCount": 2,
+    "reqBytes": 23,
+    "resBytes": 77,
+    "status": 200
+  },
+  {
+    "session": "OffererBeta",
+    "endpoint": "/inazuma/market/trades/2/selection",
+    "cardsCount": 2,
+    "reqBytes": 23,
+    "resBytes": 97,
+    "status": 200
+  },
+  {
+    "session": "OffererBeta",
+    "endpoint": "/inazuma/market/trades/2/selection",
+    "cardsCount": 1,
+    "reqBytes": 17,
+    "resBytes": 77,
+    "status": 200
+  }
+]

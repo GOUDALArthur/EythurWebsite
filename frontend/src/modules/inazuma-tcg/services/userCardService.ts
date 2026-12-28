@@ -20,7 +20,7 @@ export async function fetchCard(cardId: number): Promise<UserCard> {
     return apiCall(`/inazuma/users/players/cards/${cardId}`);
 }
 
-export async function fetchInventoryByPlayerCardId(userId: string, playerCardId: number): Promise<UserCard[]> {
+export async function fetchInventoryByPlayerCardId(userId: string, playerCardId: number | string): Promise<UserCard[]> {
     return apiCall(`/inazuma/users/${userId}/players/cards/${playerCardId}`);
 }
 

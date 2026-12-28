@@ -1,0 +1,18 @@
+[
+  {
+    "file": "S01-a06-et-limites-simule.png",
+    "viewport": "1440x900",
+    "actor": "sim-alpha (simulé)",
+    "phase": "Échéance atteinte (0s)",
+    "cases": [
+      "A06",
+      "U01",
+      "U02",
+      "U04",
+      "U05",
+      "U06",
+      "U10"
+    ],
+    "services": "Simulation réseau locale (hors Ktor/PG)"
+  }
+]

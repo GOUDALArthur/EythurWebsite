@@ -1,0 +1,357 @@
+passage,catégorie,suite,nom,durée,unité,statut
+before,Diagnostic,realtime.test.mjs,"Y03 · SSE parser handles split multi-byte UTF-8, multiple frames per chunk, CRLF and comments",2.1764,ms,OK
+before,Diagnostic,realtime.test.mjs,"Y01/Y03 · Bounded deduplicator, jittered backoff, and 401/403 no-loop policy",0.3268,ms,OK
+before,Diagnostic,realtime.test.mjs,Y11 · Role-based notice formatting without username leaks and terminal refusal toast grouping,0.6639,ms,OK
+before,Diagnostic,realtime.test.mjs,"Y01 · Single SSE stream, no reconnect loop on 401/403, and A -> B -> A late response invalidation",141.9442,ms,OK
+before,Diagnostic,realtime.test.mjs,"Y12/Y13 · Frozen recap subset ack, concurrent arrival preserved, ack retry only on presented IDs, cross-device sync",170.9876,ms,OK
+before,Diagnostic,realtime.test.mjs,"Y04/Y15 · Coalesced burst updates in place without reordering, ignores stale versions, purges on access loss",125.2366,ms,OK
+before,Diagnostic,realtime.test.mjs,Y10 · Unavailable localStorage degrades gracefully in memory without throwing,0.5676,ms,OK
+before,Diagnostic,realtime.test.mjs,"A09 · Après rupture SSE hors marché, rattraper les ressources sans événement métier ultérieur",1007.1685,ms,KO
+after,Diagnostic,realtime.test.mjs,"Y03 · SSE parser handles split multi-byte UTF-8, multiple frames per chunk, CRLF and comments",1.8643,ms,OK
+after,Diagnostic,realtime.test.mjs,"Y01/Y03 · Bounded deduplicator, jittered backoff, and 401/403 no-loop policy",0.3223,ms,OK
+after,Diagnostic,realtime.test.mjs,Y11 · Role-based notice formatting without username leaks and terminal refusal toast grouping,0.6682,ms,OK
+after,Diagnostic,realtime.test.mjs,"Y01 · Single SSE stream, no reconnect loop on 401/403, and A -> B -> A late response invalidation",139.8749,ms,OK
+after,Diagnostic,realtime.test.mjs,"Y12/Y13 · Frozen recap subset ack, concurrent arrival preserved, ack retry only on presented IDs, cross-device sync",169.5095,ms,OK
+after,Diagnostic,realtime.test.mjs,"Y04/Y15 · Coalesced burst updates in place without reordering, ignores stale versions, purges on access loss",127.1725,ms,OK
+after,Diagnostic,realtime.test.mjs,Y10 · Unavailable localStorage degrades gracefully in memory without throwing,0.3555,ms,OK
+after,Diagnostic,realtime.test.mjs,"A09 · Après rupture SSE hors marché, rattraper les ressources sans événement métier ultérieur",981.5377,ms,OK
+node1,Node,realtime.test.mjs,"Y03 · SSE parser handles split multi-byte UTF-8, multiple frames per chunk, CRLF and comments",1.922,ms,OK
+node1,Node,realtime.test.mjs,"Y01/Y03 · Bounded deduplicator, jittered backoff, and 401/403 no-loop policy",0.3335,ms,OK
+node1,Node,realtime.test.mjs,Y11 · Role-based notice formatting without username leaks and terminal refusal toast grouping,0.636,ms,OK
+node1,Node,realtime.test.mjs,"Y01 · Single SSE stream, no reconnect loop on 401/403, and A -> B -> A late response invalidation",194.8686,ms,OK
+node1,Node,realtime.test.mjs,"Y12/Y13 · Frozen recap subset ack, concurrent arrival preserved, ack retry only on presented IDs, cross-device sync",170.6555,ms,OK
+node1,Node,realtime.test.mjs,"Y04/Y15 · Coalesced burst updates in place without reordering, ignores stale versions, purges on access loss",124.6726,ms,OK
+node1,Node,realtime.test.mjs,Y10 · Unavailable localStorage degrades gracefully in memory without throwing,0.3743,ms,OK
+node1,Node,realtime.test.mjs,Y03/A09 · Subscription gap and repeated SSE loss outside Market,1101.23,ms,OK
+node1,Node,realtime.test.mjs,Y13 · 101 notices drain in two frozen batches without SSE echo,30.981,ms,OK
+pre,JVM,com.example.inazuma.service.MarketRealtimeTest,y03RelayDropReconnectAndResync,4.468,s,OK
+pre,JVM,com.example.inazuma.service.MarketRealtimeTest,y15BurstSlowReaderIsolationAndCleanShutdown,0.95,s,OK
+pre,JVM,com.example.inazuma.service.MarketRealtimeTest,lot09RealtimeDualInstanceBrowser,26.317,s,KO
+pre,JVM,com.example.inazuma.service.MarketRealtimeTest,y13AndY14NoticesAckSecurityAndExactSevenDayExpiry,1.531,s,OK
+pre,JVM,com.example.inazuma.service.MarketRealtimeTest,y01AuthUrlTokenRejectionExpiryAndIsolation,1.344,s,OK
+pre,JVM,com.example.inazuma.service.MarketRealtimeTest,y02DualInstanceCommitRollbackReplayEchoAndPrivacy,2.12,s,OK
+pre2,JVM,com.example.inazuma.service.MarketRealtimeTest,lot09RealtimeDualInstanceBrowser,13.706,s,KO
+pre3,JVM,com.example.inazuma.service.MarketRealtimeTest,lot09RealtimeDualInstanceBrowser,15.479,s,KO
+post,JVM,com.example.inazuma.service.MarketRealtimeTest,y03RelayDropReconnectAndResync,2.562,s,OK
+post,JVM,com.example.inazuma.service.MarketRealtimeTest,y15BurstSlowReaderIsolationAndCleanShutdown,0.824,s,OK
+post,JVM,com.example.inazuma.service.MarketRealtimeTest,lot09RealtimeDualInstanceBrowser,14.836,s,OK
+post,JVM,com.example.inazuma.service.MarketRealtimeTest,y13AndY14NoticesAckSecurityAndExactSevenDayExpiry,1.582,s,OK
+post,JVM,com.example.inazuma.service.MarketRealtimeTest,y01AuthUrlTokenRejectionExpiryAndIsolation,1.574,s,OK
+post,JVM,com.example.inazuma.service.MarketRealtimeTest,y02DualInstanceCommitRollbackReplayEchoAndPrivacy,2.071,s,OK
+post,JVM,com.example.inazuma.service.MarketRealtimeTest,y06RefusalUnderReserve,1.028,s,OK
+more,JVM,com.example.inazuma.service.MarketRealtimeTest,lot09RealtimeDualInstanceBrowser,21.717,s,OK
+trades,JVM,com.example.inazuma.service.MarketRealtimeTest,lot09RealtimeDualInstanceBrowser,22.999,s,OK
+extra,JVM,com.example.inazuma.service.MarketRealtimeTest,y03RelayDropReconnectAndResync,2.748,s,OK
+extra,JVM,com.example.inazuma.service.MarketRealtimeTest,y15BurstSlowReaderIsolationAndCleanShutdown,0.895,s,OK
+extra,JVM,com.example.inazuma.service.MarketRealtimeTest,lot09RealtimeDualInstanceBrowser,22.194,s,OK
+extra,JVM,com.example.inazuma.service.MarketRealtimeTest,y13AndY14NoticesAckSecurityAndExactSevenDayExpiry,1.518,s,OK
+extra,JVM,com.example.inazuma.service.MarketRealtimeTest,y01AuthUrlTokenRejectionExpiryAndIsolation,1.681,s,OK
+extra,JVM,com.example.inazuma.service.MarketRealtimeTest,y02DualInstanceCommitRollbackReplayEchoAndPrivacy,2.083,s,OK
+extra,JVM,com.example.inazuma.service.MarketRealtimeTest,y06RefusalUnderReserve,0.939,s,OK
+grid,JVM,com.example.inazuma.service.MarketRealtimeTest,lot09RealtimeDualInstanceBrowser,8.47,s,KO
+grid2,JVM,com.example.inazuma.service.MarketRealtimeTest,lot09RealtimeDualInstanceBrowser,8.811,s,KO
+grid3,JVM,com.example.inazuma.service.MarketRealtimeTest,lot09RealtimeDualInstanceBrowser,18.788,s,KO
+grid4,JVM,com.example.inazuma.service.MarketRealtimeTest,lot09RealtimeDualInstanceBrowser,37.023,s,OK
+full1,JVM,com.example.inazuma.service.AuctionTest,r1Aggregate,1.66,s,OK
+full1,JVM,com.example.inazuma.service.AuctionTest,r1Credit,1.525,s,OK
+full1,JVM,com.example.inazuma.service.AuctionTest,r2,0.952,s,OK
+full1,JVM,com.example.inazuma.service.AuctionTest,r3,0.947,s,OK
+full1,JVM,com.example.inazuma.service.AuctionTest,e01,0.835,s,OK
+full1,JVM,com.example.inazuma.service.AuctionTest,e02,0.828,s,OK
+full1,JVM,com.example.inazuma.service.AuctionTest,e03,1.04,s,OK
+full1,JVM,com.example.inazuma.service.AuctionTest,e04,0.907,s,OK
+full1,JVM,com.example.inazuma.service.AuctionTest,e05,0.969,s,OK
+full1,JVM,com.example.inazuma.service.AuctionTest,e06,1.13,s,OK
+full1,JVM,com.example.inazuma.service.AuctionTest,e07,1.108,s,OK
+full1,JVM,com.example.inazuma.service.AuctionTest,e08,1.263,s,OK
+full1,JVM,com.example.inazuma.service.AuctionTest,e09,1.029,s,OK
+full1,JVM,com.example.inazuma.service.AuctionTest,e10,1.139,s,OK
+full1,JVM,com.example.inazuma.service.AuctionTest,e11,0.99,s,OK
+full1,JVM,com.example.inazuma.service.AuctionTest,e12,0.99,s,OK
+full1,JVM,com.example.inazuma.service.AuctionTest,e13,1.056,s,OK
+full1,JVM,com.example.inazuma.service.AuctionTest,e14,2.485,s,OK
+full1,JVM,com.example.inazuma.service.AuctionTest,e15,2.402,s,OK
+full1,JVM,com.example.inazuma.service.AuctionTest,r1Overflow,0.79,s,OK
+full1,JVM,com.example.inazuma.service.AuctionTest,r1ConcurrentCredit,1.04,s,OK
+full1,JVM,com.example.inazuma.service.LineupPostgresTest,lifecycle,2.004,s,OK
+full1,JVM,com.example.inazuma.service.LineupRulesTest,limits,0.001,s,OK
+full1,JVM,com.example.inazuma.service.LineupRulesTest,unicode,0.001,s,OK
+full1,JVM,com.example.inazuma.service.LineupRulesTest,identityOwnershipAndRoles,0.0,s,OK
+full1,JVM,com.example.inazuma.service.LineupRulesTest,structure,0.001,s,OK
+full1,JVM,com.example.inazuma.service.MarketCoreTest,acquisitionGuard,1.398,s,OK
+full1,JVM,com.example.inazuma.service.MarketCoreTest,a1,0.848,s,OK
+full1,JVM,com.example.inazuma.service.MarketCoreTest,a2,0.806,s,OK
+full1,JVM,com.example.inazuma.service.MarketCoreTest,a3,0.846,s,OK
+full1,JVM,com.example.inazuma.service.MarketCoreTest,a4,1.24,s,OK
+full1,JVM,com.example.inazuma.service.MarketCoreTest,b1,0.847,s,OK
+full1,JVM,com.example.inazuma.service.MarketCoreTest,b2,0.872,s,OK
+full1,JVM,com.example.inazuma.service.MarketCoreTest,b3,0.927,s,OK
+full1,JVM,com.example.inazuma.service.MarketCoreTest,b4,1.024,s,OK
+full1,JVM,com.example.inazuma.service.MarketCoreTest,b5,0.868,s,OK
+full1,JVM,com.example.inazuma.service.MarketCoreTest,c1,0.758,s,OK
+full1,JVM,com.example.inazuma.service.MarketCoreTest,c2,0.968,s,OK
+full1,JVM,com.example.inazuma.service.MarketCoreTest,c3,0.811,s,OK
+full1,JVM,com.example.inazuma.service.MarketCoreTest,c4,0.862,s,OK
+full1,JVM,com.example.inazuma.service.MarketCoreTest,bidAtAdmission,0.933,s,OK
+full1,JVM,com.example.inazuma.service.MarketCoreTest,outbidAndIntegrity,0.866,s,OK
+full1,JVM,com.example.inazuma.service.MarketNavigationTest,n04AndN05CatalogSearchAndSingleCopyFilters,0.924,s,OK
+full1,JVM,com.example.inazuma.service.MarketNavigationTest,localBrowser,13.736,s,OK
+full1,JVM,com.example.inazuma.service.MarketNavigationTest,x13AndX14DecisionLifecycleAndCooldowns,1.037,s,OK
+full1,JVM,com.example.inazuma.service.MarketNavigationTest,n06PricesAndSorting,0.859,s,OK
+full1,JVM,com.example.inazuma.service.MarketNavigationTest,lot08TradeBrowser,11.599,s,OK
+full1,JVM,com.example.inazuma.service.MarketNavigationTest,p11ConcurrentPublication,0.921,s,OK
+full1,JVM,com.example.inazuma.service.MarketNavigationTest,p14AndP15SellerConflictsAndCooldown,0.994,s,OK
+full1,JVM,com.example.inazuma.service.MarketNavigationTest,n01BalanceAndAuth,0.771,s,OK
+full1,JVM,com.example.inazuma.service.MarketNavigationTest,n02FourTabsMatrix,0.995,s,OK
+full1,JVM,com.example.inazuma.service.MarketNavigationTest,n14VolumeAndSqlPlans,1.082,s,OK
+full1,JVM,com.example.inazuma.service.MarketNavigationTest,n12AndN13DiodesAndNotices,0.936,s,OK
+full1,JVM,com.example.inazuma.service.MarketNavigationTest,n09AndN11HttpSummaryAndAccessLoss,1.096,s,OK
+full1,JVM,com.example.inazuma.service.MarketNavigationTest,n03Favorites,0.963,s,OK
+full1,JVM,com.example.inazuma.service.MarketNavigationTest,n07PaginationSnapshotAndSecurity,0.949,s,OK
+full1,JVM,com.example.inazuma.service.MarketNavigationTest,continuationAcrossWindows,0.971,s,OK
+full1,JVM,com.example.inazuma.service.MarketNavigationTest,n03RepeatClosureRace,4.646,s,OK
+full1,JVM,com.example.inazuma.service.MarketNavigationTest,lot07AuctionBrowser,11.662,s,OK
+full1,JVM,com.example.inazuma.service.MarketPostgresTest,destructionAndFusion,0.631,s,OK
+full1,JVM,com.example.inazuma.service.MarketPostgresTest,concurrentUniqueness,0.782,s,OK
+full1,JVM,com.example.inazuma.service.MarketPostgresTest,setsAndCleanup,0.625,s,OK
+full1,JVM,com.example.inazuma.service.MarketPostgresTest,concurrentBackfill,1.849,s,OK
+full1,JVM,com.example.inazuma.service.MarketPostgresTest,balancesAndRollbackGuard,0.663,s,OK
+full1,JVM,com.example.inazuma.service.MarketPostgresTest,installationsAndCleanRollback,3.048,s,OK
+full1,JVM,com.example.inazuma.service.MarketPostgresTest,plans,2.99,s,OK
+full1,JVM,com.example.inazuma.service.MarketPostgresTest,specializationAndDates,0.662,s,OK
+full1,JVM,com.example.inazuma.service.MarketPostgresTest,atomicFailures,0.944,s,OK
+full1,JVM,com.example.inazuma.service.MarketPostgresTest,ownersAndPlacements,0.709,s,OK
+full1,JVM,com.example.inazuma.service.MarketPostgresTest,privateObjectsAndIndependentRollbackGuards,0.822,s,OK
+full1,JVM,com.example.inazuma.service.MarketPostgresTest,effectiveRoles,0.654,s,OK
+full1,JVM,com.example.inazuma.service.MarketRealtimeTest,y03RelayDropReconnectAndResync,1.302,s,OK
+full1,JVM,com.example.inazuma.service.MarketRealtimeTest,y15BurstSlowReaderIsolationAndCleanShutdown,0.88,s,OK
+full1,JVM,com.example.inazuma.service.MarketRealtimeTest,lot09RealtimeDualInstanceBrowser,24.364,s,OK
+full1,JVM,com.example.inazuma.service.MarketRealtimeTest,y13AndY14NoticesAckSecurityAndExactSevenDayExpiry,1.497,s,OK
+full1,JVM,com.example.inazuma.service.MarketRealtimeTest,y01AuthUrlTokenRejectionExpiryAndIsolation,1.312,s,OK
+full1,JVM,com.example.inazuma.service.MarketRealtimeTest,y02DualInstanceCommitRollbackReplayEchoAndPrivacy,2.122,s,OK
+full1,JVM,com.example.inazuma.service.MarketRealtimeTest,y06RefusalUnderReserve,0.914,s,OK
+full1,JVM,com.example.inazuma.service.TechniqueTransferTest,badgesFollowAllTechniques,0.001,s,OK
+full1,JVM,com.example.inazuma.service.TechniqueTransferTest,eligibilityAndIdentity,0.0,s,OK
+full1,JVM,com.example.inazuma.service.TechniqueTransferTest,equalRankRequiresUpgradeOnlyAcrossModels,0.0,s,OK
+full1,JVM,com.example.inazuma.service.TechniqueTransferTest,conservesEveryManuscript,0.0,s,OK
+full1,JVM,com.example.inazuma.service.TradeTest,t07BeforeDeadline,0.785,s,OK
+full1,JVM,com.example.inazuma.service.TradeTest,t12Mixed,0.864,s,OK
+full1,JVM,com.example.inazuma.service.TradeTest,t12ForeignLock,0.846,s,OK
+full1,JVM,com.example.inazuma.service.TradeTest,t10ExplicitDecision,0.913,s,OK
+full1,JVM,com.example.inazuma.service.TradeTest,a04,1.074,s,OK
+full1,JVM,com.example.inazuma.service.TradeTest,t01,1.006,s,OK
+full1,JVM,com.example.inazuma.service.TradeTest,t02,0.821,s,OK
+full1,JVM,com.example.inazuma.service.TradeTest,t03,0.977,s,OK
+full1,JVM,com.example.inazuma.service.TradeTest,t04,1.2,s,OK
+full1,JVM,com.example.inazuma.service.TradeTest,t05,0.987,s,OK
+full1,JVM,com.example.inazuma.service.TradeTest,t06,0.899,s,OK
+full1,JVM,com.example.inazuma.service.TradeTest,t07,1.049,s,OK
+full1,JVM,com.example.inazuma.service.TradeTest,t08,0.951,s,OK
+full1,JVM,com.example.inazuma.service.TradeTest,t09,0.939,s,OK
+full1,JVM,com.example.inazuma.service.TradeTest,t10,1.072,s,OK
+full1,JVM,com.example.inazuma.service.TradeTest,t11,1.002,s,OK
+full1,JVM,com.example.inazuma.service.TradeTest,t12,0.901,s,OK
+full1,JVM,com.example.inazuma.service.TradeTest,t13,0.894,s,OK
+full1,JVM,com.example.inazuma.service.TradeTest,t14,1.008,s,OK
+full1,JVM,com.example.inazuma.service.TradeTest,t15,0.839,s,OK
+full1,JVM,com.example.inazuma.service.TradeTest,t16,2.016,s,OK
+full1,JVM,com.example.inazuma.service.TradeTest,t07ExpiredDestruction,0.873,s,OK
+twins,JVM,com.example.inazuma.service.MarketRealtimeTest,lot09RealtimeDualInstanceBrowser,31.551,s,KO
+twins2,JVM,com.example.inazuma.service.MarketRealtimeTest,lot09RealtimeDualInstanceBrowser,27.44,s,OK
+silent,JVM,com.example.inazuma.service.MarketRealtimeTest,lot09RealtimeDualInstanceBrowser,27.765,s,OK
+sim1,Chrome simulé,realtime.sim,Chrome,,ms,OK
+verified,JVM,com.example.inazuma.service.AuctionTest,r1Aggregate,1.474,s,OK
+verified,JVM,com.example.inazuma.service.AuctionTest,r1Credit,1.07,s,OK
+verified,JVM,com.example.inazuma.service.AuctionTest,r2,0.913,s,OK
+verified,JVM,com.example.inazuma.service.AuctionTest,r3,0.863,s,OK
+verified,JVM,com.example.inazuma.service.AuctionTest,e01,0.738,s,OK
+verified,JVM,com.example.inazuma.service.AuctionTest,e02,0.864,s,OK
+verified,JVM,com.example.inazuma.service.AuctionTest,e03,0.831,s,OK
+verified,JVM,com.example.inazuma.service.AuctionTest,e04,0.751,s,OK
+verified,JVM,com.example.inazuma.service.AuctionTest,e05,0.765,s,OK
+verified,JVM,com.example.inazuma.service.AuctionTest,e06,1.021,s,OK
+verified,JVM,com.example.inazuma.service.AuctionTest,e07,0.877,s,OK
+verified,JVM,com.example.inazuma.service.AuctionTest,e08,0.954,s,OK
+verified,JVM,com.example.inazuma.service.AuctionTest,e09,0.932,s,OK
+verified,JVM,com.example.inazuma.service.AuctionTest,e10,0.997,s,OK
+verified,JVM,com.example.inazuma.service.AuctionTest,e11,0.894,s,OK
+verified,JVM,com.example.inazuma.service.AuctionTest,e12,0.932,s,OK
+verified,JVM,com.example.inazuma.service.AuctionTest,e13,0.862,s,OK
+verified,JVM,com.example.inazuma.service.AuctionTest,e14,1.718,s,OK
+verified,JVM,com.example.inazuma.service.AuctionTest,e15,2.14,s,OK
+verified,JVM,com.example.inazuma.service.AuctionTest,r1Overflow,0.863,s,OK
+verified,JVM,com.example.inazuma.service.AuctionTest,r1ConcurrentCredit,0.769,s,OK
+verified,JVM,com.example.inazuma.service.LineupPostgresTest,lifecycle,1.322,s,OK
+verified,JVM,com.example.inazuma.service.LineupRulesTest,limits,0.001,s,OK
+verified,JVM,com.example.inazuma.service.LineupRulesTest,unicode,0.0,s,OK
+verified,JVM,com.example.inazuma.service.LineupRulesTest,identityOwnershipAndRoles,0.001,s,OK
+verified,JVM,com.example.inazuma.service.LineupRulesTest,structure,0.0,s,OK
+verified,JVM,com.example.inazuma.service.MarketCoreTest,acquisitionGuard,1.216,s,OK
+verified,JVM,com.example.inazuma.service.MarketCoreTest,a1,0.711,s,OK
+verified,JVM,com.example.inazuma.service.MarketCoreTest,a2,0.739,s,OK
+verified,JVM,com.example.inazuma.service.MarketCoreTest,a3,0.921,s,OK
+verified,JVM,com.example.inazuma.service.MarketCoreTest,a4,1.143,s,OK
+verified,JVM,com.example.inazuma.service.MarketCoreTest,b1,0.784,s,OK
+verified,JVM,com.example.inazuma.service.MarketCoreTest,b2,0.784,s,OK
+verified,JVM,com.example.inazuma.service.MarketCoreTest,b3,0.894,s,OK
+verified,JVM,com.example.inazuma.service.MarketCoreTest,b4,0.918,s,OK
+verified,JVM,com.example.inazuma.service.MarketCoreTest,b5,0.995,s,OK
+verified,JVM,com.example.inazuma.service.MarketCoreTest,c1,0.736,s,OK
+verified,JVM,com.example.inazuma.service.MarketCoreTest,c2,1.051,s,OK
+verified,JVM,com.example.inazuma.service.MarketCoreTest,c3,0.782,s,OK
+verified,JVM,com.example.inazuma.service.MarketCoreTest,c4,0.827,s,OK
+verified,JVM,com.example.inazuma.service.MarketCoreTest,bidAtAdmission,0.742,s,OK
+verified,JVM,com.example.inazuma.service.MarketCoreTest,outbidAndIntegrity,0.731,s,OK
+verified,JVM,com.example.inazuma.service.MarketNavigationTest,n04AndN05CatalogSearchAndSingleCopyFilters,0.848,s,OK
+verified,JVM,com.example.inazuma.service.MarketNavigationTest,localBrowser,12.731,s,OK
+verified,JVM,com.example.inazuma.service.MarketNavigationTest,x13AndX14DecisionLifecycleAndCooldowns,0.99,s,OK
+verified,JVM,com.example.inazuma.service.MarketNavigationTest,n06PricesAndSorting,0.865,s,OK
+verified,JVM,com.example.inazuma.service.MarketNavigationTest,lot08TradeBrowser,11.459,s,OK
+verified,JVM,com.example.inazuma.service.MarketNavigationTest,p11ConcurrentPublication,0.778,s,OK
+verified,JVM,com.example.inazuma.service.MarketNavigationTest,p14AndP15SellerConflictsAndCooldown,0.907,s,OK
+verified,JVM,com.example.inazuma.service.MarketNavigationTest,n01BalanceAndAuth,0.78,s,OK
+verified,JVM,com.example.inazuma.service.MarketNavigationTest,n02FourTabsMatrix,1.051,s,OK
+verified,JVM,com.example.inazuma.service.MarketNavigationTest,n14VolumeAndSqlPlans,1.097,s,OK
+verified,JVM,com.example.inazuma.service.MarketNavigationTest,n12AndN13DiodesAndNotices,0.941,s,OK
+verified,JVM,com.example.inazuma.service.MarketNavigationTest,n09AndN11HttpSummaryAndAccessLoss,0.985,s,OK
+verified,JVM,com.example.inazuma.service.MarketNavigationTest,n03Favorites,1.076,s,OK
+verified,JVM,com.example.inazuma.service.MarketNavigationTest,n07PaginationSnapshotAndSecurity,0.912,s,OK
+verified,JVM,com.example.inazuma.service.MarketNavigationTest,continuationAcrossWindows,0.984,s,OK
+verified,JVM,com.example.inazuma.service.MarketNavigationTest,n03RepeatClosureRace,4.817,s,OK
+verified,JVM,com.example.inazuma.service.MarketNavigationTest,lot07AuctionBrowser,11.605,s,OK
+verified,JVM,com.example.inazuma.service.MarketPostgresTest,destructionAndFusion,0.607,s,OK
+verified,JVM,com.example.inazuma.service.MarketPostgresTest,concurrentUniqueness,0.761,s,OK
+verified,JVM,com.example.inazuma.service.MarketPostgresTest,setsAndCleanup,0.622,s,OK
+verified,JVM,com.example.inazuma.service.MarketPostgresTest,concurrentBackfill,1.834,s,OK
+verified,JVM,com.example.inazuma.service.MarketPostgresTest,balancesAndRollbackGuard,0.596,s,OK
+verified,JVM,com.example.inazuma.service.MarketPostgresTest,installationsAndCleanRollback,3.389,s,OK
+verified,JVM,com.example.inazuma.service.MarketPostgresTest,plans,3.456,s,OK
+verified,JVM,com.example.inazuma.service.MarketPostgresTest,specializationAndDates,0.717,s,OK
+verified,JVM,com.example.inazuma.service.MarketPostgresTest,atomicFailures,0.933,s,OK
+verified,JVM,com.example.inazuma.service.MarketPostgresTest,ownersAndPlacements,0.631,s,OK
+verified,JVM,com.example.inazuma.service.MarketPostgresTest,privateObjectsAndIndependentRollbackGuards,0.818,s,OK
+verified,JVM,com.example.inazuma.service.MarketPostgresTest,effectiveRoles,0.608,s,OK
+verified,JVM,com.example.inazuma.service.MarketRealtimeTest,y03RelayDropReconnectAndResync,1.301,s,OK
+verified,JVM,com.example.inazuma.service.MarketRealtimeTest,y15BurstSlowReaderIsolationAndCleanShutdown,0.753,s,OK
+verified,JVM,com.example.inazuma.service.MarketRealtimeTest,lot09RealtimeDualInstanceBrowser,26.346,s,OK
+verified,JVM,com.example.inazuma.service.MarketRealtimeTest,y13AndY14NoticesAckSecurityAndExactSevenDayExpiry,1.514,s,OK
+verified,JVM,com.example.inazuma.service.MarketRealtimeTest,y01AuthUrlTokenRejectionExpiryAndIsolation,1.666,s,OK
+verified,JVM,com.example.inazuma.service.MarketRealtimeTest,y02DualInstanceCommitRollbackReplayEchoAndPrivacy,2.038,s,OK
+verified,JVM,com.example.inazuma.service.MarketRealtimeTest,y06RefusalUnderReserve,0.818,s,OK
+verified,JVM,com.example.inazuma.service.TechniqueTransferTest,badgesFollowAllTechniques,0.0,s,OK
+verified,JVM,com.example.inazuma.service.TechniqueTransferTest,eligibilityAndIdentity,0.001,s,OK
+verified,JVM,com.example.inazuma.service.TechniqueTransferTest,equalRankRequiresUpgradeOnlyAcrossModels,0.0,s,OK
+verified,JVM,com.example.inazuma.service.TechniqueTransferTest,conservesEveryManuscript,0.0,s,OK
+verified,JVM,com.example.inazuma.service.TradeTest,t07BeforeDeadline,0.846,s,OK
+verified,JVM,com.example.inazuma.service.TradeTest,t12Mixed,0.828,s,OK
+verified,JVM,com.example.inazuma.service.TradeTest,t12ForeignLock,0.788,s,OK
+verified,JVM,com.example.inazuma.service.TradeTest,t10ExplicitDecision,0.846,s,OK
+verified,JVM,com.example.inazuma.service.TradeTest,a04,0.915,s,OK
+verified,JVM,com.example.inazuma.service.TradeTest,t01,0.832,s,OK
+verified,JVM,com.example.inazuma.service.TradeTest,t02,0.872,s,OK
+verified,JVM,com.example.inazuma.service.TradeTest,t03,0.879,s,OK
+verified,JVM,com.example.inazuma.service.TradeTest,t04,0.833,s,OK
+verified,JVM,com.example.inazuma.service.TradeTest,t05,0.851,s,OK
+verified,JVM,com.example.inazuma.service.TradeTest,t06,0.886,s,OK
+verified,JVM,com.example.inazuma.service.TradeTest,t07,0.899,s,OK
+verified,JVM,com.example.inazuma.service.TradeTest,t08,0.967,s,OK
+verified,JVM,com.example.inazuma.service.TradeTest,t09,0.902,s,OK
+verified,JVM,com.example.inazuma.service.TradeTest,t10,1.154,s,OK
+verified,JVM,com.example.inazuma.service.TradeTest,t11,0.988,s,OK
+verified,JVM,com.example.inazuma.service.TradeTest,t12,0.924,s,OK
+verified,JVM,com.example.inazuma.service.TradeTest,t13,0.999,s,OK
+verified,JVM,com.example.inazuma.service.TradeTest,t14,1.011,s,OK
+verified,JVM,com.example.inazuma.service.TradeTest,t15,0.898,s,OK
+verified,JVM,com.example.inazuma.service.TradeTest,t16,2.036,s,OK
+verified,JVM,com.example.inazuma.service.TradeTest,t07ExpiredDestruction,0.872,s,OK
+verified,Diagnostic,diagnostic-06-reprise.mjs,"R1 · Après publication, la grille publique vide peut découvrir le nouvel élément",0.004018,s,OK
+verified,Diagnostic,diagnostic-06-reprise.mjs,R2 · Actualiser depuis la publication appelle publishRef.refresh et préserve la grille cachée,0.001361,s,OK
+verified,Diagnostic,diagnostic-06-reprise.mjs,R3 · Un succès reçu après démontage ne doit plus proposer de renvoi,0.001312,s,OK
+verified,Diagnostic,diagnostic-06-reprise.mjs,"R4 · Heure répétée à Paris, caractérisation du problème de conversion",0.000583,s,OK
+verified,Diagnostic,diagnostic-06.mjs,"R1 · Après publication, la grille publique vide peut découvrir le nouvel élément",0.004024,s,OK
+verified,Diagnostic,diagnostic-06.mjs,R2 · Actualiser depuis la publication ne détruit pas la grille cachée,0.000544,s,IGNORÉ
+verified,Diagnostic,diagnostic-06.mjs,R3 · Un succès reçu après démontage ne doit plus proposer de renvoi,0.001524,s,OK
+verified,Diagnostic,diagnostic-06.mjs,"R4 · Heure répétée à Paris, caractérisation du problème de conversion",0.001131,s,OK
+verified,Diagnostic,diagnostic-a06.mjs,"A06 · Réponse perdue, stockage normal et reprise explicite dans le même écran",0.004243,s,OK
+verified,Diagnostic,diagnostic-a06.mjs,"A06 · Réponse perdue, stockage quota et reprise explicite dans le même écran",0.000398,s,OK
+verified,Diagnostic,diagnostic-a06.mjs,"A06 · Réponse perdue, stockage interdit et reprise explicite dans le même écran",0.000440,s,OK
+verified,Diagnostic,diagnostic-a07.mjs,A07 · Fermeture puis retour sur la même enchère · normal,0.004444,s,OK
+verified,Diagnostic,diagnostic-a07.mjs,A07 · Fermeture puis retour sur la même enchère · lecture-interrompue,0.000527,s,OK
+verified,Diagnostic,diagnostic-a07.mjs,A07 · Fermeture puis retour sur la même enchère · issue-inconnue,0.001395,s,OK
+verified,Node,auction.test.mjs,"U03 · prix de départ, 99 -> 104, 150 -> 158, pas configuré différent, > 2^53 et dépassement bigint",0.001592,s,OK
+verified,Node,auction.test.mjs,"U04 · solde 100 000 (30 000 engagés -> 70 000), limites 70 000 / 70 001, entrées invalides et boutons −/+ aux bornes",0.001251,s,OK
+verified,Node,auction.test.mjs,U06 · préférence d’anonymat partagée par compte et verrouillage myAnonymous (y compris false) sans écraser la préférence globale,0.001653,s,OK
+verified,Node,exactInteger.test.mjs,"large ids survive response, route and request without rounding",0.001877,s,OK
+verified,Node,fusion.test.mjs,"Ordre total, égalités stables et absence de cumul artificiel",0.001606,s,OK
+verified,Node,fusion.test.mjs,"Éligibilité indépendante du stock, des favoris et de la progression",0.000271,s,OK
+verified,Node,fusion.test.mjs,Le premier trou est comblé sans décaler les cartes suivantes,0.000909,s,OK
+verified,Node,instanceTechniques.test.mjs,variant techniques display even when the model has no extra techniques,0.003341,s,OK
+verified,Node,instanceTechniques.test.mjs,variant and model techniques are deduplicated and retain instance progress,0.000242,s,OK
+verified,Node,market.test.mjs,exact bigint balance and price bounds never round via Number,0.001993,s,OK
+verified,Node,market.test.mjs,"sortMarketCards orders by rarity DESC, Full Art, Foil, Prismatic, modelId ASC with missing rarity last",0.001429,s,OK
+verified,Node,market.test.mjs,buildMarketAdsQuery transmits public filters only on MARKET and strips prices on TRADE,0.000925,s,OK
+verified,Node,market.test.mjs,"monotone clock sync and countdown transitions across scheduled, active, and decision",0.000487,s,OK
+verified,Node,market.test.mjs,alert key extraction distinguishes new outbids and offer transitions without relying on ad version,0.000572,s,OK
+verified,Node,market.test.mjs,sessionStorage prefs and localStorage read markers are strictly isolated per account,0.000739,s,OK
+verified,Node,marketMutation.test.mjs,"R3 · départ avant accusé, résolution tardive {ok:true}, brouillon intact effacé et pas de bascule forcée",0.011424,s,OK
+verified,Node,marketMutation.test.mjs,R3 · départ puis remontage AVANT réponse : la nouvelle instance résout son état dès réception de l’accusé,0.001907,s,OK
+verified,Node,marketMutation.test.mjs,R3 · aller-retour A -> B -> A pendant l’envoi : isolation stricte des comptes et stockages,0.002412,s,OK
+verified,Node,marketMutation.test.mjs,R3 · ne jamais effacer une commande plus récente ni un brouillon modifié depuis l’envoi,0.001866,s,OK
+verified,Node,marketMutation.test.mjs,"R3 · refus certain (409), perte de réponse avec rechargement/rejeu identique et expiration",0.003892,s,OK
+verified,Node,marketMutation.test.mjs,R3 · modification des souhaits et annulation vendeur : accusé tardif consommé et purge locale,0.003164,s,OK
+verified,Node,marketMutation.test.mjs,"A06 · perte de réponse (stockage normal), remontage sans auto-renvoi, rejeu identique et A->B->A",0.002017,s,OK
+verified,Node,marketMutation.test.mjs,"A06 · perte de réponse (stockage quota), remontage sans auto-renvoi, rejeu identique et A->B->A",0.001204,s,OK
+verified,Node,marketMutation.test.mjs,"A06 · perte de réponse (stockage interdit), remontage sans auto-renvoi, rejeu identique et A->B->A",0.001389,s,OK
+verified,Node,marketMutation.test.mjs,"A06 · jamais d’ancienne intention persistée, clé corps/enveloppe, anti-résurrection et 5 issues distinctes",0.003875,s,OK
+verified,Node,marketMutation.test.mjs,"A07 · lecture/suppression/vérification momentanément illisibles : succès, refus certain, nettoyage différé et A->B->A",0.002726,s,OK
+verified,Node,marketMutation.test.mjs,Lot 08 · distinction stricte des routes d’échange et refus d’offre non terminal (ne jamais purger sur /reject),0.020884,s,OK
+verified,Node,marketSync.test.mjs,D1 · Dédupliquer deux pages qui se chevauchent après reconstruction,0.007466,s,OK
+verified,Node,marketSync.test.mjs,D2 · Un détail encore autorisé reste ouvert au passage en décision,0.003995,s,OK
+verified,Node,marketSync.test.mjs,D3 · Une synchronisation couvre aussi la troisième page affichée,0.005362,s,OK
+verified,Node,marketSync.test.mjs,D4 · Une ancienne page ne restaure pas une annonce purgée,0.001292,s,OK
+verified,Node,marketSync.test.mjs,D5 · Une ancienne synchronisation ne remplace pas la version 3 par la 2,0.001610,s,OK
+verified,Node,marketSync.test.mjs,D4 · purge après réception puis nouvelle lecture autorisée,0.000962,s,OK
+verified,Node,marketSync.test.mjs,"D5 · versions exactes, phase et favori à version égale",0.001135,s,OK
+verified,Node,marketSync.test.mjs,Rang puis sortie de filtre sans perte de droits,0.001611,s,OK
+verified,Node,marketSync.test.mjs,"D2 · relecture avant le détail, phase calculée à version stable",0.009939,s,OK
+verified,Node,marketSync.test.mjs,D5 · réponses dans l’ordre et lecture du compte précédent,0.001971,s,OK
+verified,Node,marketSync.test.mjs,Bornes simultanées et reprise automatique après incident,0.002728,s,OK
+verified,Node,marketSync.test.mjs,Favori sans révision métier et réponse après aller-retour du compte,0.001834,s,OK
+verified,Node,marketSync.test.mjs,Page sans nouvel identifiant puis continuation,0.001083,s,OK
+verified,Node,marketSync.test.mjs,R1 · Grille publique vide découvre la nouvelle annonce après publication (MARKET -> MY_ADS -> MARKET),0.001551,s,OK
+verified,Node,marketSync.test.mjs,R1 · Grille personnelle paginée triée et erreur de lecture isolée après succès de publication,0.001345,s,OK
+verified,Node,marketSync.test.mjs,"R1 · Grille publique filtrée 3 pages : publication incluse signale le renouvellement, publication exclue ignorée, pas de doublon",0.003881,s,OK
+verified,Node,marketSync.test.mjs,"R2 · Actualisation non destructive de la grille masquée (pages, ancre, défilement, filtres et tri conservés)",0.001668,s,OK
+verified,Node,marketSync.test.mjs,"U07/U15 · isolation de saisie par compte et annonce, Mes offres déjà chargé actualisé après enchère sans détruire MARKET",0.003501,s,OK
+verified,Node,marketSync.test.mjs,U14 · décision vendeur tardive (accept/reject) ferme proprement sans faux avis de perte de droits,0.000771,s,OK
+verified,Node,marketSync.test.mjs,"X12/X16 · priorité de la modale de concurrence sur la fermeture générique, Mes offres actualisé et refus d’offre non terminal",0.001357,s,OK
+verified,Node,placement.test.mjs,direct replacement removes the source and the displaced copy,0.002054,s,OK
+verified,Node,placement.test.mjs,swap only checks the dragged copy and can displace an incompatible keeper,0.000258,s,OK
+verified,Node,placement.test.mjs,"virtual removal, adjacency, cancellation and stable dirty state",0.000446,s,OK
+verified,Node,publication.test.mjs,P04 prix décimaux positifs exacts,0.001387,s,OK
+verified,Node,publication.test.mjs,"P05 P06 édition, fusion, plafond et égalité stricte",0.001485,s,OK
+verified,Node,publication.test.mjs,"P07 minuit, secondes et limites variables",0.002605,s,OK
+verified,Node,publication.test.mjs,"R4 · Europe/Paris repli du 25 octobre 2026 (occurrence unique, double occurrence et restauration périmée)",0.131356,s,OK
+verified,Node,publication.test.mjs,R4 · Europe/Paris saut du 29 mars 2026 à 02:30 refusé sans décalage silencieux,0.101153,s,OK
+verified,Node,publication.test.mjs,R4 · Cas ordinaire sous UTC et rejet hors plage,0.096842,s,OK
+verified,Node,realtime.test.mjs,"Y03 · SSE parser handles split multi-byte UTF-8, multiple frames per chunk, CRLF and comments",0.002742,s,OK
+verified,Node,realtime.test.mjs,"Y01/Y03 · Bounded deduplicator, jittered backoff, and 401/403 no-loop policy",0.000323,s,OK
+verified,Node,realtime.test.mjs,Y11 · Role-based notice formatting without username leaks and terminal refusal toast grouping,0.000721,s,OK
+verified,Node,realtime.test.mjs,"Y01 · Single SSE stream, no reconnect loop on 401/403, and A -> B -> A late response invalidation",0.191112,s,OK
+verified,Node,realtime.test.mjs,"Y12/Y13 · Frozen recap subset ack, concurrent arrival preserved, ack retry only on presented IDs, cross-device sync",0.168848,s,OK
+verified,Node,realtime.test.mjs,"Y04/Y15 · Coalesced burst updates in place without reordering, ignores stale versions, purges on access loss",0.187903,s,OK
+verified,Node,realtime.test.mjs,Y10 · Storage helpers tolerate getItem and setItem failures,0.000417,s,OK
+verified,Node,realtime.test.mjs,Y03/A09 · Subscription gap and repeated SSE loss outside Market,1.066501,s,OK
+verified,Node,realtime.test.mjs,Y13 · 101 notices drain in two frozen batches without SSE echo,0.031499,s,OK
+verified,Node,trade.test.mjs,"X02 · 3 grilles ordonnées (VALIDATED/REJECTED/PENDING), offres personnelles en tête, auto-ouverture et repli manuel conservé",0.003212,s,OK
+verified,Node,trade.test.mjs,"X05/X06 · identifiants > 2^53 exacts, découpage par paquets <= 16, délai autorisé en offre et motifs d’indisponibilité",0.000590,s,OK
+verified,Node,trade.test.mjs,"X07/X08 · édition exige un changement d’ensemble d’exemplaires, séparation vérification en cours vs refus antérieur",0.000483,s,OK
+verified,Node,trade.test.mjs,X15 · description explicite de chaque action d’offre en attente sur le périmètre trades/{id},0.001219,s,OK
+verified,Build,types,types,11792,ms,OK
+verified,Build,vite,vite,10457,ms,OK
+verified,Chrome simulé,realtime.sim,realtime.sim,7255,ms,OK
+verified,Chrome simulé,trade.sim,trade.sim,11818,ms,OK
+verified,Chrome simulé,auction.sim,auction.sim,5932,ms,OK
+verified,Chrome simulé,market,market,18121,ms,OK
+verified,Chrome simulé,fusion,fusion,44518,ms,OK
+verified,Build,kotlin,kotlin,24061,ms,OK

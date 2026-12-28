@@ -369,3 +369,99 @@ test('R2 · Actualisation non destructive de la grille masquée (pages, ancre, d
   assert.equal(s.sorts.MARKET, 'PRICE_DESC')
   assert.equal(s.filters.isFoil, true)
 })
+
+test('U07/U15 · isolation de saisie par compte et annonce, Mes offres déjà chargé actualisé après enchère sans détruire MARKET', async () => {
+  const s = init()
+  // Draft isolation across ads and accounts
+  s.setAuctionBidDraft('10', '150', true)
+  s.setAuctionBidDraft('11', '300', false)
+  assert.deepEqual(s.getAuctionBidDraft('10'), { value: '150', custom: true })
+  assert.deepEqual(s.getAuctionBidDraft('11'), { value: '300', custom: false })
+  s.ensureAccount('other-account')
+  assert.equal(s.getAuctionBidDraft('10'), undefined, 'Aucune saisie ne passe d’un compte à l’autre')
+  s.ensureAccount('synthetic')
+
+  // Load MY_OFFERS first (empty or with 1 existing ad), then filtered multi-page MARKET with anchor
+  let offersAds = [ad(90)]
+  const marketItems = Array.from({ length: 48 }, (_, i) => ad(i + 1))
+  globalThis.replyPage = ({ tab, cursor, limit = 24, ids }) => {
+    if (ids) return page(marketItems.filter((x) => ids.includes(x.id)))
+    if (tab === 'MY_OFFERS') return page(offersAds)
+    const start = Number(cursor || 0)
+    return page(marketItems.slice(start, start + limit), start + limit < marketItems.length ? String(start + limit) : null)
+  }
+
+  await s.loadTab('MY_OFFERS', { reset: true })
+  assert.equal(s.tabMemory.MY_OFFERS.loaded, true)
+  assert.deepEqual(s.tabMemory.MY_OFFERS.slots.map((x) => x.id), ['90'])
+
+  await s.updateFilters({ type: 'AUCTION', isFoil: true })
+  await s.loadTab('MARKET', { reset: true })
+  await s.loadMore('MARKET')
+  assert.equal(ads(s).length, 48)
+  s.saveScrollAnchor('MARKET', { anchorId: '30', anchorOffset: 120, anchorNeighbors: ['29', '31'], scrollY: 1400 })
+
+  // Bid succeeds on ad 30 while MY_OFFERS was already loaded
+  s.setAuctionBidDraft('30', '250', true)
+  offersAds = [ad(30, '2'), ad(90)]
+  await s.afterAuctionBidSuccess('30')
+
+  // Draft cleared, MARKET filters/pages/anchor intact, MY_OFFERS invalidated so switching shows ad 30 immediately
+  assert.equal(s.getAuctionBidDraft('30'), undefined)
+  assert.equal(ads(s).length, 48)
+  assert.equal(s.tabMemory.MARKET.anchorId, '30')
+  assert.equal(s.tabMemory.MARKET.scrollY, 1400)
+  assert.equal(s.filters.type, 'AUCTION')
+  assert.equal(s.filters.isFoil, true)
+  assert.equal(s.tabMemory.MY_OFFERS.loaded, false)
+
+  await s.setTab('MY_OFFERS')
+  assert.deepEqual(s.tabMemory.MY_OFFERS.slots.map((x) => x.id), ['30', '90'])
+})
+
+test('U14 · décision vendeur tardive (accept/reject) ferme proprement sans faux avis de perte de droits', async () => {
+  const s = await first()
+  s.openDetail = { adId: '1', type: 'AUCTION', data: { ...ad(1, '3'), state: 'AWAITING_DECISION' }, loading: false, error: null }
+  s.invalidateAfterMutation('accept', '1')
+  assert.equal(s.openDetail, null)
+  assert.equal(s.closedNotice, null, 'Fermeture attendue après décision personnelle sans faux avis')
+  assert.equal(s.tabMemory.MARKET.slots[0].kind, 'neutral')
+})
+
+test('X12/X16 · priorité de la modale de concurrence sur la fermeture générique, Mes offres actualisé et refus d’offre non terminal', async () => {
+  const s = init()
+  let tradeOpen = true
+  const tradeAd = { id: '20', version: '2', type: 'TRADE', state: 'ACTIVE' }
+  let offersTabAds = []
+  globalThis.replyPage = ({ tab, ids }) => {
+    if (ids) return page(tradeOpen ? [tradeAd] : [])
+    if (tab === 'MY_OFFERS') return page(offersTabAds)
+    return page([tradeAd])
+  }
+  await s.loadTab('MY_OFFERS', { reset: true })
+  assert.equal(s.tabMemory.MY_OFFERS.loaded, true)
+  await s.loadTab('MARKET', { reset: true })
+  s.saveScrollAnchor('MARKET', { anchorId: '20', anchorOffset: 90, anchorNeighbors: [], scrollY: 320 })
+
+  // 1) trade_offer_create invalidates MY_OFFERS while preserving MARKET anchor/scroll
+  offersTabAds = [tradeAd]
+  await s.afterTradeMutationSuccess('trade_offer_create', '20')
+  assert.equal(s.tabMemory.MY_OFFERS.loaded, false)
+  assert.equal(s.tabMemory.MARKET.anchorId, '20')
+  assert.equal(s.tabMemory.MARKET.scrollY, 320)
+  assert.equal(s.tabMemory.MARKET.slots[0].kind, 'ad')
+
+  // 2) trade_offer_reject NEVER purges an active trade ad!
+  await s.afterTradeMutationSuccess('trade_offer_reject', '20')
+  assert.equal(s.tabMemory.MARKET.slots[0].kind, 'ad')
+
+  // 3) Closure while editing trade offer gives priority to tradeConcurrencyNotice over generic closedNotice!
+  s.openDetail = { adId: '20', type: 'TRADE', data: { ...tradeAd, offers: [], wishes: [], cards: [] }, loading: false, error: null }
+  s.setEditingTradeContext({ adId: '20', mode: 'edit', offerId: '99' })
+  s.purgeInaccessibleAd('20', { notifyIfOpen: true })
+  assert.equal(s.openDetail, null)
+  assert.equal(s.closedNotice, null, 'L’avis générique de fermeture ne doit pas doubler la modale de concurrence')
+  assert.match(s.tradeConcurrencyNotice ?? '', /n’est plus modifiable/)
+  s.dismissTradeConcurrencyNotice()
+  assert.equal(s.tradeConcurrencyNotice, null)
+})

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { exactId } from '../utils/exactInteger';
-import { ref, onMounted, computed } from 'vue';
+import { ref, onMounted, computed, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { fetchCards } from '../services/playerCardService';
 import { appearances } from '../services/userCardService';
@@ -10,6 +10,7 @@ import type { PlayerCard } from '../types/playerCard';
 import { loadStores } from '../utils/loadStores';
 import { usePlayerCardStore } from '../stores/playerCardStore';
 import { useTeamStore } from '../stores/teamStore';
+import { useMarketSignalStore } from '../stores/marketSignalStore';
 import { useAuthStore } from "@/modules/auth/stores/authStore";
 import PlayerCardBasic from '../components/PlayerCardBasic.vue';
 import PlayerCardFullArt from '../components/PlayerCardFullArt.vue';
@@ -22,6 +23,7 @@ import "../styles/style.css";
 const authStore = useAuthStore();
 const playerCardStore = usePlayerCardStore();
 const teamStore = useTeamStore();
+const marketStore = useMarketSignalStore();
 
 const route = useRoute();
 const initialId = ref<number>();
@@ -51,6 +53,7 @@ const closeCardDetail = () => {
   selectedCard.value = null;
 };
 
+let inventoryRead = 0;
 const loadCards = async () => {
   isLoading.value = true;
   const userId = authStore.user?.id;
@@ -61,7 +64,9 @@ const loadCards = async () => {
   }
 
   try {
-    [copies.value] = await Promise.all([appearances(userId), loadStores()]);
+    const read = ++inventoryRead;
+    const [initial] = await Promise.all([appearances(userId), loadStores()]);
+    if (read === inventoryRead && userId === authStore.user?.id) copies.value = initial;
     const target = copies.value.find(c => c.id === exactId(route.query.instance));
     if (target) {
       initialId.value = target.id;
@@ -98,6 +103,25 @@ const computedCardsByTeam = computed(() => {
 onMounted(async () => {
   await loadCards();
 });
+
+watch(
+  () => marketStore.inventoryVersion,
+  async (next, prev) => {
+    if (next === prev || next === 0 || !authStore.user?.id) return;
+    try {
+      const read = ++inventoryRead;
+      const userId = authStore.user.id;
+      const fresh = await appearances(userId);
+      if (read !== inventoryRead || userId !== authStore.user?.id) return;
+      copies.value = fresh;
+      if (selectedCard.value && !ownedCards.value.includes(selectedCard.value.id)) {
+        closeCardDetail();
+      }
+    } catch {
+      // Preserve current view on transient refresh error
+    }
+  },
+);
 </script>
 
 <template>

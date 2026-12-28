@@ -1009,11 +1009,15 @@ try {
     await waitTabSettled('MY_ADS');
     await shot('annonces-5');
 
-    // P05/P06/P14: verify qty 2 shows x2 and qty 1 omits pill in detail, edit wishes & check grid tooltip, then empty wishes
+    // P05/P06/P14: verify qty 2 shows x2 and qty 1 omits pill in wishes tooltip, edit wishes & check grid tooltip, then empty wishes
     await page.locator('[data-ad-id="5"]').click();
     await page.waitForSelector('[data-testid="trade-detail-content"]');
-    const wishPills = await page.locator('[data-testid="trade-detail-content"] span', { hasText: /^x\d+$/ }).allInnerTexts();
+    const detailWishesBtn = page.locator('[data-testid="trade-detail-content"] button[aria-label="Voir les souhaits d\'échange"]');
+    await detailWishesBtn.click();
+    await page.waitForSelector('[data-testid="trade-detail-content"] .wishes-popover');
+    const wishPills = await page.locator('[data-testid="trade-detail-content"] .wishes-popover span', { hasText: /^x\d+$/ }).allInnerTexts();
     assert.deepEqual(wishPills, ['x2'], 'Quantité 2 affichée (x2), quantité 1 sans pastille');
+    await detailWishesBtn.click();
     await button('Modifier les souhaits').click();
     await page.locator('.seller').scrollIntoViewIfNeeded();
     await shot('edition');

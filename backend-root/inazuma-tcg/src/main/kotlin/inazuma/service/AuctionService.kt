@@ -126,7 +126,12 @@ internal class AuctionService(
             }
             if (end != root.window.end)
                 ids("UPDATE ad SET end_at=? WHERE id=? RETURNING id", end, id).single()
-            auction.leader?.let { events += Invalidation("outbid", it.buyer, id) }
+            signals += MarketRealtimeSignal("alerts.changed", "PRIVATE", recipients = setOf(actor))
+            auction.leader?.let {
+                events += Invalidation("outbid", it.buyer, id)
+                signals += MarketRealtimeSignal("alerts.changed", "PRIVATE", recipients = setOf(it.buyer))
+                signals += MarketRealtimeSignal("toast", "PRIVATE", recipients = setOf(it.buyer), adId = id, adType = MarketType.AUCTION.name, version = root.version + 1, toastKind = "outbid")
+            }
         }
 
     fun decide(actor: UUID, key: UUID, id: Long, version: Long, action: AuctionAction) =
@@ -149,15 +154,30 @@ internal class AuctionService(
         if (root.state == AdState.ACTIVE && auction.leader != null && !auction.reached && !auction.autoReject) {
             ids("UPDATE ad SET state_id=?,decision_at=? WHERE id=? RETURNING id",
                 AdState.AWAITING_DECISION.id, root.window.decision(rules), id).single()
-            revise(id, root.version)
+            val newVersion = revise(id, root.version)
+            val authorized = setOf(auction.seller, auction.leader.buyer)
+            val losingBidders = query("SELECT DISTINCT user_id FROM bid WHERE auction_id=? AND user_id<>?", id, auction.leader.buyer) {
+                it.getObject(1, UUID::class.java)
+            }
             events += Invalidation("decision", auction.seller, id)
             events += Invalidation("decision", auction.leader.buyer, id)
+            signals += MarketRealtimeSignal("ad.updated", "PRIVATE", recipients = authorized, adId = id, adType = MarketType.AUCTION.name, version = newVersion, state = AdState.AWAITING_DECISION.name)
+            signals += MarketRealtimeSignal("ad.access_lost", "PUBLIC", excludeRecipients = authorized, adId = id)
+            for (u in authorized) {
+                signals += MarketRealtimeSignal("alerts.changed", "PRIVATE", recipients = setOf(u))
+                signals += MarketRealtimeSignal("toast", "PRIVATE", recipients = setOf(u), adId = id, adType = MarketType.AUCTION.name, version = newVersion, toastKind = "decision")
+            }
+            for (u in losingBidders) {
+                signals += MarketRealtimeSignal("alerts.changed", "PRIVATE", recipients = setOf(u))
+            }
         } else finish(auction, sell = auction.reached)
     }
 
     private fun MarketTx.finish(auction: Auction, sell: Boolean, cancelled: Boolean = false) {
         val id = auction.id
         val leader = auction.leader
+        val snap = captureAd(id)
+        val distinctBidders = query("SELECT DISTINCT user_id FROM bid WHERE auction_id=?", id) { it.getObject(1, UUID::class.java) }
         if (leader != null) with(gold) { changeLeader(id, leader, null, sell = sell) }
         val models = listOf(auction.model)
         val event = UUID.randomUUID()
@@ -172,12 +192,24 @@ internal class AuctionService(
         } else {
             cards.unsold(this, id, cancelled)
             if (cancelled) {
-                query("SELECT DISTINCT user_id FROM bid WHERE auction_id=?", id) { it.getObject(1, UUID::class.java) }
-                    .forEach { events += Invalidation("cancelled", it, id) }
+                distinctBidders.forEach {
+                    events += Invalidation("cancelled", it, id)
+                    signals += MarketRealtimeSignal("toast", "PRIVATE", recipients = setOf(it), adId = id, adType = MarketType.AUCTION.name, toastKind = "cancelled")
+                }
             } else {
-                notices.record(this, event, auction.seller, Outcome.AUCTION_UNSOLD, models)
-                leader?.let { notices.record(this, event, it.buyer, Outcome.AUCTION_UNSOLD, models) }
+                notices.record(this, event, auction.seller, Outcome.AUCTION_UNSOLD, models, role = "SELLER")
+                leader?.let { notices.record(this, event, it.buyer, Outcome.AUCTION_UNSOLD, models, role = "BUYER") }
             }
+        }
+        val wasPrivate = snap != null && !snap.isPublic
+        val alertUsers = if (wasPrivate) setOfNotNull(auction.seller, leader?.buyer) else (distinctBidders + auction.seller).toSet()
+        for (u in alertUsers) {
+            signals += MarketRealtimeSignal("alerts.changed", "PRIVATE", recipients = setOf(u))
+        }
+        if (wasPrivate) {
+            signals += MarketRealtimeSignal("ad.removed", "PRIVATE", recipients = setOfNotNull(auction.seller, leader?.buyer), adId = id, adType = MarketType.AUCTION.name)
+        } else {
+            signals += MarketRealtimeSignal("ad.removed", "PUBLIC", adId = id, adType = MarketType.AUCTION.name)
         }
         // A late wake can enter and leave decision in the same commit.
         events.removeAll { it.ad == id && it.topic in setOf("decision", "ad") }

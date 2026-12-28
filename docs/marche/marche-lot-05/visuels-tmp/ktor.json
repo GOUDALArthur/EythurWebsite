@@ -1,0 +1,189 @@
+[
+  {
+    "file": "15-ktor.png",
+    "viewport": "1440x900",
+    "simulated": false,
+    "api": "Ktor / PostgreSQL, session locale, référentiels simulés"
+  },
+  {
+    "file": "P-choix.png",
+    "state": "choix",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "simulated": false,
+    "api": "Ktor + PostgreSQL, session et référentiels simulés"
+  },
+  {
+    "file": "P-motifs.png",
+    "state": "motifs",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "simulated": false,
+    "api": "Ktor + PostgreSQL, session et référentiels simulés"
+  },
+  {
+    "file": "P-prix.png",
+    "state": "prix",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "simulated": false,
+    "api": "Ktor + PostgreSQL, session et référentiels simulés"
+  },
+  {
+    "file": "P-confirmation-3.png",
+    "state": "confirmation-3",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "simulated": false,
+    "api": "Ktor + PostgreSQL, session et référentiels simulés"
+  },
+  {
+    "file": "P-reprise-rechargement.png",
+    "state": "reprise-rechargement",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "simulated": false,
+    "api": "Ktor + PostgreSQL, session et référentiels simulés"
+  },
+  {
+    "file": "P-annonces-3.png",
+    "state": "annonces-3",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "simulated": false,
+    "api": "Ktor + PostgreSQL, session et référentiels simulés"
+  },
+  {
+    "file": "P-retour-public.png",
+    "state": "retour-public",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "simulated": false,
+    "api": "Ktor + PostgreSQL, session et référentiels simulés"
+  },
+  {
+    "file": "P-annulation-delai.png",
+    "state": "annulation-delai",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "simulated": false,
+    "api": "Ktor + PostgreSQL, session et référentiels simulés"
+  },
+  {
+    "file": "P-conflit-reserve.png",
+    "state": "conflit-reserve",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "simulated": false,
+    "api": "Ktor + PostgreSQL, session et référentiels simulés"
+  },
+  {
+    "file": "P-lot.png",
+    "fullPage": true,
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "state": "Lot de 16 complet",
+    "simulated": false,
+    "api": "Ktor + PostgreSQL, session et référentiels simulés"
+  },
+  {
+    "file": "P-lot-pied.png",
+    "state": "Bas du lot de 16 et pied de formulaire à taille lisible",
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "simulated": false,
+    "api": "Ktor + PostgreSQL, session et référentiels simulés"
+  },
+  {
+    "file": "P-badges.png",
+    "state": "badges",
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "simulated": false,
+    "api": "Ktor + PostgreSQL, session et référentiels simulés"
+  },
+  {
+    "file": "P-programme.png",
+    "state": "programme",
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "simulated": false,
+    "api": "Ktor + PostgreSQL, session et référentiels simulés"
+  },
+  {
+    "file": "P-confirmation-5.png",
+    "state": "confirmation-5",
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "simulated": false,
+    "api": "Ktor + PostgreSQL, session et référentiels simulés"
+  },
+  {
+    "file": "P-annonces-5.png",
+    "state": "annonces-5",
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "simulated": false,
+    "api": "Ktor + PostgreSQL, session et référentiels simulés"
+  },
+  {
+    "file": "P-edition.png",
+    "state": "edition",
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "simulated": false,
+    "api": "Ktor + PostgreSQL, session et référentiels simulés"
+  },
+  {
+    "file": "P-souhaits-infobulle.png",
+    "state": "souhaits-infobulle",
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "simulated": false,
+    "api": "Ktor + PostgreSQL, session et référentiels simulés"
+  },
+  {
+    "file": "P-annulation.png",
+    "state": "annulation",
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "simulated": false,
+    "api": "Ktor + PostgreSQL, session et référentiels simulés"
+  }
+]

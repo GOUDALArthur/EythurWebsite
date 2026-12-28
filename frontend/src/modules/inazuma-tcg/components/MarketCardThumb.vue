@@ -1,5 +1,61 @@
+<script lang="ts">
+import { ref } from 'vue';
+
+function detectInitialTouchMode(): boolean {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
+  return window.matchMedia('(hover: none), (pointer: coarse)').matches;
+}
+
+const marketTouchMode = ref<boolean>(detectInitialTouchMode());
+let activeThumbInstances = 0;
+let mediaQueryList: MediaQueryList | null = null;
+
+function handleGlobalPointerDown(e: PointerEvent) {
+  if (e.pointerType === 'touch') {
+    marketTouchMode.value = true;
+  } else if (e.pointerType === 'mouse' || e.pointerType === 'pen') {
+    marketTouchMode.value = false;
+  }
+}
+
+function handleGlobalPointerMove(e: PointerEvent) {
+  if (e.pointerType === 'mouse' || e.pointerType === 'pen') {
+    marketTouchMode.value = false;
+  }
+}
+
+function handleMediaChange(e: MediaQueryListEvent) {
+  marketTouchMode.value = e.matches;
+}
+
+function retainPointerModeListeners() {
+  if (typeof window === 'undefined') return;
+  if (activeThumbInstances === 0) {
+    marketTouchMode.value = detectInitialTouchMode();
+    window.addEventListener('pointerdown', handleGlobalPointerDown, { capture: true, passive: true });
+    window.addEventListener('pointermove', handleGlobalPointerMove, { capture: true, passive: true });
+    if (typeof window.matchMedia === 'function') {
+      mediaQueryList = window.matchMedia('(hover: none), (pointer: coarse)');
+      mediaQueryList.addEventListener?.('change', handleMediaChange);
+    }
+  }
+  activeThumbInstances++;
+}
+
+function releasePointerModeListeners() {
+  if (typeof window === 'undefined') return;
+  activeThumbInstances = Math.max(0, activeThumbInstances - 1);
+  if (activeThumbInstances === 0) {
+    window.removeEventListener('pointerdown', handleGlobalPointerDown, { capture: true });
+    window.removeEventListener('pointermove', handleGlobalPointerMove, { capture: true });
+    mediaQueryList?.removeEventListener?.('change', handleMediaChange);
+    mediaQueryList = null;
+  }
+}
+</script>
+
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, onBeforeUnmount, onMounted } from 'vue';
 import { useMarketStore } from '../stores/marketStore';
 import BadgeMax from './BadgeMax.vue';
 import BadgeUpgrade from './BadgeUpgrade.vue';
@@ -18,6 +74,7 @@ const props = withDefaults(
     detailed?: boolean;
     disableHover?: boolean;
     mini?: boolean;
+    lazy?: boolean;
   }>(),
   {
     isFoil: false,
@@ -29,10 +86,46 @@ const props = withDefaults(
     detailed: false,
     disableHover: false,
     mini: false,
+    lazy: false,
   },
 );
 
 const marketStore = useMarketStore();
+const thumbEl = ref<HTMLElement | null>(null);
+const visualReady = ref(!props.lazy || typeof IntersectionObserver === 'undefined');
+let lazyObserver: IntersectionObserver | null = null;
+
+onMounted(() => {
+  retainPointerModeListeners();
+  if (visualReady.value || !thumbEl.value || typeof IntersectionObserver === 'undefined') {
+    visualReady.value = true;
+    return;
+  }
+  const rect = thumbEl.value.getBoundingClientRect();
+  if (rect.top < window.innerHeight + 250 && rect.bottom > -250) {
+    visualReady.value = true;
+    return;
+  }
+  lazyObserver = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        visualReady.value = true;
+        lazyObserver?.disconnect();
+        lazyObserver = null;
+      }
+    },
+    { rootMargin: '250px 0px' },
+  );
+  lazyObserver.observe(thumbEl.value);
+});
+
+onBeforeUnmount(() => {
+  releasePointerModeListeners();
+  lazyObserver?.disconnect();
+  lazyObserver = null;
+});
+
+const effectiveDisableHover = computed(() => props.disableHover || marketTouchMode.value);
 
 const rendered = computed(() =>
   marketStore.toRenderedCard(props.modelId, {
@@ -50,8 +143,12 @@ const showMaxBadge = computed(() => props.isMaxed);
 
 <template>
   <div
+    ref="thumbEl"
     class="market-card-thumb relative aspect-[3/4] w-full select-none"
-    :class="{ 'market-card-thumb--mini': mini }"
+    :class="{
+      'market-card-thumb--mini': mini,
+      'market-card-thumb--hoverable': !mini && !effectiveDisableHover,
+    }"
   >
     <div
       v-if="!rendered"
@@ -59,6 +156,13 @@ const showMaxBadge = computed(() => props.isMaxed);
     >
       #{{ modelId }}
     </div>
+
+    <div
+      v-else-if="!visualReady"
+      data-testid="market-card-lazy-placeholder"
+      aria-hidden="true"
+      class="h-full w-full rounded-lg border border-gray-700/70 bg-gray-800/60"
+    />
 
     <div v-else-if="mini" class="mini-card-shell">
       <component
@@ -76,7 +180,7 @@ const showMaxBadge = computed(() => props.isMaxed);
       :card="rendered"
       :is-owned="true"
       :detailed="detailed"
-      :disable-hover="disableHover"
+      :disable-hover="effectiveDisableHover"
       class="h-full w-full"
     />
 
@@ -103,7 +207,7 @@ const showMaxBadge = computed(() => props.isMaxed);
   z-index: 1;
 }
 
-.market-card-thumb:hover {
+.market-card-thumb--hoverable:hover {
   z-index: 55;
 }
 

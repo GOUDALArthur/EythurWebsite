@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { canSpend } from '../utils/exactInteger';
-import { ref, onMounted, computed } from 'vue';
+import { ref, onMounted, computed, watch } from 'vue';
 import { fetchBoosters } from '../services/boosterService';
 import { Booster } from '../types/booster';
 import { BoosterOpeningResult } from '../types/boosterOpeningResult';
@@ -9,6 +9,7 @@ import { UserData } from '../types/userData';
 import { openBooster } from '../services/boosterService';
 import { loadStores } from "../utils/loadStores";
 import { useAuthStore } from "@/modules/auth/stores/authStore";
+import { useMarketSignalStore } from '../stores/marketSignalStore';
 import { getImageUrl } from '../utils/imageHelper';
 import BoostersGroup from '../components/BoostersGroup.vue';
 import BackButton from "../components/BackButton.vue";
@@ -20,6 +21,8 @@ const isLoading = ref(false);
 const isOpening = ref(false);
 const error = ref<string | null>(null);
 const authStore = useAuthStore();
+const marketStore = useMarketSignalStore();
+const pendingBalanceRefresh = ref(false);
 
 const activeOpeningResult = ref<BoosterOpeningResult | null>(null);
 const activeBooster = ref<Booster | null>(null);
@@ -104,7 +107,23 @@ const onAnimationFinished = () => {
   }
   activeOpeningResult.value = null;
   activeBooster.value = null;
+  if (pendingBalanceRefresh.value) {
+    pendingBalanceRefresh.value = false;
+    void loadUserData();
+  }
 }
+
+watch(
+  () => marketStore.balanceVersion,
+  (next, prev) => {
+    if (next === prev || next === 0 || !authStore.user?.id) return;
+    if (isOpening.value || activeOpeningResult.value) {
+      pendingBalanceRefresh.value = true;
+      return;
+    }
+    void loadUserData();
+  },
+);
 
 onMounted(async () => {
   loadStores();

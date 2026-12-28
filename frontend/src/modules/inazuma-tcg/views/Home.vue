@@ -243,6 +243,28 @@ onMounted(async () => {
   border: 2px solid #030712;
   box-shadow: 0 0 12px rgba(250, 204, 21, 0.9);
 }
+
+@media (max-width: 640px) {
+  #bot-div {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    margin: 1rem 4vw 2rem 4vw;
+  }
+
+  #bot-div .bottom-navigation {
+    width: 100%;
+    height: auto;
+    min-height: 4.75rem;
+    border-radius: 2rem;
+    padding: 1rem 1.5rem;
+  }
+
+  #bot-div .home-market-diode {
+    top: 0.9rem;
+    right: 1.25rem;
+  }
+}
 </style>
 
 

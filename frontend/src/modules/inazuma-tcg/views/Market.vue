@@ -5,9 +5,12 @@ import MarketPublish from '../components/MarketPublish.vue';
 const publishing = ref(false);
 const publishRef = ref<InstanceType<typeof MarketPublish> | null>(null);
 import BackButton from '../components/BackButton.vue';
+import ConfirmationDialog from '../components/ConfirmationDialog.vue';
 import MarketAdCard from '../components/MarketAdCard.vue';
 import MarketAdDetailModal from '../components/MarketAdDetailModal.vue';
 import MarketFilterBar from '../components/MarketFilterBar.vue';
+import MarketRecapDialog from '../components/MarketRecapDialog.vue';
+import { useMarketRealtimeStore } from '../stores/marketRealtimeStore';
 import { useMarketStore } from '../stores/marketStore';
 import type { MarketAdSummary, MarketTab } from '../types/market';
 import { loadStores } from '../utils/loadStores';
@@ -16,6 +19,7 @@ import '../styles/style.css';
 
 const authStore = useAuthStore();
 const marketStore = useMarketStore();
+const realtimeStore = useMarketRealtimeStore();
 
 const gridEl = ref<HTMLElement | null>(null);
 const sentinelEl = ref<HTMLElement | null>(null);
@@ -215,6 +219,7 @@ async function bootstrapAccount(userId: string | null) {
       if (generation !== bootstrapGen) return;
       storesReady.value = true;
       await restoreAnchor({ focus: false });
+      void realtimeStore.onEnterMarket();
       return;
     }
     if (generation !== bootstrapGen) return;
@@ -234,14 +239,16 @@ async function bootstrapAccount(userId: string | null) {
     tasks.push(marketStore.loadTab(activeTab.value, { reset: true }));
   }
   await Promise.all(tasks);
+  if (generation !== bootstrapGen) return;
   await restoreAnchor({ focus: false });
+  void realtimeStore.onEnterMarket();
 }
 
 function onVisibilityChange() {
   if (document.visibilityState === 'visible' && authStore.user?.id) {
-    if (publishing.value) {
+    if (publishing.value && realtimeStore.status !== 'connected') {
       void publishRef.value?.refresh();
-    } else {
+    } else if (realtimeStore.status !== 'connected') {
       void marketStore.syncMarket({ validate: true });
     }
   }
@@ -251,7 +258,7 @@ function onOnline() {
   if (authStore.user?.id) {
     if (publishing.value) {
       void publishRef.value?.refresh();
-    } else {
+    } else if (realtimeStore.status !== 'connected') {
       void marketStore.syncMarket({ validate: true });
     }
   }
@@ -277,6 +284,7 @@ onMounted(async () => {
 onBeforeUnmount(() => {
   captureAnchor();
   observer?.disconnect();
+  realtimeStore.onLeaveMarket();
   marketStore.stopClockTicker();
   document.removeEventListener('visibilitychange', onVisibilityChange);
   window.removeEventListener('online', onOnline);
@@ -405,9 +413,11 @@ onBeforeUnmount(() => {
         </div>
 
         <div
-          v-if="!publishing && marketStore.hasPendingRefresh"
+          v-if="!publishing"
           role="status"
-          data-testid="market-pending-refresh"
+          :class="{ invisible: !marketStore.hasPendingRefresh }"
+          :inert="!marketStore.hasPendingRefresh"
+          :data-testid="marketStore.hasPendingRefresh ? 'market-pending-refresh' : undefined"
           class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-sky-400/50 bg-sky-950/50 px-4 py-2.5 text-sm text-sky-100"
         >
           <span>La liste a été mise à jour sur le serveur.</span>
@@ -562,8 +572,25 @@ onBeforeUnmount(() => {
       </template>
     </div>
 
-    <!-- Read-only Detail Modal -->
+    <!-- Detail Modal -->
     <MarketAdDetailModal v-if="storesReady && marketStore.openDetail" v-show="!marketStore.awaitingValidation" @close="handleCloseDetail" />
+
+    <!-- Concurrency explanation modal (takes priority over generic closedNotice) -->
+    <ConfirmationDialog
+      v-if="marketStore.tradeConcurrencyNotice"
+      hide-cancel
+      confirm-label="Compris"
+      @confirm="marketStore.dismissTradeConcurrencyNotice()"
+      @cancel="marketStore.dismissTradeConcurrencyNotice()"
+    >
+      <template #title>Offre non modifiable</template>
+      <p data-testid="trade-concurrency-message" class="text-center text-sm text-gray-200">
+        {{ marketStore.tradeConcurrencyNotice }}
+      </p>
+    </ConfirmationDialog>
+
+    <!-- Temporary offline outcomes recap (opens ONLY inside Market, never on Home) -->
+    <MarketRecapDialog v-if="storesReady && !marketStore.tradeConcurrencyNotice" />
   </div>
 </template>
 

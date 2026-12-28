@@ -1,0 +1,35 @@
+// Ajouter temporairement à une copie de frontend/tests/realtime.test.mjs dans le même dossier.
+// Lancer depuis la racine avec Node 24 et les dépendances frontend du projet.
+test('A09 · Après rupture SSE hors marché, rattraper les ressources sans événement métier ultérieur', async () => {
+  setActivePinia(createPinia());
+  const { useMarketSignalStore } = await import(marketSignalStoreUrl);
+  const signals = useMarketSignalStore();
+  const market = useMarketStore(), rt = useMarketRealtimeStore();
+  const streams = [createFakeStreamResponse(), createFakeStreamResponse()];
+  let calls = 0;
+  globalThis.__rtMocks = makeDefaultMocks();
+  globalThis.__rtMocks.stream = async () => streams[calls++].response;
+  const wait = async predicate => {
+    for (let i=0; i<250; i++) {
+      if (predicate()) return;
+      await new Promise(resolve=>setTimeout(resolve,20));
+    }
+    assert.fail('Condition de connexion non atteinte');
+  };
+  const hello = i => streams[i].push('event: connected\ndata: {"sessionId":"s'+i+'","serverTime":"2026-12-27T10:00:00Z"}\n\n');
+  try {
+    market.ensureAccount('user-a');
+    rt.connect('user-a');
+    hello(0);
+    await wait(()=>rt.status==='connected');
+    const before = [signals.balanceVersion, signals.inventoryVersion, signals.lineupsVersion];
+    streams[0].close();
+    await wait(()=>calls===2);
+    hello(1);
+    await wait(()=>rt.status==='connected');
+    await new Promise(resolve=>setTimeout(resolve,500));
+    const after = [signals.balanceVersion, signals.inventoryVersion, signals.lineupsVersion];
+    assert.deepEqual(after.map((v,i)=>v>before[i]),[true,true,true],
+      'Signaux attendus pour solde, inventaire et compositions après reconnexion SSE. Avant '+before+' après '+after);
+  } finally { rt.disconnect(); streams.forEach(s=>s.close()); }
+});

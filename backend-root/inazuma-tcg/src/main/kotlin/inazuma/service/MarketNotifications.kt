@@ -15,7 +15,7 @@ internal data class Notice(val id: String, val type: Outcome, val createdAt: Str
 
 internal class MarketNotifications(private val rules: MarketRules, private val clock: (() -> Instant)? = null) {
     fun record(tx: MarketTx, event: UUID, recipient: UUID, type: Outcome, models: List<Long>,
-               amount: Long? = null, given: List<Long> = emptyList()) = with(tx) {
+               amount: Long? = null, given: List<Long> = emptyList(), role: String? = null) = with(tx) {
         require(models.size in 1..rules.lot && given.size <= rules.lot)
         require((models + given).all { it > 0 })
         require((type == Outcome.TRADE_COMPLETED) == given.isNotEmpty())
@@ -25,11 +25,16 @@ internal class MarketNotifications(private val rules: MarketRules, private val c
             putJsonArray("models") { models.forEach { add(it.toString()) } }
             if (amount != null) put("amount", amount.toString())
             if (given.isNotEmpty()) putJsonArray("given") { given.forEach { add(it.toString()) } }
+            if (role != null) put("role", role)
         }
         val added = ids("""INSERT INTO market_notification(event_id,user_id,type_id,created_at,payload)
             VALUES(?,?,?,?,?::jsonb) ON CONFLICT(event_id,user_id) DO NOTHING RETURNING id""",
             event, recipient, type.id, now(), payload.toString())
-        if (added.isNotEmpty()) events += Invalidation("notices",recipient)
+        if (added.isNotEmpty()) {
+            events += Invalidation("notices", recipient)
+            signals += MarketRealtimeSignal("notices.changed", "PRIVATE", recipients = setOf(recipient), noticeId = added.single())
+            signals += MarketRealtimeSignal("alerts.changed", "PRIVATE", recipients = setOf(recipient))
+        }
     }
 
     fun pending(actor: UUID) = marketWrite(clock = clock) {
@@ -40,17 +45,46 @@ internal class MarketNotifications(private val rules: MarketRules, private val c
         }
     }
 
-    fun acknowledge(actor: UUID, presented: Set<Long>) = marketWrite {
+    fun pendingPage(actor: UUID, limit: Int? = 100): JsonObject = marketWrite(clock = clock) {
+        val at = now()
+        val rows = query("""SELECT id,type_id,created_at,payload FROM market_notification
+            WHERE user_id=? AND created_at>? ORDER BY created_at ASC,id ASC LIMIT ?""",
+            actor, at - rules.retention, limit?.plus(1)) { row ->
+            val type = Outcome.entries.single { it.id == row.getLong(2) }
+            val payload = Json.parseToJsonElement(row.getString(4)).jsonObject
+            buildJsonObject {
+                put("id", row.getString(1))
+                put("type", type.name)
+                put("createdAt", row.getTimestamp(3).toInstant().toString())
+                put("payload", payload)
+            }
+        }
+        val hasMore = limit != null && rows.size > limit
+        buildJsonObject {
+            put("serverTime", at.toString())
+            put("notices", JsonArray(if (limit == null) rows else rows.take(limit)))
+            put("hasMore", hasMore)
+        }
+    }
+
+    fun acknowledge(actor: UUID, presented: Set<Long>) = marketWrite(clock = clock) {
         if (presented.isNotEmpty() && ids("""DELETE FROM market_notification
-            WHERE user_id=? AND id IN (${presented.joinToString()}) RETURNING id""",actor).isNotEmpty())
+            WHERE user_id=? AND created_at>? AND id IN (${presented.joinToString()}) RETURNING id""", actor, now() - rules.retention).isNotEmpty()) {
             events += Invalidation("notices",actor)
+            signals += MarketRealtimeSignal("notices.changed", "PRIVATE", recipients = setOf(actor))
+            signals += MarketRealtimeSignal("alerts.changed", "PRIVATE", recipients = setOf(actor))
+        }
     }
 
     fun purge() = marketWrite(clock = clock) {
         val at = now()
-        ids("""DELETE FROM market_notification WHERE id IN (SELECT id FROM market_notification
-            WHERE created_at<=? ORDER BY created_at LIMIT ? FOR UPDATE SKIP LOCKED) RETURNING id""",
-            at - rules.retention, rules.batch)
+        val expiredUsers = query("""DELETE FROM market_notification WHERE id IN (SELECT id FROM market_notification
+            WHERE created_at<=? ORDER BY created_at LIMIT ? FOR UPDATE SKIP LOCKED) RETURNING user_id""",
+            at - rules.retention, rules.batch) { it.getObject(1, UUID::class.java) }.distinct()
+        for (uid in expiredUsers) {
+            signals += MarketRealtimeSignal("notices.changed", "PRIVATE", recipients = setOf(uid))
+            signals += MarketRealtimeSignal("alerts.changed", "PRIVATE", recipients = setOf(uid))
+        }
         ids("""DELETE FROM market_command WHERE (user_id,operation_id) IN (SELECT user_id,operation_id
             FROM market_command WHERE expires_at<=? ORDER BY expires_at LIMIT ? FOR UPDATE SKIP LOCKED)
             RETURNING 1""", at, rules.batch)

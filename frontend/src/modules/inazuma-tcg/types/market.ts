@@ -214,3 +214,64 @@ export interface TradeDetailResponse {
   wishes: MarketWish[];
   offers: TradeOfferDetail[];
 }
+
+export type MarketNoticeType = 'AUCTION_WON' | 'AUCTION_SOLD' | 'TRADE_COMPLETED' | 'AUCTION_UNSOLD';
+
+export interface MarketNoticePayload {
+  models: string[];
+  amount?: string;
+  given?: string[];
+  role?: 'SELLER' | 'BUYER';
+}
+
+export interface MarketNotice {
+  id: string;
+  type: MarketNoticeType;
+  createdAt: string;
+  payload: MarketNoticePayload;
+}
+
+export interface MarketNoticesResponse {
+  serverTime: string;
+  notices: MarketNotice[];
+  hasMore: boolean;
+}
+
+export type MarketRealtimeEventType =
+  | 'ad.updated'
+  | 'ad.removed'
+  | 'ad.access_lost'
+  | 'alerts.changed'
+  | 'balance.changed'
+  | 'inventory.changed'
+  | 'lineups.changed'
+  | 'notices.changed'
+  | 'toast'
+  | 'resync';
+
+export interface MarketRealtimeEvent {
+  id: string;
+  type: MarketRealtimeEventType;
+  adId?: string;
+  adType?: MarketAdType;
+  version?: string;
+  state?: MarketAdState;
+  offerId?: string;
+  toastKind?: string;
+  noticeIds?: string[];
+  reason?: string;
+  serverTime: string;
+}
+
+export interface MarketToastItem {
+  id: string;
+  dedupKey: string;
+  kind: string;
+  title: string;
+  message: string;
+  accent: 'yellow' | 'blue' | 'purple' | 'emerald' | 'rose';
+  noticeId?: string;
+  adId?: string;
+  count?: number;
+  createdAtMs: number;
+}

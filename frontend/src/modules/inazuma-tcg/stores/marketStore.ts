@@ -21,6 +21,7 @@ import type {
   MarketCatalog,
   MarketCatalogModel,
   MarketFilterState,
+  MarketRealtimeEvent,
   MarketSort,
   MarketTab,
   TradeDetailResponse,
@@ -127,11 +128,33 @@ export const useMarketStore = defineStore('market', () => {
   const listError = ref<string | null>(null);
   const hasPendingRefresh = computed(() => tabMemory.value[activeTab.value].pendingRefresh);
   const closedNotice = ref<string | null>(null);
+  const tradeConcurrencyNotice = ref<string | null>(null);
+  const editingTradeContext = ref<{ adId: string; mode: 'create' | 'edit'; offerId?: string } | null>(null);
 
   const openDetail = ref<OpenDetailState | null>(null);
+  const auctionBidDrafts = ref<Map<string, { value: string; custom: boolean }>>(new Map());
   const favoriteInFlight = ref<Set<string>>(new Set());
   const favoriteOps = new Map<string, { target: boolean; operationId: string }>();
   const purgedAdIds = new Set<string>();
+  const suppressedCloseAdIds = new Set<string>();
+
+  const balanceVersion = ref(0);
+  const inventoryVersion = ref(0);
+  const lineupsVersion = ref(0);
+
+  let rtAdBatchTimer: ReturnType<typeof setTimeout> | null = null;
+  let rtAdInFlight = false;
+  let rtAdRescanNeeded = false;
+  const rtPendingAdIds = new Set<string>();
+  let rtNeedHeadCheck = false;
+  let rtAlertsInFlight = false;
+  let rtAlertsPending = false;
+  let rtBalanceInFlight = false;
+  let rtBalancePending = false;
+  let rtCatalogInFlight = false;
+  let rtCatalogPending = false;
+  let rtDetailInFlight = false;
+  let rtDetailPending = false;
 
   const clockSync = ref<ClockSync | null>(null);
   const monoTick = ref<number>(typeof performance !== 'undefined' ? performance.now() : Date.now());
@@ -273,7 +296,10 @@ export const useMarketStore = defineStore('market', () => {
     isLoadingMore.value = false;
     listError.value = null;
     closedNotice.value = null;
+    tradeConcurrencyNotice.value = null;
+    editingTradeContext.value = null;
     openDetail.value = null;
+    auctionBidDrafts.value = new Map();
     favoriteInFlight.value = new Set();
     favoriteOps.clear();
     session++;
@@ -284,7 +310,24 @@ export const useMarketStore = defineStore('market', () => {
     syncGen++;
     changedAt.clear();
     purgedAdIds.clear();
+    suppressedCloseAdIds.clear();
     lastBoundarySync.clear();
+    if (rtAdBatchTimer) {
+      clearTimeout(rtAdBatchTimer);
+      rtAdBatchTimer = null;
+    }
+    rtPendingAdIds.clear();
+    rtNeedHeadCheck = false;
+    rtAdInFlight = false;
+    rtAdRescanNeeded = false;
+    rtAlertsInFlight = false;
+    rtAlertsPending = false;
+    rtBalanceInFlight = false;
+    rtBalancePending = false;
+    rtCatalogInFlight = false;
+    rtCatalogPending = false;
+    rtDetailInFlight = false;
+    rtDetailPending = false;
   }
 
   function ensureAccount(userId: string | null) {
@@ -394,16 +437,19 @@ export const useMarketStore = defineStore('market', () => {
     }
   }
 
+  let noticeHintRevision = 0;
+
   async function loadAlerts() {
     if (!accountId.value) return;
     const gen = ++alertsGen;
+    const revision = noticeHintRevision;
     const acct = accountId.value;
     alertsAbort?.abort();
     alertsAbort = new AbortController();
     try {
       const res = await fetchMarketAlerts(alertsAbort.signal);
       if (gen !== alertsGen || acct !== accountId.value) return;
-      alerts.value = res;
+      alerts.value = revision === noticeHintRevision ? res : { ...res, hasPendingNotices: alerts.value.hasPendingNotices };
       updateClock(res.serverTime);
     } catch (e) {
       if (gen !== alertsGen || acct !== accountId.value) return;
@@ -631,7 +677,17 @@ export const useMarketStore = defineStore('market', () => {
       detailAbort?.abort();
       detailGen++;
       openDetail.value = null;
-      if (options.notifyIfOpen) {
+      if (editingTradeContext.value?.adId === adId) {
+        const ctx = editingTradeContext.value;
+        editingTradeContext.value = null;
+        if (options.notifyIfOpen) {
+          closedNotice.value = null;
+          tradeConcurrencyNotice.value =
+            ctx.mode === 'edit'
+              ? 'Votre offre n’est plus modifiable car cette annonce a été clôturée.'
+              : 'Votre proposition ne peut plus être envoyée car cette annonce a été clôturée.';
+        }
+      } else if (options.notifyIfOpen) {
         closedNotice.value = "Cette annonce n'est plus accessible.";
       }
     }
@@ -639,6 +695,19 @@ export const useMarketStore = defineStore('market', () => {
 
   function dismissClosedNotice() {
     closedNotice.value = null;
+  }
+
+  function setEditingTradeContext(ctx: { adId: string; mode: 'create' | 'edit'; offerId?: string } | null) {
+    editingTradeContext.value = ctx;
+  }
+
+  function setTradeConcurrencyNotice(message: string | null) {
+    if (message) closedNotice.value = null;
+    tradeConcurrencyNotice.value = message;
+  }
+
+  function dismissTradeConcurrencyNotice() {
+    tradeConcurrencyNotice.value = null;
   }
 
   async function openAdDetail(adId: string, type: MarketAdType): Promise<void> {
@@ -689,9 +758,37 @@ export const useMarketStore = defineStore('market', () => {
   }
 
   function closeAdDetail() {
+    if (openDetail.value?.type === 'AUCTION') {
+      clearAuctionBidDraft(openDetail.value.adId);
+    }
     detailAbort?.abort();
     detailGen++;
     openDetail.value = null;
+  }
+
+  function bidDraftKey(adId: string): string {
+    return `${accountId.value ?? ''}:${adId}`;
+  }
+
+  function getAuctionBidDraft(adId: string): { value: string; custom: boolean } | undefined {
+    if (!accountId.value) return undefined;
+    return auctionBidDrafts.value.get(bidDraftKey(adId));
+  }
+
+  function setAuctionBidDraft(adId: string, value: string, custom: boolean) {
+    if (!accountId.value) return;
+    const next = new Map(auctionBidDrafts.value);
+    next.set(bidDraftKey(adId), { value, custom });
+    auctionBidDrafts.value = next;
+  }
+
+  function clearAuctionBidDraft(adId: string) {
+    if (!accountId.value) return;
+    const key = bidDraftKey(adId);
+    if (!auctionBidDrafts.value.has(key)) return;
+    const next = new Map(auctionBidDrafts.value);
+    next.delete(key);
+    auctionBidDrafts.value = next;
   }
 
   function syncSummaryFromAuctionDetail(detail: AuctionDetailResponse) {
@@ -998,7 +1095,324 @@ export const useMarketStore = defineStore('market', () => {
     });
   }
 
+  function setPendingNoticeHint(hasPending: boolean) {
+    noticeHintRevision++;
+    if (alerts.value.hasPendingNotices !== hasPending) {
+      alerts.value = { ...alerts.value, hasPendingNotices: hasPending };
+    }
+  }
+
+  async function refreshAlertsCoalesced() {
+    if (!accountId.value) return;
+    if (rtAlertsInFlight) {
+      rtAlertsPending = true;
+      return;
+    }
+    const epoch = session;
+    rtAlertsInFlight = true;
+    try {
+      do {
+        rtAlertsPending = false;
+        await loadAlerts();
+      } while (rtAlertsPending && epoch === session);
+    } finally {
+      if (epoch === session) rtAlertsInFlight = false;
+    }
+  }
+
+  async function refreshBalanceCoalesced() {
+    if (!accountId.value) return;
+    if (rtBalanceInFlight) {
+      rtBalancePending = true;
+      return;
+    }
+    const epoch = session;
+    rtBalanceInFlight = true;
+    try {
+      do {
+        rtBalancePending = false;
+        await loadBalance();
+      } while (rtBalancePending && epoch === session);
+    } finally {
+      if (epoch === session) rtBalanceInFlight = false;
+    }
+  }
+
+  async function refreshCatalogCoalesced() {
+    if (!accountId.value || !catalogLoaded.value) return;
+    if (rtCatalogInFlight) {
+      rtCatalogPending = true;
+      return;
+    }
+    const epoch = session;
+    rtCatalogInFlight = true;
+    try {
+      do {
+        rtCatalogPending = false;
+        await loadCatalog(true);
+      } while (rtCatalogPending && epoch === session);
+    } finally {
+      if (epoch === session) rtCatalogInFlight = false;
+    }
+  }
+
+  async function refreshOpenDetailTargeted(adId: string) {
+    if (!accountId.value || openDetail.value?.adId !== adId) return;
+    if (rtDetailInFlight) {
+      rtDetailPending = true;
+      return;
+    }
+    const epoch = session;
+    const acct = accountId.value;
+    rtDetailInFlight = true;
+    try {
+      do {
+        rtDetailPending = false;
+        const cur: OpenDetailState | null = openDetail.value;
+        if (!cur || cur.adId !== adId || purgedAdIds.has(adId)) return;
+        const started = revision;
+        const gen = ++detailGen;
+        detailAbort?.abort();
+        detailAbort = new AbortController();
+        try {
+          if (cur.type === 'AUCTION') {
+            const fresh = await fetchAuctionDetail(adId, detailAbort.signal);
+            if (epoch !== session || gen !== detailGen || acct !== accountId.value || purgedAdIds.has(adId)) return;
+            if (changedSince(adId, started) || (openDetail.value?.data && !currentOrNewer(fresh, openDetail.value.data))) {
+              continue;
+            }
+            updateClock(fresh.serverTime);
+            openDetail.value = { adId, type: 'AUCTION', loading: false, error: null, data: fresh };
+            syncSummaryFromAuctionDetail(fresh);
+          } else {
+            const fresh = await fetchTradeDetail(adId, detailAbort.signal);
+            if (epoch !== session || gen !== detailGen || acct !== accountId.value || purgedAdIds.has(adId)) return;
+            if (changedSince(adId, started) || (openDetail.value?.data && !currentOrNewer(fresh, openDetail.value.data))) {
+              continue;
+            }
+            updateClock(fresh.serverTime);
+            openDetail.value = { adId, type: 'TRADE', loading: false, error: null, data: fresh };
+            syncSummaryFromTradeDetail(fresh);
+          }
+        } catch (e) {
+          if (epoch !== session || gen !== detailGen || acct !== accountId.value) return;
+          if (e instanceof DOMException && e.name === 'AbortError') return;
+          if (e instanceof ApiError && e.status === 404) {
+            purgeInaccessibleAd(adId, { notifyIfOpen: !suppressedCloseAdIds.delete(adId) });
+            return;
+          }
+        }
+      } while (rtDetailPending && epoch === session);
+    } finally {
+      if (epoch === session) rtDetailInFlight = false;
+    }
+  }
+
+  async function flushRealtimeAdUpdates() {
+    if (!accountId.value) return;
+    if (rtAdInFlight) {
+      rtAdRescanNeeded = true;
+      return;
+    }
+    const epoch = session;
+    const acct = accountId.value;
+    rtAdInFlight = true;
+    try {
+      do {
+        rtAdRescanNeeded = false;
+        const idsToCheck = Array.from(rtPendingAdIds);
+        const needHead = rtNeedHeadCheck;
+        rtPendingAdIds.clear();
+        rtNeedHeadCheck = false;
+
+        const positions = ALL_TABS.map((scope) => ({
+          scope,
+          indices: new Map(
+            tabMemory.value[scope].slots.flatMap((slot, index) =>
+              slot.kind === 'ad' ? [[slot.id, index] as const] : [],
+            ),
+          ),
+        }));
+        const loadedIds = idsToCheck.filter((id) => positions.some(({ indices }) => indices.has(id)));
+        const start = revision;
+        const gen = listGen;
+
+        if (loadedIds.length > 0) {
+          for (let i = 0; i < loadedIds.length && epoch === session && acct === accountId.value; i += 60) {
+            const batch = loadedIds.slice(i, i + 60);
+            try {
+              const result = await recheckMarketAds(batch, filters.value);
+              if (epoch !== session || gen !== listGen || acct !== accountId.value) return;
+              updateClock(result.serverTime);
+              const found = new Map(result.items.map((ad) => [ad.id, ad]));
+              for (const id of batch) {
+                if (changedSince(id, start)) continue;
+                const ad = found.get(id);
+                if (!ad) {
+                  for (const { scope, indices } of positions) {
+                    if (indices.has(id)) tabMemory.value[scope].pendingRefresh = true;
+                  }
+                  purgeInaccessibleAd(id, { notifyIfOpen: !suppressedCloseAdIds.delete(id) });
+                  continue;
+                }
+                for (const { scope, indices } of positions) {
+                  const slots = tabMemory.value[scope].slots;
+                  const index = indices.get(id);
+                  if (index === undefined || slots[index]?.id !== id) continue;
+                  const slot = slots[index];
+                  if (slot?.kind !== 'ad' || !currentOrNewer(ad, slot.ad)) continue;
+                  if (result.members[scope].includes(id)) {
+                    slot.ad = ad;
+                  } else {
+                    slots[index] = { kind: 'neutral', id };
+                    tabMemory.value[scope].pendingRefresh = true;
+                  }
+                }
+              }
+            } catch {
+              // Transient error: keep current visible state, next reconnect/resync reconciles.
+            }
+          }
+        }
+
+        const tab = activeTab.value;
+        const mem = tabMemory.value[tab];
+        const hasInvalidPriceFilter =
+          tab === 'MARKET' &&
+          filters.value.type !== 'TRADE' &&
+          Boolean(validatePriceBounds(filters.value.minPrice, filters.value.maxPrice));
+        if (needHead && mem.loaded && !hasInvalidPriceFilter && epoch === session && acct === accountId.value) {
+          try {
+            const page = await fetchMarketAds({
+              tab,
+              sort: sorts.value[tab],
+              filters: tab === 'MARKET' ? filters.value : undefined,
+              limit: 24,
+            });
+            if (epoch !== session || gen !== listGen || acct !== accountId.value || activeTab.value !== tab) return;
+            updateClock(page.serverTime);
+            const slots = mem.slots;
+            if (slots.length === 0) {
+              if (page.items.length > 0) {
+                mergePage(mem.slots, page.items, start);
+                mem.nextCursor = page.nextCursor;
+              }
+              mem.pendingRefresh = false;
+            } else {
+              const headChanged =
+                page.items.some((ad, index) => slots[index]?.kind !== 'ad' || slots[index]?.id !== ad.id) ||
+                page.items.length < Math.min(slots.length, 24);
+              if (headChanged) mem.pendingRefresh = true;
+            }
+          } catch {
+            // Keep existing grid stable on transient network failure.
+          }
+        }
+      } while ((rtAdRescanNeeded || rtPendingAdIds.size > 0 || rtNeedHeadCheck) && epoch === session);
+    } finally {
+      if (epoch === session) rtAdInFlight = false;
+    }
+  }
+
+  function scheduleRealtimeAdFlush() {
+    if (rtAdBatchTimer !== null) return;
+    const epoch = session;
+    rtAdBatchTimer = setTimeout(() => {
+      rtAdBatchTimer = null;
+      if (epoch === session) void flushRealtimeAdUpdates();
+    }, 50);
+  }
+
+  function applyRealtimeEvent(ev: MarketRealtimeEvent) {
+    if (!accountId.value) return;
+    updateClock(ev.serverTime);
+
+    switch (ev.type) {
+      case 'ad.updated': {
+        const adId = ev.adId;
+        if (!adId) return;
+        // If open detail matches this ad, check version monotonicity before targeted detail refresh.
+        if (openDetail.value?.adId === adId) {
+          const cur = openDetail.value.data;
+          if (!cur || !ev.version || BigInt(ev.version) >= BigInt(cur.version)) {
+            void refreshOpenDetailTargeted(adId);
+          }
+        }
+        // Check if this ad is present in any loaded tab or might affect active tab head/order.
+        let inAnyLoadedTab = false;
+        let versionFresh = true;
+        for (const tab of ALL_TABS) {
+          const slot = tabMemory.value[tab].slots.find((s) => s.id === adId);
+          if (slot) {
+            inAnyLoadedTab = true;
+            if (slot.kind === 'ad' && ev.version && BigInt(ev.version) < BigInt(slot.ad.version)) {
+              versionFresh = false;
+            }
+          }
+        }
+        if (inAnyLoadedTab && versionFresh) {
+          rtPendingAdIds.add(adId);
+        }
+        if (tabMemory.value[activeTab.value].loaded) {
+          rtNeedHeadCheck = true;
+        }
+        if (rtPendingAdIds.size > 0 || rtNeedHeadCheck) {
+          scheduleRealtimeAdFlush();
+        }
+        break;
+      }
+
+      case 'ad.removed':
+      case 'ad.access_lost': {
+        const adId = ev.adId;
+        if (!adId) return;
+        const suppress = suppressedCloseAdIds.delete(adId);
+        for (const tab of ALL_TABS) {
+          if (tabMemory.value[tab].slots.some((s) => s.kind === 'ad' && s.id === adId)) {
+            tabMemory.value[tab].pendingRefresh = true;
+          }
+        }
+        purgeInaccessibleAd(adId, { notifyIfOpen: !suppress });
+        break;
+      }
+
+      case 'alerts.changed': {
+        void refreshAlertsCoalesced();
+        break;
+      }
+
+      case 'balance.changed': {
+        balanceVersion.value++;
+        void refreshBalanceCoalesced();
+        break;
+      }
+
+      case 'inventory.changed': {
+        inventoryVersion.value++;
+        void refreshCatalogCoalesced();
+        break;
+      }
+
+      case 'lineups.changed': {
+        lineupsVersion.value++;
+        break;
+      }
+
+      case 'resync': {
+        balanceVersion.value++;
+        inventoryVersion.value++;
+        lineupsVersion.value++;
+        void syncMarket();
+        break;
+      }
+    }
+  }
+
   return {
+    balanceVersion,
+    inventoryVersion,
+    invalidateInventory() { inventoryVersion.value++; },
+    lineupsVersion,
     awaitingValidation,
     accountId,
     activeTab,
@@ -1028,6 +1442,8 @@ export const useMarketStore = defineStore('market', () => {
     listError,
     hasPendingRefresh,
     closedNotice,
+    tradeConcurrencyNotice,
+    editingTradeContext,
     openDetail,
     favoriteInFlight,
     clockSync,
@@ -1044,20 +1460,110 @@ export const useMarketStore = defineStore('market', () => {
       tabMemory.value.MY_ADS = emptyTabMemory();
       await loadTab('MY_ADS', { reset: true });
     },
-    invalidateAfterMutation(kind: 'publish' | 'cancel' | 'wishes', adId?: string) {
+    invalidateAfterMutation(
+      kind:
+        | 'publish'
+        | 'cancel'
+        | 'wishes'
+        | 'bid'
+        | 'accept'
+        | 'reject'
+        | 'publish_auction'
+        | 'publish_trade'
+        | 'auction_bid'
+        | 'auction_cancel'
+        | 'auction_accept'
+        | 'auction_reject'
+        | 'trade_cancel'
+        | 'trade_wishes'
+        | 'trade_offer_create'
+        | 'trade_offer_edit'
+        | 'trade_offer_withdraw'
+        | 'trade_offer_validate'
+        | 'trade_offer_reject'
+        | 'trade_offer_accept',
+      adId?: string,
+    ) {
       if (!accountId.value) return;
-      if (kind === 'publish') {
+      if (kind === 'publish' || kind === 'publish_auction' || kind === 'publish_trade') {
         if (activeTab.value !== 'MY_ADS') {
           tabMemory.value.MY_ADS = emptyTabMemory();
         }
         void syncMarket();
         return;
       }
-      if (kind === 'cancel' && adId) {
+      // NEVER purge a trade ad solely because of trade_offer_reject or trade_offer_withdraw:
+      // only unconditionally terminal ad mutations purge locally before syncMarket().
+      if (
+        adId &&
+        (kind === 'cancel' ||
+          kind === 'accept' ||
+          kind === 'reject' ||
+          kind === 'auction_cancel' ||
+          kind === 'auction_accept' ||
+          kind === 'auction_reject' ||
+          kind === 'trade_cancel' ||
+          kind === 'trade_offer_accept')
+      ) {
+        suppressedCloseAdIds.add(adId);
         purgeInaccessibleAd(adId, { notifyIfOpen: false });
+      }
+      if (kind === 'bid' || kind === 'auction_bid') {
+        if (adId) clearAuctionBidDraft(adId);
+        if (activeTab.value !== 'MY_OFFERS') {
+          tabMemory.value.MY_OFFERS.loaded = false;
+        }
+      }
+      if (
+        kind === 'trade_offer_create' ||
+        kind === 'trade_offer_edit' ||
+        kind === 'trade_offer_withdraw' ||
+        kind === 'trade_offer_accept'
+      ) {
+        if (activeTab.value !== 'MY_OFFERS') {
+          tabMemory.value.MY_OFFERS.loaded = false;
+        }
       }
       void syncMarket();
     },
+    async afterAuctionBidSuccess(adId: string) {
+      clearAuctionBidDraft(adId);
+      if (activeTab.value !== 'MY_OFFERS') {
+        tabMemory.value.MY_OFFERS.loaded = false;
+      }
+      await syncMarket();
+    },
+    async afterTradeMutationSuccess(
+      action:
+        | 'trade_cancel'
+        | 'trade_wishes'
+        | 'trade_offer_create'
+        | 'trade_offer_edit'
+        | 'trade_offer_withdraw'
+        | 'trade_offer_validate'
+        | 'trade_offer_reject'
+        | 'trade_offer_accept',
+      adId: string,
+    ) {
+      if (action === 'trade_cancel' || action === 'trade_offer_accept') {
+        suppressedCloseAdIds.add(adId);
+        purgeInaccessibleAd(adId, { notifyIfOpen: false });
+      }
+      if (
+        action === 'trade_offer_create' ||
+        action === 'trade_offer_edit' ||
+        action === 'trade_offer_withdraw' ||
+        action === 'trade_offer_accept'
+      ) {
+        if (activeTab.value !== 'MY_OFFERS') {
+          tabMemory.value.MY_OFFERS.loaded = false;
+        }
+      }
+      await syncMarket();
+    },
+    getAuctionBidDraft,
+    setAuctionBidDraft,
+    clearAuctionBidDraft,
     adHasDiode,
     loadBalance,
     loadCatalog,
@@ -1071,11 +1577,16 @@ export const useMarketStore = defineStore('market', () => {
     saveScrollAnchor,
     purgeInaccessibleAd,
     dismissClosedNotice,
+    setEditingTradeContext,
+    setTradeConcurrencyNotice,
+    dismissTradeConcurrencyNotice,
     openAdDetail,
     closeAdDetail,
     markDetailRenderedRead,
     toggleFavorite,
     syncMarket,
     notifyBoundaryCrossed,
+    setPendingNoticeHint,
+    applyRealtimeEvent,
   };
 });

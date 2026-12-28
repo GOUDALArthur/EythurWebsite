@@ -159,13 +159,27 @@ internal class TradeService(
                         TradeAction.VALIDATE -> {
                             cards.validate(this,id,offer!!.id,offer.version)
                             events += Invalidation("validated",offer.author,id)
+                            signals += MarketRealtimeSignal("alerts.changed", "PRIVATE", recipients = setOf(seller))
+                            signals += MarketRealtimeSignal("alerts.changed", "PRIVATE", recipients = setOf(offer.author))
+                            signals += MarketRealtimeSignal("toast", "PRIVATE", recipients = setOf(offer.author), adId = id, adType = MarketType.TRADE.name, version = root.version + 1, offerId = offer.id, toastKind = "offer_validated")
                         }
                         TradeAction.REJECT, TradeAction.WITHDRAW -> {
                             val withdraw = action == TradeAction.WITHDRAW
+                            captureAd(id)
                             cards.releaseOffer(this,id,offer!!.id,withdraw)
-                            if (!withdraw) events += Invalidation("rejected",offer.author,id)
-                            if (root.state == AdState.AWAITING_DECISION && validated(id).isEmpty())
-                                finish(id,seller,null)
+                            signals += MarketRealtimeSignal("alerts.changed", "PRIVATE", recipients = setOf(seller))
+                            signals += MarketRealtimeSignal("alerts.changed", "PRIVATE", recipients = setOf(offer.author))
+                            if (!withdraw) {
+                                events += Invalidation("rejected",offer.author,id)
+                                signals += MarketRealtimeSignal("toast", "PRIVATE", recipients = setOf(offer.author), adId = id, adType = MarketType.TRADE.name, version = root.version + 1, offerId = offer.id, toastKind = "offer_rejected")
+                            }
+                            if (root.state == AdState.AWAITING_DECISION) {
+                                if (validated(id).isEmpty()) {
+                                    finish(id,seller,null,extraRecipients = setOf(offer.author))
+                                } else {
+                                    signals += MarketRealtimeSignal("ad.access_lost", "PRIVATE", recipients = setOf(offer.author), adId = id, adType = MarketType.TRADE.name)
+                                }
+                            }
                         }
                         TradeAction.ACCEPT -> finish(id,seller,offer!!)
                     }
@@ -196,8 +210,11 @@ internal class TradeService(
                 WHERE id=? RETURNING id""",at,nextAnonymous,offer.id).single()
         }
         ids("INSERT INTO to_form SELECT ?,id FROM user_card WHERE id IN (${selection.joinToString()}) RETURNING user_card_id",offerId)
-        revise(id)
+        val newVersion = revise(id)
         events += Invalidation("received",seller,id)
+        signals += MarketRealtimeSignal("alerts.changed", "PRIVATE", recipients = setOf(seller))
+        signals += MarketRealtimeSignal("alerts.changed", "PRIVATE", recipients = setOf(actor))
+        signals += MarketRealtimeSignal("toast", "PRIVATE", recipients = setOf(seller), adId = id, adType = MarketType.TRADE.name, version = newVersion, offerId = offerId, toastKind = "offer_received")
     }
 
     private fun MarketTx.validated(id: Long) =
@@ -218,25 +235,49 @@ internal class TradeService(
         val live = validated(id)
         if (root.state == AdState.ACTIVE && live.size > 1) {
             ids("UPDATE ad SET state_id=3,decision_at=? WHERE id=? RETURNING id",root.window.decision(rules),id).single()
-            revise(id)
-            for (user in live.map { it.author } + seller) events += Invalidation("decision",user,id)
+            val newVersion = revise(id)
+            val authorized = (live.map { it.author } + seller).toSet()
+            val excludedAuthors = query("SELECT DISTINCT user_id FROM trade_offer WHERE ad_id=?", id) { it.getObject(1, UUID::class.java) }
+                .filter { it !in authorized }
+            signals += MarketRealtimeSignal("ad.updated", "PRIVATE", recipients = authorized, adId = id, adType = MarketType.TRADE.name, version = newVersion, state = AdState.AWAITING_DECISION.name)
+            signals += MarketRealtimeSignal("ad.access_lost", "PUBLIC", excludeRecipients = authorized, adId = id)
+            for (user in authorized) {
+                events += Invalidation("decision",user,id)
+                signals += MarketRealtimeSignal("alerts.changed", "PRIVATE", recipients = setOf(user))
+                signals += MarketRealtimeSignal("toast", "PRIVATE", recipients = setOf(user), adId = id, adType = MarketType.TRADE.name, version = newVersion, toastKind = "decision")
+            }
+            for (user in excludedAuthors) {
+                signals += MarketRealtimeSignal("alerts.changed", "PRIVATE", recipients = setOf(user))
+            }
         } else finish(id,seller,live.singleOrNull(),remaining = live)
     }
 
     private fun MarketTx.rejectPending(id: Long, except: Long? = null, cancelled: Boolean = false) {
+        val topic = if (cancelled) "cancelled" else "rejected"
+        val toastKind = if (cancelled) "cancelled" else "offer_rejected"
         query("""UPDATE trade_offer SET state_id=3,version=version+1,updated_at=greatest(updated_at,?)
             WHERE ad_id=? AND state_id=1 AND id IS DISTINCT FROM ? RETURNING user_id""",now(),id,except) {
             it.getObject(1,UUID::class.java)
-        }.forEach { events += Invalidation(if (cancelled) "cancelled" else "rejected",it,id) }
+        }.forEach {
+            events += Invalidation(topic,it,id)
+            signals += MarketRealtimeSignal("alerts.changed", "PRIVATE", recipients = setOf(it))
+            signals += MarketRealtimeSignal("toast", "PRIVATE", recipients = setOf(it), adId = id, adType = MarketType.TRADE.name, toastKind = toastKind)
+        }
     }
 
     private fun MarketTx.finish(id: Long, seller: UUID, winner: TradeOffer?, cancelled: Boolean = false,
-                                remaining: List<TradeOffer>? = null) {
+                                remaining: List<TradeOffer>? = null, extraRecipients: Set<UUID> = emptySet()) {
+        val snap = captureAd(id)
+        val allOfferAuthors = query("SELECT DISTINCT user_id FROM trade_offer WHERE ad_id=?", id) { it.getObject(1, UUID::class.java) }.toSet()
         if (remaining == null) rejectPending(id,winner?.id,cancelled)
         val others = (remaining ?: validated(id)).filter { it.id != winner?.id }
         cards.releaseValidations(this,id,others.map { it.id })
+        val topic = if (cancelled) "cancelled" else "rejected"
+        val toastKind = if (cancelled) "cancelled" else "offer_rejected"
         for (other in others) {
-            events += Invalidation(if (cancelled) "cancelled" else "rejected",other.author,id)
+            events += Invalidation(topic,other.author,id)
+            signals += MarketRealtimeSignal("alerts.changed", "PRIVATE", recipients = setOf(other.author))
+            signals += MarketRealtimeSignal("toast", "PRIVATE", recipients = setOf(other.author), adId = id, adType = MarketType.TRADE.name, toastKind = toastKind)
         }
         if (winner == null) cards.unsold(this,id,cancelled)
         else {
@@ -246,6 +287,17 @@ internal class TradeService(
             val event = UUID.randomUUID()
             notices.record(this,event,seller,Outcome.TRADE_COMPLETED,payment,given=sale)
             notices.record(this,event,winner.author,Outcome.TRADE_COMPLETED,sale,given=payment)
+        }
+        val wasPrivate = snap != null && !snap.isPublic
+        val privateRecipients = (snap?.authorized.orEmpty() + extraRecipients + seller + listOfNotNull(winner?.author) + others.map { it.author }).toSet()
+        val alertUsers = if (wasPrivate) privateRecipients else (allOfferAuthors + seller + extraRecipients)
+        for (u in alertUsers) {
+            signals += MarketRealtimeSignal("alerts.changed", "PRIVATE", recipients = setOf(u))
+        }
+        if (wasPrivate) {
+            signals += MarketRealtimeSignal("ad.removed", "PRIVATE", recipients = privateRecipients, adId = id, adType = MarketType.TRADE.name)
+        } else {
+            signals += MarketRealtimeSignal("ad.removed", "PUBLIC", adId = id, adType = MarketType.TRADE.name)
         }
         events.removeAll { it.ad == id && it.topic in setOf("decision","ad") }
         ids("DELETE FROM ad WHERE id=? RETURNING id",id).single()

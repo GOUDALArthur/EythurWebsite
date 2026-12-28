@@ -1,0 +1,457 @@
+﻿passage;catégorie;suite;nom;durée;unité;statut;preuve
+bench-check;JVM;MarketNavigationTest;n01BalanceAndAuth;2.072;s;OK;reports/bench-check/junit-xml/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+c1c2-initial;JVM;MarketLot10cTest;c1AndC2SearchSortThreePagesAndStableReturn;20.195;s;KO;reports/c1c2-initial/junit-xml/TEST-com.example.inazuma.service.MarketLot10cTest.xml
+before-fix;JVM;MarketLot10cTest;c3AndC4ReadabilityTooltipsKeyboardTouchAndHome;1.515;s;KO;reports/before-fix/junit-xml/TEST-com.example.inazuma.service.MarketLot10cTest.xml
+before-fix;JVM;MarketLot10cTest;c1AndC2SearchSortThreePagesAndStableReturn;5.962;s;KO;reports/before-fix/junit-xml/TEST-com.example.inazuma.service.MarketLot10cTest.xml
+before-fix-2;JVM;MarketLot10cTest;c3AndC4ReadabilityTooltipsKeyboardTouchAndHome;28.766;s;KO;reports/before-fix-2/junit-xml/TEST-com.example.inazuma.service.MarketLot10cTest.xml
+before-fix-2;JVM;MarketLot10cTest;c1AndC2SearchSortThreePagesAndStableReturn;7.104;s;KO;reports/before-fix-2/junit-xml/TEST-com.example.inazuma.service.MarketLot10cTest.xml
+before-fix-3;JVM;MarketLot10cTest;c3AndC4ReadabilityTooltipsKeyboardTouchAndHome;34.806;s;KO;reports/before-fix-3/junit-xml/TEST-com.example.inazuma.service.MarketLot10cTest.xml
+before-fix-3;JVM;MarketLot10cTest;c1AndC2SearchSortThreePagesAndStableReturn;5.831;s;KO;reports/before-fix-3/junit-xml/TEST-com.example.inazuma.service.MarketLot10cTest.xml
+before-fix-4;JVM;MarketLot10cTest;c3AndC4ReadabilityTooltipsKeyboardTouchAndHome;34.804;s;KO;reports/before-fix-4/junit-xml/TEST-com.example.inazuma.service.MarketLot10cTest.xml
+before-fix-4;JVM;MarketLot10cTest;c1AndC2SearchSortThreePagesAndStableReturn;23.168;s;KO;reports/before-fix-4/junit-xml/TEST-com.example.inazuma.service.MarketLot10cTest.xml
+before-fix-5;JVM;MarketLot10cTest;c3AndC4ReadabilityTooltipsKeyboardTouchAndHome;35.874;s;KO;reports/before-fix-5/junit-xml/TEST-com.example.inazuma.service.MarketLot10cTest.xml
+before-fix-5;JVM;MarketLot10cTest;c1AndC2SearchSortThreePagesAndStableReturn;24.616;s;KO;reports/before-fix-5/junit-xml/TEST-com.example.inazuma.service.MarketLot10cTest.xml
+before-fix-6;JVM;MarketLot10cTest;c3AndC4ReadabilityTooltipsKeyboardTouchAndHome;35.745;s;KO;reports/before-fix-6/junit-xml/TEST-com.example.inazuma.service.MarketLot10cTest.xml
+before-fix-6;JVM;MarketLot10cTest;c1AndC2SearchSortThreePagesAndStableReturn;13.906;s;KO;reports/before-fix-6/junit-xml/TEST-com.example.inazuma.service.MarketLot10cTest.xml
+before-fix-c3c4;JVM;MarketLot10cTest;c3AndC4ReadabilityTooltipsKeyboardTouchAndHome;35.451;s;KO;reports/before-fix-c3c4/junit-xml/TEST-com.example.inazuma.service.MarketLot10cTest.xml
+before-fix-c3c4-2;JVM;MarketLot10cTest;c3AndC4ReadabilityTooltipsKeyboardTouchAndHome;36.915;s;KO;reports/before-fix-c3c4-2/junit-xml/TEST-com.example.inazuma.service.MarketLot10cTest.xml
+before-fix-c3c4-3;JVM;MarketLot10cTest;c3AndC4ReadabilityTooltipsKeyboardTouchAndHome;23.188;s;KO;reports/before-fix-c3c4-3/junit-xml/TEST-com.example.inazuma.service.MarketLot10cTest.xml
+before-fix-c3c4-4;JVM;MarketLot10cTest;c3AndC4ReadabilityTooltipsKeyboardTouchAndHome;23.402;s;KO;reports/before-fix-c3c4-4/junit-xml/TEST-com.example.inazuma.service.MarketLot10cTest.xml
+after-fix;JVM;MarketLot10cTest;c3AndC4ReadabilityTooltipsKeyboardTouchAndHome;23.61;s;OK;reports/after-fix/junit-xml/TEST-com.example.inazuma.service.MarketLot10cTest.xml
+after-fix;JVM;MarketLot10cTest;c1AndC2SearchSortThreePagesAndStableReturn;13.54;s;OK;reports/after-fix/junit-xml/TEST-com.example.inazuma.service.MarketLot10cTest.xml
+verified-1;JVM;AuctionTest;r1Aggregate;1.448;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified-1;JVM;AuctionTest;r1Credit;1.077;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified-1;JVM;AuctionTest;r2;0.912;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified-1;JVM;AuctionTest;r3;0.73;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified-1;JVM;AuctionTest;e01;0.714;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified-1;JVM;AuctionTest;e02;0.713;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified-1;JVM;AuctionTest;e03;0.818;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified-1;JVM;AuctionTest;e04;0.728;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified-1;JVM;AuctionTest;e05;0.772;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified-1;JVM;AuctionTest;e06;0.9;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified-1;JVM;AuctionTest;e07;0.804;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified-1;JVM;AuctionTest;e08;0.865;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified-1;JVM;AuctionTest;e09;0.81;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified-1;JVM;AuctionTest;e10;0.877;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified-1;JVM;AuctionTest;e11;0.85;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified-1;JVM;AuctionTest;e12;0.872;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified-1;JVM;AuctionTest;e13;0.958;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified-1;JVM;AuctionTest;e14;1.679;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified-1;JVM;AuctionTest;e15;2.093;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified-1;JVM;AuctionTest;r1Overflow;0.812;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified-1;JVM;AuctionTest;r1ConcurrentCredit;0.729;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified-1;JVM;LineupPostgresTest;lifecycle;1.266;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.LineupPostgresTest.xml
+verified-1;JVM;LineupRulesTest;limits;0.001;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.LineupRulesTest.xml
+verified-1;JVM;LineupRulesTest;unicode;0.0;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.LineupRulesTest.xml
+verified-1;JVM;LineupRulesTest;identityOwnershipAndRoles;0.001;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.LineupRulesTest.xml
+verified-1;JVM;LineupRulesTest;structure;0.0;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.LineupRulesTest.xml
+verified-1;JVM;MarketContinuousJourneysTest;eContinuousTradeJourney;11.696;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketContinuousJourneysTest.xml
+verified-1;JVM;MarketContinuousJourneysTest;vContinuousAuctionJourney;10.67;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketContinuousJourneysTest.xml
+verified-1;JVM;MarketCoreTest;acquisitionGuard;1.143;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified-1;JVM;MarketCoreTest;a1;0.676;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified-1;JVM;MarketCoreTest;a2;0.702;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified-1;JVM;MarketCoreTest;a3;0.79;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified-1;JVM;MarketCoreTest;a4;1.093;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified-1;JVM;MarketCoreTest;b1;0.81;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified-1;JVM;MarketCoreTest;b2;0.744;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified-1;JVM;MarketCoreTest;b3;0.801;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified-1;JVM;MarketCoreTest;b4;0.827;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified-1;JVM;MarketCoreTest;b5;0.732;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified-1;JVM;MarketCoreTest;c1;0.641;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified-1;JVM;MarketCoreTest;c2;0.792;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified-1;JVM;MarketCoreTest;c3;0.699;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified-1;JVM;MarketCoreTest;c4;0.725;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified-1;JVM;MarketCoreTest;bidAtAdmission;0.693;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified-1;JVM;MarketCoreTest;outbidAndIntegrity;0.679;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified-1;JVM;MarketLot10bTest;b3_c09_10_concurrentValidationsSharedCardWithUnsharedCardsEachLot;0.903;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketLot10bTest.xml
+verified-1;JVM;MarketLot10bTest;b3_c09_06_rejectedReorderedThenRealReplacementWithNewAnonymity;0.817;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketLot10bTest.xml
+verified-1;JVM;MarketLot10bTest;b3_z09_midTransactionFailureRollbackAndUniqueRetry;0.87;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketLot10bTest.xml
+verified-1;JVM;MarketLot10bTest;b4ConfidentialityRightsAndPrivateTransition;1.356;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketLot10bTest.xml
+verified-1;JVM;MarketLot10bTest;b1RelayOrderingAndAckEchoDeduplication;1.051;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketLot10bTest.xml
+verified-1;JVM;MarketLot10bTest;b3_c09_05_lastWithdrawalInDecisionRevokesAccessAndSetsSellerCooldown;0.985;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketLot10bTest.xml
+verified-1;JVM;MarketLot10bTest;b3_c09_07_startingEqualsReserveNoBidsCancelAndExpirySeparately;0.744;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketLot10bTest.xml
+verified-1;JVM;MarketLot10bTest;b3_c09_09_concurrentBidsAndShopSpendReconcileBestBidsLockedAndDebit;0.999;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketLot10bTest.xml
+verified-1;JVM;MarketLot10bTest;b4BrowserSameContextSessionSwitchAndLateResponse;7.712;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketLot10bTest.xml
+verified-1;JVM;MarketLot10cTest;c3AndC4ReadabilityTooltipsKeyboardTouchAndHome;6.322;s;KO;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketLot10cTest.xml
+verified-1;JVM;MarketLot10cTest;c1AndC2SearchSortThreePagesAndStableReturn;13.374;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketLot10cTest.xml
+verified-1;JVM;MarketNavigationTest;n04AndN05CatalogSearchAndSingleCopyFilters;0.8;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified-1;JVM;MarketNavigationTest;localBrowser;12.165;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified-1;JVM;MarketNavigationTest;x13AndX14DecisionLifecycleAndCooldowns;0.998;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified-1;JVM;MarketNavigationTest;n06PricesAndSorting;0.854;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified-1;JVM;MarketNavigationTest;lot08TradeBrowser;10.857;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified-1;JVM;MarketNavigationTest;p11ConcurrentPublication;0.74;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified-1;JVM;MarketNavigationTest;p14AndP15SellerConflictsAndCooldown;0.869;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified-1;JVM;MarketNavigationTest;n01BalanceAndAuth;0.69;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified-1;JVM;MarketNavigationTest;n02FourTabsMatrix;0.902;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified-1;JVM;MarketNavigationTest;n14VolumeAndSqlPlans;0.965;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified-1;JVM;MarketNavigationTest;n12AndN13DiodesAndNotices;0.906;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified-1;JVM;MarketNavigationTest;n09AndN11HttpSummaryAndAccessLoss;0.915;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified-1;JVM;MarketNavigationTest;n03Favorites;0.872;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified-1;JVM;MarketNavigationTest;n07PaginationSnapshotAndSecurity;0.811;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified-1;JVM;MarketNavigationTest;continuationAcrossWindows;1.027;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified-1;JVM;MarketNavigationTest;n03RepeatClosureRace;4.387;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified-1;JVM;MarketNavigationTest;lot07AuctionBrowser;10.882;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified-1;JVM;MarketPostgresTest;destructionAndFusion;0.573;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+verified-1;JVM;MarketPostgresTest;concurrentUniqueness;0.744;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+verified-1;JVM;MarketPostgresTest;setsAndCleanup;0.717;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+verified-1;JVM;MarketPostgresTest;concurrentBackfill;1.775;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+verified-1;JVM;MarketPostgresTest;balancesAndRollbackGuard;0.605;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+verified-1;JVM;MarketPostgresTest;installationsAndCleanRollback;2.86;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+verified-1;JVM;MarketPostgresTest;plans;2.865;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+verified-1;JVM;MarketPostgresTest;specializationAndDates;0.584;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+verified-1;JVM;MarketPostgresTest;atomicFailures;0.828;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+verified-1;JVM;MarketPostgresTest;ownersAndPlacements;0.567;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+verified-1;JVM;MarketPostgresTest;privateObjectsAndIndependentRollbackGuards;0.695;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+verified-1;JVM;MarketPostgresTest;effectiveRoles;0.566;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+verified-1;JVM;MarketRealtimeTest;y03RelayDropReconnectAndResync;1.19;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+verified-1;JVM;MarketRealtimeTest;y15BurstSlowReaderIsolationAndCleanShutdown;0.817;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+verified-1;JVM;MarketRealtimeTest;lot09RealtimeDualInstanceBrowser;35.973;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+verified-1;JVM;MarketRealtimeTest;y13AndY14NoticesAckSecurityAndExactSevenDayExpiry;1.933;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+verified-1;JVM;MarketRealtimeTest;y01AuthUrlTokenRejectionExpiryAndIsolation;1.112;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+verified-1;JVM;MarketRealtimeTest;y02DualInstanceCommitRollbackReplayEchoAndPrivacy;2.045;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+verified-1;JVM;MarketRealtimeTest;y06RefusalUnderReserve;0.908;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+verified-1;JVM;MarketRestartRecoveryTest;b2RealProcessRestartRecoveryAcrossAllDeadlines;7.773;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.MarketRestartRecoveryTest.xml
+verified-1;JVM;TechniqueTransferTest;badgesFollowAllTechniques;0.0;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.TechniqueTransferTest.xml
+verified-1;JVM;TechniqueTransferTest;eligibilityAndIdentity;0.0;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.TechniqueTransferTest.xml
+verified-1;JVM;TechniqueTransferTest;equalRankRequiresUpgradeOnlyAcrossModels;0.0;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.TechniqueTransferTest.xml
+verified-1;JVM;TechniqueTransferTest;conservesEveryManuscript;0.001;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.TechniqueTransferTest.xml
+verified-1;JVM;TradeTest;t07BeforeDeadline;0.721;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified-1;JVM;TradeTest;t12Mixed;0.821;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified-1;JVM;TradeTest;t12ForeignLock;0.885;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified-1;JVM;TradeTest;t10ExplicitDecision;0.825;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified-1;JVM;TradeTest;a04;0.867;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified-1;JVM;TradeTest;t01;0.749;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified-1;JVM;TradeTest;t02;0.724;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified-1;JVM;TradeTest;t03;0.807;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified-1;JVM;TradeTest;t04;0.813;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified-1;JVM;TradeTest;t05;0.795;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified-1;JVM;TradeTest;t06;0.816;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified-1;JVM;TradeTest;t07;0.875;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified-1;JVM;TradeTest;t08;1.025;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified-1;JVM;TradeTest;t09;0.889;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified-1;JVM;TradeTest;t10;1.022;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified-1;JVM;TradeTest;t11;0.97;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified-1;JVM;TradeTest;t12;0.879;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified-1;JVM;TradeTest;t13;0.816;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified-1;JVM;TradeTest;t14;0.975;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified-1;JVM;TradeTest;t15;0.886;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified-1;JVM;TradeTest;t16;1.915;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified-1;JVM;TradeTest;t07ExpiredDestruction;0.774;s;OK;reports/verified-1/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified-1;Diagnostic;test;R1 · Après publication, la grille publique vide peut découvrir le nouvel élément;0.003859;s;OK;reports/verified-1/verified-06-reprise.xml
+verified-1;Diagnostic;test;R2 · Actualiser depuis la publication appelle publishRef.refresh et préserve la grille cachée;0.001296;s;OK;reports/verified-1/verified-06-reprise.xml
+verified-1;Diagnostic;test;R3 · Un succès reçu après démontage ne doit plus proposer de renvoi;0.001402;s;OK;reports/verified-1/verified-06-reprise.xml
+verified-1;Diagnostic;test;R4 · Heure répétée à Paris, caractérisation du problème de conversion;0.000508;s;OK;reports/verified-1/verified-06-reprise.xml
+verified-1;Diagnostic;test;R1 · Après publication, la grille publique vide peut découvrir le nouvel élément;0.003817;s;OK;reports/verified-1/verified-06.xml
+verified-1;Diagnostic;test;R2 · Actualiser depuis la publication ne détruit pas la grille cachée;0.000488;s;IGNORÉ;reports/verified-1/verified-06.xml
+verified-1;Diagnostic;test;R3 · Un succès reçu après démontage ne doit plus proposer de renvoi;0.001380;s;OK;reports/verified-1/verified-06.xml
+verified-1;Diagnostic;test;R4 · Heure répétée à Paris, caractérisation du problème de conversion;0.000885;s;OK;reports/verified-1/verified-06.xml
+verified-1;Diagnostic;test;A06 · Réponse perdue, stockage normal et reprise explicite dans le même écran;0.003956;s;OK;reports/verified-1/verified-a06.xml
+verified-1;Diagnostic;test;A06 · Réponse perdue, stockage quota et reprise explicite dans le même écran;0.000936;s;OK;reports/verified-1/verified-a06.xml
+verified-1;Diagnostic;test;A06 · Réponse perdue, stockage interdit et reprise explicite dans le même écran;0.000433;s;OK;reports/verified-1/verified-a06.xml
+verified-1;Diagnostic;test;A07 · Fermeture puis retour sur la même enchère · normal;0.003435;s;OK;reports/verified-1/verified-a07.xml
+verified-1;Diagnostic;test;A07 · Fermeture puis retour sur la même enchère · lecture-interrompue;0.000994;s;OK;reports/verified-1/verified-a07.xml
+verified-1;Diagnostic;test;A07 · Fermeture puis retour sur la même enchère · issue-inconnue;0.001009;s;OK;reports/verified-1/verified-a07.xml
+verified-1;Node;test;U03 · prix de départ, 99 -> 104, 150 -> 158, pas configuré différent, > 2^53 et dépassement bigint;0.001405;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;U04 · solde 100 000 (30 000 engagés -> 70 000), limites 70 000 / 70 001, entrées invalides et boutons −/+ aux bornes;0.001234;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;U06 · préférence d’anonymat partagée par compte et verrouillage myAnonymous (y compris false) sans écraser la préférence globale;0.001180;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;B1 · Contrôle du banc sur les assertions d’acquittement d’avis;valide un flux nominal A et B complets avec disparition SQL et témoin C muet;0.003053;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;B1 · Contrôle du banc sur les assertions d’acquittement d’avis;échoue si l’ACK d’un acteur (A ou B) est manquant;0.001316;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;B1 · Contrôle du banc sur les assertions d’acquittement d’avis;échoue si l’ACK porte un mauvais identifiant d’avis;0.000354;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;B1 · Contrôle du banc sur les assertions d’acquittement d’avis;échoue si la réponse HTTP d’ACK est en erreur ou si l’avis persiste en SQL;0.000852;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;B1 · Contrôle du banc sur les assertions d’acquittement d’avis;échoue si le témoin C reçoit un avis ou une trame SSE privée;0.000438;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;large ids survive response, route and request without rounding;0.001766;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;Ordre total, égalités stables et absence de cumul artificiel;0.003438;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;Éligibilité indépendante du stock, des favoris et de la progression;0.000406;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;Le premier trou est comblé sans décaler les cartes suivantes;0.002666;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;variant techniques display even when the model has no extra techniques;0.002142;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;variant and model techniques are deduplicated and retain instance progress;0.000261;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;B4 · Client marketStore · Réponse tardive non avortée sur bascule A -> B -> A sans vider les préférences;0.013694;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;C1 · Une réponse de recherche/filtre tardive non avortée est ignorée après changement de critères;0.008928;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;exact bigint balance and price bounds never round via Number;0.001859;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;sortMarketCards orders by rarity DESC, Full Art, Foil, Prismatic, modelId ASC with missing rarity last;0.001274;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;buildMarketAdsQuery transmits public filters only on MARKET and strips prices on TRADE;0.000849;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;monotone clock sync and countdown transitions across scheduled, active, and decision;0.000543;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;alert key extraction distinguishes new outbids and offer transitions without relying on ad version;0.000548;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;sessionStorage prefs and localStorage read markers are strictly isolated per account;0.000726;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;R3 · départ avant accusé, résolution tardive {ok:true}, brouillon intact effacé et pas de bascule forcée;0.012312;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;R3 · départ puis remontage AVANT réponse : la nouvelle instance résout son état dès réception de l’accusé;0.001106;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;R3 · aller-retour A -> B -> A pendant l’envoi : isolation stricte des comptes et stockages;0.001068;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;R3 · ne jamais effacer une commande plus récente ni un brouillon modifié depuis l’envoi;0.001618;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;R3 · refus certain (409), perte de réponse avec rechargement/rejeu identique et expiration;0.003687;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;R3 · modification des souhaits et annulation vendeur : accusé tardif consommé et purge locale;0.002990;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;A06 · perte de réponse (stockage normal), remontage sans auto-renvoi, rejeu identique et A->B->A;0.001930;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;A06 · perte de réponse (stockage quota), remontage sans auto-renvoi, rejeu identique et A->B->A;0.001359;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;A06 · perte de réponse (stockage interdit), remontage sans auto-renvoi, rejeu identique et A->B->A;0.001484;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;A06 · jamais d’ancienne intention persistée, clé corps/enveloppe, anti-résurrection et 5 issues distinctes;0.002314;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;A07 · lecture/suppression/vérification momentanément illisibles : succès, refus certain, nettoyage différé et A->B->A;0.003064;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;Lot 08 · distinction stricte des routes d’échange et refus d’offre non terminal (ne jamais purger sur /reject);0.012421;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;D1 · Dédupliquer deux pages qui se chevauchent après reconstruction;0.008754;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;D2 · Un détail encore autorisé reste ouvert au passage en décision;0.003194;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;D3 · Une synchronisation couvre aussi la troisième page affichée;0.005462;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;D4 · Une ancienne page ne restaure pas une annonce purgée;0.001173;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;D5 · Une ancienne synchronisation ne remplace pas la version 3 par la 2;0.001597;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;D4 · purge après réception puis nouvelle lecture autorisée;0.001027;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;D5 · versions exactes, phase et favori à version égale;0.001417;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;Rang puis sortie de filtre sans perte de droits;0.001689;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;D2 · relecture avant le détail, phase calculée à version stable;0.007755;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;D5 · réponses dans l’ordre et lecture du compte précédent;0.001347;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;Bornes simultanées et reprise automatique après incident;0.001888;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;Favori sans révision métier et réponse après aller-retour du compte;0.001373;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;Page sans nouvel identifiant puis continuation;0.000773;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;R1 · Grille publique vide découvre la nouvelle annonce après publication (MARKET -> MY_ADS -> MARKET);0.000894;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;R1 · Grille personnelle paginée triée et erreur de lecture isolée après succès de publication;0.000958;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;R1 · Grille publique filtrée 3 pages : publication incluse signale le renouvellement, publication exclue ignorée, pas de doublon;0.003675;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;R2 · Actualisation non destructive de la grille masquée (pages, ancre, défilement, filtres et tri conservés);0.002191;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;U07/U15 · isolation de saisie par compte et annonce, Mes offres déjà chargé actualisé après enchère sans détruire MARKET;0.002116;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;U14 · décision vendeur tardive (accept/reject) ferme proprement sans faux avis de perte de droits;0.000743;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;X12/X16 · priorité de la modale de concurrence sur la fermeture générique, Mes offres actualisé et refus d’offre non terminal;0.001405;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;direct replacement removes the source and the displaced copy;0.002975;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;swap only checks the dragged copy and can displace an incompatible keeper;0.000227;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;virtual removal, adjacency, cancellation and stable dirty state;0.000367;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;P04 prix décimaux positifs exacts;0.001614;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;P05 P06 édition, fusion, plafond et égalité stricte;0.001254;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;P07 minuit, secondes et limites variables;0.002200;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;R4 · Europe/Paris repli du 25 octobre 2026 (occurrence unique, double occurrence et restauration périmée);0.115878;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;R4 · Europe/Paris saut du 29 mars 2026 à 02:30 refusé sans décalage silencieux;0.085097;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;R4 · Cas ordinaire sous UTC et rejet hors plage;0.073681;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;Y03 · SSE parser handles split multi-byte UTF-8, multiple frames per chunk, CRLF and comments;0.003010;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;Y01/Y03 · Bounded deduplicator, jittered backoff, and 401/403 no-loop policy;0.000416;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;Y11 · Role-based notice formatting without username leaks and terminal refusal toast grouping;0.000749;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;Y01 · Single SSE stream, no reconnect loop on 401/403, and A -> B -> A late response invalidation;3.189031;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;Y12/Y13 · Frozen recap subset ack, concurrent arrival preserved, ack retry only on presented IDs, cross-device sync;0.157421;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;Y04/Y15 · Coalesced burst updates in place without reordering, ignores stale versions, purges on access loss;0.189848;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;Y10 · Storage helpers tolerate getItem and setItem failures;0.000369;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;Y03/A09 · Subscription gap and repeated SSE loss outside Market;0.936308;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;Y13 · 101 notices in one recap, acknowledged in two batches with concurrent arrival preserved;0.046330;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;A09b · Signal inventaire des éditeurs après reconnexion SSE dans le marché;0.571689;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;Z11 · retry only the failed second batch and stop on account change;0.946040;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;X02 · 3 grilles ordonnées (VALIDATED/REJECTED/PENDING), offres personnelles en tête, auto-ouverture et repli manuel conservé;0.002580;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;X05/X06 · identifiants > 2^53 exacts, découpage par paquets <= 16, délai autorisé en offre et motifs d’indisponibilité;0.000612;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;X07/X08 · édition exige un changement d’ensemble d’exemplaires, séparation vérification en cours vs refus antérieur;0.000484;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Node;test;X15 · description explicite de chaque action d’offre en attente sur le périmètre trades/{id};0.000777;s;OK;reports/verified-1/verified-durable.xml
+verified-1;Build;vue-tsc -b;types;4406;ms;OK;reports/verified-1/checks.csv
+verified-1;Build;vite build;vite;4325;ms;OK;reports/verified-1/verified-vite.log
+verified-1;Chrome simulé;realtime.sim.browser.mjs;realtime.sim;6412;ms;OK;reports/verified-1/verified-realtime.sim.log
+verified-1;Chrome simulé;trade.sim.browser.mjs;trade.sim;11097;ms;OK;reports/verified-1/verified-trade.sim.log
+verified-1;Chrome simulé;auction.sim.browser.mjs;auction.sim;5531;ms;OK;reports/verified-1/verified-auction.sim.log
+verified-1;Chrome simulé;market.browser.mjs;market;16846;ms;OK;reports/verified-1/verified-market.log
+verified-1;Chrome simulé;fusion.browser.mjs;fusion;42282;ms;OK;reports/verified-1/verified-fusion.log
+verified-1;Build;:site-backend:compileKotlin;kotlin;1648;ms;OK;reports/verified-1/verified-kotlin.log
+verified;JVM;AuctionTest;r1Aggregate;0.809;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified;JVM;AuctionTest;r1Credit;0.715;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified;JVM;AuctionTest;r2;0.809;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified;JVM;AuctionTest;r3;0.715;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified;JVM;AuctionTest;e01;0.692;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified;JVM;AuctionTest;e02;0.725;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified;JVM;AuctionTest;e03;0.801;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified;JVM;AuctionTest;e04;0.71;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified;JVM;AuctionTest;e05;0.711;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified;JVM;AuctionTest;e06;0.868;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified;JVM;AuctionTest;e07;0.898;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified;JVM;AuctionTest;e08;0.86;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified;JVM;AuctionTest;e09;0.807;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified;JVM;AuctionTest;e10;0.794;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified;JVM;AuctionTest;e11;0.806;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified;JVM;AuctionTest;e12;0.821;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified;JVM;AuctionTest;e13;0.817;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified;JVM;AuctionTest;e14;1.079;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified;JVM;AuctionTest;e15;1.995;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified;JVM;AuctionTest;r1Overflow;0.688;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified;JVM;AuctionTest;r1ConcurrentCredit;0.717;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.AuctionTest.xml
+verified;JVM;LineupPostgresTest;lifecycle;1.263;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.LineupPostgresTest.xml
+verified;JVM;LineupRulesTest;limits;0.0;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.LineupRulesTest.xml
+verified;JVM;LineupRulesTest;unicode;0.001;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.LineupRulesTest.xml
+verified;JVM;LineupRulesTest;identityOwnershipAndRoles;0.0;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.LineupRulesTest.xml
+verified;JVM;LineupRulesTest;structure;0.0;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.LineupRulesTest.xml
+verified;JVM;MarketContinuousJourneysTest;eContinuousTradeJourney;11.437;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketContinuousJourneysTest.xml
+verified;JVM;MarketContinuousJourneysTest;vContinuousAuctionJourney;10.679;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketContinuousJourneysTest.xml
+verified;JVM;MarketCoreTest;acquisitionGuard;1.143;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified;JVM;MarketCoreTest;a1;0.672;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified;JVM;MarketCoreTest;a2;0.702;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified;JVM;MarketCoreTest;a3;0.805;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified;JVM;MarketCoreTest;a4;1.08;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified;JVM;MarketCoreTest;b1;0.8;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified;JVM;MarketCoreTest;b2;0.749;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified;JVM;MarketCoreTest;b3;0.796;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified;JVM;MarketCoreTest;b4;0.798;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified;JVM;MarketCoreTest;b5;0.838;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified;JVM;MarketCoreTest;c1;0.714;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified;JVM;MarketCoreTest;c2;0.999;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified;JVM;MarketCoreTest;c3;0.771;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified;JVM;MarketCoreTest;c4;0.848;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified;JVM;MarketCoreTest;bidAtAdmission;0.711;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified;JVM;MarketCoreTest;outbidAndIntegrity;0.763;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified;JVM;MarketLot10bTest;b3_c09_10_concurrentValidationsSharedCardWithUnsharedCardsEachLot;0.911;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketLot10bTest.xml
+verified;JVM;MarketLot10bTest;b3_c09_06_rejectedReorderedThenRealReplacementWithNewAnonymity;0.849;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketLot10bTest.xml
+verified;JVM;MarketLot10bTest;b3_z09_midTransactionFailureRollbackAndUniqueRetry;0.871;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketLot10bTest.xml
+verified;JVM;MarketLot10bTest;b4ConfidentialityRightsAndPrivateTransition;1.33;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketLot10bTest.xml
+verified;JVM;MarketLot10bTest;b1RelayOrderingAndAckEchoDeduplication;1.013;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketLot10bTest.xml
+verified;JVM;MarketLot10bTest;b3_c09_05_lastWithdrawalInDecisionRevokesAccessAndSetsSellerCooldown;0.942;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketLot10bTest.xml
+verified;JVM;MarketLot10bTest;b3_c09_07_startingEqualsReserveNoBidsCancelAndExpirySeparately;0.729;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketLot10bTest.xml
+verified;JVM;MarketLot10bTest;b3_c09_09_concurrentBidsAndShopSpendReconcileBestBidsLockedAndDebit;0.899;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketLot10bTest.xml
+verified;JVM;MarketLot10bTest;b4BrowserSameContextSessionSwitchAndLateResponse;7.69;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketLot10bTest.xml
+verified;JVM;MarketLot10cTest;c3AndC4ReadabilityTooltipsKeyboardTouchAndHome;23.988;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketLot10cTest.xml
+verified;JVM;MarketLot10cTest;c1AndC2SearchSortThreePagesAndStableReturn;13.653;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketLot10cTest.xml
+verified;JVM;MarketNavigationTest;n04AndN05CatalogSearchAndSingleCopyFilters;0.821;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified;JVM;MarketNavigationTest;localBrowser;12.111;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified;JVM;MarketNavigationTest;x13AndX14DecisionLifecycleAndCooldowns;0.944;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified;JVM;MarketNavigationTest;n06PricesAndSorting;0.82;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified;JVM;MarketNavigationTest;lot08TradeBrowser;10.707;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified;JVM;MarketNavigationTest;p11ConcurrentPublication;0.74;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified;JVM;MarketNavigationTest;p14AndP15SellerConflictsAndCooldown;0.883;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified;JVM;MarketNavigationTest;n01BalanceAndAuth;0.702;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified;JVM;MarketNavigationTest;n02FourTabsMatrix;0.906;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified;JVM;MarketNavigationTest;n14VolumeAndSqlPlans;0.954;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified;JVM;MarketNavigationTest;n12AndN13DiodesAndNotices;0.87;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified;JVM;MarketNavigationTest;n09AndN11HttpSummaryAndAccessLoss;0.889;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified;JVM;MarketNavigationTest;n03Favorites;0.884;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified;JVM;MarketNavigationTest;n07PaginationSnapshotAndSecurity;0.805;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified;JVM;MarketNavigationTest;continuationAcrossWindows;0.925;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified;JVM;MarketNavigationTest;n03RepeatClosureRace;4.425;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified;JVM;MarketNavigationTest;lot07AuctionBrowser;11.02;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified;JVM;MarketPostgresTest;destructionAndFusion;0.578;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+verified;JVM;MarketPostgresTest;concurrentUniqueness;0.745;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+verified;JVM;MarketPostgresTest;setsAndCleanup;0.707;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+verified;JVM;MarketPostgresTest;concurrentBackfill;1.86;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+verified;JVM;MarketPostgresTest;balancesAndRollbackGuard;0.578;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+verified;JVM;MarketPostgresTest;installationsAndCleanRollback;2.965;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+verified;JVM;MarketPostgresTest;plans;2.932;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+verified;JVM;MarketPostgresTest;specializationAndDates;0.574;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+verified;JVM;MarketPostgresTest;atomicFailures;0.831;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+verified;JVM;MarketPostgresTest;ownersAndPlacements;0.558;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+verified;JVM;MarketPostgresTest;privateObjectsAndIndependentRollbackGuards;0.691;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+verified;JVM;MarketPostgresTest;effectiveRoles;0.603;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+verified;JVM;MarketRealtimeTest;y03RelayDropReconnectAndResync;1.104;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+verified;JVM;MarketRealtimeTest;y15BurstSlowReaderIsolationAndCleanShutdown;0.707;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+verified;JVM;MarketRealtimeTest;lot09RealtimeDualInstanceBrowser;36.087;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+verified;JVM;MarketRealtimeTest;y13AndY14NoticesAckSecurityAndExactSevenDayExpiry;1.791;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+verified;JVM;MarketRealtimeTest;y01AuthUrlTokenRejectionExpiryAndIsolation;1.503;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+verified;JVM;MarketRealtimeTest;y02DualInstanceCommitRollbackReplayEchoAndPrivacy;2.153;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+verified;JVM;MarketRealtimeTest;y06RefusalUnderReserve;0.89;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+verified;JVM;MarketRestartRecoveryTest;b2RealProcessRestartRecoveryAcrossAllDeadlines;7.679;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.MarketRestartRecoveryTest.xml
+verified;JVM;TechniqueTransferTest;badgesFollowAllTechniques;0.0;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.TechniqueTransferTest.xml
+verified;JVM;TechniqueTransferTest;eligibilityAndIdentity;0.0;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.TechniqueTransferTest.xml
+verified;JVM;TechniqueTransferTest;equalRankRequiresUpgradeOnlyAcrossModels;0.0;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.TechniqueTransferTest.xml
+verified;JVM;TechniqueTransferTest;conservesEveryManuscript;0.001;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.TechniqueTransferTest.xml
+verified;JVM;TradeTest;t07BeforeDeadline;0.72;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified;JVM;TradeTest;t12Mixed;0.808;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified;JVM;TradeTest;t12ForeignLock;0.733;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified;JVM;TradeTest;t10ExplicitDecision;0.823;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified;JVM;TradeTest;a04;0.865;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified;JVM;TradeTest;t01;0.748;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified;JVM;TradeTest;t02;0.714;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified;JVM;TradeTest;t03;0.804;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified;JVM;TradeTest;t04;0.811;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified;JVM;TradeTest;t05;0.807;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified;JVM;TradeTest;t06;0.822;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified;JVM;TradeTest;t07;0.898;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified;JVM;TradeTest;t08;0.929;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified;JVM;TradeTest;t09;0.856;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified;JVM;TradeTest;t10;0.995;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified;JVM;TradeTest;t11;0.939;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified;JVM;TradeTest;t12;0.852;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified;JVM;TradeTest;t13;0.92;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified;JVM;TradeTest;t14;0.916;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified;JVM;TradeTest;t15;0.832;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified;JVM;TradeTest;t16;1.801;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified;JVM;TradeTest;t07ExpiredDestruction;0.729;s;OK;reports/verified/junit-xml/TEST-com.example.inazuma.service.TradeTest.xml
+verified;Diagnostic;test;R1 · Après publication, la grille publique vide peut découvrir le nouvel élément;0.004010;s;OK;reports/verified/verified-06-reprise.xml
+verified;Diagnostic;test;R2 · Actualiser depuis la publication appelle publishRef.refresh et préserve la grille cachée;0.001345;s;OK;reports/verified/verified-06-reprise.xml
+verified;Diagnostic;test;R3 · Un succès reçu après démontage ne doit plus proposer de renvoi;0.001419;s;OK;reports/verified/verified-06-reprise.xml
+verified;Diagnostic;test;R4 · Heure répétée à Paris, caractérisation du problème de conversion;0.000518;s;OK;reports/verified/verified-06-reprise.xml
+verified;Diagnostic;test;R1 · Après publication, la grille publique vide peut découvrir le nouvel élément;0.003866;s;OK;reports/verified/verified-06.xml
+verified;Diagnostic;test;R2 · Actualiser depuis la publication ne détruit pas la grille cachée;0.000500;s;IGNORÉ;reports/verified/verified-06.xml
+verified;Diagnostic;test;R3 · Un succès reçu après démontage ne doit plus proposer de renvoi;0.001529;s;OK;reports/verified/verified-06.xml
+verified;Diagnostic;test;R4 · Heure répétée à Paris, caractérisation du problème de conversion;0.000888;s;OK;reports/verified/verified-06.xml
+verified;Diagnostic;test;A06 · Réponse perdue, stockage normal et reprise explicite dans le même écran;0.004597;s;OK;reports/verified/verified-a06.xml
+verified;Diagnostic;test;A06 · Réponse perdue, stockage quota et reprise explicite dans le même écran;0.000418;s;OK;reports/verified/verified-a06.xml
+verified;Diagnostic;test;A06 · Réponse perdue, stockage interdit et reprise explicite dans le même écran;0.000468;s;OK;reports/verified/verified-a06.xml
+verified;Diagnostic;test;A07 · Fermeture puis retour sur la même enchère · normal;0.003906;s;OK;reports/verified/verified-a07.xml
+verified;Diagnostic;test;A07 · Fermeture puis retour sur la même enchère · lecture-interrompue;0.000426;s;OK;reports/verified/verified-a07.xml
+verified;Diagnostic;test;A07 · Fermeture puis retour sur la même enchère · issue-inconnue;0.001024;s;OK;reports/verified/verified-a07.xml
+verified;Node;test;U03 · prix de départ, 99 -> 104, 150 -> 158, pas configuré différent, > 2^53 et dépassement bigint;0.001439;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;U04 · solde 100 000 (30 000 engagés -> 70 000), limites 70 000 / 70 001, entrées invalides et boutons −/+ aux bornes;0.001179;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;U06 · préférence d’anonymat partagée par compte et verrouillage myAnonymous (y compris false) sans écraser la préférence globale;0.001282;s;OK;reports/verified/verified-durable.xml
+verified;Node;B1 · Contrôle du banc sur les assertions d’acquittement d’avis;valide un flux nominal A et B complets avec disparition SQL et témoin C muet;0.001920;s;OK;reports/verified/verified-durable.xml
+verified;Node;B1 · Contrôle du banc sur les assertions d’acquittement d’avis;échoue si l’ACK d’un acteur (A ou B) est manquant;0.001110;s;OK;reports/verified/verified-durable.xml
+verified;Node;B1 · Contrôle du banc sur les assertions d’acquittement d’avis;échoue si l’ACK porte un mauvais identifiant d’avis;0.000374;s;OK;reports/verified/verified-durable.xml
+verified;Node;B1 · Contrôle du banc sur les assertions d’acquittement d’avis;échoue si la réponse HTTP d’ACK est en erreur ou si l’avis persiste en SQL;0.000891;s;OK;reports/verified/verified-durable.xml
+verified;Node;B1 · Contrôle du banc sur les assertions d’acquittement d’avis;échoue si le témoin C reçoit un avis ou une trame SSE privée;0.000593;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;large ids survive response, route and request without rounding;0.001420;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;Ordre total, égalités stables et absence de cumul artificiel;0.001514;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;Éligibilité indépendante du stock, des favoris et de la progression;0.000290;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;Le premier trou est comblé sans décaler les cartes suivantes;0.001160;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;variant techniques display even when the model has no extra techniques;0.002222;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;variant and model techniques are deduplicated and retain instance progress;0.000200;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;B4 · Client marketStore · Réponse tardive non avortée sur bascule A -> B -> A sans vider les préférences;0.012234;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;C1 · Une réponse de recherche/filtre tardive non avortée est ignorée après changement de critères;0.009505;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;exact bigint balance and price bounds never round via Number;0.002494;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;sortMarketCards orders by rarity DESC, Full Art, Foil, Prismatic, modelId ASC with missing rarity last;0.001230;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;buildMarketAdsQuery transmits public filters only on MARKET and strips prices on TRADE;0.000642;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;monotone clock sync and countdown transitions across scheduled, active, and decision;0.000487;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;alert key extraction distinguishes new outbids and offer transitions without relying on ad version;0.000548;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;sessionStorage prefs and localStorage read markers are strictly isolated per account;0.000776;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;R3 · départ avant accusé, résolution tardive {ok:true}, brouillon intact effacé et pas de bascule forcée;0.011526;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;R3 · départ puis remontage AVANT réponse : la nouvelle instance résout son état dès réception de l’accusé;0.001433;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;R3 · aller-retour A -> B -> A pendant l’envoi : isolation stricte des comptes et stockages;0.001032;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;R3 · ne jamais effacer une commande plus récente ni un brouillon modifié depuis l’envoi;0.001033;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;R3 · refus certain (409), perte de réponse avec rechargement/rejeu identique et expiration;0.002572;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;R3 · modification des souhaits et annulation vendeur : accusé tardif consommé et purge locale;0.002151;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;A06 · perte de réponse (stockage normal), remontage sans auto-renvoi, rejeu identique et A->B->A;0.001241;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;A06 · perte de réponse (stockage quota), remontage sans auto-renvoi, rejeu identique et A->B->A;0.000759;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;A06 · perte de réponse (stockage interdit), remontage sans auto-renvoi, rejeu identique et A->B->A;0.000938;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;A06 · jamais d’ancienne intention persistée, clé corps/enveloppe, anti-résurrection et 5 issues distinctes;0.001679;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;A07 · lecture/suppression/vérification momentanément illisibles : succès, refus certain, nettoyage différé et A->B->A;0.002738;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;Lot 08 · distinction stricte des routes d’échange et refus d’offre non terminal (ne jamais purger sur /reject);0.029451;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;D1 · Dédupliquer deux pages qui se chevauchent après reconstruction;0.007380;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;D2 · Un détail encore autorisé reste ouvert au passage en décision;0.002074;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;D3 · Une synchronisation couvre aussi la troisième page affichée;0.004438;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;D4 · Une ancienne page ne restaure pas une annonce purgée;0.000715;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;D5 · Une ancienne synchronisation ne remplace pas la version 3 par la 2;0.001001;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;D4 · purge après réception puis nouvelle lecture autorisée;0.000690;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;D5 · versions exactes, phase et favori à version égale;0.001043;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;Rang puis sortie de filtre sans perte de droits;0.001278;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;D2 · relecture avant le détail, phase calculée à version stable;0.006887;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;D5 · réponses dans l’ordre et lecture du compte précédent;0.001306;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;Bornes simultanées et reprise automatique après incident;0.002550;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;Favori sans révision métier et réponse après aller-retour du compte;0.002175;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;Page sans nouvel identifiant puis continuation;0.001107;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;R1 · Grille publique vide découvre la nouvelle annonce après publication (MARKET -> MY_ADS -> MARKET);0.001159;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;R1 · Grille personnelle paginée triée et erreur de lecture isolée après succès de publication;0.001022;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;R1 · Grille publique filtrée 3 pages : publication incluse signale le renouvellement, publication exclue ignorée, pas de doublon;0.003784;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;R2 · Actualisation non destructive de la grille masquée (pages, ancre, défilement, filtres et tri conservés);0.002397;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;U07/U15 · isolation de saisie par compte et annonce, Mes offres déjà chargé actualisé après enchère sans détruire MARKET;0.002284;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;U14 · décision vendeur tardive (accept/reject) ferme proprement sans faux avis de perte de droits;0.000672;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;X12/X16 · priorité de la modale de concurrence sur la fermeture générique, Mes offres actualisé et refus d’offre non terminal;0.000991;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;direct replacement removes the source and the displaced copy;0.002366;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;swap only checks the dragged copy and can displace an incompatible keeper;0.000267;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;virtual removal, adjacency, cancellation and stable dirty state;0.000411;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;P04 prix décimaux positifs exacts;0.000887;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;P05 P06 édition, fusion, plafond et égalité stricte;0.000925;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;P07 minuit, secondes et limites variables;0.002509;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;R4 · Europe/Paris repli du 25 octobre 2026 (occurrence unique, double occurrence et restauration périmée);0.115619;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;R4 · Europe/Paris saut du 29 mars 2026 à 02:30 refusé sans décalage silencieux;0.082332;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;R4 · Cas ordinaire sous UTC et rejet hors plage;0.074762;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;Y03 · SSE parser handles split multi-byte UTF-8, multiple frames per chunk, CRLF and comments;0.001961;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;Y01/Y03 · Bounded deduplicator, jittered backoff, and 401/403 no-loop policy;0.000329;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;Y11 · Role-based notice formatting without username leaks and terminal refusal toast grouping;0.000633;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;Y01 · Single SSE stream, no reconnect loop on 401/403, and A -> B -> A late response invalidation;3.202580;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;Y12/Y13 · Frozen recap subset ack, concurrent arrival preserved, ack retry only on presented IDs, cross-device sync;0.171150;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;Y04/Y15 · Coalesced burst updates in place without reordering, ignores stale versions, purges on access loss;0.191101;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;Y10 · Storage helpers tolerate getItem and setItem failures;0.000459;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;Y03/A09 · Subscription gap and repeated SSE loss outside Market;1.001500;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;Y13 · 101 notices in one recap, acknowledged in two batches with concurrent arrival preserved;0.046379;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;A09b · Signal inventaire des éditeurs après reconnexion SSE dans le marché;0.628314;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;Z11 · retry only the failed second batch and stop on account change;0.971355;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;X02 · 3 grilles ordonnées (VALIDATED/REJECTED/PENDING), offres personnelles en tête, auto-ouverture et repli manuel conservé;0.002794;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;X05/X06 · identifiants > 2^53 exacts, découpage par paquets <= 16, délai autorisé en offre et motifs d’indisponibilité;0.000629;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;X07/X08 · édition exige un changement d’ensemble d’exemplaires, séparation vérification en cours vs refus antérieur;0.000497;s;OK;reports/verified/verified-durable.xml
+verified;Node;test;X15 · description explicite de chaque action d’offre en attente sur le périmètre trades/{id};0.000789;s;OK;reports/verified/verified-durable.xml
+verified;Build;vue-tsc -b;types;4490;ms;OK;reports/verified/checks.csv
+verified;Build;vite build;vite;4315;ms;OK;reports/verified/verified-vite.log
+verified;Chrome simulé;realtime.sim.browser.mjs;realtime.sim;6237;ms;OK;reports/verified/verified-realtime.sim.log
+verified;Chrome simulé;trade.sim.browser.mjs;trade.sim;10920;ms;OK;reports/verified/verified-trade.sim.log
+verified;Chrome simulé;auction.sim.browser.mjs;auction.sim;5709;ms;OK;reports/verified/verified-auction.sim.log
+verified;Chrome simulé;market.browser.mjs;market;16948;ms;OK;reports/verified/verified-market.log
+verified;Chrome simulé;fusion.browser.mjs;fusion;42207;ms;OK;reports/verified/verified-fusion.log
+verified;Build;:site-backend:compileKotlin;kotlin;1581;ms;OK;reports/verified/verified-kotlin.log

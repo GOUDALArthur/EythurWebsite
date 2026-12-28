@@ -1,0 +1,252 @@
+passage,catégorie,suite,nom,durée,unité,statut
+ref,Diagnostic,diagnostic-a06.mjs,"A06 · Réponse perdue, stockage normal et reprise explicite dans le même écran",4.22,ms,OK
+ref,Diagnostic,diagnostic-a06.mjs,"A06 · Réponse perdue, stockage quota et reprise explicite dans le même écran",1.161,ms,OK
+ref,Diagnostic,diagnostic-a06.mjs,"A06 · Réponse perdue, stockage interdit et reprise explicite dans le même écran",0.5,ms,OK
+ref,Diagnostic,diagnostic-a07.mjs,A07 · Fermeture puis retour sur la même enchère · normal,3.366,ms,OK
+ref,Diagnostic,diagnostic-a07.mjs,A07 · Fermeture puis retour sur la même enchère · lecture-interrompue,2.062,ms,KO
+ref,Diagnostic,diagnostic-a07.mjs,A07 · Fermeture puis retour sur la même enchère · issue-inconnue,1.088,ms,OK
+ref,Diagnostic,diagnostic-06.mjs,"R1 · Après publication, la grille publique vide peut découvrir le nouvel élément",4.434,ms,OK
+ref,Diagnostic,diagnostic-06.mjs,R2 · Actualiser depuis la publication ne détruit pas la grille cachée,0.571,ms,IGNORÉ
+ref,Diagnostic,diagnostic-06.mjs,R3 · Un succès reçu après démontage ne doit plus proposer de renvoi,1.416,ms,OK
+ref,Diagnostic,diagnostic-06.mjs,"R4 · Heure répétée à Paris, caractérisation du problème de conversion",1.234,ms,OK
+ref,Diagnostic,diagnostic-06-reprise.mjs,"R1 · Après publication, la grille publique vide peut découvrir le nouvel élément",3.76,ms,OK
+ref,Diagnostic,diagnostic-06-reprise.mjs,R2 · Actualiser depuis la publication appelle publishRef.refresh et préserve la grille cachée,1.399,ms,OK
+ref,Diagnostic,diagnostic-06-reprise.mjs,R3 · Un succès reçu après démontage ne doit plus proposer de renvoi,1.856,ms,OK
+ref,Diagnostic,diagnostic-06-reprise.mjs,"R4 · Heure répétée à Paris, caractérisation du problème de conversion",0.551,ms,OK
+ref,Node,auction.test.mjs,"U03 · prix de départ, 99 -> 104, 150 -> 158, pas configuré différent, > 2^53 et dépassement bigint",1.356,ms,OK
+ref,Node,auction.test.mjs,"U04 · solde 100 000 (30 000 engagés -> 70 000), limites 70 000 / 70 001, entrées invalides et boutons −/+ aux bornes",0.976,ms,OK
+ref,Node,auction.test.mjs,U06 · préférence d’anonymat partagée par compte et verrouillage myAnonymous (y compris false) sans écraser la préférence globale,1.32,ms,OK
+ref,Node,exactInteger.test.mjs,"large ids survive response, route and request without rounding",1.841,ms,OK
+ref,Node,fusion.test.mjs,"Ordre total, égalités stables et absence de cumul artificiel",1.888,ms,OK
+ref,Node,fusion.test.mjs,"Éligibilité indépendante du stock, des favoris et de la progression",0.339,ms,OK
+ref,Node,fusion.test.mjs,Le premier trou est comblé sans décaler les cartes suivantes,1.089,ms,OK
+ref,Node,instanceTechniques.test.mjs,variant techniques display even when the model has no extra techniques,2.086,ms,OK
+ref,Node,instanceTechniques.test.mjs,variant and model techniques are deduplicated and retain instance progress,0.214,ms,OK
+ref,Node,market.test.mjs,exact bigint balance and price bounds never round via Number,2.1,ms,OK
+ref,Node,market.test.mjs,"sortMarketCards orders by rarity DESC, Full Art, Foil, Prismatic, modelId ASC with missing rarity last",1.409,ms,OK
+ref,Node,market.test.mjs,buildMarketAdsQuery transmits public filters only on MARKET and strips prices on TRADE,1.221,ms,OK
+ref,Node,market.test.mjs,"monotone clock sync and countdown transitions across scheduled, active, and decision",0.752,ms,OK
+ref,Node,market.test.mjs,alert key extraction distinguishes new outbids and offer transitions without relying on ad version,0.601,ms,OK
+ref,Node,market.test.mjs,sessionStorage prefs and localStorage read markers are strictly isolated per account,0.618,ms,OK
+ref,Node,marketMutation.test.mjs,"R3 · départ avant accusé, résolution tardive {ok:true}, brouillon intact effacé et pas de bascule forcée",12.89,ms,OK
+ref,Node,marketMutation.test.mjs,R3 · départ puis remontage AVANT réponse : la nouvelle instance résout son état dès réception de l’accusé,2.098,ms,OK
+ref,Node,marketMutation.test.mjs,R3 · aller-retour A -> B -> A pendant l’envoi : isolation stricte des comptes et stockages,1.413,ms,OK
+ref,Node,marketMutation.test.mjs,R3 · ne jamais effacer une commande plus récente ni un brouillon modifié depuis l’envoi,1.217,ms,OK
+ref,Node,marketMutation.test.mjs,"R3 · refus certain (409), perte de réponse avec rechargement/rejeu identique et expiration",3.773,ms,OK
+ref,Node,marketMutation.test.mjs,R3 · modification des souhaits et annulation vendeur : accusé tardif consommé et purge locale,3.435,ms,OK
+ref,Node,marketMutation.test.mjs,"A06 · perte de réponse (stockage normal), remontage sans auto-renvoi, rejeu identique et A->B->A",1.997,ms,OK
+ref,Node,marketMutation.test.mjs,"A06 · perte de réponse (stockage quota), remontage sans auto-renvoi, rejeu identique et A->B->A",1.248,ms,OK
+ref,Node,marketMutation.test.mjs,"A06 · perte de réponse (stockage interdit), remontage sans auto-renvoi, rejeu identique et A->B->A",1.761,ms,OK
+ref,Node,marketMutation.test.mjs,"A06 · jamais d’ancienne intention persistée, clé corps/enveloppe, anti-résurrection et 5 issues distinctes",2.139,ms,OK
+ref,Node,marketSync.test.mjs,D1 · Dédupliquer deux pages qui se chevauchent après reconstruction,9.812,ms,OK
+ref,Node,marketSync.test.mjs,D2 · Un détail encore autorisé reste ouvert au passage en décision,2.881,ms,OK
+ref,Node,marketSync.test.mjs,D3 · Une synchronisation couvre aussi la troisième page affichée,4.797,ms,OK
+ref,Node,marketSync.test.mjs,D4 · Une ancienne page ne restaure pas une annonce purgée,0.74,ms,OK
+ref,Node,marketSync.test.mjs,D5 · Une ancienne synchronisation ne remplace pas la version 3 par la 2,1.099,ms,OK
+ref,Node,marketSync.test.mjs,D4 · purge après réception puis nouvelle lecture autorisée,0.778,ms,OK
+ref,Node,marketSync.test.mjs,"D5 · versions exactes, phase et favori à version égale",1.02,ms,OK
+ref,Node,marketSync.test.mjs,Rang puis sortie de filtre sans perte de droits,1.396,ms,OK
+ref,Node,marketSync.test.mjs,"D2 · relecture avant le détail, phase calculée à version stable",10.153,ms,OK
+ref,Node,marketSync.test.mjs,D5 · réponses dans l’ordre et lecture du compte précédent,2.01,ms,OK
+ref,Node,marketSync.test.mjs,Bornes simultanées et reprise automatique après incident,3.577,ms,OK
+ref,Node,marketSync.test.mjs,Favori sans révision métier et réponse après aller-retour du compte,2.141,ms,OK
+ref,Node,marketSync.test.mjs,Page sans nouvel identifiant puis continuation,1.349,ms,OK
+ref,Node,marketSync.test.mjs,R1 · Grille publique vide découvre la nouvelle annonce après publication (MARKET -> MY_ADS -> MARKET),1.011,ms,OK
+ref,Node,marketSync.test.mjs,R1 · Grille personnelle paginée triée et erreur de lecture isolée après succès de publication,1.244,ms,OK
+ref,Node,marketSync.test.mjs,"R1 · Grille publique filtrée 3 pages : publication incluse signale le renouvellement, publication exclue ignorée, pas de doublon",5.326,ms,OK
+ref,Node,marketSync.test.mjs,"R2 · Actualisation non destructive de la grille masquée (pages, ancre, défilement, filtres et tri conservés)",2.167,ms,OK
+ref,Node,marketSync.test.mjs,"U07/U15 · isolation de saisie par compte et annonce, Mes offres déjà chargé actualisé après enchère sans détruire MARKET",3.735,ms,OK
+ref,Node,marketSync.test.mjs,U14 · décision vendeur tardive (accept/reject) ferme proprement sans faux avis de perte de droits,0.887,ms,OK
+ref,Node,placement.test.mjs,direct replacement removes the source and the displaced copy,2.429,ms,OK
+ref,Node,placement.test.mjs,swap only checks the dragged copy and can displace an incompatible keeper,0.221,ms,OK
+ref,Node,placement.test.mjs,"virtual removal, adjacency, cancellation and stable dirty state",0.424,ms,OK
+ref,Node,publication.test.mjs,P04 prix décimaux positifs exacts,1.401,ms,OK
+ref,Node,publication.test.mjs,"P05 P06 édition, fusion, plafond et égalité stricte",1.376,ms,OK
+ref,Node,publication.test.mjs,"P07 minuit, secondes et limites variables",2.508,ms,OK
+ref,Node,publication.test.mjs,"R4 · Europe/Paris repli du 25 octobre 2026 (occurrence unique, double occurrence et restauration périmée)",143.16,ms,OK
+ref,Node,publication.test.mjs,R4 · Europe/Paris saut du 29 mars 2026 à 02:30 refusé sans décalage silencieux,117.117,ms,OK
+ref,Node,publication.test.mjs,R4 · Cas ordinaire sous UTC et rejet hors plage,103.131,ms,OK
+try1,Node,marketMutation.test.mjs,Lot 08 · distinction stricte des routes d’échange et refus d’offre non terminal (mock recheck vide),1.557,ms,KO
+try1,Chrome-simule,trade.sim.browser.mjs,Parcours simulés X01–X16 (index split URL /withdraw),21000,ms,KO
+try1,JVM,MarketNavigationTest,x13AndX14DecisionLifecycleAndCooldowns,2.525,s,OK
+try1,JVM,MarketNavigationTest,lot08TradeBrowser (sélection modèle 101 bloqué par antériorité sur échange 2),20.891,s,KO
+try2,Chrome-simule,trade.sim.browser.mjs,Parcours simulés X01–X16 (Échap refocus réouvrant infobulle + chevauchement 503/505),20404,ms,KO
+try2,Chrome-simule,market.browser.mjs,Parcours simulés navigation/publication (libellé indisponible modifié),17731,ms,KO
+try2,JVM,MarketNavigationTest,localBrowser (pastille x2 déplacée dans infobulle des souhaits),10.13,s,KO
+verified,Diagnostic,diagnostic-a06.mjs,"A06 · Réponse perdue, stockage normal et reprise explicite dans le même écran",4.255,ms,OK
+verified,Diagnostic,diagnostic-a06.mjs,"A06 · Réponse perdue, stockage quota et reprise explicite dans le même écran",0.942,ms,OK
+verified,Diagnostic,diagnostic-a06.mjs,"A06 · Réponse perdue, stockage interdit et reprise explicite dans le même écran",0.429,ms,OK
+verified,Diagnostic,diagnostic-a07.mjs,A07 · Fermeture puis retour sur la même enchère · normal,4.036,ms,OK
+verified,Diagnostic,diagnostic-a07.mjs,A07 · Fermeture puis retour sur la même enchère · lecture-interrompue,0.435,ms,OK
+verified,Diagnostic,diagnostic-a07.mjs,A07 · Fermeture puis retour sur la même enchère · issue-inconnue,1.106,ms,OK
+verified,Diagnostic,diagnostic-06.mjs,"R1 · Après publication, la grille publique vide peut découvrir le nouvel élément",3.766,ms,OK
+verified,Diagnostic,diagnostic-06.mjs,R2 · Actualiser depuis la publication ne détruit pas la grille cachée,0.474,ms,IGNORÉ
+verified,Diagnostic,diagnostic-06.mjs,R3 · Un succès reçu après démontage ne doit plus proposer de renvoi,1.428,ms,OK
+verified,Diagnostic,diagnostic-06.mjs,"R4 · Heure répétée à Paris, caractérisation du problème de conversion",0.923,ms,OK
+verified,Diagnostic,diagnostic-06-reprise.mjs,"R1 · Après publication, la grille publique vide peut découvrir le nouvel élément",3.612,ms,OK
+verified,Diagnostic,diagnostic-06-reprise.mjs,R2 · Actualiser depuis la publication appelle publishRef.refresh et préserve la grille cachée,1.344,ms,OK
+verified,Diagnostic,diagnostic-06-reprise.mjs,R3 · Un succès reçu après démontage ne doit plus proposer de renvoi,1.411,ms,OK
+verified,Diagnostic,diagnostic-06-reprise.mjs,"R4 · Heure répétée à Paris, caractérisation du problème de conversion",0.493,ms,OK
+verified,Node,auction.test.mjs,"U03 · prix de départ, 99 -> 104, 150 -> 158, pas configuré différent, > 2^53 et dépassement bigint",1.599,ms,OK
+verified,Node,auction.test.mjs,"U04 · solde 100 000 (30 000 engagés -> 70 000), limites 70 000 / 70 001, entrées invalides et boutons −/+ aux bornes",1.602,ms,OK
+verified,Node,auction.test.mjs,U06 · préférence d’anonymat partagée par compte et verrouillage myAnonymous (y compris false) sans écraser la préférence globale,1.301,ms,OK
+verified,Node,exactInteger.test.mjs,"large ids survive response, route and request without rounding",2,ms,OK
+verified,Node,fusion.test.mjs,"Ordre total, égalités stables et absence de cumul artificiel",1.59,ms,OK
+verified,Node,fusion.test.mjs,"Éligibilité indépendante du stock, des favoris et de la progression",0.22,ms,OK
+verified,Node,fusion.test.mjs,Le premier trou est comblé sans décaler les cartes suivantes,0.731,ms,OK
+verified,Node,instanceTechniques.test.mjs,variant techniques display even when the model has no extra techniques,3.76,ms,OK
+verified,Node,instanceTechniques.test.mjs,variant and model techniques are deduplicated and retain instance progress,0.2,ms,OK
+verified,Node,market.test.mjs,exact bigint balance and price bounds never round via Number,1.953,ms,OK
+verified,Node,market.test.mjs,"sortMarketCards orders by rarity DESC, Full Art, Foil, Prismatic, modelId ASC with missing rarity last",1.203,ms,OK
+verified,Node,market.test.mjs,buildMarketAdsQuery transmits public filters only on MARKET and strips prices on TRADE,0.747,ms,OK
+verified,Node,market.test.mjs,"monotone clock sync and countdown transitions across scheduled, active, and decision",0.638,ms,OK
+verified,Node,market.test.mjs,alert key extraction distinguishes new outbids and offer transitions without relying on ad version,0.64,ms,OK
+verified,Node,market.test.mjs,sessionStorage prefs and localStorage read markers are strictly isolated per account,0.854,ms,OK
+verified,Node,marketMutation.test.mjs,"R3 · départ avant accusé, résolution tardive {ok:true}, brouillon intact effacé et pas de bascule forcée",7.733,ms,OK
+verified,Node,marketMutation.test.mjs,R3 · départ puis remontage AVANT réponse : la nouvelle instance résout son état dès réception de l’accusé,1.171,ms,OK
+verified,Node,marketMutation.test.mjs,R3 · aller-retour A -> B -> A pendant l’envoi : isolation stricte des comptes et stockages,1.083,ms,OK
+verified,Node,marketMutation.test.mjs,R3 · ne jamais effacer une commande plus récente ni un brouillon modifié depuis l’envoi,1.06,ms,OK
+verified,Node,marketMutation.test.mjs,"R3 · refus certain (409), perte de réponse avec rechargement/rejeu identique et expiration",2.509,ms,OK
+verified,Node,marketMutation.test.mjs,R3 · modification des souhaits et annulation vendeur : accusé tardif consommé et purge locale,2.672,ms,OK
+verified,Node,marketMutation.test.mjs,"A06 · perte de réponse (stockage normal), remontage sans auto-renvoi, rejeu identique et A->B->A",1.825,ms,OK
+verified,Node,marketMutation.test.mjs,"A06 · perte de réponse (stockage quota), remontage sans auto-renvoi, rejeu identique et A->B->A",1.219,ms,OK
+verified,Node,marketMutation.test.mjs,"A06 · perte de réponse (stockage interdit), remontage sans auto-renvoi, rejeu identique et A->B->A",1.551,ms,OK
+verified,Node,marketMutation.test.mjs,"A06 · jamais d’ancienne intention persistée, clé corps/enveloppe, anti-résurrection et 5 issues distinctes",2.7,ms,OK
+verified,Node,marketMutation.test.mjs,"A07 · lecture/suppression/vérification momentanément illisibles : succès, refus certain, nettoyage différé et A->B->A",2.494,ms,OK
+verified,Node,marketMutation.test.mjs,Lot 08 · distinction stricte des routes d’échange et refus d’offre non terminal (ne jamais purger sur /reject),21.703,ms,OK
+verified,Node,marketSync.test.mjs,D1 · Dédupliquer deux pages qui se chevauchent après reconstruction,7.275,ms,OK
+verified,Node,marketSync.test.mjs,D2 · Un détail encore autorisé reste ouvert au passage en décision,2.052,ms,OK
+verified,Node,marketSync.test.mjs,D3 · Une synchronisation couvre aussi la troisième page affichée,3.269,ms,OK
+verified,Node,marketSync.test.mjs,D4 · Une ancienne page ne restaure pas une annonce purgée,0.724,ms,OK
+verified,Node,marketSync.test.mjs,D5 · Une ancienne synchronisation ne remplace pas la version 3 par la 2,1.008,ms,OK
+verified,Node,marketSync.test.mjs,D4 · purge après réception puis nouvelle lecture autorisée,0.637,ms,OK
+verified,Node,marketSync.test.mjs,"D5 · versions exactes, phase et favori à version égale",0.954,ms,OK
+verified,Node,marketSync.test.mjs,Rang puis sortie de filtre sans perte de droits,1.201,ms,OK
+verified,Node,marketSync.test.mjs,"D2 · relecture avant le détail, phase calculée à version stable",6.537,ms,OK
+verified,Node,marketSync.test.mjs,D5 · réponses dans l’ordre et lecture du compte précédent,1.364,ms,OK
+verified,Node,marketSync.test.mjs,Bornes simultanées et reprise automatique après incident,2.106,ms,OK
+verified,Node,marketSync.test.mjs,Favori sans révision métier et réponse après aller-retour du compte,1.926,ms,OK
+verified,Node,marketSync.test.mjs,Page sans nouvel identifiant puis continuation,0.788,ms,OK
+verified,Node,marketSync.test.mjs,R1 · Grille publique vide découvre la nouvelle annonce après publication (MARKET -> MY_ADS -> MARKET),0.801,ms,OK
+verified,Node,marketSync.test.mjs,R1 · Grille personnelle paginée triée et erreur de lecture isolée après succès de publication,0.98,ms,OK
+verified,Node,marketSync.test.mjs,"R1 · Grille publique filtrée 3 pages : publication incluse signale le renouvellement, publication exclue ignorée, pas de doublon",3.305,ms,OK
+verified,Node,marketSync.test.mjs,"R2 · Actualisation non destructive de la grille masquée (pages, ancre, défilement, filtres et tri conservés)",1.742,ms,OK
+verified,Node,marketSync.test.mjs,"U07/U15 · isolation de saisie par compte et annonce, Mes offres déjà chargé actualisé après enchère sans détruire MARKET",2.21,ms,OK
+verified,Node,marketSync.test.mjs,U14 · décision vendeur tardive (accept/reject) ferme proprement sans faux avis de perte de droits,0.61,ms,OK
+verified,Node,marketSync.test.mjs,"X12/X16 · priorité de la modale de concurrence sur la fermeture générique, Mes offres actualisé et refus d’offre non terminal",0.982,ms,OK
+verified,Node,placement.test.mjs,direct replacement removes the source and the displaced copy,2.504,ms,OK
+verified,Node,placement.test.mjs,swap only checks the dragged copy and can displace an incompatible keeper,0.187,ms,OK
+verified,Node,placement.test.mjs,"virtual removal, adjacency, cancellation and stable dirty state",0.358,ms,OK
+verified,Node,publication.test.mjs,P04 prix décimaux positifs exacts,0.999,ms,OK
+verified,Node,publication.test.mjs,"P05 P06 édition, fusion, plafond et égalité stricte",0.855,ms,OK
+verified,Node,publication.test.mjs,"P07 minuit, secondes et limites variables",2.502,ms,OK
+verified,Node,publication.test.mjs,"R4 · Europe/Paris repli du 25 octobre 2026 (occurrence unique, double occurrence et restauration périmée)",104.792,ms,OK
+verified,Node,publication.test.mjs,R4 · Europe/Paris saut du 29 mars 2026 à 02:30 refusé sans décalage silencieux,87.876,ms,OK
+verified,Node,publication.test.mjs,R4 · Cas ordinaire sous UTC et rejet hors plage,82.23,ms,OK
+verified,Node,trade.test.mjs,"X02 · 3 grilles ordonnées (VALIDATED/REJECTED/PENDING), offres personnelles en tête, auto-ouverture et repli manuel conservé",2.885,ms,OK
+verified,Node,trade.test.mjs,"X05/X06 · identifiants > 2^53 exacts, découpage par paquets <= 16, délai autorisé en offre et motifs d’indisponibilité",0.495,ms,OK
+verified,Node,trade.test.mjs,"X07/X08 · édition exige un changement d’ensemble d’exemplaires, séparation vérification en cours vs refus antérieur",0.361,ms,OK
+verified,Node,trade.test.mjs,X15 · description explicite de chaque action d’offre en attente sur le périmètre trades/{id},0.655,ms,OK
+verified,JVM,AuctionTest,r1Aggregate,0.872,s,OK
+verified,JVM,AuctionTest,r1Credit,1,s,OK
+verified,JVM,AuctionTest,r2,0.97,s,OK
+verified,JVM,AuctionTest,r3,0.768,s,OK
+verified,JVM,AuctionTest,e01,0.752,s,OK
+verified,JVM,AuctionTest,e02,0.772,s,OK
+verified,JVM,AuctionTest,e03,0.879,s,OK
+verified,JVM,AuctionTest,e04,0.769,s,OK
+verified,JVM,AuctionTest,e05,0.753,s,OK
+verified,JVM,AuctionTest,e06,1.035,s,OK
+verified,JVM,AuctionTest,e07,0.857,s,OK
+verified,JVM,AuctionTest,e08,0.908,s,OK
+verified,JVM,AuctionTest,e09,0.857,s,OK
+verified,JVM,AuctionTest,e10,0.914,s,OK
+verified,JVM,AuctionTest,e11,0.922,s,OK
+verified,JVM,AuctionTest,e12,0.954,s,OK
+verified,JVM,AuctionTest,e13,1.029,s,OK
+verified,JVM,AuctionTest,e14,1.131,s,OK
+verified,JVM,AuctionTest,e15,2.201,s,OK
+verified,JVM,AuctionTest,r1Overflow,0.763,s,OK
+verified,JVM,AuctionTest,r1ConcurrentCredit,0.784,s,OK
+verified,JVM,LineupPostgresTest,lifecycle,1.299,s,OK
+verified,JVM,LineupRulesTest,limits,0.001,s,OK
+verified,JVM,LineupRulesTest,unicode,0,s,OK
+verified,JVM,LineupRulesTest,identityOwnershipAndRoles,0.001,s,OK
+verified,JVM,LineupRulesTest,structure,0,s,OK
+verified,JVM,MarketCoreTest,acquisitionGuard,1.249,s,OK
+verified,JVM,MarketCoreTest,a1,0.729,s,OK
+verified,JVM,MarketCoreTest,a2,0.744,s,OK
+verified,JVM,MarketCoreTest,a3,0.926,s,OK
+verified,JVM,MarketCoreTest,a4,1.074,s,OK
+verified,JVM,MarketCoreTest,b1,0.783,s,OK
+verified,JVM,MarketCoreTest,b2,0.889,s,OK
+verified,JVM,MarketCoreTest,b3,0.841,s,OK
+verified,JVM,MarketCoreTest,b4,0.833,s,OK
+verified,JVM,MarketCoreTest,b5,0.775,s,OK
+verified,JVM,MarketCoreTest,c1,0.679,s,OK
+verified,JVM,MarketCoreTest,c2,0.844,s,OK
+verified,JVM,MarketCoreTest,c3,0.762,s,OK
+verified,JVM,MarketCoreTest,c4,0.773,s,OK
+verified,JVM,MarketCoreTest,bidAtAdmission,0.795,s,OK
+verified,JVM,MarketCoreTest,outbidAndIntegrity,0.719,s,OK
+verified,JVM,MarketNavigationTest,n04AndN05CatalogSearchAndSingleCopyFilters,1.241,s,OK
+verified,JVM,MarketNavigationTest,localBrowser,12.518,s,OK
+verified,JVM,MarketNavigationTest,x13AndX14DecisionLifecycleAndCooldowns,1.037,s,OK
+verified,JVM,MarketNavigationTest,n06PricesAndSorting,0.846,s,OK
+verified,JVM,MarketNavigationTest,lot08TradeBrowser,11.417,s,OK
+verified,JVM,MarketNavigationTest,p11ConcurrentPublication,0.934,s,OK
+verified,JVM,MarketNavigationTest,p14AndP15SellerConflictsAndCooldown,0.937,s,OK
+verified,JVM,MarketNavigationTest,n01BalanceAndAuth,0.88,s,OK
+verified,JVM,MarketNavigationTest,n02FourTabsMatrix,0.977,s,OK
+verified,JVM,MarketNavigationTest,n14VolumeAndSqlPlans,0.999,s,OK
+verified,JVM,MarketNavigationTest,n12AndN13DiodesAndNotices,0.926,s,OK
+verified,JVM,MarketNavigationTest,n09AndN11HttpSummaryAndAccessLoss,0.926,s,OK
+verified,JVM,MarketNavigationTest,n03Favorites,0.936,s,OK
+verified,JVM,MarketNavigationTest,n07PaginationSnapshotAndSecurity,0.958,s,OK
+verified,JVM,MarketNavigationTest,continuationAcrossWindows,0.968,s,OK
+verified,JVM,MarketNavigationTest,n03RepeatClosureRace,5.01,s,OK
+verified,JVM,MarketNavigationTest,lot07AuctionBrowser,11.413,s,OK
+verified,JVM,MarketPostgresTest,destructionAndFusion,0.622,s,OK
+verified,JVM,MarketPostgresTest,concurrentUniqueness,0.838,s,OK
+verified,JVM,MarketPostgresTest,setsAndCleanup,0.77,s,OK
+verified,JVM,MarketPostgresTest,concurrentBackfill,2.199,s,OK
+verified,JVM,MarketPostgresTest,balancesAndRollbackGuard,0.612,s,OK
+verified,JVM,MarketPostgresTest,installationsAndCleanRollback,3.113,s,OK
+verified,JVM,MarketPostgresTest,plans,2.973,s,OK
+verified,JVM,MarketPostgresTest,specializationAndDates,0.618,s,OK
+verified,JVM,MarketPostgresTest,atomicFailures,0.962,s,OK
+verified,JVM,MarketPostgresTest,ownersAndPlacements,0.665,s,OK
+verified,JVM,MarketPostgresTest,privateObjectsAndIndependentRollbackGuards,0.705,s,OK
+verified,JVM,MarketPostgresTest,effectiveRoles,0.684,s,OK
+verified,JVM,TechniqueTransferTest,badgesFollowAllTechniques,0,s,OK
+verified,JVM,TechniqueTransferTest,eligibilityAndIdentity,0,s,OK
+verified,JVM,TechniqueTransferTest,equalRankRequiresUpgradeOnlyAcrossModels,0,s,OK
+verified,JVM,TechniqueTransferTest,conservesEveryManuscript,0.001,s,OK
+verified,JVM,TradeTest,t07BeforeDeadline,0.74,s,OK
+verified,JVM,TradeTest,t12Mixed,0.928,s,OK
+verified,JVM,TradeTest,t12ForeignLock,0.781,s,OK
+verified,JVM,TradeTest,t10ExplicitDecision,0.876,s,OK
+verified,JVM,TradeTest,a04,0.945,s,OK
+verified,JVM,TradeTest,t01,0.933,s,OK
+verified,JVM,TradeTest,t02,0.768,s,OK
+verified,JVM,TradeTest,t03,0.903,s,OK
+verified,JVM,TradeTest,t04,0.866,s,OK
+verified,JVM,TradeTest,t05,1.089,s,OK
+verified,JVM,TradeTest,t06,0.998,s,OK
+verified,JVM,TradeTest,t07,0.958,s,OK
+verified,JVM,TradeTest,t08,0.912,s,OK
+verified,JVM,TradeTest,t09,0.975,s,OK
+verified,JVM,TradeTest,t10,1.055,s,OK
+verified,JVM,TradeTest,t11,1.006,s,OK
+verified,JVM,TradeTest,t12,0.931,s,OK
+verified,JVM,TradeTest,t13,0.947,s,OK
+verified,JVM,TradeTest,t14,1.025,s,OK
+verified,JVM,TradeTest,t15,0.86,s,OK
+verified,JVM,TradeTest,t16,1.866,s,OK
+verified,JVM,TradeTest,t07ExpiredDestruction,0.8,s,OK
+verified,Chrome-simule,trade.sim.browser.mjs,"Parcours simulés Lot 08 (X01–X16, 16 cartes, concurrence, A07, 375 px enchère/échange)",11458,ms,OK
+verified,Chrome-simule,auction.sim.browser.mjs,"Non-régression simulée Lot 07 (A06, U01–U16)",5469,ms,OK
+verified,Chrome-simule,market.browser.mjs,"Non-régression simulée Lots 05–06 (N01–N15, P01–P16)",15831,ms,OK
+verified,Chrome-simule,fusion.browser.mjs,"Non-régression écrans partagés (Collection, Fusion, Transfert, LineupEditor)",40772,ms,OK
+verified,Build,frontend,vue-tsc -b && vite build (hors dist/),9623,ms,OK
+verified,Build,backend-root,:site-backend:compileKotlin,1.2,s,OK

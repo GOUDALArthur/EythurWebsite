@@ -256,9 +256,9 @@ export function loadSessionPrefs(accountId: string, storage?: Storage): Persiste
     filters: defaultMarketFilters(),
     sorts: defaultMarketSorts(),
   };
-  const store = storage ?? (typeof sessionStorage !== 'undefined' ? sessionStorage : undefined);
-  if (!store || !accountId) return fallback;
   try {
+    const store = storage ?? (typeof sessionStorage !== 'undefined' ? sessionStorage : undefined);
+    if (!store || !accountId) return fallback;
     const raw = store.getItem(SESSION_PREFIX + accountId);
     if (!raw) return fallback;
     const parsed = JSON.parse(raw);
@@ -272,9 +272,9 @@ export function loadSessionPrefs(accountId: string, storage?: Storage): Persiste
 }
 
 export function saveSessionPrefs(accountId: string, prefs: PersistedSessionPrefs, storage?: Storage): void {
-  const store = storage ?? (typeof sessionStorage !== 'undefined' ? sessionStorage : undefined);
-  if (!store || !accountId) return;
   try {
+    const store = storage ?? (typeof sessionStorage !== 'undefined' ? sessionStorage : undefined);
+    if (!store || !accountId) return;
     store.setItem(SESSION_PREFIX + accountId, JSON.stringify(prefs));
   } catch {
     // Ignore storage quota errors
@@ -282,9 +282,9 @@ export function saveSessionPrefs(accountId: string, prefs: PersistedSessionPrefs
 }
 
 export function loadReadAlertKeys(accountId: string, storage?: Storage): Set<string> {
-  const store = storage ?? (typeof localStorage !== 'undefined' ? localStorage : undefined);
-  if (!store || !accountId) return new Set();
   try {
+    const store = storage ?? (typeof localStorage !== 'undefined' ? localStorage : undefined);
+    if (!store || !accountId) return new Set();
     const raw = store.getItem(READS_PREFIX + accountId);
     if (!raw) return new Set();
     const parsed = JSON.parse(raw);
@@ -296,9 +296,9 @@ export function loadReadAlertKeys(accountId: string, storage?: Storage): Set<str
 }
 
 export function saveReadAlertKeys(accountId: string, keys: Set<string>, storage?: Storage): void {
-  const store = storage ?? (typeof localStorage !== 'undefined' ? localStorage : undefined);
-  if (!store || !accountId) return;
   try {
+    const store = storage ?? (typeof localStorage !== 'undefined' ? localStorage : undefined);
+    if (!store || !accountId) return;
     const arr = Array.from(keys);
     const trimmed = arr.length > MAX_READ_KEYS ? arr.slice(arr.length - MAX_READ_KEYS) : arr;
     store.setItem(READS_PREFIX + accountId, JSON.stringify(trimmed));

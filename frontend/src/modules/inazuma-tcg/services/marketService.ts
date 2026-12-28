@@ -87,8 +87,29 @@ export interface MarketCopy extends MarketPreviewCard {
   isFavorite:boolean
 }
 
+export type TradeCardBlockReason = 'UNAVAILABLE' | 'ENGAGED' | 'COOLDOWN' | 'INCOMPATIBLE';
+
+export interface TradeSelectionCheckResponse {
+  version: string;
+  compatible: boolean;
+  previouslyRejected: boolean;
+  unavailable: Record<string, TradeCardBlockReason>;
+}
+
 export function inventory():Promise<{lot:number; cards:MarketCopy[]}> {
   return apiCall('/inazuma/market/inventory')
+}
+
+export function checkTradeSelection(
+  adId: string,
+  cards: string[],
+  signal?: AbortSignal,
+): Promise<TradeSelectionCheckResponse> {
+  return apiCall(`/inazuma/market/trades/${adId}/selection`, {
+    method: 'POST',
+    body: JSON.stringify({ cards }),
+    signal,
+  });
 }
 
 export function submitMarket(path:string, body:string):Promise<{ok:true}> {

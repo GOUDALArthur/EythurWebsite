@@ -6,6 +6,7 @@ import * as api from '../services/lineupService';
 import type { PitchCoordinates as Cell } from '../types/pitchCoordinates';
 import type { RenderedCard as PlayerCard } from '../utils/fusion';
 import { usePlayerStore } from '../stores/playerStore';
+import { useMarketSignalStore } from '../stores/marketSignalStore';
 import { neighbors, place, signature, type Board } from '../utils/placement';
 import PlayerCardSelector from '../components/PlayerCardSelector.vue';
 import UserCardList from '../components/UserCardList.vue';
@@ -15,6 +16,7 @@ import PlayerCardFullArt from '../components/PlayerCardFullArt.vue';
 import '../styles/style.css';
 
 const players = usePlayerStore();
+const marketStore = useMarketSignalStore();
 function label(c: api.Instance) {
   const player = players.getPlayer(c.card.playerId);
   return c.card.title || player?.nickname || player?.player.name;
@@ -291,6 +293,36 @@ onMounted(() => {
   window.addEventListener('blur', cancel);
   window.addEventListener('keydown', escape);
 });
+
+// React to external inventory/lineup changes WITHOUT ever discarding unsaved edits.
+let refreshPending = false;
+let inventoryGeneration = 0;
+watch(
+  () => [marketStore.lineupsVersion, marketStore.inventoryVersion, busy.value] as const,
+  async ([lv, iv, loading], [plv, piv]) => {
+    if (lv !== plv || iv !== piv) refreshPending = true;
+    if (!refreshPending || loading || !saved.value) return;
+    refreshPending = false;
+    const generation = ++inventoryGeneration;
+    const draft = saved.value;
+    if (!dirty.value) {
+      await load(String(saved.value.team?.id ?? route.params.id));
+      return;
+    }
+    try {
+      const fresh = await api.inventory();
+      if (generation !== inventoryGeneration || draft !== saved.value || busy.value) return;
+      data.value = fresh;
+      const missingPlaced = [...board.value.values()].some((c) => !fresh.copies.has(c.id));
+      if (missingPlaced) {
+        error.value =
+          'Votre inventaire a évolué : un exemplaire placé n’est plus disponible. Vos modifications en cours restent conservées.';
+      }
+    } catch {
+      // Keep user edits intact on transient network failure
+    }
+  },
+);
 onUnmounted(() => {
   keepPreview();
   cancel();

@@ -12,6 +12,8 @@ internal class CardReferences(
     private val roots: Set<Long>,
     private val offers: Set<Long>
 ) {
+    val hasOffers: Boolean get() = offers.isNotEmpty()
+
     fun changed(tx: MarketTx, created: Long? = null) = with(tx) {
         if (offers.isNotEmpty()) ids("""UPDATE trade_offer SET version=version+1,
             updated_at=greatest(updated_at,?) WHERE id IN (${offers.sqlList()}) RETURNING id""", now())
@@ -130,9 +132,22 @@ internal class MarketCards(private val rules: MarketRules) {
 
     private fun MarketTx.clearOthers(lot: Lot) {
         protectExpiry(lot.cards, except = lot.offer)
+        // Capture affected sellers & offer authors BEFORE silent deletion of concurrent PENDING offers.
+        val affected = query(
+            """SELECT DISTINCT o.user_id, a.user_id FROM trade_offer o
+               JOIN to_form f ON o.id=f.trade_offer_id
+               JOIN ad a ON a.id=o.ad_id
+               WHERE o.state_id=${OfferState.PENDING.id} AND o.id IS DISTINCT FROM ?
+               AND f.user_card_id IN (${lot.cards.sqlList()})""",
+            lot.offer
+        ) { it.getObject(1, UUID::class.java) to it.getObject(2, UUID::class.java) }
         ids("""DELETE FROM trade_offer o USING to_form f WHERE o.id=f.trade_offer_id
             AND o.state_id=${OfferState.PENDING.id} AND o.id IS DISTINCT FROM ?
             AND f.user_card_id IN (${lot.cards.sqlList()}) RETURNING o.id""", lot.offer)
+        for ((offerAuthor, adSeller) in affected) {
+            signals += MarketRealtimeSignal("alerts.changed", "PRIVATE", recipients = setOf(offerAuthor))
+            signals += MarketRealtimeSignal("alerts.changed", "PRIVATE", recipients = setOf(adSeller))
+        }
     }
 
     fun publish(tx: MarketTx, ad: Long, owner: UUID, cards: List<Long>) = with(tx) {

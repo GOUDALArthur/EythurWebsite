@@ -138,9 +138,22 @@ class DebugService(
             val refs = card?.let { references(listOf(it)) }
             UserDatas.selectAll().where { UserDatas.id eq userUuid }.forUpdate().singleOrNull()
                 ?: fail("Compte Inazuma TCG introuvable")
-            if (destruction) protectExpiry(listOf(checkNotNull(card)), destroying = true)
+            val affectedPending = if (destruction && card != null) {
+                protectExpiry(listOf(card), destroying = true)
+                if (refs?.hasOffers == true) query(
+                    """SELECT DISTINCT o.user_id, a.user_id FROM trade_offer o
+                       JOIN to_form f ON o.id=f.trade_offer_id
+                       JOIN ad a ON a.id=o.ad_id
+                       WHERE o.state_id=1 AND f.user_card_id=?""",
+                    card
+                ) { it.getObject(1, UUID::class.java) to it.getObject(2, UUID::class.java) } else emptyList()
+            } else emptyList()
             action()
             refs?.changed(this)
+            for ((offerAuthor, adSeller) in affectedPending) {
+                signals += MarketRealtimeSignal("alerts.changed", "PRIVATE", recipients = setOf(offerAuthor))
+                signals += MarketRealtimeSignal("alerts.changed", "PRIVATE", recipients = setOf(adSeller))
+            }
             events += Invalidation("inventory", userUuid)
             if (destruction) events += Invalidation("lineups", userUuid)
         }

@@ -113,14 +113,14 @@ function remember() {
 let generation = 0;
 onBeforeUnmount(() => generation++);
 
-async function load() {
+async function load(reuseRules = false) {
   const n = ++generation;
   loading.value = true;
   failed.value = false;
   try {
-    const [inv, op] = await Promise.all([inventory(), issueMarketOperation()]);
+    const [inv, op] = await Promise.all([inventory(), reuseRules && rules.value ? rules.value : issueMarketOperation()]);
     if (n !== generation || account !== store.accountId) return;
-    store.updateClock(op.serverTime);
+    if (op !== rules.value) store.updateClock(op.serverTime);
     rules.value = op;
     stock.value = inv.cards;
     limit.value = inv.lot;
@@ -138,6 +138,14 @@ async function load() {
   }
 }
 void load();
+
+watch(
+  () => store.inventoryVersion,
+  (next, prev) => {
+    if (next === prev || next === 0) return;
+    void load(true);
+  },
+);
 
 const { busy, pending, error, send, forget } = useMarketMutation(
   'publish',
@@ -247,6 +255,7 @@ watch(max, clamp);
 
 const invalid = computed(() => {
   const v = d.value;
+  if (loading.value) return "Vérification des exemplaires en cours";
   if (!rules.value || failed.value) return 'Données indisponibles';
   if (!v.cards.length || v.cards.length > cap.value || v.cards.some((id) => reason(copies.value.get(id))))
     return 'Vérifiez les exemplaires proposés.';
@@ -340,7 +349,7 @@ defineExpose({
     >
       {{ error || notice }}
     </p>
-    <button v-if="failed" type="button" data-testid="publish-retry-read" @click="load">
+    <button v-if="failed" type="button" data-testid="publish-retry-read" @click="load()">
       Réessayer la lecture
     </button>
     <div

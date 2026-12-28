@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import FavoriteStar from '../components/FavoriteStar.vue';
 import BackButton from '../components/BackButton.vue';
 import * as api from '../services/lineupService';
+import { useMarketSignalStore } from '../stores/marketSignalStore';
 import type { Lineup } from '../types/lineup';
 const router = useRouter();
+const marketStore = useMarketSignalStore();
 const teams = ref<Lineup[]>([]);
 const busy = ref(false),
   error = ref('');
@@ -29,6 +31,13 @@ function edit(id: number | string) {
   if (!busy.value) router.push({ name: 'InazumaLineupEditor', params: { id } });
 }
 onMounted(() => refresh());
+watch(
+  () => [marketStore.lineupsVersion, marketStore.inventoryVersion],
+  ([lv, iv], [plv, piv]) => {
+    if ((lv === plv && iv === piv) || (lv === 0 && iv === 0) || busy.value) return;
+    void refresh();
+  },
+);
 </script>
 <template>
   <section class="teams flex-1 text-white py-16">

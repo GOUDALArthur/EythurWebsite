@@ -1,0 +1,71 @@
+# Marché des transferts · 10D · Recette finale locale
+
+## 1. Décision et sources
+
+Le lancement du 10D est autorisé. Le marché reste en revue. Inscrire au suivi l’avis externe sur le 10C ci-dessous. Préserver les pièces d’origine. Ce lot clôt le travail de recette locale par un dossier soumis à l’utilisateur. Aucune bascule distante.
+
+Lire les AGENTS.md applicables, docs/marche/marche-ide.md §§1–22, marche-suivi.md, marche-architecture.md et le guide de déploiement s’il existe. Reprendre intégralement les attentes Z01–Z12 et les risques des §§4–6 de marche-lot-10/marche-10-recette.md. Examiner aussi les fiches et résultats 10A, 10B et 10C, puis les preuves antérieures utiles. Le cahier des charges et les décisions utilisateur les plus récentes font référence. Signaler toute divergence. Ne jamais présenter une recommandation de cette fiche comme un arbitrage utilisateur.
+
+| Bloc | Avis externe et portée |
+|---|---|
+| C1 | Validé localement. Les trois pages donnent 24, 48 puis 62 annonces distinctes. Les filtres appliqués à un même exemplaire et le chargement différé sont étayés. |
+| C2 | Validé sur les parcours observés. Dans reports/verified/audit/c1-c2-proof.json, report.c2.page3Return montre une position stable après retour depuis l’accueil, avec 62 emplacements, scrollY de 4640 et annonce 52 à 260 px. afterLeaveReturn.activeElementAdId vaut null. Le focus sur 52 est établi après fermeture et abandon. Ce cas utilise TIME_ASC sans modèle sélectionné. Ne pas extrapoler à un filtre actif ou au focus après sortie du module. |
+| C3 | Correction des infobulles de progression validée. Les huit mesures passent de 0 à 100 % de visibilité. Réserve sur la comparaison mobile et la portée du contrôle de défilement. |
+| C4 | Souris et clavier recevables. Tactile partiel. Les taps sont effectifs. Le geste pour atteindre la dernière carte, le zoom persistant et la preuve du règlement après confirmation nécessitent le complément du §3. |
+
+Les deux CSV rectifiés joints sont des index de revue des archives **10C**. Le relevé inclut 456 résultats de toutes les tentatives terminées, dont 440 cas XML et 16 autres contrôles. Il réintègre les 92 cas Node et diagnostics de verified-1, rétablit les noms UTF-8 et corrige huit chemins. Les deux contrôles types silencieux renvoient à checks.csv. Le passage verified-1 comprend un échec intermédiaire. Le passage final verified compte 217 succès et un ancien diagnostic R2 ignoré dont le remplaçant passe. L’index de 66 visuels corrige notamment les rôles vendeur et les limites de C2-01, C3-08 et C4-07/08. Conserver les originaux. Les chemins de ces index sont relatifs à la racine de leur ZIP 10C respectif. Ne pas ajouter ces résultats aux chiffres 10D.
+
+## 2. Préparation et méthode
+
+- Inventorier HEAD, état suivi et non suivi, diff et empreintes des fichiers concernés. Sauvegarder hors dépôt l’état reçu, travaux non commités compris. Préserver migrations historiques, livraisons 00 à 10C, matrice 10, fichiers utilisateur et frontend/dist. Aucun reset, nettoyage global, commit ou changement d’environnement permanent.
+- Utiliser uniquement des données synthétiques, Ktor, PostgreSQL 17 jetable en boucle locale, JDK 21, Chrome avec playwright-core et Node 24 compatible registerHooks. Reprendre les scripts 10C. Vérifier process.execPath, processus enfants, destination JDBC, répertoire du cluster et ports. Aucune connexion Supabase, Auth ou MCP distant. Rejouer le rollback uniquement sur un cluster jetable dédié vérifié. Arrêter seulement les processus lancés par le banc.
+- Commencer par un inventaire de preuves par condition. Réutiliser les preuves exactes encore applicables. Identifier les lacunes avant de figer le produit. Pour chaque anomalie, conserver l’observation sur l’état reçu, distinguer cause du banc et cause produit, corriger dans le périmètre et ajouter une régression. Respecter les choix visuels existants. Aucune fonctionnalité nouvelle. Une difficulté isolée laisse les autres contrôles à exécuter.
+
+## 3. Complément ciblé à exécuter en premier
+
+1. **Défilement et confirmation.** Dans lot10cC3C4.browser.mjs, les environs des lignes 1011, 1163 et 1181–1191 positionnent une liste via scrollTop ou scrollIntoViewIfNeeded et vérifient une hausse globale des POST. Conserver les contrôles utiles. Ajouter à 375 × 812 une séquence tactile émulée de bout en bout avec déplacements du doigt transmis au navigateur, par exemple via une session CDP et Input.dispatchTouchEvent. Commencer hors vue de la carte 16. Mesurer les positions avant/après, atteindre la carte par glissement, puis toucher ses coordonnées visibles. Ne pas laisser un locator repositionner automatiquement la cible pendant la preuve. N’utiliser ni défilement forcé, ni événements DOM synthétiques pour la démonstration. Distinguer émulation et appareil physique.
+2. **Lecture des deux lots.** Reproduire 16 contre 16. Atteindre la dernière carte de chaque lot puis les commandes, également à la souris sur bureau. Contrôler l’intersection avec la fenêtre et les ancêtres défilants, l’absence de masquage au point d’action et le bon exemplaire. Une hauteur positive seule est insuffisante. Capturer les étapes déterminantes. Vérifier envoi et acceptation selon leurs parcours respectifs. Conserver le côte à côte sur bureau. À 375 px, l’empilement observé est une adaptation recommandée pour la lisibilité, encore soumise à arbitrage. Conserver cette variante en attendant la décision et classer la condition littérale correspondante au moins en réserve, avec statut Partiel si elle reste non satisfaite. Ne pas étendre cette réserve aux transactions elles-mêmes.
+3. **Zoom persistant.** Reproduire C4-07 à 375 px. Si le zoom après tap recouvre l’inspection ou sort du cadre, neutraliser localement ce zoom pour le tactile du Marché. Préserver le zoom réel au pointeur, y compris après changement de mode si applicable. Comparer les captures et les mesures avant/après. Vérifier la fermeture de l’inspection. Éviter les modifications globales de cardLight.css, Collection ou Fusion. Conserver séparément le débordement de 331 px de MainHeader sur l’accueil. Vérifier l’accès Marché sans masquer le débordement global.
+4. **Résultat de l’action.** Distinguer consultation, abandon et confirmation. Vérifier zéro mutation métier avant confirmation, puis tracer la route d’acceptation, l’offre et l’annonce attendues, le statut HTTP, la réponse métier et l’effet unique en base sur les deux comptes. Contrôler propriétaires des exemplaires, libération des verrous, clôture, tiers inchangé et vues actualisées. Distinguer les acquittements annexes. Une fermeture de modale et quatre POST au total ne permettent pas d’identifier la mutation réussie.
+5. **Retour avec état non trivial.** Retrouver la preuve existante ou compléter avec un filtre actif et un tri différent du défaut, après fermeture, abandon et sortie/retour dans la session. Comparer l’état, l’ancre et les voisines. Décrire le focus séparément. Éviter d’ajouter une obligation de focus après sortie du module.
+
+## 4. Réconciliation des 220 références
+
+Partir du modèle original marche-lot-10/marche-10-matrice-modele.csv. Écrire un nouveau marche-10d-couverture.csv en UTF-8 séparé par des points-virgules. Garder les 13 colonnes, les 220 identifiants et les six premières valeurs de chaque référence à l’identique. Avancer par groupes §§1–8, §9, §§10–16 et §§17–22. Sauvegarder et relire chaque groupe. Compter séparément parents et sous-lignes. Toute ligne nouvelle se rattache à un parent par suffixe numérique, par exemple C01-03.1. Indiquer sa condition exacte dans texte_de_reference. Consigner les divergences avec le texte courant.
+
+- Décomposer les passages composites lorsque la portée ou les résultats divergent. Rattacher la condition au test ou contrôle précis, à son assertion, à la mesure ou au résultat et à une pièce vérifiable. Autoriser la réutilisation d’une preuve pour plusieurs conditions réellement vérifiées. Proscrire les statuts prédéfinis par identifiant, les associations par mots-clés seules et les justificatifs génériques. Écarter le classement de bench/matrix.py du 10 initial.
+- Employer Démontré pour une couverture locale complète, Partiel pour une couverture limitée, Échec pour une divergence observée non résolue, Non exécuté si aucune vérification adaptée n’a été faite, Hors périmètre pour une exclusion documentée. Justifier chaque exception. Reporter au parent tout échec, et retenir Partiel si certaines obligations seulement sont démontrées. Une dépendance distante se décrit séparément. L’absence de preuve locale ne crée pas une exclusion.
+- Détailler C01-03. Vérifier les exclusions des enchères par lot, mises automatiques, commissions, historique personnel, estimations et graphiques. Prouver séparément la conservation des données de vente nécessaires aux statistiques futures. Distinguer le suivi interne de propriété et l’historique affiché. Justifier les exclusions par le texte et l’inspection des points d’entrée concernés.
+- Documenter Z01–Z12 en regard des références, avec les 18 cas du tableau du §9 énumérés individuellement et les contrôles des §§13, 16, 21 et 22. Réconcilier V et E du 10A, B1 à B4 du 10B, C1 à C4 du 10C. Respecter la portée de B4 rappelée au §1 de la fiche 10C. Reprendre notamment l’ACK à sept jours, le récapitulatif au-delà de 100 et le traitement concurrent autonome. Justifier les preuves historiques par passage, version et comparaison des sources pertinentes. Inclure les extraits vérifiables sous historique/ dans les archives. Résoudre chaque référence à partir des pièces livrées.
+- Distinguer lecture statique, SQL/JVM, HTTP, Node, navigateur simulé, navigateur intégré et inspection visuelle. Pour les règles d’exécution, tracer les transitions et états observables. Aucune relecture forcée pendant une fenêtre de propagation spontanée. Expliciter les doublures et les prérequis distants, notamment Auth, rôles, RLS, connexion persistante LISTEN, charge réelle et limite A07.
+- Dans piece_et_repere, utiliser un ou plusieurs éléments au format `sources/chemin/interne # repère` ou `visuels/chemin/interne # repère`, séparés par ` | `. Le préfixe désigne le ZIP, le reste est le chemin exact dans ce ZIP avec des barres obliques. Donner le nom du cas XML, le champ JSON, les lignes ou la zone de capture. Pour Hors périmètre, citer aussi le repère du cahier des charges inclus. Pour Non exécuté, renseigner l’obstacle et le contrôle manquant.
+
+## 5. Passage final et contrôles
+
+Après les corrections, figer une empreinte et exécuter toutes les suites du 10C et les contrôles complémentaires sur cet état. La base de comparaison comprend 118 JVM dont 9 intégrations Chrome, 78 Node, 13 diagnostics réussis et un ignoré, 5 simulations et 3 compilations ou builds. Justifier toute différence. Préserver les régressions 09, les deux parcours continus 10A dont le contrôle strict à 375 px et les contrôles 10B et 10C. Si le produit change de nouveau, reprendre les vérifications affectées et assurer la cohérence du passage final.
+
+Une ligne par exécution terminée du 10D dans marche-10d-tests.csv, même format et en-tête que marche-10c-tests-rectifie.csv. Noms et suites conformes aux XML. Statuts OK, KO, IGNORÉ. Conserver toutes les tentatives sous reports/<passage>/ dans le ZIP sources, le dernier passage nommé verified. Chaque preuve pointe vers un fichier non vide de ce répertoire sans préfixe sources/. Pour les contrôles silencieux, référencer le relevé des codes de sortie. Conserver les XML JUnit et Node de chaque passage sans double export. Rapporter séparément les interruptions dépourvues de résultat. Comparer aussi les commandes, durées et statuts non XML aux journaux. Ne compter les parcours Chrome intégrés qu’une fois dans la JVM.
+
+Exécuter le contrôleur historique du 10 avec le nouveau CSV, puis, après création des ZIP, depuis docs/marche/marche-lot-10d avec les quatre fichiers aux noms prévus dans ce dossier, lancer les commandes suivantes.
+
+```text
+python ../marche-lot-10/controle-matrice.py marche-10d-couverture.csv
+python controle-10d.py
+```
+
+Le second outil accepte aussi --modele, --couverture, --tests, --sources et --visuels pour adapter les chemins. Code 2 pour une incohérence de structure ou de pièce à résoudre. Code 1 pour un résultat ouvert à expliquer. Code 0 pour un contrôle structurel réussi. Relire les preuves sur le fond quel que soit le code. Vérifier manuellement les repères, les exclusions, les contrôles hors XML, les captures à taille réelle et les correspondances entre index et images. Fournir les résultats des deux contrôles. Vérifier à nouveau les ZIP définitifs après tout changement.
+
+## 6. Huit sorties attendues
+
+| Fichier | Contenu |
+|---|---|
+| marche-10d-synthese.md | Verdict local proposé, chiffres par statut des 220 parents, synthèse des sous-lignes, anomalies, conséquences, décisions requises et prérequis distants. |
+| marche-10d-rapport-recette.md | Z01–Z12, cas §9, complément du §3, versions, commandes, observations, preuves avant/après, incidents, contrôles et nettoyage. |
+| marche-10d-couverture.csv | Matrice complète et références précises aux archives. |
+| marche-10d-tests.csv | Toutes les tentatives 10D, résultats XML et autres contrôles rapprochés. |
+| marche-suivi.md | Historique préservé, avis externe 10C et état réel du 10D. |
+| marche-architecture.md | Architecture vérifiée et actualisée si nécessaire, contraintes d’exploitation. |
+| marche-10d-sources.zip | Sources nécessaires, scripts reproductibles, tests, données synthétiques, diff, empreintes, cahier des charges, modèle, contrôleurs, suivi, architecture, guide existant, matrice et CSV de tests, XML, journaux expurgés, preuves historiques utilisées. |
+| marche-10d-visuels.zip | PNG et index UTF-8 par parcours, étape, dimensions, rôle, mode et observation. Séparer états reçus, preuves historiques et résultats finaux. |
+
+Vérifier l’intégrité des archives, les chemins et l’absence de secrets, données réelles, dépendances, bases et caches. Consigner le nettoyage du banc. Rendre les huit chemins, les statuts et les réserves. Proposer « À relire » si les preuves locales sont complètes ou « Partiel » avec les manques précis. S’arrêter à la remise pour revue externe. Ne pas auto-valider le marché.

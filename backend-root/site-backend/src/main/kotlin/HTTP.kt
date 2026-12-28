@@ -22,6 +22,7 @@ fun Application.configureHTTP() {
         allowMethod(HttpMethod.Delete)
         allowHeader(HttpHeaders.Authorization)
         allowHeader(HttpHeaders.ContentType)
+        allowHeader("Last-Event-ID")
         allowCredentials = true
     }
 }

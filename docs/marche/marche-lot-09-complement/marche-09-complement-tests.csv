@@ -1,0 +1,525 @@
+passage,catégorie,suite,nom,secondes,statut,preuve
+before,Node ciblé,before,"Y03 · SSE parser handles split multi-byte UTF-8, multiple frames per chunk, CRLF and comments",0.0021559,OK,reports/logs/before.log
+before,Node ciblé,before,"Y01/Y03 · Bounded deduplicator, jittered backoff, and 401/403 no-loop policy",0.0003533,OK,reports/logs/before.log
+before,Node ciblé,before,Y11 · Role-based notice formatting without username leaks and terminal refusal toast grouping,0.0006401,OK,reports/logs/before.log
+before,Node ciblé,before,"Y01 · Single SSE stream, no reconnect loop on 401/403, and A -> B -> A late response invalidation",0.18071,OK,reports/logs/before.log
+before,Node ciblé,before,"Y12/Y13 · Frozen recap subset ack, concurrent arrival preserved, ack retry only on presented IDs, cross-device sync",0.1705695,OK,reports/logs/before.log
+before,Node ciblé,before,"Y04/Y15 · Coalesced burst updates in place without reordering, ignores stale versions, purges on access loss",0.18518369999999998,OK,reports/logs/before.log
+before,Node ciblé,before,Y10 · Storage helpers tolerate getItem and setItem failures,0.0004214,OK,reports/logs/before.log
+before,Node ciblé,before,Y03/A09 · Subscription gap and repeated SSE loss outside Market,1.1331257000000001,OK,reports/logs/before.log
+before,Node ciblé,before,Y13 · 101 notices drain in two frozen batches without SSE echo,0.0313931,OK,reports/logs/before.log
+before,Node ciblé,before,A09b · Signal inventaire des éditeurs après reconnexion SSE dans le marché,5.4826087,ECHEC,reports/logs/before.log
+after,Node ciblé,after,"Y03 · SSE parser handles split multi-byte UTF-8, multiple frames per chunk, CRLF and comments",0.002019,OK,reports/logs/after.log
+after,Node ciblé,after,"Y01/Y03 · Bounded deduplicator, jittered backoff, and 401/403 no-loop policy",0.0003136,OK,reports/logs/after.log
+after,Node ciblé,after,Y11 · Role-based notice formatting without username leaks and terminal refusal toast grouping,0.0006108,OK,reports/logs/after.log
+after,Node ciblé,after,"Y01 · Single SSE stream, no reconnect loop on 401/403, and A -> B -> A late response invalidation",3.213579,OK,reports/logs/after.log
+after,Node ciblé,after,"Y12/Y13 · Frozen recap subset ack, concurrent arrival preserved, ack retry only on presented IDs, cross-device sync",0.1721034,OK,reports/logs/after.log
+after,Node ciblé,after,"Y04/Y15 · Coalesced burst updates in place without reordering, ignores stale versions, purges on access loss",0.1857357,OK,reports/logs/after.log
+after,Node ciblé,after,Y10 · Storage helpers tolerate getItem and setItem failures,0.0005204999999999999,OK,reports/logs/after.log
+after,Node ciblé,after,Y03/A09 · Subscription gap and repeated SSE loss outside Market,1.1068603000000001,OK,reports/logs/after.log
+after,Node ciblé,after,Y13 · 101 notices drain in two frozen batches without SSE echo,0.031656199999999995,OK,reports/logs/after.log
+after,Node ciblé,after,A09b · Signal inventaire des éditeurs après reconnexion SSE dans le marché,0.6391450999999999,OK,reports/logs/after.log
+regression,Node ciblé,regression,"Y03 · SSE parser handles split multi-byte UTF-8, multiple frames per chunk, CRLF and comments",0.001817,OK,reports/logs/regression.log
+regression,Node ciblé,regression,"Y01/Y03 · Bounded deduplicator, jittered backoff, and 401/403 no-loop policy",0.00030680000000000003,OK,reports/logs/regression.log
+regression,Node ciblé,regression,Y11 · Role-based notice formatting without username leaks and terminal refusal toast grouping,0.0006433,OK,reports/logs/regression.log
+regression,Node ciblé,regression,"Y01 · Single SSE stream, no reconnect loop on 401/403, and A -> B -> A late response invalidation",3.1860043,OK,reports/logs/regression.log
+regression,Node ciblé,regression,"Y12/Y13 · Frozen recap subset ack, concurrent arrival preserved, ack retry only on presented IDs, cross-device sync",0.1700863,OK,reports/logs/regression.log
+regression,Node ciblé,regression,"Y04/Y15 · Coalesced burst updates in place without reordering, ignores stale versions, purges on access loss",0.1875907,OK,reports/logs/regression.log
+regression,Node ciblé,regression,Y10 · Storage helpers tolerate getItem and setItem failures,0.0003817,OK,reports/logs/regression.log
+regression,Node ciblé,regression,Y03/A09 · Subscription gap and repeated SSE loss outside Market,1.0399880000000001,OK,reports/logs/regression.log
+regression,Node ciblé,regression,"Y13 · 101 notices in one recap, acknowledged in two batches with concurrent arrival preserved",0.0467882,OK,reports/logs/regression.log
+regression,Node ciblé,regression,A09b · Signal inventaire des éditeurs après reconnexion SSE dans le marché,0.5605997,OK,reports/logs/regression.log
+jvm-pre,JVM,TEST-com.example.inazuma.service.MarketRealtimeTest,lot09RealtimeDualInstanceBrowser,44.147,ECHEC,reports/pre/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+jvm-after,JVM,TEST-com.example.inazuma.service.MarketRealtimeTest,lot09RealtimeDualInstanceBrowser,34.373,OK,reports/after/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+jvm-extra,JVM,TEST-com.example.inazuma.service.MarketRealtimeTest,lot09RealtimeDualInstanceBrowser,23.974,ECHEC,reports/extra/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+jvm-extra2,JVM,TEST-com.example.inazuma.service.MarketRealtimeTest,lot09RealtimeDualInstanceBrowser,44.587,ECHEC,reports/extra2/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+jvm-extra3,JVM,TEST-com.example.inazuma.service.MarketRealtimeTest,lot09RealtimeDualInstanceBrowser,36.718,OK,reports/extra3/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+jvm-extra4,JVM,TEST-com.example.inazuma.service.MarketRealtimeTest,lot09RealtimeDualInstanceBrowser,34.7,ECHEC,reports/extra4/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+jvm-extra5,JVM,TEST-com.example.inazuma.service.MarketRealtimeTest,lot09RealtimeDualInstanceBrowser,50.002,ECHEC,reports/extra5/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+jvm-extra6,JVM,TEST-com.example.inazuma.service.MarketRealtimeTest,lot09RealtimeDualInstanceBrowser,41.173,ECHEC,reports/extra6/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+jvm-extra7,JVM,TEST-com.example.inazuma.service.MarketRealtimeTest,lot09RealtimeDualInstanceBrowser,41.173,ECHEC,reports/extra7/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+jvm-extra8,JVM,TEST-com.example.inazuma.service.MarketRealtimeTest,lot09RealtimeDualInstanceBrowser,42.093,OK,reports/extra8/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.AuctionTest,r1Aggregate,1.444,OK,reports/verified2/TEST-com.example.inazuma.service.AuctionTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.AuctionTest,r1Credit,0.985,OK,reports/verified2/TEST-com.example.inazuma.service.AuctionTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.AuctionTest,r2,0.852,OK,reports/verified2/TEST-com.example.inazuma.service.AuctionTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.AuctionTest,r3,0.733,OK,reports/verified2/TEST-com.example.inazuma.service.AuctionTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.AuctionTest,e01,0.702,OK,reports/verified2/TEST-com.example.inazuma.service.AuctionTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.AuctionTest,e02,0.722,OK,reports/verified2/TEST-com.example.inazuma.service.AuctionTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.AuctionTest,e03,0.755,OK,reports/verified2/TEST-com.example.inazuma.service.AuctionTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.AuctionTest,e04,0.735,OK,reports/verified2/TEST-com.example.inazuma.service.AuctionTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.AuctionTest,e05,0.73,OK,reports/verified2/TEST-com.example.inazuma.service.AuctionTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.AuctionTest,e06,0.899,OK,reports/verified2/TEST-com.example.inazuma.service.AuctionTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.AuctionTest,e07,0.813,OK,reports/verified2/TEST-com.example.inazuma.service.AuctionTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.AuctionTest,e08,0.86,OK,reports/verified2/TEST-com.example.inazuma.service.AuctionTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.AuctionTest,e09,0.938,OK,reports/verified2/TEST-com.example.inazuma.service.AuctionTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.AuctionTest,e10,0.908,OK,reports/verified2/TEST-com.example.inazuma.service.AuctionTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.AuctionTest,e11,0.807,OK,reports/verified2/TEST-com.example.inazuma.service.AuctionTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.AuctionTest,e12,0.837,OK,reports/verified2/TEST-com.example.inazuma.service.AuctionTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.AuctionTest,e13,0.855,OK,reports/verified2/TEST-com.example.inazuma.service.AuctionTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.AuctionTest,e14,1.704,OK,reports/verified2/TEST-com.example.inazuma.service.AuctionTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.AuctionTest,e15,2.044,OK,reports/verified2/TEST-com.example.inazuma.service.AuctionTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.AuctionTest,r1Overflow,0.7,OK,reports/verified2/TEST-com.example.inazuma.service.AuctionTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.AuctionTest,r1ConcurrentCredit,0.745,OK,reports/verified2/TEST-com.example.inazuma.service.AuctionTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.LineupPostgresTest,lifecycle,1.279,OK,reports/verified2/TEST-com.example.inazuma.service.LineupPostgresTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.LineupRulesTest,limits,0.001,OK,reports/verified2/TEST-com.example.inazuma.service.LineupRulesTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.LineupRulesTest,unicode,0.0,OK,reports/verified2/TEST-com.example.inazuma.service.LineupRulesTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.LineupRulesTest,identityOwnershipAndRoles,0.0,OK,reports/verified2/TEST-com.example.inazuma.service.LineupRulesTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.LineupRulesTest,structure,0.0,OK,reports/verified2/TEST-com.example.inazuma.service.LineupRulesTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketCoreTest,acquisitionGuard,1.181,OK,reports/verified2/TEST-com.example.inazuma.service.MarketCoreTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketCoreTest,a1,0.791,OK,reports/verified2/TEST-com.example.inazuma.service.MarketCoreTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketCoreTest,a2,0.719,OK,reports/verified2/TEST-com.example.inazuma.service.MarketCoreTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketCoreTest,a3,0.91,OK,reports/verified2/TEST-com.example.inazuma.service.MarketCoreTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketCoreTest,a4,1.1,OK,reports/verified2/TEST-com.example.inazuma.service.MarketCoreTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketCoreTest,b1,0.931,OK,reports/verified2/TEST-com.example.inazuma.service.MarketCoreTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketCoreTest,b2,0.741,OK,reports/verified2/TEST-com.example.inazuma.service.MarketCoreTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketCoreTest,b3,0.792,OK,reports/verified2/TEST-com.example.inazuma.service.MarketCoreTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketCoreTest,b4,0.811,OK,reports/verified2/TEST-com.example.inazuma.service.MarketCoreTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketCoreTest,b5,0.742,OK,reports/verified2/TEST-com.example.inazuma.service.MarketCoreTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketCoreTest,c1,0.651,OK,reports/verified2/TEST-com.example.inazuma.service.MarketCoreTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketCoreTest,c2,0.823,OK,reports/verified2/TEST-com.example.inazuma.service.MarketCoreTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketCoreTest,c3,0.692,OK,reports/verified2/TEST-com.example.inazuma.service.MarketCoreTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketCoreTest,c4,0.706,OK,reports/verified2/TEST-com.example.inazuma.service.MarketCoreTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketCoreTest,bidAtAdmission,0.711,OK,reports/verified2/TEST-com.example.inazuma.service.MarketCoreTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketCoreTest,outbidAndIntegrity,0.698,OK,reports/verified2/TEST-com.example.inazuma.service.MarketCoreTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketNavigationTest,n04AndN05CatalogSearchAndSingleCopyFilters,0.852,OK,reports/verified2/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketNavigationTest,localBrowser,12.35,OK,reports/verified2/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketNavigationTest,x13AndX14DecisionLifecycleAndCooldowns,1.054,OK,reports/verified2/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketNavigationTest,n06PricesAndSorting,0.832,OK,reports/verified2/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketNavigationTest,lot08TradeBrowser,11.075,OK,reports/verified2/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketNavigationTest,p11ConcurrentPublication,0.758,OK,reports/verified2/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketNavigationTest,p14AndP15SellerConflictsAndCooldown,0.993,OK,reports/verified2/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketNavigationTest,n01BalanceAndAuth,0.846,OK,reports/verified2/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketNavigationTest,n02FourTabsMatrix,0.93,OK,reports/verified2/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketNavigationTest,n14VolumeAndSqlPlans,0.953,OK,reports/verified2/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketNavigationTest,n12AndN13DiodesAndNotices,0.87,OK,reports/verified2/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketNavigationTest,n09AndN11HttpSummaryAndAccessLoss,0.965,OK,reports/verified2/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketNavigationTest,n03Favorites,0.889,OK,reports/verified2/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketNavigationTest,n07PaginationSnapshotAndSecurity,0.945,OK,reports/verified2/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketNavigationTest,continuationAcrossWindows,0.982,OK,reports/verified2/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketNavigationTest,n03RepeatClosureRace,4.835,OK,reports/verified2/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketNavigationTest,lot07AuctionBrowser,11.233,OK,reports/verified2/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketPostgresTest,destructionAndFusion,0.625,OK,reports/verified2/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketPostgresTest,concurrentUniqueness,0.844,OK,reports/verified2/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketPostgresTest,setsAndCleanup,0.786,OK,reports/verified2/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketPostgresTest,concurrentBackfill,2.395,OK,reports/verified2/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketPostgresTest,balancesAndRollbackGuard,0.724,OK,reports/verified2/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketPostgresTest,installationsAndCleanRollback,3.714,OK,reports/verified2/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketPostgresTest,plans,4.152,OK,reports/verified2/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketPostgresTest,specializationAndDates,0.834,OK,reports/verified2/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketPostgresTest,atomicFailures,1.022,OK,reports/verified2/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketPostgresTest,ownersAndPlacements,0.745,OK,reports/verified2/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketPostgresTest,privateObjectsAndIndependentRollbackGuards,0.861,OK,reports/verified2/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketPostgresTest,effectiveRoles,0.672,OK,reports/verified2/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketRealtimeTest,y03RelayDropReconnectAndResync,1.34,OK,reports/verified2/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketRealtimeTest,y15BurstSlowReaderIsolationAndCleanShutdown,0.825,OK,reports/verified2/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketRealtimeTest,lot09RealtimeDualInstanceBrowser,16.819,ECHEC,reports/verified2/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketRealtimeTest,y13AndY14NoticesAckSecurityAndExactSevenDayExpiry,1.504,OK,reports/verified2/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketRealtimeTest,y01AuthUrlTokenRejectionExpiryAndIsolation,1.766,OK,reports/verified2/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketRealtimeTest,y02DualInstanceCommitRollbackReplayEchoAndPrivacy,2.357,OK,reports/verified2/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.MarketRealtimeTest,y06RefusalUnderReserve,0.908,OK,reports/verified2/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.TechniqueTransferTest,badgesFollowAllTechniques,0.0,OK,reports/verified2/TEST-com.example.inazuma.service.TechniqueTransferTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.TechniqueTransferTest,eligibilityAndIdentity,0.0,OK,reports/verified2/TEST-com.example.inazuma.service.TechniqueTransferTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.TechniqueTransferTest,equalRankRequiresUpgradeOnlyAcrossModels,0.0,OK,reports/verified2/TEST-com.example.inazuma.service.TechniqueTransferTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.TechniqueTransferTest,conservesEveryManuscript,0.0,OK,reports/verified2/TEST-com.example.inazuma.service.TechniqueTransferTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.TradeTest,t07BeforeDeadline,0.89,OK,reports/verified2/TEST-com.example.inazuma.service.TradeTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.TradeTest,t12Mixed,0.971,OK,reports/verified2/TEST-com.example.inazuma.service.TradeTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.TradeTest,t12ForeignLock,0.807,OK,reports/verified2/TEST-com.example.inazuma.service.TradeTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.TradeTest,t10ExplicitDecision,0.864,OK,reports/verified2/TEST-com.example.inazuma.service.TradeTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.TradeTest,a04,0.977,OK,reports/verified2/TEST-com.example.inazuma.service.TradeTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.TradeTest,t01,0.896,OK,reports/verified2/TEST-com.example.inazuma.service.TradeTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.TradeTest,t02,0.887,OK,reports/verified2/TEST-com.example.inazuma.service.TradeTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.TradeTest,t03,1.014,OK,reports/verified2/TEST-com.example.inazuma.service.TradeTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.TradeTest,t04,0.917,OK,reports/verified2/TEST-com.example.inazuma.service.TradeTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.TradeTest,t05,0.889,OK,reports/verified2/TEST-com.example.inazuma.service.TradeTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.TradeTest,t06,0.885,OK,reports/verified2/TEST-com.example.inazuma.service.TradeTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.TradeTest,t07,1.02,OK,reports/verified2/TEST-com.example.inazuma.service.TradeTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.TradeTest,t08,0.934,OK,reports/verified2/TEST-com.example.inazuma.service.TradeTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.TradeTest,t09,0.982,OK,reports/verified2/TEST-com.example.inazuma.service.TradeTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.TradeTest,t10,1.111,OK,reports/verified2/TEST-com.example.inazuma.service.TradeTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.TradeTest,t11,1.08,OK,reports/verified2/TEST-com.example.inazuma.service.TradeTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.TradeTest,t12,0.991,OK,reports/verified2/TEST-com.example.inazuma.service.TradeTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.TradeTest,t13,0.951,OK,reports/verified2/TEST-com.example.inazuma.service.TradeTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.TradeTest,t14,1.074,OK,reports/verified2/TEST-com.example.inazuma.service.TradeTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.TradeTest,t15,1.073,OK,reports/verified2/TEST-com.example.inazuma.service.TradeTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.TradeTest,t16,2.127,OK,reports/verified2/TEST-com.example.inazuma.service.TradeTest.xml
+jvm-verified2,JVM,TEST-com.example.inazuma.service.TradeTest,t07ExpiredDestruction,0.827,OK,reports/verified2/TEST-com.example.inazuma.service.TradeTest.xml
+front1,Diagnostic,verified-06-reprise,"R1 · Après publication, la grille publique vide peut découvrir le nouvel élément",0.003914,OK,reports/front1-front/verified-06-reprise.xml
+front1,Diagnostic,verified-06-reprise,R2 · Actualiser depuis la publication appelle publishRef.refresh et préserve la grille cachée,0.001342,OK,reports/front1-front/verified-06-reprise.xml
+front1,Diagnostic,verified-06-reprise,R3 · Un succès reçu après démontage ne doit plus proposer de renvoi,0.001456,OK,reports/front1-front/verified-06-reprise.xml
+front1,Diagnostic,verified-06-reprise,"R4 · Heure répétée à Paris, caractérisation du problème de conversion",0.000559,OK,reports/front1-front/verified-06-reprise.xml
+front1,Diagnostic,verified-06,"R1 · Après publication, la grille publique vide peut découvrir le nouvel élément",0.005241,OK,reports/front1-front/verified-06.xml
+front1,Diagnostic,verified-06,R2 · Actualiser depuis la publication ne détruit pas la grille cachée,0.000488,IGNORE,reports/front1-front/verified-06.xml
+front1,Diagnostic,verified-06,R3 · Un succès reçu après démontage ne doit plus proposer de renvoi,0.001587,OK,reports/front1-front/verified-06.xml
+front1,Diagnostic,verified-06,"R4 · Heure répétée à Paris, caractérisation du problème de conversion",0.001135,OK,reports/front1-front/verified-06.xml
+front1,Diagnostic,verified-a06,"A06 · Réponse perdue, stockage normal et reprise explicite dans le même écran",0.005540,OK,reports/front1-front/verified-a06.xml
+front1,Diagnostic,verified-a06,"A06 · Réponse perdue, stockage quota et reprise explicite dans le même écran",0.000422,OK,reports/front1-front/verified-a06.xml
+front1,Diagnostic,verified-a06,"A06 · Réponse perdue, stockage interdit et reprise explicite dans le même écran",0.000536,OK,reports/front1-front/verified-a06.xml
+front1,Diagnostic,verified-a07,A07 · Fermeture puis retour sur la même enchère · normal,0.003507,OK,reports/front1-front/verified-a07.xml
+front1,Diagnostic,verified-a07,A07 · Fermeture puis retour sur la même enchère · lecture-interrompue,0.001074,OK,reports/front1-front/verified-a07.xml
+front1,Diagnostic,verified-a07,A07 · Fermeture puis retour sur la même enchère · issue-inconnue,0.001067,OK,reports/front1-front/verified-a07.xml
+front1,Node,verified-durable,"U03 · prix de départ, 99 -> 104, 150 -> 158, pas configuré différent, > 2^53 et dépassement bigint",0.001260,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,"U04 · solde 100 000 (30 000 engagés -> 70 000), limites 70 000 / 70 001, entrées invalides et boutons −/+ aux bornes",0.001114,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,U06 · préférence d’anonymat partagée par compte et verrouillage myAnonymous (y compris false) sans écraser la préférence globale,0.001237,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,"large ids survive response, route and request without rounding",0.001770,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,"Ordre total, égalités stables et absence de cumul artificiel",0.002243,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,"Éligibilité indépendante du stock, des favoris et de la progression",0.000266,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,Le premier trou est comblé sans décaler les cartes suivantes,0.001721,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,variant techniques display even when the model has no extra techniques,0.003195,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,variant and model techniques are deduplicated and retain instance progress,0.000349,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,exact bigint balance and price bounds never round via Number,0.001638,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,"sortMarketCards orders by rarity DESC, Full Art, Foil, Prismatic, modelId ASC with missing rarity last",0.001150,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,buildMarketAdsQuery transmits public filters only on MARKET and strips prices on TRADE,0.000643,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,"monotone clock sync and countdown transitions across scheduled, active, and decision",0.000465,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,alert key extraction distinguishes new outbids and offer transitions without relying on ad version,0.000477,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,sessionStorage prefs and localStorage read markers are strictly isolated per account,0.001328,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,"R3 · départ avant accusé, résolution tardive {ok:true}, brouillon intact effacé et pas de bascule forcée",0.008864,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,R3 · départ puis remontage AVANT réponse : la nouvelle instance résout son état dès réception de l’accusé,0.001254,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,R3 · aller-retour A -> B -> A pendant l’envoi : isolation stricte des comptes et stockages,0.001282,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,R3 · ne jamais effacer une commande plus récente ni un brouillon modifié depuis l’envoi,0.001477,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,"R3 · refus certain (409), perte de réponse avec rechargement/rejeu identique et expiration",0.003463,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,R3 · modification des souhaits et annulation vendeur : accusé tardif consommé et purge locale,0.002510,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,"A06 · perte de réponse (stockage normal), remontage sans auto-renvoi, rejeu identique et A->B->A",0.001847,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,"A06 · perte de réponse (stockage quota), remontage sans auto-renvoi, rejeu identique et A->B->A",0.001223,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,"A06 · perte de réponse (stockage interdit), remontage sans auto-renvoi, rejeu identique et A->B->A",0.001405,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,"A06 · jamais d’ancienne intention persistée, clé corps/enveloppe, anti-résurrection et 5 issues distinctes",0.002751,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,"A07 · lecture/suppression/vérification momentanément illisibles : succès, refus certain, nettoyage différé et A->B->A",0.003686,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,Lot 08 · distinction stricte des routes d’échange et refus d’offre non terminal (ne jamais purger sur /reject),0.027000,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,D1 · Dédupliquer deux pages qui se chevauchent après reconstruction,0.007835,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,D2 · Un détail encore autorisé reste ouvert au passage en décision,0.002435,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,D3 · Une synchronisation couvre aussi la troisième page affichée,0.004687,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,D4 · Une ancienne page ne restaure pas une annonce purgée,0.000900,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,D5 · Une ancienne synchronisation ne remplace pas la version 3 par la 2,0.001338,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,D4 · purge après réception puis nouvelle lecture autorisée,0.000996,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,"D5 · versions exactes, phase et favori à version égale",0.000997,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,Rang puis sortie de filtre sans perte de droits,0.001375,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,"D2 · relecture avant le détail, phase calculée à version stable",0.009324,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,D5 · réponses dans l’ordre et lecture du compte précédent,0.002017,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,Bornes simultanées et reprise automatique après incident,0.002870,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,Favori sans révision métier et réponse après aller-retour du compte,0.002353,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,Page sans nouvel identifiant puis continuation,0.001224,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,R1 · Grille publique vide découvre la nouvelle annonce après publication (MARKET -> MY_ADS -> MARKET),0.001548,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,R1 · Grille personnelle paginée triée et erreur de lecture isolée après succès de publication,0.002027,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,"R1 · Grille publique filtrée 3 pages : publication incluse signale le renouvellement, publication exclue ignorée, pas de doublon",0.004713,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,"R2 · Actualisation non destructive de la grille masquée (pages, ancre, défilement, filtres et tri conservés)",0.002096,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,"U07/U15 · isolation de saisie par compte et annonce, Mes offres déjà chargé actualisé après enchère sans détruire MARKET",0.002888,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,U14 · décision vendeur tardive (accept/reject) ferme proprement sans faux avis de perte de droits,0.000933,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,"X12/X16 · priorité de la modale de concurrence sur la fermeture générique, Mes offres actualisé et refus d’offre non terminal",0.001257,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,direct replacement removes the source and the displaced copy,0.002242,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,swap only checks the dragged copy and can displace an incompatible keeper,0.000368,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,"virtual removal, adjacency, cancellation and stable dirty state",0.001014,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,P04 prix décimaux positifs exacts,0.001362,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,"P05 P06 édition, fusion, plafond et égalité stricte",0.001241,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,"P07 minuit, secondes et limites variables",0.002182,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,"R4 · Europe/Paris repli du 25 octobre 2026 (occurrence unique, double occurrence et restauration périmée)",0.114776,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,R4 · Europe/Paris saut du 29 mars 2026 à 02:30 refusé sans décalage silencieux,0.105834,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,R4 · Cas ordinaire sous UTC et rejet hors plage,0.080186,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,"Y03 · SSE parser handles split multi-byte UTF-8, multiple frames per chunk, CRLF and comments",0.002075,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,"Y01/Y03 · Bounded deduplicator, jittered backoff, and 401/403 no-loop policy",0.000366,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,Y11 · Role-based notice formatting without username leaks and terminal refusal toast grouping,0.000826,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,"Y01 · Single SSE stream, no reconnect loop on 401/403, and A -> B -> A late response invalidation",3.201119,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,"Y12/Y13 · Frozen recap subset ack, concurrent arrival preserved, ack retry only on presented IDs, cross-device sync",0.047414,ECHEC,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,"Y04/Y15 · Coalesced burst updates in place without reordering, ignores stale versions, purges on access loss",0.186664,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,Y10 · Storage helpers tolerate getItem and setItem failures,0.000410,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,Y03/A09 · Subscription gap and repeated SSE loss outside Market,0.964136,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,"Y13 · 101 notices in one recap, acknowledged in two batches",0.030581,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,A09b · Signal inventaire des éditeurs après reconnexion SSE dans le marché,0.453986,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,"X02 · 3 grilles ordonnées (VALIDATED/REJECTED/PENDING), offres personnelles en tête, auto-ouverture et repli manuel conservé",0.002830,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,"X05/X06 · identifiants > 2^53 exacts, découpage par paquets <= 16, délai autorisé en offre et motifs d’indisponibilité",0.000667,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,"X07/X08 · édition exige un changement d’ensemble d’exemplaires, séparation vérification en cours vs refus antérieur",0.000529,OK,reports/front1-front/verified-durable.xml
+front1,Node,verified-durable,X15 · description explicite de chaque action d’offre en attente sur le périmètre trades/{id},0.000573,OK,reports/front1-front/verified-durable.xml
+front2,Diagnostic,finalfront-06-reprise,"R1 · Après publication, la grille publique vide peut découvrir le nouvel élément",0.004698,OK,reports/front2-front/finalfront-06-reprise.xml
+front2,Diagnostic,finalfront-06-reprise,R2 · Actualiser depuis la publication appelle publishRef.refresh et préserve la grille cachée,0.001414,OK,reports/front2-front/finalfront-06-reprise.xml
+front2,Diagnostic,finalfront-06-reprise,R3 · Un succès reçu après démontage ne doit plus proposer de renvoi,0.002119,OK,reports/front2-front/finalfront-06-reprise.xml
+front2,Diagnostic,finalfront-06-reprise,"R4 · Heure répétée à Paris, caractérisation du problème de conversion",0.000801,OK,reports/front2-front/finalfront-06-reprise.xml
+front2,Diagnostic,finalfront-06,"R1 · Après publication, la grille publique vide peut découvrir le nouvel élément",0.007013,OK,reports/front2-front/finalfront-06.xml
+front2,Diagnostic,finalfront-06,R2 · Actualiser depuis la publication ne détruit pas la grille cachée,0.000671,IGNORE,reports/front2-front/finalfront-06.xml
+front2,Diagnostic,finalfront-06,R3 · Un succès reçu après démontage ne doit plus proposer de renvoi,0.001953,OK,reports/front2-front/finalfront-06.xml
+front2,Diagnostic,finalfront-06,"R4 · Heure répétée à Paris, caractérisation du problème de conversion",0.001250,OK,reports/front2-front/finalfront-06.xml
+front2,Diagnostic,finalfront-a06,"A06 · Réponse perdue, stockage normal et reprise explicite dans le même écran",0.005796,OK,reports/front2-front/finalfront-a06.xml
+front2,Diagnostic,finalfront-a06,"A06 · Réponse perdue, stockage quota et reprise explicite dans le même écran",0.000436,OK,reports/front2-front/finalfront-a06.xml
+front2,Diagnostic,finalfront-a06,"A06 · Réponse perdue, stockage interdit et reprise explicite dans le même écran",0.000755,OK,reports/front2-front/finalfront-a06.xml
+front2,Diagnostic,finalfront-a07,A07 · Fermeture puis retour sur la même enchère · normal,0.005735,OK,reports/front2-front/finalfront-a07.xml
+front2,Diagnostic,finalfront-a07,A07 · Fermeture puis retour sur la même enchère · lecture-interrompue,0.000687,OK,reports/front2-front/finalfront-a07.xml
+front2,Diagnostic,finalfront-a07,A07 · Fermeture puis retour sur la même enchère · issue-inconnue,0.001542,OK,reports/front2-front/finalfront-a07.xml
+front2,Node,finalfront-durable,"U03 · prix de départ, 99 -> 104, 150 -> 158, pas configuré différent, > 2^53 et dépassement bigint",0.001430,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,"U04 · solde 100 000 (30 000 engagés -> 70 000), limites 70 000 / 70 001, entrées invalides et boutons −/+ aux bornes",0.001453,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,U06 · préférence d’anonymat partagée par compte et verrouillage myAnonymous (y compris false) sans écraser la préférence globale,0.001382,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,"large ids survive response, route and request without rounding",0.002315,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,"Ordre total, égalités stables et absence de cumul artificiel",0.002937,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,"Éligibilité indépendante du stock, des favoris et de la progression",0.000353,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,Le premier trou est comblé sans décaler les cartes suivantes,0.001018,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,variant techniques display even when the model has no extra techniques,0.002029,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,variant and model techniques are deduplicated and retain instance progress,0.000264,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,exact bigint balance and price bounds never round via Number,0.002073,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,"sortMarketCards orders by rarity DESC, Full Art, Foil, Prismatic, modelId ASC with missing rarity last",0.001318,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,buildMarketAdsQuery transmits public filters only on MARKET and strips prices on TRADE,0.000786,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,"monotone clock sync and countdown transitions across scheduled, active, and decision",0.000522,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,alert key extraction distinguishes new outbids and offer transitions without relying on ad version,0.000976,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,sessionStorage prefs and localStorage read markers are strictly isolated per account,0.000948,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,"R3 · départ avant accusé, résolution tardive {ok:true}, brouillon intact effacé et pas de bascule forcée",0.018246,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,R3 · départ puis remontage AVANT réponse : la nouvelle instance résout son état dès réception de l’accusé,0.002363,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,R3 · aller-retour A -> B -> A pendant l’envoi : isolation stricte des comptes et stockages,0.002424,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,R3 · ne jamais effacer une commande plus récente ni un brouillon modifié depuis l’envoi,0.002299,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,"R3 · refus certain (409), perte de réponse avec rechargement/rejeu identique et expiration",0.005495,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,R3 · modification des souhaits et annulation vendeur : accusé tardif consommé et purge locale,0.005417,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,"A06 · perte de réponse (stockage normal), remontage sans auto-renvoi, rejeu identique et A->B->A",0.002688,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,"A06 · perte de réponse (stockage quota), remontage sans auto-renvoi, rejeu identique et A->B->A",0.001250,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,"A06 · perte de réponse (stockage interdit), remontage sans auto-renvoi, rejeu identique et A->B->A",0.001714,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,"A06 · jamais d’ancienne intention persistée, clé corps/enveloppe, anti-résurrection et 5 issues distinctes",0.003380,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,"A07 · lecture/suppression/vérification momentanément illisibles : succès, refus certain, nettoyage différé et A->B->A",0.004457,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,Lot 08 · distinction stricte des routes d’échange et refus d’offre non terminal (ne jamais purger sur /reject),0.042087,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,D1 · Dédupliquer deux pages qui se chevauchent après reconstruction,0.012137,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,D2 · Un détail encore autorisé reste ouvert au passage en décision,0.003897,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,D3 · Une synchronisation couvre aussi la troisième page affichée,0.007306,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,D4 · Une ancienne page ne restaure pas une annonce purgée,0.001175,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,D5 · Une ancienne synchronisation ne remplace pas la version 3 par la 2,0.002255,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,D4 · purge après réception puis nouvelle lecture autorisée,0.000937,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,"D5 · versions exactes, phase et favori à version égale",0.001465,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,Rang puis sortie de filtre sans perte de droits,0.001958,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,"D2 · relecture avant le détail, phase calculée à version stable",0.009853,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,D5 · réponses dans l’ordre et lecture du compte précédent,0.002034,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,Bornes simultanées et reprise automatique après incident,0.003359,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,Favori sans révision métier et réponse après aller-retour du compte,0.002403,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,Page sans nouvel identifiant puis continuation,0.001481,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,R1 · Grille publique vide découvre la nouvelle annonce après publication (MARKET -> MY_ADS -> MARKET),0.001599,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,R1 · Grille personnelle paginée triée et erreur de lecture isolée après succès de publication,0.001310,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,"R1 · Grille publique filtrée 3 pages : publication incluse signale le renouvellement, publication exclue ignorée, pas de doublon",0.004725,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,"R2 · Actualisation non destructive de la grille masquée (pages, ancre, défilement, filtres et tri conservés)",0.002600,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,"U07/U15 · isolation de saisie par compte et annonce, Mes offres déjà chargé actualisé après enchère sans détruire MARKET",0.003441,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,U14 · décision vendeur tardive (accept/reject) ferme proprement sans faux avis de perte de droits,0.001004,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,"X12/X16 · priorité de la modale de concurrence sur la fermeture générique, Mes offres actualisé et refus d’offre non terminal",0.003362,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,direct replacement removes the source and the displaced copy,0.001944,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,swap only checks the dragged copy and can displace an incompatible keeper,0.000278,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,"virtual removal, adjacency, cancellation and stable dirty state",0.000616,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,P04 prix décimaux positifs exacts,0.001851,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,"P05 P06 édition, fusion, plafond et égalité stricte",0.001602,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,"P07 minuit, secondes et limites variables",0.002449,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,"R4 · Europe/Paris repli du 25 octobre 2026 (occurrence unique, double occurrence et restauration périmée)",0.152081,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,R4 · Europe/Paris saut du 29 mars 2026 à 02:30 refusé sans décalage silencieux,0.109035,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,R4 · Cas ordinaire sous UTC et rejet hors plage,0.101640,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,"Y03 · SSE parser handles split multi-byte UTF-8, multiple frames per chunk, CRLF and comments",0.002896,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,"Y01/Y03 · Bounded deduplicator, jittered backoff, and 401/403 no-loop policy",0.000497,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,Y11 · Role-based notice formatting without username leaks and terminal refusal toast grouping,0.000977,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,"Y01 · Single SSE stream, no reconnect loop on 401/403, and A -> B -> A late response invalidation",3.214456,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,"Y12/Y13 · Frozen recap subset ack, concurrent arrival preserved, ack retry only on presented IDs, cross-device sync",0.171343,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,"Y04/Y15 · Coalesced burst updates in place without reordering, ignores stale versions, purges on access loss",0.186895,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,Y10 · Storage helpers tolerate getItem and setItem failures,0.000555,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,Y03/A09 · Subscription gap and repeated SSE loss outside Market,1.027119,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,"Y13 · 101 notices in one recap, acknowledged in two batches",0.030804,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,A09b · Signal inventaire des éditeurs après reconnexion SSE dans le marché,0.572232,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,"X02 · 3 grilles ordonnées (VALIDATED/REJECTED/PENDING), offres personnelles en tête, auto-ouverture et repli manuel conservé",0.002917,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,"X05/X06 · identifiants > 2^53 exacts, découpage par paquets <= 16, délai autorisé en offre et motifs d’indisponibilité",0.001195,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,"X07/X08 · édition exige un changement d’ensemble d’exemplaires, séparation vérification en cours vs refus antérieur",0.000773,OK,reports/front2-front/finalfront-durable.xml
+front2,Node,finalfront-durable,X15 · description explicite de chaque action d’offre en attente sur le périmètre trades/{id},0.001379,OK,reports/front2-front/finalfront-durable.xml
+front1,Build,types,types,6.968,OK,reports/logs/verified-types.log
+front1,Build,vite,vite,7.681,OK,reports/logs/verified-vite.log
+front1,Chrome simulé,realtime.sim,realtime.sim,7.524,OK,reports/logs/verified-realtime.sim.log
+front1,Chrome simulé,trade.sim,trade.sim,13.778,OK,reports/logs/verified-trade.sim.log
+front1,Chrome simulé,auction.sim,auction.sim,6.66,OK,reports/logs/verified-auction.sim.log
+front1,Chrome simulé,market,market,17.792,OK,reports/logs/verified-market.log
+front1,Chrome simulé,fusion,fusion,42.806,OK,reports/logs/verified-fusion.log
+front1,Build,kotlin,kotlin,21.266,OK,reports/logs/verified-kotlin.log
+front2,Build,types,types,6.808,OK,reports/logs/finalfront-types.log
+front2,Build,vite,vite,5.31,OK,reports/logs/finalfront-vite.log
+front2,Chrome simulé,realtime.sim,realtime.sim,7.433,OK,reports/logs/finalfront-realtime.sim.log
+front2,Chrome simulé,trade.sim,trade.sim,12.714,OK,reports/logs/finalfront-trade.sim.log
+front2,Chrome simulé,auction.sim,auction.sim,5.879,OK,reports/logs/finalfront-auction.sim.log
+front2,Chrome simulé,market,market,16.363,OK,reports/logs/finalfront-market.log
+front2,Chrome simulé,fusion,fusion,42.626,OK,reports/logs/finalfront-fusion.log
+front2,Build,kotlin,kotlin,10.159,OK,reports/logs/finalfront-kotlin.log
+verified,JVM,TEST-com.example.inazuma.service.AuctionTest,r1Aggregate,1.654,OK,reports/verified3/TEST-com.example.inazuma.service.AuctionTest.xml
+verified,JVM,TEST-com.example.inazuma.service.AuctionTest,r1Credit,1.124,OK,reports/verified3/TEST-com.example.inazuma.service.AuctionTest.xml
+verified,JVM,TEST-com.example.inazuma.service.AuctionTest,r2,1.096,OK,reports/verified3/TEST-com.example.inazuma.service.AuctionTest.xml
+verified,JVM,TEST-com.example.inazuma.service.AuctionTest,r3,0.814,OK,reports/verified3/TEST-com.example.inazuma.service.AuctionTest.xml
+verified,JVM,TEST-com.example.inazuma.service.AuctionTest,e01,0.765,OK,reports/verified3/TEST-com.example.inazuma.service.AuctionTest.xml
+verified,JVM,TEST-com.example.inazuma.service.AuctionTest,e02,0.919,OK,reports/verified3/TEST-com.example.inazuma.service.AuctionTest.xml
+verified,JVM,TEST-com.example.inazuma.service.AuctionTest,e03,0.897,OK,reports/verified3/TEST-com.example.inazuma.service.AuctionTest.xml
+verified,JVM,TEST-com.example.inazuma.service.AuctionTest,e04,0.815,OK,reports/verified3/TEST-com.example.inazuma.service.AuctionTest.xml
+verified,JVM,TEST-com.example.inazuma.service.AuctionTest,e05,0.822,OK,reports/verified3/TEST-com.example.inazuma.service.AuctionTest.xml
+verified,JVM,TEST-com.example.inazuma.service.AuctionTest,e06,1.127,OK,reports/verified3/TEST-com.example.inazuma.service.AuctionTest.xml
+verified,JVM,TEST-com.example.inazuma.service.AuctionTest,e07,0.984,OK,reports/verified3/TEST-com.example.inazuma.service.AuctionTest.xml
+verified,JVM,TEST-com.example.inazuma.service.AuctionTest,e08,1.144,OK,reports/verified3/TEST-com.example.inazuma.service.AuctionTest.xml
+verified,JVM,TEST-com.example.inazuma.service.AuctionTest,e09,0.916,OK,reports/verified3/TEST-com.example.inazuma.service.AuctionTest.xml
+verified,JVM,TEST-com.example.inazuma.service.AuctionTest,e10,0.927,OK,reports/verified3/TEST-com.example.inazuma.service.AuctionTest.xml
+verified,JVM,TEST-com.example.inazuma.service.AuctionTest,e11,1.032,OK,reports/verified3/TEST-com.example.inazuma.service.AuctionTest.xml
+verified,JVM,TEST-com.example.inazuma.service.AuctionTest,e12,0.912,OK,reports/verified3/TEST-com.example.inazuma.service.AuctionTest.xml
+verified,JVM,TEST-com.example.inazuma.service.AuctionTest,e13,0.889,OK,reports/verified3/TEST-com.example.inazuma.service.AuctionTest.xml
+verified,JVM,TEST-com.example.inazuma.service.AuctionTest,e14,1.913,OK,reports/verified3/TEST-com.example.inazuma.service.AuctionTest.xml
+verified,JVM,TEST-com.example.inazuma.service.AuctionTest,e15,2.587,OK,reports/verified3/TEST-com.example.inazuma.service.AuctionTest.xml
+verified,JVM,TEST-com.example.inazuma.service.AuctionTest,r1Overflow,0.885,OK,reports/verified3/TEST-com.example.inazuma.service.AuctionTest.xml
+verified,JVM,TEST-com.example.inazuma.service.AuctionTest,r1ConcurrentCredit,0.859,OK,reports/verified3/TEST-com.example.inazuma.service.AuctionTest.xml
+verified,JVM,TEST-com.example.inazuma.service.LineupPostgresTest,lifecycle,1.462,OK,reports/verified3/TEST-com.example.inazuma.service.LineupPostgresTest.xml
+verified,JVM,TEST-com.example.inazuma.service.LineupRulesTest,limits,0.001,OK,reports/verified3/TEST-com.example.inazuma.service.LineupRulesTest.xml
+verified,JVM,TEST-com.example.inazuma.service.LineupRulesTest,unicode,0.001,OK,reports/verified3/TEST-com.example.inazuma.service.LineupRulesTest.xml
+verified,JVM,TEST-com.example.inazuma.service.LineupRulesTest,identityOwnershipAndRoles,0.0,OK,reports/verified3/TEST-com.example.inazuma.service.LineupRulesTest.xml
+verified,JVM,TEST-com.example.inazuma.service.LineupRulesTest,structure,0.0,OK,reports/verified3/TEST-com.example.inazuma.service.LineupRulesTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketCoreTest,acquisitionGuard,1.462,OK,reports/verified3/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketCoreTest,a1,0.777,OK,reports/verified3/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketCoreTest,a2,0.759,OK,reports/verified3/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketCoreTest,a3,0.882,OK,reports/verified3/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketCoreTest,a4,1.273,OK,reports/verified3/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketCoreTest,b1,0.904,OK,reports/verified3/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketCoreTest,b2,0.827,OK,reports/verified3/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketCoreTest,b3,1.119,OK,reports/verified3/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketCoreTest,b4,0.988,OK,reports/verified3/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketCoreTest,b5,0.882,OK,reports/verified3/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketCoreTest,c1,0.729,OK,reports/verified3/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketCoreTest,c2,0.895,OK,reports/verified3/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketCoreTest,c3,0.782,OK,reports/verified3/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketCoreTest,c4,0.768,OK,reports/verified3/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketCoreTest,bidAtAdmission,0.788,OK,reports/verified3/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketCoreTest,outbidAndIntegrity,0.76,OK,reports/verified3/TEST-com.example.inazuma.service.MarketCoreTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketNavigationTest,n04AndN05CatalogSearchAndSingleCopyFilters,0.894,OK,reports/verified3/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketNavigationTest,localBrowser,13.45,OK,reports/verified3/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketNavigationTest,x13AndX14DecisionLifecycleAndCooldowns,1.058,OK,reports/verified3/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketNavigationTest,n06PricesAndSorting,0.871,OK,reports/verified3/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketNavigationTest,lot08TradeBrowser,11.949,OK,reports/verified3/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketNavigationTest,p11ConcurrentPublication,0.881,OK,reports/verified3/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketNavigationTest,p14AndP15SellerConflictsAndCooldown,0.994,OK,reports/verified3/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketNavigationTest,n01BalanceAndAuth,0.79,OK,reports/verified3/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketNavigationTest,n02FourTabsMatrix,1.031,OK,reports/verified3/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketNavigationTest,n14VolumeAndSqlPlans,1.105,OK,reports/verified3/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketNavigationTest,n12AndN13DiodesAndNotices,0.945,OK,reports/verified3/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketNavigationTest,n09AndN11HttpSummaryAndAccessLoss,1.099,OK,reports/verified3/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketNavigationTest,n03Favorites,1.036,OK,reports/verified3/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketNavigationTest,n07PaginationSnapshotAndSecurity,0.988,OK,reports/verified3/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketNavigationTest,continuationAcrossWindows,1.034,OK,reports/verified3/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketNavigationTest,n03RepeatClosureRace,5.109,OK,reports/verified3/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketNavigationTest,lot07AuctionBrowser,11.859,OK,reports/verified3/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketPostgresTest,destructionAndFusion,0.625,OK,reports/verified3/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketPostgresTest,concurrentUniqueness,0.806,OK,reports/verified3/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketPostgresTest,setsAndCleanup,0.641,OK,reports/verified3/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketPostgresTest,concurrentBackfill,2.048,OK,reports/verified3/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketPostgresTest,balancesAndRollbackGuard,0.739,OK,reports/verified3/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketPostgresTest,installationsAndCleanRollback,3.279,OK,reports/verified3/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketPostgresTest,plans,3.317,OK,reports/verified3/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketPostgresTest,specializationAndDates,0.686,OK,reports/verified3/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketPostgresTest,atomicFailures,1.011,OK,reports/verified3/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketPostgresTest,ownersAndPlacements,0.773,OK,reports/verified3/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketPostgresTest,privateObjectsAndIndependentRollbackGuards,0.864,OK,reports/verified3/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketPostgresTest,effectiveRoles,0.76,OK,reports/verified3/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketRealtimeTest,y03RelayDropReconnectAndResync,1.389,OK,reports/verified3/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketRealtimeTest,y15BurstSlowReaderIsolationAndCleanShutdown,0.906,OK,reports/verified3/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketRealtimeTest,lot09RealtimeDualInstanceBrowser,40.142,OK,reports/verified3/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketRealtimeTest,y13AndY14NoticesAckSecurityAndExactSevenDayExpiry,1.538,OK,reports/verified3/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketRealtimeTest,y01AuthUrlTokenRejectionExpiryAndIsolation,1.823,OK,reports/verified3/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketRealtimeTest,y02DualInstanceCommitRollbackReplayEchoAndPrivacy,2.118,OK,reports/verified3/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+verified,JVM,TEST-com.example.inazuma.service.MarketRealtimeTest,y06RefusalUnderReserve,0.873,OK,reports/verified3/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+verified,JVM,TEST-com.example.inazuma.service.TechniqueTransferTest,badgesFollowAllTechniques,0.0,OK,reports/verified3/TEST-com.example.inazuma.service.TechniqueTransferTest.xml
+verified,JVM,TEST-com.example.inazuma.service.TechniqueTransferTest,eligibilityAndIdentity,0.0,OK,reports/verified3/TEST-com.example.inazuma.service.TechniqueTransferTest.xml
+verified,JVM,TEST-com.example.inazuma.service.TechniqueTransferTest,equalRankRequiresUpgradeOnlyAcrossModels,0.0,OK,reports/verified3/TEST-com.example.inazuma.service.TechniqueTransferTest.xml
+verified,JVM,TEST-com.example.inazuma.service.TechniqueTransferTest,conservesEveryManuscript,0.001,OK,reports/verified3/TEST-com.example.inazuma.service.TechniqueTransferTest.xml
+verified,JVM,TEST-com.example.inazuma.service.TradeTest,t07BeforeDeadline,0.786,OK,reports/verified3/TEST-com.example.inazuma.service.TradeTest.xml
+verified,JVM,TEST-com.example.inazuma.service.TradeTest,t12Mixed,0.979,OK,reports/verified3/TEST-com.example.inazuma.service.TradeTest.xml
+verified,JVM,TEST-com.example.inazuma.service.TradeTest,t12ForeignLock,0.877,OK,reports/verified3/TEST-com.example.inazuma.service.TradeTest.xml
+verified,JVM,TEST-com.example.inazuma.service.TradeTest,t10ExplicitDecision,0.956,OK,reports/verified3/TEST-com.example.inazuma.service.TradeTest.xml
+verified,JVM,TEST-com.example.inazuma.service.TradeTest,a04,0.968,OK,reports/verified3/TEST-com.example.inazuma.service.TradeTest.xml
+verified,JVM,TEST-com.example.inazuma.service.TradeTest,t01,0.86,OK,reports/verified3/TEST-com.example.inazuma.service.TradeTest.xml
+verified,JVM,TEST-com.example.inazuma.service.TradeTest,t02,0.825,OK,reports/verified3/TEST-com.example.inazuma.service.TradeTest.xml
+verified,JVM,TEST-com.example.inazuma.service.TradeTest,t03,0.993,OK,reports/verified3/TEST-com.example.inazuma.service.TradeTest.xml
+verified,JVM,TEST-com.example.inazuma.service.TradeTest,t04,0.871,OK,reports/verified3/TEST-com.example.inazuma.service.TradeTest.xml
+verified,JVM,TEST-com.example.inazuma.service.TradeTest,t05,0.937,OK,reports/verified3/TEST-com.example.inazuma.service.TradeTest.xml
+verified,JVM,TEST-com.example.inazuma.service.TradeTest,t06,0.87,OK,reports/verified3/TEST-com.example.inazuma.service.TradeTest.xml
+verified,JVM,TEST-com.example.inazuma.service.TradeTest,t07,1.054,OK,reports/verified3/TEST-com.example.inazuma.service.TradeTest.xml
+verified,JVM,TEST-com.example.inazuma.service.TradeTest,t08,0.996,OK,reports/verified3/TEST-com.example.inazuma.service.TradeTest.xml
+verified,JVM,TEST-com.example.inazuma.service.TradeTest,t09,1.067,OK,reports/verified3/TEST-com.example.inazuma.service.TradeTest.xml
+verified,JVM,TEST-com.example.inazuma.service.TradeTest,t10,1.229,OK,reports/verified3/TEST-com.example.inazuma.service.TradeTest.xml
+verified,JVM,TEST-com.example.inazuma.service.TradeTest,t11,1.16,OK,reports/verified3/TEST-com.example.inazuma.service.TradeTest.xml
+verified,JVM,TEST-com.example.inazuma.service.TradeTest,t12,0.928,OK,reports/verified3/TEST-com.example.inazuma.service.TradeTest.xml
+verified,JVM,TEST-com.example.inazuma.service.TradeTest,t13,0.898,OK,reports/verified3/TEST-com.example.inazuma.service.TradeTest.xml
+verified,JVM,TEST-com.example.inazuma.service.TradeTest,t14,0.992,OK,reports/verified3/TEST-com.example.inazuma.service.TradeTest.xml
+verified,JVM,TEST-com.example.inazuma.service.TradeTest,t15,0.866,OK,reports/verified3/TEST-com.example.inazuma.service.TradeTest.xml
+verified,JVM,TEST-com.example.inazuma.service.TradeTest,t16,2.187,OK,reports/verified3/TEST-com.example.inazuma.service.TradeTest.xml
+verified,JVM,TEST-com.example.inazuma.service.TradeTest,t07ExpiredDestruction,0.836,OK,reports/verified3/TEST-com.example.inazuma.service.TradeTest.xml
+verified,Diagnostic,final2-06-reprise,"R1 · Après publication, la grille publique vide peut découvrir le nouvel élément",0.003848,OK,reports/verified-front/final2-06-reprise.xml
+verified,Diagnostic,final2-06-reprise,R2 · Actualiser depuis la publication appelle publishRef.refresh et préserve la grille cachée,0.001342,OK,reports/verified-front/final2-06-reprise.xml
+verified,Diagnostic,final2-06-reprise,R3 · Un succès reçu après démontage ne doit plus proposer de renvoi,0.001267,OK,reports/verified-front/final2-06-reprise.xml
+verified,Diagnostic,final2-06-reprise,"R4 · Heure répétée à Paris, caractérisation du problème de conversion",0.000497,OK,reports/verified-front/final2-06-reprise.xml
+verified,Diagnostic,final2-06,"R1 · Après publication, la grille publique vide peut découvrir le nouvel élément",0.003846,OK,reports/verified-front/final2-06.xml
+verified,Diagnostic,final2-06,R2 · Actualiser depuis la publication ne détruit pas la grille cachée,0.000495,IGNORE,reports/verified-front/final2-06.xml
+verified,Diagnostic,final2-06,R3 · Un succès reçu après démontage ne doit plus proposer de renvoi,0.001274,OK,reports/verified-front/final2-06.xml
+verified,Diagnostic,final2-06,"R4 · Heure répétée à Paris, caractérisation du problème de conversion",0.000866,OK,reports/verified-front/final2-06.xml
+verified,Diagnostic,final2-a06,"A06 · Réponse perdue, stockage normal et reprise explicite dans le même écran",0.003784,OK,reports/verified-front/final2-a06.xml
+verified,Diagnostic,final2-a06,"A06 · Réponse perdue, stockage quota et reprise explicite dans le même écran",0.000915,OK,reports/verified-front/final2-a06.xml
+verified,Diagnostic,final2-a06,"A06 · Réponse perdue, stockage interdit et reprise explicite dans le même écran",0.000436,OK,reports/verified-front/final2-a06.xml
+verified,Diagnostic,final2-a07,A07 · Fermeture puis retour sur la même enchère · normal,0.003567,OK,reports/verified-front/final2-a07.xml
+verified,Diagnostic,final2-a07,A07 · Fermeture puis retour sur la même enchère · lecture-interrompue,0.000934,OK,reports/verified-front/final2-a07.xml
+verified,Diagnostic,final2-a07,A07 · Fermeture puis retour sur la même enchère · issue-inconnue,0.000978,OK,reports/verified-front/final2-a07.xml
+verified,Node,final2-durable,"U03 · prix de départ, 99 -> 104, 150 -> 158, pas configuré différent, > 2^53 et dépassement bigint",0.001149,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,"U04 · solde 100 000 (30 000 engagés -> 70 000), limites 70 000 / 70 001, entrées invalides et boutons −/+ aux bornes",0.000942,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,U06 · préférence d’anonymat partagée par compte et verrouillage myAnonymous (y compris false) sans écraser la préférence globale,0.001056,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,"large ids survive response, route and request without rounding",0.001278,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,"Ordre total, égalités stables et absence de cumul artificiel",0.001667,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,"Éligibilité indépendante du stock, des favoris et de la progression",0.000380,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,Le premier trou est comblé sans décaler les cartes suivantes,0.000977,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,variant techniques display even when the model has no extra techniques,0.001971,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,variant and model techniques are deduplicated and retain instance progress,0.000211,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,exact bigint balance and price bounds never round via Number,0.001498,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,"sortMarketCards orders by rarity DESC, Full Art, Foil, Prismatic, modelId ASC with missing rarity last",0.001167,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,buildMarketAdsQuery transmits public filters only on MARKET and strips prices on TRADE,0.000662,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,"monotone clock sync and countdown transitions across scheduled, active, and decision",0.000539,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,alert key extraction distinguishes new outbids and offer transitions without relying on ad version,0.000548,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,sessionStorage prefs and localStorage read markers are strictly isolated per account,0.000700,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,"R3 · départ avant accusé, résolution tardive {ok:true}, brouillon intact effacé et pas de bascule forcée",0.011432,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,R3 · départ puis remontage AVANT réponse : la nouvelle instance résout son état dès réception de l’accusé,0.001460,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,R3 · aller-retour A -> B -> A pendant l’envoi : isolation stricte des comptes et stockages,0.001198,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,R3 · ne jamais effacer une commande plus récente ni un brouillon modifié depuis l’envoi,0.001176,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,"R3 · refus certain (409), perte de réponse avec rechargement/rejeu identique et expiration",0.003244,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,R3 · modification des souhaits et annulation vendeur : accusé tardif consommé et purge locale,0.003020,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,"A06 · perte de réponse (stockage normal), remontage sans auto-renvoi, rejeu identique et A->B->A",0.001634,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,"A06 · perte de réponse (stockage quota), remontage sans auto-renvoi, rejeu identique et A->B->A",0.001010,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,"A06 · perte de réponse (stockage interdit), remontage sans auto-renvoi, rejeu identique et A->B->A",0.001075,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,"A06 · jamais d’ancienne intention persistée, clé corps/enveloppe, anti-résurrection et 5 issues distinctes",0.002985,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,"A07 · lecture/suppression/vérification momentanément illisibles : succès, refus certain, nettoyage différé et A->B->A",0.002262,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,Lot 08 · distinction stricte des routes d’échange et refus d’offre non terminal (ne jamais purger sur /reject),0.036873,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,D1 · Dédupliquer deux pages qui se chevauchent après reconstruction,0.008990,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,D2 · Un détail encore autorisé reste ouvert au passage en décision,0.002772,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,D3 · Une synchronisation couvre aussi la troisième page affichée,0.004557,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,D4 · Une ancienne page ne restaure pas une annonce purgée,0.001467,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,D5 · Une ancienne synchronisation ne remplace pas la version 3 par la 2,0.001064,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,D4 · purge après réception puis nouvelle lecture autorisée,0.000751,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,"D5 · versions exactes, phase et favori à version égale",0.000933,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,Rang puis sortie de filtre sans perte de droits,0.001396,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,"D2 · relecture avant le détail, phase calculée à version stable",0.006441,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,D5 · réponses dans l’ordre et lecture du compte précédent,0.001264,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,Bornes simultanées et reprise automatique après incident,0.002446,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,Favori sans révision métier et réponse après aller-retour du compte,0.001451,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,Page sans nouvel identifiant puis continuation,0.000773,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,R1 · Grille publique vide découvre la nouvelle annonce après publication (MARKET -> MY_ADS -> MARKET),0.000912,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,R1 · Grille personnelle paginée triée et erreur de lecture isolée après succès de publication,0.001200,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,"R1 · Grille publique filtrée 3 pages : publication incluse signale le renouvellement, publication exclue ignorée, pas de doublon",0.003316,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,"R2 · Actualisation non destructive de la grille masquée (pages, ancre, défilement, filtres et tri conservés)",0.001660,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,"U07/U15 · isolation de saisie par compte et annonce, Mes offres déjà chargé actualisé après enchère sans détruire MARKET",0.002203,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,U14 · décision vendeur tardive (accept/reject) ferme proprement sans faux avis de perte de droits,0.000627,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,"X12/X16 · priorité de la modale de concurrence sur la fermeture générique, Mes offres actualisé et refus d’offre non terminal",0.001009,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,direct replacement removes the source and the displaced copy,0.001746,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,swap only checks the dragged copy and can displace an incompatible keeper,0.000233,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,"virtual removal, adjacency, cancellation and stable dirty state",0.000393,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,P04 prix décimaux positifs exacts,0.001351,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,"P05 P06 édition, fusion, plafond et égalité stricte",0.001139,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,"P07 minuit, secondes et limites variables",0.002026,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,"R4 · Europe/Paris repli du 25 octobre 2026 (occurrence unique, double occurrence et restauration périmée)",0.104948,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,R4 · Europe/Paris saut du 29 mars 2026 à 02:30 refusé sans décalage silencieux,0.087307,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,R4 · Cas ordinaire sous UTC et rejet hors plage,0.090170,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,"Y03 · SSE parser handles split multi-byte UTF-8, multiple frames per chunk, CRLF and comments",0.002787,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,"Y01/Y03 · Bounded deduplicator, jittered backoff, and 401/403 no-loop policy",0.000389,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,Y11 · Role-based notice formatting without username leaks and terminal refusal toast grouping,0.000901,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,"Y01 · Single SSE stream, no reconnect loop on 401/403, and A -> B -> A late response invalidation",3.197593,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,"Y12/Y13 · Frozen recap subset ack, concurrent arrival preserved, ack retry only on presented IDs, cross-device sync",0.169900,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,"Y04/Y15 · Coalesced burst updates in place without reordering, ignores stale versions, purges on access loss",0.186027,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,Y10 · Storage helpers tolerate getItem and setItem failures,0.000337,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,Y03/A09 · Subscription gap and repeated SSE loss outside Market,1.070111,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,"Y13 · 101 notices in one recap, acknowledged in two batches with concurrent arrival preserved",0.047311,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,A09b · Signal inventaire des éditeurs après reconnexion SSE dans le marché,0.604733,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,"X02 · 3 grilles ordonnées (VALIDATED/REJECTED/PENDING), offres personnelles en tête, auto-ouverture et repli manuel conservé",0.002436,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,"X05/X06 · identifiants > 2^53 exacts, découpage par paquets <= 16, délai autorisé en offre et motifs d’indisponibilité",0.000680,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,"X07/X08 · édition exige un changement d’ensemble d’exemplaires, séparation vérification en cours vs refus antérieur",0.000511,OK,reports/verified-front/final2-durable.xml
+verified,Node,final2-durable,X15 · description explicite de chaque action d’offre en attente sur le périmètre trades/{id},0.000787,OK,reports/verified-front/final2-durable.xml
+verified,Build,types,types,4.419,OK,reports/logs/final2-types.log
+verified,Build,vite,vite,4.238,OK,reports/logs/final2-vite.log
+verified,Chrome simulé,realtime.sim,realtime.sim,6.24,OK,reports/logs/final2-realtime.sim.log
+verified,Chrome simulé,trade.sim,trade.sim,11.508,OK,reports/logs/final2-trade.sim.log
+verified,Chrome simulé,auction.sim,auction.sim,5.626,OK,reports/logs/final2-auction.sim.log
+verified,Chrome simulé,market,market,17.163,OK,reports/logs/final2-market.log
+verified,Chrome simulé,fusion,fusion,42.772,OK,reports/logs/final2-fusion.log
+verified,Build,kotlin,kotlin,1.796,OK,reports/logs/final2-kotlin.log

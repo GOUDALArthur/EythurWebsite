@@ -280,3 +280,26 @@ dialog::backdrop {
     scale: 0.36;
   }
 }
+
+@media (max-width: 700px) {
+  .editor {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+  }
+  header {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding-top: 8px;
+  }
+  header strong, header input {
+    font-size: 16px;
+  }
+  .actions {
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+  main {
+    overflow: auto;
+  }
+}

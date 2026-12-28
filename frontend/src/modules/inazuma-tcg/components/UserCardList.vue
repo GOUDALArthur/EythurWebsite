@@ -3,11 +3,11 @@ import { computed } from 'vue';
 import type { UserCard } from '../types/userCard';
 import UserCardRow from './UserCardRow.vue';
 
-const props = defineProps<{ cards: T[], selectedId?: number, disabledIds?: Set<number>, donorIds?: Set<number>, targetId?: number, silent?: boolean, reasons?: Map<number,string> }>();
+const props = defineProps<{ cards: T[], selectedId?: number, disabledIds?: Set<number>, donorIds?: Set<number>, targetId?: number, silent?: boolean, reasons?: Map<number,string>, readonly?: boolean }>();
 const emit = defineEmits<{ select: [card: T | undefined] }>();
 
 function toggleSelection(card: T) {
-  if (props.disabledIds?.has(card.id)) return;
+  if (props.readonly || props.disabledIds?.has(card.id)) return;
   emit('select', props.selectedId === card.id ? undefined : card);
 }
 
@@ -46,10 +46,10 @@ const userInventoryList = computed(() => {
             v-for="item in userInventoryList"
             :key="item.id"
             :item="item" :reason="reasons?.get(item.id)"
-            selectable
+            :selectable="!readonly"
             :donor="donorIds?.has(item.id)"
             :silent="silent"
-            :selected="selectedId === item.id"
+            :selected="!readonly && selectedId === item.id"
             :disabled="disabledIds?.has(item.id)"
             @select="toggleSelection(item)" />
         </tbody>

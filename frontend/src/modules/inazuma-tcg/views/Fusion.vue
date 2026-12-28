@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { exactId } from '../utils/exactInteger';
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useAuthStore } from '@/modules/auth/stores/authStore';
+import { useMarketSignalStore } from '../stores/marketSignalStore';
 import { usePlayerStore } from '../stores/playerStore';
 import { useCardRarityStore } from '../stores/cardRarityStore';
 import { usePlayerCardStore } from '../stores/playerCardStore';
@@ -31,6 +32,7 @@ import ConfirmationDialog from '../components/ConfirmationDialog.vue';
 const router = useRouter();
 const route = useRoute();
 const auth = useAuthStore();
+const marketStore = useMarketSignalStore();
 const players = usePlayerStore();
 const rarities = useCardRarityStore();
 const catalog = usePlayerCardStore();
@@ -205,6 +207,50 @@ async function sync() {
   }
 }
 onMounted(() => run(sync));
+
+watch(
+  () => marketStore.inventoryVersion,
+  async (next, prev) => {
+    if (next === prev || next === 0 || busy.value || !auth.user?.id) return;
+    try {
+      const copies = await refresh();
+      if (disposed) return;
+      if (target.value) {
+        const fresh = await fetchInventoryByPlayerCardId(auth.user.id, target.value.card.id);
+        if (disposed) return;
+        inventory.value = fresh;
+        const freshTarget = fresh.find((c) => c.id === target.value?.id);
+        const byId = new Map(fresh.map((c) => [c.id, c]));
+        let invalidated = false;
+        if (!freshTarget || !eligible(freshTarget)) {
+          target.value = undefined;
+          slots.value = [];
+          invalidated = true;
+        } else {
+          target.value = freshTarget;
+          slots.value = slots.value.map((id) => {
+            if (id === null) return null;
+            const c = byId.get(id);
+            if (!c || c.isLocked || c.id === freshTarget.id) {
+              invalidated = true;
+              return null;
+            }
+            return id;
+          });
+        }
+        if (invalidated && confirming.value) {
+          confirming.value = false;
+          preview.value = undefined;
+          message.value = 'Inventaire mis à jour : vérifiez la sélection avant de confirmer.';
+        }
+      } else if (copies.length === 0) {
+        options.value = [];
+      }
+    } catch {
+      // Preserve current state on transient refresh failure
+    }
+  },
+);
 
 function toggle(id?: number) {
   if (!target.value || !id || busy.value || disabled.value.has(id)) return;

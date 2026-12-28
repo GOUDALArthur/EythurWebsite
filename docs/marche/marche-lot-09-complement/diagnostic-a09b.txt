@@ -1,0 +1,37 @@
+// Ajouter à une copie de frontend/tests/realtime.test.mjs dans le même répertoire.
+// Depuis la racine, lancer node --test sur la copie sous Node 24, avec Vue et Pinia du projet.
+// Ce contrôle porte sur le compteur actuellement surveillé par MarketPublish et MarketTradeOfferEditor.
+// Le compléter par les deux tests d'interface. Une autre architecture doit prouver le même effet.
+test('A09b · Signal inventaire des éditeurs après reconnexion SSE dans le marché', async () => {
+  setActivePinia(createPinia());
+  const market = useMarketStore(), rt = useMarketRealtimeStore();
+  const external = (await import(marketSignalStoreUrl)).useMarketSignalStore();
+  const streams = [];
+  let balanceReads = 0;
+  globalThis.__rtMocks = makeDefaultMocks();
+  const read = globalThis.__rtMocks.balance;
+  globalThis.__rtMocks.balance = async () => { balanceReads++; return read(); };
+  globalThis.__rtMocks.stream = async () => {
+    const s = createFakeStreamResponse();
+    streams.push(s);
+    return s.response;
+  };
+  market.ensureAccount('user-a');
+  rt.connect('user-a');
+  try {
+    await until(() => streams.length === 1);
+    streams[0].push('event: connected\ndata: {}\n\n');
+    await until(() => rt.status === 'connected' && balanceReads > 0);
+    await rt.onEnterMarket();
+    assert.equal(rt.inMarket, true);
+    const before = [market.inventoryVersion, external.inventoryVersion, balanceReads];
+    streams[0].close();
+    await until(() => streams.length === 2);
+    streams[1].push('event: connected\ndata: {}\n\n');
+    await until(() => rt.status === 'connected' && balanceReads > before[2]);
+    console.log('A09b [market.inventoryVersion, signals.inventoryVersion, lectures solde]',
+      before, [market.inventoryVersion, external.inventoryVersion, balanceReads]);
+    await until(() => market.inventoryVersion > before[0]);
+    assert.equal(rt.activeStreamCount, 1);
+  } finally { rt.onLeaveMarket(); rt.disconnect(); streams.forEach(s => s.close()); }
+});

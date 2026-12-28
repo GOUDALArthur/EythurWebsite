@@ -2,8 +2,12 @@ package com.example.inazuma
 
 import com.example.inazuma.controller.auctionRoutes
 import com.example.inazuma.controller.marketQueryRoutes
+import com.example.inazuma.controller.marketRealtimeRoutes
 import com.example.inazuma.controller.tradeRoutes
 import com.example.inazuma.service.MarketQueryService
+import com.example.inazuma.service.MarketRealtimeBroker
+import com.example.inazuma.service.MarketRealtimeDispatch
+import com.example.inazuma.service.PostgresMarketRelay
 import com.example.inazuma.service.TradeDetail
 import com.example.inazuma.service.TradeService
 import com.example.inazuma.service.AuctionDetail
@@ -119,8 +123,21 @@ fun Application.inazumaModule(usernames: (Set<UUID>) -> Map<UUID, String>, isAdm
     val tradeDetail = TradeDetail(marketRules, deadlines, usernames)
     val detail = AuctionDetail(marketRules, deadlines, usernames)
     val marketQuery = MarketQueryService(marketRules, deadlines, commands)
+    val realtimeBroker = MarketRealtimeBroker()
+    MarketRealtimeDispatch.defaultBroker = realtimeBroker
+    val realtimeRelay = PostgresMarketRelay(dbUrl, dbUser, dbPassword, realtimeBroker)
+    realtimeRelay.start(this)
     val worker = deadlines.start(this)
-    environment.monitor.subscribe(ApplicationStopping) { runBlocking { worker.cancelAndJoin() } }
+    environment.monitor.subscribe(ApplicationStopping) {
+        runBlocking {
+            worker.cancelAndJoin()
+            realtimeRelay.stop()
+            realtimeBroker.closeAll()
+            if (MarketRealtimeDispatch.defaultBroker === realtimeBroker) {
+                MarketRealtimeDispatch.defaultBroker = null
+            }
+        }
+    }
     environment.monitor.subscribe(ApplicationStopped) { pool.close() }
 
     routing {
@@ -128,6 +145,7 @@ fun Application.inazumaModule(usernames: (Set<UUID>) -> Map<UUID, String>, isAdm
             auctionRoutes(auctions, detail)
             tradeRoutes(trades, tradeDetail)
             marketQueryRoutes(marketQuery)
+            marketRealtimeRoutes(realtimeBroker, notices)
             lineupRoutes(lineups)
             boosterRoutes(boosterService = boosterService)
             cardStuffRoutes(cardStuffService = cardStuffService)

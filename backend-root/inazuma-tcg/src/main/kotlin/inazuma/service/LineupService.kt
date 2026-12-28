@@ -39,10 +39,20 @@ class LineupService(private val limit: Int, private val clock: (() -> java.time.
         owners(listOf(owner))
         val refs = references(request.donors + request.target)
         protectExpiry(request.donors, destroying = true)
+        val affectedPending = if (request.donors.isEmpty() || !refs.hasOffers) emptyList() else query(
+            """SELECT DISTINCT o.user_id, a.user_id FROM trade_offer o
+               JOIN to_form f ON o.id=f.trade_offer_id
+               JOIN ad a ON a.id=o.ad_id
+               WHERE o.state_id=1 AND f.user_card_id IN (${request.donors.joinToString()})"""
+        ) { it.getObject(1, UUID::class.java) to it.getObject(2, UUID::class.java) }
         val repo = LineupRepository(owner)
         val affected = repo.affectedTeams(request.donors)
         if (!repo.applyFusion(request)) return@marketWrite false
         refs.changed(this)
+        for ((offerAuthor, adSeller) in affectedPending) {
+            signals += MarketRealtimeSignal("alerts.changed", "PRIVATE", recipients = setOf(offerAuthor))
+            signals += MarketRealtimeSignal("alerts.changed", "PRIVATE", recipients = setOf(adSeller))
+        }
         events += Invalidation("inventory", owner)
         events += Invalidation("lineups", owner)
         with(repo) {
