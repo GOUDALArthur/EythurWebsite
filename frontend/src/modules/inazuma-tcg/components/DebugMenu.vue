@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue';
+import DebugCollections from './DebugCollections.vue';
 import type { DebugCard, DebugState, DebugTechnique } from '../types/debug';
 import {
     addDebugPlayerCards, changeDebugCurrency, changeDebugManuscripts, fetchDebugAccess,
@@ -10,6 +11,8 @@ const emit = defineEmits<{ changed: [] }>();
 const allowed = ref(false);
 const dialog = ref<HTMLDialogElement>();
 const state = ref<DebugState>();
+const showCollections = ref(false);
+const savingCollection = ref(false);
 const busy = ref(false);
 const changed = ref(false);
 const error = ref('');
@@ -115,6 +118,7 @@ function open() {
 }
 
 function close() {
+    showCollections.value = false;
     if (changed.value) emit('changed');
     changed.value = false;
 }
@@ -137,12 +141,18 @@ function selectInstance() {
   <div class="debug-menu-anchor">
     <button type="button" class="debug-menu-trigger" @click="open">Debug</button>
     <dialog ref="dialog" class="debug-menu" aria-labelledby="debug-menu-title"
-            @close="close" @cancel="busy && $event.preventDefault()">
+            @close="close" @cancel="(busy || savingCollection) && $event.preventDefault()">
       <header>
         <h2 id="debug-menu-title">Debug Inazuma TCG</h2>
-        <button type="button" :disabled="busy" @click="dialog?.close()">Fermer</button>
+        <button type="button" :disabled="busy || savingCollection" @click="dialog?.close()">Fermer</button>
       </header>
 
+      <div class="debug-menu-actions" v-if="state">
+        <button type="button" :disabled="savingCollection" :aria-pressed="!showCollections" @click="showCollections = false">Inventaire</button>
+        <button type="button" :aria-pressed="showCollections" :disabled="busy" @click="showCollections = true">Collections</button>
+      </div>
+      <DebugCollections v-if="state" v-show="showCollections" :active="showCollections" :state="state" @saving="savingCollection = $event" />
+      <div v-show="!showCollections">
       <p v-if="busy" role="status">Chargement…</p>
       <p v-if="error" role="alert" class="debug-menu-error">{{ error }}</p>
       <p v-if="success" role="status">{{ success }}</p>
@@ -244,6 +254,7 @@ function selectInstance() {
           </template>
         </fieldset>
       </template>
+      </div>
     </dialog>
   </div>
   </Teleport>
@@ -286,6 +297,7 @@ label { display: grid; gap: .25rem; margin: .5rem 0; }
 select, input, button { border: 1px solid #64748b; border-radius: .25rem; padding: .35rem .6rem; }
 .debug-menu select, .debug-menu input, .debug-menu button { @apply bg-gray-800; }
 select { width: 100%; }
+button[aria-pressed="true"] { border-color: #7dd3fc; color: #7dd3fc; }
 button:disabled { opacity: .5; }
 .debug-menu-error { @apply text-red-300; }
 </style>

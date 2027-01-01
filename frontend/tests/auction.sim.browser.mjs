@@ -48,9 +48,10 @@ import { defineStore } from 'pinia';
 import { ref, computed } from 'vue';
 export const useAuthStore = defineStore('auth', () => {
   const user = ref(window.__initialAuthUser ?? { id: 'sim-alpha' });
+  window.__currentSimUserId = user.value?.id ?? null;
   const isAuthenticated = computed(() => !!user.value);
-  const signOut = async () => { user.value = null; };
-  const setTestUser = (id) => { user.value = id ? { id } : null; };
+  const signOut = async () => { user.value = null; window.__currentSimUserId = null; };
+  const setTestUser = (id) => { user.value = id ? { id } : null; window.__currentSimUserId = id ?? null; };
   window.__setTestUser = setTestUser;
   return { user, isAuthenticated, signOut, setTestUser };
 });
@@ -194,6 +195,10 @@ try {
           participantEvents: sim.ad1Bids.some((b) => b.isMine) && !sim.ad1Leading ? [{ adId: '1', keys: ['ad:1:outbid:100'] }] : [],
           hasPendingNotices: false,
         };
+      }
+      if (endpoint === '/inazuma/users/me/initialize') {
+        const actor = window.__currentSimUserId ?? 'sim-alpha';
+        return { userId: actor, gold: '1000', lockedGold: '0', availableGold: '1000', token: 0, badge: 0, createdAt: sim.nowIso, created: false };
       }
       if (endpoint === '/inazuma/market/inventory') {
         return { lot: 16, cards: [{ cardId: '77', modelId: '101', locked: false, availableAt: null, instanceNumber: 1, isFavorite: false, isFoil: false, isPrismatic: false, isFullArt: false, isUpgraded: false, isMaxed: false }] };

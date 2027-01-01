@@ -12,7 +12,14 @@ data class TechniqueCardDTO(
     val quantityHeld: Int,
 
     val techniqueId: Long,
-    val rarityId: Long
+    val rarityId: Long,
+    val quantityBound: Int? = null,
+    val quantityConsumed: Int? = null,
+    val quantityReserved: Int? = null,
+    val quantityLearnable: Int? = null,
+    val quantityTradable: Int? = null,
+    val quantityPublishable: Int? = null,
+    val nextAvailableAt: String? = null
 ) {
     companion object {
         fun fromEntity(card: TechniqueCard, quantityObtained: Int = 0, quantityHeld: Int = 0) = TechniqueCardDTO(

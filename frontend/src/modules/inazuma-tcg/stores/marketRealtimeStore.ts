@@ -85,6 +85,12 @@ export const useMarketRealtimeStore = defineStore('marketRealtime', () => {
     return `Modèle #${modelId}`;
   }
 
+  function resolveTechniqueName(techniqueCardId: string): string {
+    const marketStore = useMarketStore();
+    const model = marketStore.techniqueModelsById.get(techniqueCardId);
+    return model?.name || `Technique #${techniqueCardId}`;
+  }
+
   function clearAllTimers() {
     if (reconnectTimer !== null) {
       clearTimeout(reconnectTimer);
@@ -299,7 +305,7 @@ export const useMarketRealtimeStore = defineStore('marketRealtime', () => {
           knownNoticeIds.add(notice.id);
 
           if (allowLiveToast && isNew && visible && !recapOpen.value && !presentedNoticeIds.has(notice.id)) {
-            const formatted = formatMarketNotice(notice, resolveModelName);
+            const formatted = formatMarketNotice(notice, resolveModelName, resolveTechniqueName);
             pushToast({
               id: `notice-toast:${notice.id}`,
               dedupKey: `notice:${notice.id}`,
@@ -603,5 +609,6 @@ export const useMarketRealtimeStore = defineStore('marketRealtime', () => {
     acknowledgePresented,
     handleIncomingEvent,
     resolveModelName,
+    resolveTechniqueName,
   };
 });

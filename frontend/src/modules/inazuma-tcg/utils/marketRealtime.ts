@@ -1,5 +1,6 @@
 import type {
   MarketNotice,
+  MarketNoticeItem,
   MarketRealtimeEvent,
   MarketToastItem,
 } from '../types/market';
@@ -189,11 +190,44 @@ export interface FormattedNotice {
   roleLabel: string;
 }
 
+export function summarizeNoticeItems(
+  items: readonly MarketNoticeItem[],
+  resolveModelName: (modelId: string) => string,
+  resolveTechniqueName: (techniqueCardId: string) => string = (id) => `Technique #${id}`,
+): string {
+  const counts = new Map<string, { label: string; qty: bigint }>();
+  for (const item of items) {
+    const qty = /^\d+$/.test(item.quantity) ? BigInt(item.quantity) : 1n;
+    const isTech = item.family === 'TECHNIQUE';
+    const rawId = isTech ? item.techniqueCardId ?? '' : item.modelId ?? '';
+    const key = `${item.family}:${rawId}`;
+    const prev = counts.get(key);
+    if (prev) {
+      prev.qty += qty;
+    } else {
+      counts.set(key, {
+        label: isTech ? resolveTechniqueName(rawId) : resolveModelName(rawId),
+        qty,
+      });
+    }
+  }
+  const parts: string[] = [];
+  for (const { label, qty } of counts.values()) {
+    parts.push(qty > 1n ? `${label} ×${qty.toString()}` : label);
+  }
+  if (parts.length <= 3) return parts.join(', ');
+  return `${parts.slice(0, 2).join(', ')} et ${parts.length - 2} autre(s)`;
+}
+
 export function formatMarketNotice(
   notice: MarketNotice,
   resolveModelName: (modelId: string) => string,
+  resolveTechniqueName?: (techniqueCardId: string) => string,
 ): FormattedNotice {
-  const modelsText = summarizeModelList(notice.payload.models ?? [], resolveModelName);
+  const isV2 = (notice.payload.payloadVersion ?? 1) >= 2 && Array.isArray(notice.payload.items);
+  const modelsText = isV2
+    ? summarizeNoticeItems(notice.payload.items!, resolveModelName, resolveTechniqueName)
+    : summarizeModelList(notice.payload.models ?? [], resolveModelName);
   const amountText = notice.payload.amount ? `${formatExactAmount(notice.payload.amount)} golds` : '';
 
   switch (notice.type) {
@@ -214,7 +248,10 @@ export function formatMarketNotice(
         roleLabel: 'Vendeur',
       };
     case 'TRADE_COMPLETED': {
-      const givenText = summarizeModelList(notice.payload.given ?? [], resolveModelName);
+      const givenText =
+        isV2 && Array.isArray(notice.payload.givenItems)
+          ? summarizeNoticeItems(notice.payload.givenItems, resolveModelName, resolveTechniqueName)
+          : summarizeModelList(notice.payload.given ?? [], resolveModelName);
       return {
         id: notice.id,
         title: 'Échange réalisé',

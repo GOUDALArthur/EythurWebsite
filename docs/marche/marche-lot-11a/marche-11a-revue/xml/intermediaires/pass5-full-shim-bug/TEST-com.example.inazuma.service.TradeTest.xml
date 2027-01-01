@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.inazuma.service.TradeTest" tests="22" skipped="0" failures="0" errors="0" timestamp="2026-12-28T19:33:36.335Z" hostname="&lt;LOCAL_HOST&gt;" time="24.344">
+  <properties/>
+  <testcase name="t07BeforeDeadline" classname="com.example.inazuma.service.TradeTest" time="0.855"/>
+  <testcase name="t12Mixed" classname="com.example.inazuma.service.TradeTest" time="1.137"/>
+  <testcase name="t12ForeignLock" classname="com.example.inazuma.service.TradeTest" time="0.94"/>
+  <testcase name="t10ExplicitDecision" classname="com.example.inazuma.service.TradeTest" time="1.002"/>
+  <testcase name="a04" classname="com.example.inazuma.service.TradeTest" time="1.113"/>
+  <testcase name="t01" classname="com.example.inazuma.service.TradeTest" time="1.192"/>
+  <testcase name="t02" classname="com.example.inazuma.service.TradeTest" time="0.949"/>
+  <testcase name="t03" classname="com.example.inazuma.service.TradeTest" time="1.013"/>
+  <testcase name="t04" classname="com.example.inazuma.service.TradeTest" time="1.009"/>
+  <testcase name="t05" classname="com.example.inazuma.service.TradeTest" time="0.98"/>
+  <testcase name="t06" classname="com.example.inazuma.service.TradeTest" time="1.084"/>
+  <testcase name="t07" classname="com.example.inazuma.service.TradeTest" time="1.091"/>
+  <testcase name="t08" classname="com.example.inazuma.service.TradeTest" time="1.002"/>
+  <testcase name="t09" classname="com.example.inazuma.service.TradeTest" time="1.112"/>
+  <testcase name="t10" classname="com.example.inazuma.service.TradeTest" time="1.317"/>
+  <testcase name="t11" classname="com.example.inazuma.service.TradeTest" time="1.263"/>
+  <testcase name="t12" classname="com.example.inazuma.service.TradeTest" time="1.015"/>
+  <testcase name="t13" classname="com.example.inazuma.service.TradeTest" time="1.065"/>
+  <testcase name="t14" classname="com.example.inazuma.service.TradeTest" time="1.09"/>
+  <testcase name="t15" classname="com.example.inazuma.service.TradeTest" time="0.971"/>
+  <testcase name="t16" classname="com.example.inazuma.service.TradeTest" time="2.2"/>
+  <testcase name="t07ExpiredDestruction" classname="com.example.inazuma.service.TradeTest" time="0.943"/>
+  <system-out><![CDATA[T14 synthetic={"id":"9007199254740993","version":"7","state":"AWAITING_DECISION","serverTime":"2026-12-25T18:01:00Z","beginAt":"2026-12-25T17:31:00Z","endAt":"2026-12-25T18:01:00Z","decisionAt":"2026-12-25T18:31:00Z","isMine":false,"isParticipating":true,"favoriteCount":"1","isFavorite":false,"canOffer":false,"canCancel":false,"canEditWishes":false,"cards":[{"modelId":"5000000001","matchesPlayed":"9007199254740993","isFoil":false,"isPrismatic":true,"isFullArt":false,"isUpgraded":true,"isMaxed":false,"techniques":[{"techniqueId":"1","masteryLevel":1,"masteryProgress":31}]}],"wishes":[],"offers":[{"id":"9007199254740993","version":"2","state":"VALIDATED","createdAt":"2026-12-25T17:31:00Z","updatedAt":"2026-12-25T17:31:00Z","isMine":true,"myAnonymous":true,"canEdit":false,"canWithdraw":true,"canValidate":false,"canAccept":false,"canReject":false,"cards":[{"modelId":"5000000001","matchesPlayed":"0","isFoil":false,"isPrismatic":false,"isFullArt":false,"isUpgraded":false,"isMaxed":false,"techniques":[]}]},{"id":"9007199254740994","version":"2","state":"VALIDATED","createdAt":"2026-12-25T17:31:00Z","updatedAt":"2026-12-25T17:31:00Z","isMine":false,"username":"Public","canEdit":false,"canWithdraw":false,"canValidate":false,"canAccept":false,"canReject":false,"cards":[{"modelId":"5000000001","matchesPlayed":"0","isFoil":false,"isPrismatic":false,"isFullArt":false,"isUpgraded":false,"isMaxed":false,"techniques":[]}]}]}
+T16 independent requests=108 successes=108 conflicts=0 retries=0 medianUs=5215 p95Us=11775 requests/s=312.7201528159147 successes/s=312.7201528159147
+T16 common requests=108 successes=36 conflicts=72 retries=0 medianUs=3543 p95Us=5211 requests/s=620.2665193342243 successes/s=206.75550644474143
+T16 wake40 requests=20 successes=20 conflicts=0 retries=0 medianUs=15562 p95Us=16486 requests/s=64.22768457270284 successes/s=64.22768457270284
+]]></system-out>
+  <system-err><![CDATA[déc. 28, 2026 8:33:41 PM io.netty.util.concurrent.AbstractEventExecutor safeExecute
+AVERTISSEMENT: A task raised an exception. Task: io.netty.channel.DefaultChannelPipeline$4@342d05b
+java.util.concurrent.RejectedExecutionException: event executor terminated
+	at io.netty.util.concurrent.SingleThreadEventExecutor.reject(SingleThreadEventExecutor.java:931)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.offerTask(SingleThreadEventExecutor.java:350)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.addTask(SingleThreadEventExecutor.java:343)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.execute(SingleThreadEventExecutor.java:833)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.execute0(SingleThreadEventExecutor.java:824)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.execute(SingleThreadEventExecutor.java:814)
+	at io.netty.channel.DefaultChannelPipeline.destroyDown(DefaultChannelPipeline.java:878)
+	at io.netty.channel.DefaultChannelPipeline.destroyUp(DefaultChannelPipeline.java:843)
+	at io.netty.channel.DefaultChannelPipeline.access$200(DefaultChannelPipeline.java:45)
+	at io.netty.channel.DefaultChannelPipeline$4.run(DefaultChannelPipeline.java:853)
+	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:173)
+	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:166)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:469)
+	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:569)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:994)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.ktor.server.netty.EventLoopGroupProxy$Companion.create$lambda$1$lambda$0(NettyApplicationEngine.kt:296)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+
+déc. 28, 2026 8:33:56 PM io.netty.channel.AbstractChannelHandlerContext invokeExceptionCaught
+AVERTISSEMENT: Failed to submit an exceptionCaught() event.
+java.util.concurrent.RejectedExecutionException: event executor terminated
+	at io.netty.util.concurrent.SingleThreadEventExecutor.reject(SingleThreadEventExecutor.java:931)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.offerTask(SingleThreadEventExecutor.java:350)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.addTask(SingleThreadEventExecutor.java:343)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.execute(SingleThreadEventExecutor.java:833)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.execute0(SingleThreadEventExecutor.java:824)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.execute(SingleThreadEventExecutor.java:814)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeExceptionCaught(AbstractChannelHandlerContext.java:328)
+	at io.netty.channel.AbstractChannelHandlerContext.fireExceptionCaught(AbstractChannelHandlerContext.java:317)
+	at io.ktor.server.netty.NettyApplicationCallHandler.exceptionCaught(NettyApplicationCallHandler.kt:66)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeExceptionCaught(AbstractChannelHandlerContext.java:346)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelInactive(AbstractChannelHandlerContext.java:308)
+	at io.netty.channel.AbstractChannelHandlerContext.access$300(AbstractChannelHandlerContext.java:61)
+	at io.netty.channel.AbstractChannelHandlerContext$4.run(AbstractChannelHandlerContext.java:286)
+	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:173)
+	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:166)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:469)
+	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:569)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:994)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.ktor.server.netty.EventLoopGroupProxy$Companion.create$lambda$1$lambda$0(NettyApplicationEngine.kt:296)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+
+déc. 28, 2026 8:33:56 PM io.netty.channel.AbstractChannelHandlerContext invokeExceptionCaught
+AVERTISSEMENT: The exceptionCaught() event that was failed to submit was:
+java.util.concurrent.RejectedExecutionException: event executor terminated
+	at io.netty.util.concurrent.SingleThreadEventExecutor.reject(SingleThreadEventExecutor.java:931)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.offerTask(SingleThreadEventExecutor.java:350)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.addTask(SingleThreadEventExecutor.java:343)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.execute(SingleThreadEventExecutor.java:833)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.execute0(SingleThreadEventExecutor.java:824)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.execute(SingleThreadEventExecutor.java:814)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelInactive(AbstractChannelHandlerContext.java:283)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelInactive(AbstractChannelHandlerContext.java:274)
+	at io.netty.channel.ChannelInboundHandlerAdapter.channelInactive(ChannelInboundHandlerAdapter.java:81)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelInactive(AbstractChannelHandlerContext.java:303)
+	at io.netty.channel.AbstractChannelHandlerContext.access$300(AbstractChannelHandlerContext.java:61)
+	at io.netty.channel.AbstractChannelHandlerContext$4.run(AbstractChannelHandlerContext.java:286)
+	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:173)
+	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:166)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:469)
+	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:569)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:994)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.ktor.server.netty.EventLoopGroupProxy$Companion.create$lambda$1$lambda$0(NettyApplicationEngine.kt:296)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+
+déc. 28, 2026 8:33:56 PM io.netty.channel.AbstractChannelHandlerContext invokeExceptionCaught
+AVERTISSEMENT: Failed to submit an exceptionCaught() event.
+java.util.concurrent.RejectedExecutionException: event executor terminated
+	at io.netty.util.concurrent.SingleThreadEventExecutor.reject(SingleThreadEventExecutor.java:931)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.offerTask(SingleThreadEventExecutor.java:350)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.addTask(SingleThreadEventExecutor.java:343)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.execute(SingleThreadEventExecutor.java:833)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.execute0(SingleThreadEventExecutor.java:824)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.execute(SingleThreadEventExecutor.java:814)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeExceptionCaught(AbstractChannelHandlerContext.java:328)
+	at io.netty.channel.AbstractChannelHandlerContext.fireExceptionCaught(AbstractChannelHandlerContext.java:317)
+	at io.ktor.server.netty.NettyApplicationCallHandler.exceptionCaught(NettyApplicationCallHandler.kt:66)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeExceptionCaught(AbstractChannelHandlerContext.java:346)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelUnregistered(AbstractChannelHandlerContext.java:222)
+	at io.netty.channel.AbstractChannelHandlerContext.access$100(AbstractChannelHandlerContext.java:61)
+	at io.netty.channel.AbstractChannelHandlerContext$2.run(AbstractChannelHandlerContext.java:200)
+	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:173)
+	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:166)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:469)
+	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:569)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:994)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.ktor.server.netty.EventLoopGroupProxy$Companion.create$lambda$1$lambda$0(NettyApplicationEngine.kt:296)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+
+déc. 28, 2026 8:33:56 PM io.netty.channel.AbstractChannelHandlerContext invokeExceptionCaught
+AVERTISSEMENT: The exceptionCaught() event that was failed to submit was:
+java.util.concurrent.RejectedExecutionException: event executor terminated
+	at io.netty.util.concurrent.SingleThreadEventExecutor.reject(SingleThreadEventExecutor.java:931)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.offerTask(SingleThreadEventExecutor.java:350)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.addTask(SingleThreadEventExecutor.java:343)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.execute(SingleThreadEventExecutor.java:833)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.execute0(SingleThreadEventExecutor.java:824)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.execute(SingleThreadEventExecutor.java:814)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelUnregistered(AbstractChannelHandlerContext.java:197)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelUnregistered(AbstractChannelHandlerContext.java:188)
+	at io.netty.channel.ChannelInboundHandlerAdapter.channelUnregistered(ChannelInboundHandlerAdapter.java:57)
+	at io.netty.channel.AbstractChannelHandlerContext.invokeChannelUnregistered(AbstractChannelHandlerContext.java:217)
+	at io.netty.channel.AbstractChannelHandlerContext.access$100(AbstractChannelHandlerContext.java:61)
+	at io.netty.channel.AbstractChannelHandlerContext$2.run(AbstractChannelHandlerContext.java:200)
+	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:173)
+	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:166)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:469)
+	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:569)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:994)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.ktor.server.netty.EventLoopGroupProxy$Companion.create$lambda$1$lambda$0(NettyApplicationEngine.kt:296)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+
+déc. 28, 2026 8:33:56 PM io.netty.util.concurrent.AbstractEventExecutor safeExecute
+AVERTISSEMENT: A task raised an exception. Task: io.netty.channel.DefaultChannelPipeline$4@77422cfa
+java.util.concurrent.RejectedExecutionException: event executor terminated
+	at io.netty.util.concurrent.SingleThreadEventExecutor.reject(SingleThreadEventExecutor.java:931)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.offerTask(SingleThreadEventExecutor.java:350)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.addTask(SingleThreadEventExecutor.java:343)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.execute(SingleThreadEventExecutor.java:833)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.execute0(SingleThreadEventExecutor.java:824)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.execute(SingleThreadEventExecutor.java:814)
+	at io.netty.channel.DefaultChannelPipeline.destroyDown(DefaultChannelPipeline.java:878)
+	at io.netty.channel.DefaultChannelPipeline.destroyUp(DefaultChannelPipeline.java:843)
+	at io.netty.channel.DefaultChannelPipeline.access$200(DefaultChannelPipeline.java:45)
+	at io.netty.channel.DefaultChannelPipeline$4.run(DefaultChannelPipeline.java:853)
+	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:173)
+	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:166)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:469)
+	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:569)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:994)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.ktor.server.netty.EventLoopGroupProxy$Companion.create$lambda$1$lambda$0(NettyApplicationEngine.kt:296)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+
+]]></system-err>
+</testsuite>

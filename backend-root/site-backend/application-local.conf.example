@@ -1,0 +1,61 @@
+# Exemple non sensible de configuration locale isolée (banc local 11B).
+# Copier vers `application-local.conf` (ignoré par Git) et lancer EngineMain avec :
+#   -config=site-backend/application-local.conf
+#
+# Ce fichier n'inclut PAS `application.conf` et ne référence aucun service distant.
+# L'absence d'une variable obligatoire échoue immédiatement sans repli distant.
+
+include required(classpath("technique-learning.conf"))
+include required(classpath("market.conf"))
+include required(classpath("profile.conf"))
+inazuma.lineup.zone-limit = 6
+
+ktor {
+    deployment {
+        host = "127.0.0.1"
+        host = ${?HOST}
+        port = 8080
+        port = ${?PORT}
+        watch = [ classes, resources ]
+    }
+    application {
+        modules = [ com.example.ApplicationKt.module ]
+    }
+}
+
+http {
+    cors {
+        # Ajouter facultativement une origine LAN explicite via CORS_ALLOWED_ORIGINS (ex: http://localhost:5173,http://127.0.0.1:5173)
+        allowedOrigins = [ "http://localhost:5173", "http://127.0.0.1:5173" ]
+        allowedOriginsCsv = ${?CORS_ALLOWED_ORIGINS}
+    }
+}
+
+database {
+    # Garde-fou strict : refuse tout hôte non local (seuls 127.0.0.1, localhost et ::1 sont autorisés).
+    localOnly = true
+
+    auth {
+        url = ${LOCAL_DB_AUTH_URL}
+        user = ${LOCAL_DB_AUTH_USER}
+        password = ${LOCAL_DB_AUTH_PWD}
+    }
+
+    inazuma {
+        url = ${LOCAL_DB_INAZUMA_URL}
+        user = ${LOCAL_DB_INAZUMA_USER}
+        password = ${LOCAL_DB_INAZUMA_PWD}
+        # Connexion dédiée LISTEN inazuma_market_events (peut viser le même PostgreSQL local direct avec application_name distinct)
+        relayUrl = ${LOCAL_DB_INAZUMA_RELAY_URL}
+        relayUser = ${?LOCAL_DB_INAZUMA_RELAY_USER}
+        relayPassword = ${?LOCAL_DB_INAZUMA_RELAY_PWD}
+    }
+}
+
+jwt {
+    secret = ${LOCAL_JWT_SECRET}
+}
+
+discord {
+    botToken = ""
+}

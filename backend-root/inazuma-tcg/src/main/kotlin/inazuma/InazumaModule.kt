@@ -15,6 +15,7 @@ import com.example.inazuma.service.AuctionService
 import com.example.inazuma.service.MarketCommands
 import com.example.inazuma.controller.lineupRoutes
 import com.example.inazuma.service.LineupService
+import com.example.inazuma.service.InazumaProfileRules
 import com.example.inazuma.service.MarketDeadlines
 import com.example.inazuma.service.MarketRules
 import com.example.inazuma.service.MarketNotifications
@@ -33,6 +34,7 @@ import com.example.inazuma.controller.techniqueCardRoutes
 import com.example.inazuma.controller.techniqueRoutes
 import com.example.inazuma.controller.techniqueStuffRoutes
 import com.example.inazuma.controller.userCardRoutes
+import com.example.inazuma.database.InazumaDatabaseConfig
 import com.example.inazuma.database.InazumaDatabaseFactory
 
 import com.example.inazuma.repository.BoosterRepository
@@ -73,10 +75,15 @@ import java.util.UUID
 
 fun Application.inazumaModule(usernames: (Set<UUID>) -> Map<UUID, String>, isAdmin: (UUID) -> Boolean) {
     val marketRules = MarketRules(environment.config.config("inazuma.market"))
-    val dbUrl = environment.config.property("database.inazuma.url").getString()
-    val dbUser = environment.config.property("database.inazuma.user").getString()
-    val dbPassword = environment.config.property("database.inazuma.password").getString()
-    val pool = InazumaDatabaseFactory.init(url = dbUrl, user = dbUser, pass = dbPassword)
+    val profileRules = InazumaProfileRules(environment.config.config("inazuma.profile"))
+    val dbConfig = InazumaDatabaseConfig.from(environment.config)
+    log.info("Inazuma module database configured ({})", dbConfig.safeSummary())
+    val pool = InazumaDatabaseFactory.init(
+        url = dbConfig.appUrl,
+        user = dbConfig.appUser,
+        pass = dbConfig.appPassword,
+        applicationName = dbConfig.appApplicationName
+    )
 
     val boosterRepository = BoosterRepository()
     val cardRarityRepository = CardRarityRepository()
@@ -106,7 +113,7 @@ fun Application.inazumaModule(usernames: (Set<UUID>) -> Map<UUID, String>, isAdm
     val techniqueService = TechniqueService(techniqueRepository, techniqueLearningPricing)
     val techniqueCardService = TechniqueCardService(techniqueCardRepository, inventoryTechniqueService)
     val techniqueStuffService = TechniqueStuffService(techniqueTypeRepository, techniqueMasteryRepository)
-    val userService = UserService(userRepository)
+    val userService = UserService(userRepository, profileRules)
     val userCardService = UserCardService(
         userCardRepository, inventoryTechniqueService, techniqueCardRepository, techniqueLearningRepository,
         userRepository, techniqueLearningPricing
@@ -125,7 +132,13 @@ fun Application.inazumaModule(usernames: (Set<UUID>) -> Map<UUID, String>, isAdm
     val marketQuery = MarketQueryService(marketRules, deadlines, commands)
     val realtimeBroker = MarketRealtimeBroker()
     MarketRealtimeDispatch.defaultBroker = realtimeBroker
-    val realtimeRelay = PostgresMarketRelay(dbUrl, dbUser, dbPassword, realtimeBroker)
+    val realtimeRelay = PostgresMarketRelay(
+        url = dbConfig.relayUrl,
+        user = dbConfig.relayUser,
+        password = dbConfig.relayPassword,
+        broker = realtimeBroker,
+        applicationName = dbConfig.relayApplicationName
+    )
     realtimeRelay.start(this)
     val worker = deadlines.start(this)
     environment.monitor.subscribe(ApplicationStopping) {

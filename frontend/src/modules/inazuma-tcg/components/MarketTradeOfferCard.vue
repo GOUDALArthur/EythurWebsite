@@ -4,6 +4,7 @@ const activeOfferTooltipKey = sharedRef<string | null>(null);
 </script>
 
 <script setup lang="ts">
+import { unitCount, techniquePreviews } from '../utils/market';
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 import { useMarketStore } from '../stores/marketStore';
 import type { TradeOfferDetail } from '../types/market';
@@ -32,10 +33,10 @@ const emit = defineEmits<{
 const store = useMarketStore();
 
 const orderedCards = computed(() =>
-  sortMarketCards(props.offer.cards, store.rarityRankByModelId),
+  sortMarketCards([...props.offer.cards, ...techniquePreviews(props.offer.techniques).map(t => ({ ...t, userCardId: null }))], store.rarityRankByModelId),
 );
 const fanCards = computed(() => orderedCards.value.slice(0, 3));
-const hiddenCount = computed(() => Math.max(0, orderedCards.value.length - fanCards.value.length));
+const hiddenCount = computed(() => Math.max(0, unitCount(orderedCards.value) - unitCount(fanCards.value)));
 
 const hasSellerActions = computed(
   () => props.offer.canValidate || props.offer.canAccept || props.offer.canReject,
@@ -307,7 +308,7 @@ const accessibleSummary = computed(() => {
         ? 'refusée'
         : 'en attente';
   parts.push(stateTxt);
-  parts.push(`${orderedCards.value.length} ${orderedCards.value.length > 1 ? 'cartes' : 'carte'}`);
+  parts.push(`${unitCount(orderedCards.value)} ${unitCount(orderedCards.value) > 1 ? 'cartes' : 'carte'}`);
   return parts.join(', ');
 });
 
@@ -357,7 +358,7 @@ function triggerAction(action: 'validate' | 'reject' | 'accept' | 'edit' | 'with
     <!-- Single card or 2-3 card fan (static, no hover zoom/animation) -->
     <div v-if="fanCards.length === 1" class="pointer-events-none flex items-center justify-center">
       <MarketCardThumb
-        :model-id="fanCards[0].modelId"
+        :technique-card-id="fanCards[0].techniqueCardId" :quantity="fanCards[0].quantity" :model-id="fanCards[0].modelId"
         :is-foil="fanCards[0].isFoil"
         :is-prismatic="fanCards[0].isPrismatic"
         :is-full-art="fanCards[0].isFullArt"
@@ -375,7 +376,7 @@ function triggerAction(action: 'validate' | 'reject' | 'accept' | 'edit' | 'with
         :class="fanCardClass(idx, fanCards.length)"
       >
         <MarketCardThumb
-          :model-id="card.modelId"
+          :technique-card-id="card.techniqueCardId" :quantity="card.quantity" :model-id="card.modelId"
           :is-foil="card.isFoil"
           :is-prismatic="card.isPrismatic"
           :is-full-art="card.isFullArt"
@@ -428,7 +429,7 @@ function triggerAction(action: 'validate' | 'reject' | 'accept' | 'edit' | 'with
               :data-testid="`offer-tooltip-count-${offer.id}`"
               class="rounded-full bg-gray-800 px-2.5 py-0.5 font-mono text-xs font-bold text-yellow-200"
             >
-              {{ orderedCards.length }} {{ orderedCards.length > 1 ? 'cartes' : 'carte' }}
+              {{ unitCount(orderedCards) }} {{ unitCount(orderedCards) > 1 ? 'cartes' : 'carte' }}
             </span>
           </div>
 
@@ -456,7 +457,7 @@ function triggerAction(action: 'validate' | 'reject' | 'accept' | 'edit' | 'with
             :data-testid="`offer-tooltip-card-${offer.id}-${idx}`"
           >
             <MarketCardThumb
-              :model-id="card.modelId"
+              :technique-card-id="card.techniqueCardId" :quantity="card.quantity" :model-id="card.modelId"
               :is-foil="card.isFoil"
               :is-prismatic="card.isPrismatic"
               :is-full-art="card.isFullArt"

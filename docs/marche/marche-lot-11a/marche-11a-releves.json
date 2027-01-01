@@ -1,0 +1,381 @@
+{
+  "date_revue": "2026-12-28",
+  "limite": "Relevés distincts en lecture seule. Pas de transaction globale. Les rôles MCP et JDBC peuvent différer.",
+  "requêtes": [
+    {
+      "id": "01T",
+      "projet": "Inazuma TCG",
+      "sql": "select current_setting('server_version') as version, current_user as audit_role, (select rolbypassrls or rolsuper from pg_roles where rolname=current_user) as full_visibility, array_agg(relname order by relname) as relevant_relations from pg_class where relnamespace='public'::regnamespace and relkind in ('r','p','v','m') and relname ~* '(user|profile|account|card|market|^ad$|auction|lineup|technique_learnt|inventory|^trade|^bid|^to_form|^player|^composition)'",
+      "resultats": [
+        {
+          "version": "17.6",
+          "audit_role": "postgres",
+          "full_visibility": true,
+          "relevant_relations": "{ad,ad_auction,auction_sale,bid,booster_guaranteed_card,card_rarity,card_team,inventory_technique,lineup,lineup_counter,lineup_player,market_activity,market_command,market_notification,market_notification_type,player,player_card,player_technique,player_variant,playercard_technique,technique_card,technique_learnt,to_form,trade_offer,trade_offer_state,trade_wish,user_card,user_card_owner,user_data}"
+        }
+      ]
+    },
+    {
+      "id": "01A",
+      "projet": "Authentification",
+      "sql": "select current_setting('server_version') as version, current_user as audit_role, (select rolbypassrls or rolsuper from pg_roles where rolname=current_user) as full_visibility, array_agg(relname order by relname) as relevant_relations from pg_class where relnamespace='public'::regnamespace and relkind in ('r','p','v','m') and relname ~* '(user|profile|account|card|market|^ad$|auction|lineup|technique_learnt|inventory|^trade|^bid|^to_form|^player|^composition)'",
+      "resultats": [
+        {
+          "version": "17.6",
+          "audit_role": "postgres",
+          "full_visibility": true,
+          "relevant_relations": "{profile,profile_role}"
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "projet": "Inazuma TCG",
+      "sql": "select c.relname, c.relrowsecurity rls, c.reltuples::bigint estimated, string_agg(a.attname,',' order by a.attnum) columns from pg_class c join pg_attribute a on a.attrelid=c.oid and a.attnum>0 and not a.attisdropped where c.relnamespace='public'::regnamespace and c.relname in ('ad','ad_auction','ad_state','trade_offer_state','market_notification_type','ad_trade','bid','to_sell','trade_offer','to_form','trade_wish','favorite_ad','user_card_owner','auction_sale','market_notification','market_command','market_activity','user_data','user_card') group by c.oid order by c.relname",
+      "resultats": [
+        {
+          "relname": "ad",
+          "rls": true,
+          "estimated": -1,
+          "columns": "id,user_id,state_id,begin_at,end_at,decision_at,is_anonymous,version"
+        },
+        {
+          "relname": "ad_auction",
+          "rls": true,
+          "estimated": -1,
+          "columns": "ad_id,starting_price,reserve_price,current_price,auto_reject"
+        },
+        {
+          "relname": "ad_state",
+          "rls": true,
+          "estimated": -1,
+          "columns": "id,label"
+        },
+        {
+          "relname": "ad_trade",
+          "rls": true,
+          "estimated": -1,
+          "columns": "ad_id"
+        },
+        {
+          "relname": "auction_sale",
+          "rls": true,
+          "estimated": -1,
+          "columns": "id,player_card_id,price,is_foil,is_prismatic,is_full_art,is_upgraded,is_maxed,sold_at"
+        },
+        {
+          "relname": "bid",
+          "rls": true,
+          "estimated": -1,
+          "columns": "id,auction_id,user_id,amount,created_at,is_anonymous"
+        },
+        {
+          "relname": "favorite_ad",
+          "rls": true,
+          "estimated": -1,
+          "columns": "user_id,ad_id"
+        },
+        {
+          "relname": "market_activity",
+          "rls": true,
+          "estimated": -1,
+          "columns": "started"
+        },
+        {
+          "relname": "market_command",
+          "rls": true,
+          "estimated": -1,
+          "columns": "user_id,operation_id,request_hash,result,expires_at"
+        },
+        {
+          "relname": "market_notification",
+          "rls": true,
+          "estimated": -1,
+          "columns": "id,event_id,user_id,type_id,created_at,payload"
+        },
+        {
+          "relname": "market_notification_type",
+          "rls": true,
+          "estimated": -1,
+          "columns": "id,label"
+        },
+        {
+          "relname": "to_form",
+          "rls": true,
+          "estimated": -1,
+          "columns": "trade_offer_id,user_card_id"
+        },
+        {
+          "relname": "to_sell",
+          "rls": true,
+          "estimated": -1,
+          "columns": "ad_id,user_card_id"
+        },
+        {
+          "relname": "trade_offer",
+          "rls": true,
+          "estimated": -1,
+          "columns": "id,ad_id,user_id,state_id,created_at,updated_at,is_anonymous,version"
+        },
+        {
+          "relname": "trade_offer_state",
+          "rls": true,
+          "estimated": -1,
+          "columns": "id,label"
+        },
+        {
+          "relname": "trade_wish",
+          "rls": true,
+          "estimated": -1,
+          "columns": "id,ad_id,player_card_id,quantity,is_foil,is_prismatic,is_full_art,is_upgraded,is_maxed"
+        },
+        {
+          "relname": "user_card",
+          "rls": true,
+          "estimated": 59,
+          "columns": "id,user_id,player_card_id,matches_played,is_favorite,is_locked,obtained_at,is_upgraded,is_maxed,is_foil,is_prismatic,is_full_art,sale_available_at"
+        },
+        {
+          "relname": "user_card_owner",
+          "rls": true,
+          "estimated": 59,
+          "columns": "user_card_id,user_id,acquired_at"
+        },
+        {
+          "relname": "user_data",
+          "rls": true,
+          "estimated": 1,
+          "columns": "user_id,gold,token,badge,created_at,locked_gold"
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "projet": "Inazuma TCG",
+      "sql": "select version,name from supabase_migrations.schema_migrations where version='20261225154404' or name ~* '(market|march[eé]|user_data|initial.*gold|user_profile)' order by version",
+      "resultats": []
+    },
+    {
+      "id": "04T",
+      "projet": "Inazuma TCG",
+      "sql": "select n.nspname as schema, p.proname as routine, p.prosecdef as definer, coalesce(string_agg(distinct t.tgrelid::regclass::text,','),'') as triggers_on, p.prosrc ilike '%user_data%' mentions_user_data, p.prosrc ilike '%gold%' mentions_gold, p.prosrc ~* 'insert[[:space:]]+into' as inserts from pg_proc p join pg_namespace n on n.oid=p.pronamespace left join pg_trigger t on t.tgfoid=p.oid and not t.tgisinternal where p.prokind='f' and (n.nspname in ('public','private') and (p.prosrc ilike '%user_data%' or p.proname ~* '(user|signup|profile|credit|initial|welcome)') or t.tgrelid in (to_regclass('public.user_data'),to_regclass('auth.users'),to_regclass('public.profile'))) group by n.nspname,p.oid order by 1,2",
+      "resultats": [
+        {
+          "schema": "public",
+          "routine": "market_mark_activity",
+          "definer": false,
+          "triggers_on": "user_data",
+          "mentions_user_data": false,
+          "mentions_gold": false,
+          "inserts": true
+        }
+      ]
+    },
+    {
+      "id": "04A",
+      "projet": "Authentification",
+      "sql": "select n.nspname as schema, p.proname as routine, p.prosecdef as definer, coalesce(string_agg(distinct t.tgrelid::regclass::text,','),'') as triggers_on, p.prosrc ilike '%user_data%' mentions_user_data, p.prosrc ilike '%gold%' mentions_gold, p.prosrc ~* 'insert[[:space:]]+into' as inserts from pg_proc p join pg_namespace n on n.oid=p.pronamespace left join pg_trigger t on t.tgfoid=p.oid and not t.tgisinternal where p.prokind='f' and (n.nspname in ('public','private') and (p.prosrc ilike '%user_data%' or p.proname ~* '(user|signup|profile|credit|initial|welcome)') or t.tgrelid in (to_regclass('public.user_data'),to_regclass('auth.users'),to_regclass('public.profile'))) group by n.nspname,p.oid order by 1,2",
+      "resultats": [
+        {
+          "schema": "public",
+          "routine": "get_email_by_username",
+          "definer": true,
+          "triggers_on": "",
+          "mentions_user_data": false,
+          "mentions_gold": false,
+          "inserts": false
+        },
+        {
+          "schema": "public",
+          "routine": "handle_new_user",
+          "definer": true,
+          "triggers_on": "auth.users",
+          "mentions_user_data": false,
+          "mentions_gold": false,
+          "inserts": true
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "projet": "Inazuma TCG",
+      "sql": "select (select count(*) from public.user_data) profiles, (select count(*) from public.user_data where gold<0 or locked_gold<0 or locked_gold>gold) balance_errors,(select count(*) from public.user_data where locked_gold<>0) reserved_profiles,(select count(*) from public.user_card) cards,(select count(*) from public.user_card where is_locked) locked_cards,(select count(*) from public.user_card where sale_available_at is not null) cooldowns,(select count(*) from public.user_card where is_maxed and not is_upgraded) badge_anomalies,(select count(*) from public.user_card_owner) owner_history,(select count(*) from public.user_card c where not exists (select 1 from public.user_card_owner h where h.user_card_id=c.id and h.user_id=c.user_id and h.acquired_at=c.obtained_at)) missing_current,(select count(*) from public.user_card c where not exists (select 1 from public.user_data u where u.user_id=c.user_id)) cards_without_profile,(select count(*) from public.market_activity) activity_marker,(select count(*) from public.ad) ads,(select count(*) from public.to_sell) sale_items,(select count(*) from public.bid) bids,(select count(*) from public.trade_offer) offers,(select count(*) from public.auction_sale) sales,(select count(*) from public.market_command) commands,(select count(*) from public.market_notification) notices",
+      "resultats": [
+        {
+          "profiles": 1,
+          "balance_errors": 0,
+          "reserved_profiles": 0,
+          "cards": 64,
+          "locked_cards": 0,
+          "cooldowns": 0,
+          "badge_anomalies": 0,
+          "owner_history": 64,
+          "missing_current": 0,
+          "cards_without_profile": 0,
+          "activity_marker": 1,
+          "ads": 0,
+          "sale_items": 0,
+          "bids": 0,
+          "offers": 0,
+          "sales": 0,
+          "commands": 0,
+          "notices": 0
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "projet": "Inazuma TCG",
+      "sql": "select p.proname as fn, p.prosecdef as security_definer,md5(regexp_replace(p.prosrc,'\\s','','g')) as body_digest, coalesce(p.proconfig @> array['search_path=\"\"'],false) as empty_path, (select string_agg(c.relname||':'||t.tgname||':'||t.tgenabled::text,',' order by c.relname,t.tgname) from pg_trigger t join pg_class c on c.oid=t.tgrelid where t.tgfoid=p.oid and not t.tgisinternal) as bindings from pg_proc p where pronamespace='public'::regnamespace and (proname like 'market_%' or proname in ('detach_lineup_card','fuse_card')) order by p.proname",
+      "resultats": [
+        {
+          "fn": "detach_lineup_card",
+          "security_definer": false,
+          "body_digest": "9d39749a6f7ec81808248ff58eb8ffa8",
+          "empty_path": true,
+          "bindings": "user_card:detach_lineup_card:O"
+        },
+        {
+          "fn": "fuse_card",
+          "security_definer": false,
+          "body_digest": "e155e94d4cc327340d5a568180ce519e",
+          "empty_path": true,
+          "bindings": null
+        },
+        {
+          "fn": "market_acquire",
+          "security_definer": false,
+          "body_digest": "f0fe966b62253952ffb905b8aa6d22c8",
+          "empty_path": true,
+          "bindings": "user_card:market_acquire:O"
+        },
+        {
+          "fn": "market_destroy_card",
+          "security_definer": false,
+          "body_digest": "f0564b4402263f388344f69b40fa5da3",
+          "empty_path": true,
+          "bindings": "user_card:market_destroy_card:O"
+        },
+        {
+          "fn": "market_fixed_parent",
+          "security_definer": false,
+          "body_digest": "bea8645a9c1a5dfb61234a158b8bfc44",
+          "empty_path": true,
+          "bindings": "ad_auction:auction_fixed:O,ad_trade:trade_fixed:O"
+        },
+        {
+          "fn": "market_mark_activity",
+          "security_definer": false,
+          "body_digest": "62a51848707657b87e94fee4a45f2acd",
+          "empty_path": true,
+          "bindings": "ad:market_activity:O,auction_sale:market_activity:O,market_command:market_activity:O,market_notification:market_activity:O,user_card:market_card_activity:O,user_card_owner:market_activity:O,user_data:market_gold_activity:O,user_data:market_initial_gold:O"
+        },
+        {
+          "fn": "market_specialization",
+          "security_definer": false,
+          "body_digest": "2acdc3287073a0b4c84da53b02972a9f",
+          "empty_path": true,
+          "bindings": "ad:ad_specialization:O,ad_auction:auction_specialization:O,ad_trade:trade_specialization:O"
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "projet": "Authentification",
+      "sql": "select (select string_agg(attname,',' order by attnum) from pg_attribute where attrelid='public.profile'::regclass and attnum>0 and not attisdropped and attname in ('id','user_id','username','pseudo','pseudonym')) profile_contract, exists (select from pg_class where oid='public.profile'::regclass and relrowsecurity) profile_rls, p.prosrc ilike '%profile%' profile_referenced,p.prosrc ~* 'user_data|inazuma|gold' tcg_referenced,p.prosrc ~* 'net[.]|http|dblink|webhook|foreign' outbound_reference, t.tgenabled as trigger_state from pg_proc p join pg_trigger t on t.tgfoid=p.oid where t.tgrelid='auth.users'::regclass and p.proname='handle_new_user'",
+      "resultats": [
+        {
+          "profile_contract": "id,username",
+          "profile_rls": true,
+          "profile_referenced": true,
+          "tcg_referenced": false,
+          "outbound_reference": false,
+          "trigger_state": "O"
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "projet": "Inazuma TCG",
+      "sql": "with m as (select oid,relname,relrowsecurity from pg_class where relnamespace='public'::regnamespace and relname in ('user_card_owner','ad_state','trade_offer_state','market_notification_type','ad','ad_auction','ad_trade','to_sell','bid','trade_offer','to_form','trade_wish','favorite_ad','auction_sale','market_notification','market_command','market_activity') and relkind='r'), seq as (select pg_get_serial_sequence('public.'||relname,'id')::regclass as id from m where relname in ('ad','bid','trade_offer','trade_wish','auction_sale','market_notification')) select r.rolname as client, (select count(*) from m where relrowsecurity) rls_enabled,(select count(*) from m where has_table_privilege(r.oid,m.oid,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,TRIGGER,REFERENCES,MAINTAIN') or has_any_column_privilege(r.oid,m.oid,'SELECT,INSERT,UPDATE,REFERENCES')) as market_accesses,(select count(id) from seq) as sequences, (select count(*) from seq where has_sequence_privilege(r.oid,id,'SELECT,USAGE,UPDATE')) as sequence_accesses, (select count(*) from pg_proc where pronamespace='public'::regnamespace and proname in ('market_acquire','market_destroy_card','market_fixed_parent','market_specialization','market_mark_activity','fuse_card') and has_function_privilege(r.oid,oid,'EXECUTE')) as fn_accesses,has_any_column_privilege(r.oid,'public.user_data','UPDATE') as change_data,has_any_column_privilege(r.oid,'public.user_card','INSERT') as insert_card,(select string_agg(attname,',') from pg_attribute where attrelid='public.user_card'::regclass and attnum>0 and not attisdropped and has_column_privilege(r.oid,attrelid,attnum,'UPDATE')) as writable_cards from pg_roles r where r.rolname in ('anon','authenticated') order by 1",
+      "resultats": [
+        {
+          "client": "anon",
+          "rls_enabled": 17,
+          "market_accesses": 0,
+          "sequences": 6,
+          "sequence_accesses": 0,
+          "fn_accesses": 0,
+          "change_data": false,
+          "insert_card": false,
+          "writable_cards": null
+        },
+        {
+          "client": "authenticated",
+          "rls_enabled": 17,
+          "market_accesses": 0,
+          "sequences": 6,
+          "sequence_accesses": 0,
+          "fn_accesses": 0,
+          "change_data": false,
+          "insert_card": false,
+          "writable_cards": "is_favorite"
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "projet": "Inazuma TCG",
+      "sql": "select (select count(*) from pg_index i join pg_class c on c.oid=i.indexrelid where c.relnamespace='public'::regnamespace and c.relname in ('user_card_owned_model','ad_start','ad_end','ad_decision','ad_seller','bid_participant','trade_offer_open','trade_offer_decision','trade_offer_author','to_form_card','favorite_ad_count','market_notification_recipient','market_notification_expiry','market_command_expiry') and i.indisvalid and i.indisready) indexes_ready, (select count(*) from pg_constraint where conrelid in (select oid from pg_class where relnamespace='public'::regnamespace and relname in ('user_card_owner','ad_state','trade_offer_state','market_notification_type','ad','ad_auction','ad_trade','to_sell','bid','trade_offer','to_form','trade_wish','favorite_ad','auction_sale','market_notification','market_command','market_activity','user_card','user_data')) and not convalidated) invalid_constraints,(select string_agg(id::text||'='||label,',' order by id) from public.ad_state) ad_states,(select string_agg(id::text||'='||label,',' order by id) from public.trade_offer_state) offer_states,(select string_agg(id::text||'='||label,',' order by id) from public.market_notification_type) notice_types,(select string_agg(policyname::text||':'||permissive||':'||cmd,',' order by policyname) from pg_policies where schemaname='public' and tablename in ('user_card','user_data')) policies,(select string_agg(column_name::text||':'||data_type||':'||is_nullable||':'||coalesce(column_default,'-'),',' order by column_name) from information_schema.columns where table_schema='public' and ((table_name='user_data' and column_name in ('gold','token','badge','locked_gold')) or (table_name='user_card' and column_name='sale_available_at'))) field_defaults",
+      "resultats": [
+        {
+          "indexes_ready": 14,
+          "invalid_constraints": 0,
+          "ad_states": "1=SCHEDULED,2=ACTIVE,3=AWAITING_DECISION",
+          "offer_states": "1=PENDING,2=VALIDATED,3=REJECTED,4=ACCEPTED",
+          "notice_types": "1=AUCTION_WON,2=AUCTION_SOLD,3=TRADE_COMPLETED,4=AUCTION_UNSOLD",
+          "policies": "Users can insert own initial profile:PERMISSIVE:INSERT,Users can toggle favorite on own cards:PERMISSIVE:UPDATE,Users can view own cards:PERMISSIVE:SELECT,Users can view own data:PERMISSIVE:SELECT,market_initial_profile:RESTRICTIVE:INSERT",
+          "field_defaults": "badge:bigint:NO:-,gold:bigint:NO:'0'::bigint,locked_gold:bigint:NO:0,sale_available_at:timestamp with time zone:YES:-,token:bigint:NO:'0'::bigint"
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "projet": "Inazuma TCG",
+      "sql": "with expected(tbl,attr,typ) as (values \n        ('user_card','id','bigint'), ('user_card','user_id','uuid'),\n        ('user_card','player_card_id','bigint'), ('user_card','obtained_at','timestamptz'),\n        ('user_card','matches_played','bigint'), ('user_card','is_locked','boolean'),\n        ('user_card','is_favorite','boolean'), ('user_card','is_foil','boolean'),\n        ('user_card','is_prismatic','boolean'), ('user_card','is_full_art','boolean'),\n        ('user_card','is_upgraded','boolean'), ('user_card','is_maxed','boolean'),\n        ('player_card','id','bigint'), ('player_card','can_be_full_art','boolean'),\n        ('card_rarity','fusion_cost','integer'), ('technique_learnt','user_card_id','bigint'),\n        ('lineup_player','card_id','bigint'), ('lineup','user_id','uuid'),\n        ('user_data','user_id','uuid'), ('user_data','gold','bigint'),\n        ('user_data','token','bigint'), ('user_data','badge','bigint')\n    ) select count(*) as checked, count(*) filter(where exists(select from pg_attribute where attrelid=to_regclass('public.'||tbl) and attname=attr and atttypid=typ::regtype and attnotnull and not attisdropped)) as compatible, (select count(*) from supabase_migrations.schema_migrations) as registry_count, (select count(*) from supabase_migrations.schema_migrations where array_to_string(statements, ' ') ~* 'market_mark_activity|market_acquire|20261225154404') as registry_matches,(select count(*) from public.market_activity where started) as activity_true, (select count(*) from public.user_card where is_locked) as locked, (select count(*) from public.ad) as ads, (select count(*) from public.user_data where gold<0 or locked_gold<>0) as abnormal_or_reserved from expected",
+      "resultats": [
+        {
+          "checked": 22,
+          "compatible": 22,
+          "registry_count": 2,
+          "registry_matches": 0,
+          "activity_true": 1,
+          "locked": 0,
+          "ads": 0,
+          "abnormal_or_reserved": 0
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "projet": "Inazuma TCG",
+      "sql": "select polname,polpermissive,pg_get_expr(polwithcheck,polrelid) as insert_check from pg_policy where polrelid='public.user_data'::regclass and polcmd='a' order by polname",
+      "resultats": [
+        {
+          "polname": "Users can insert own initial profile",
+          "polpermissive": true,
+          "insert_check": "((user_id = ( SELECT auth.uid() AS uid)) AND (gold = 0) AND (token = 0) AND (badge = 0))"
+        },
+        {
+          "polname": "market_initial_profile",
+          "polpermissive": false,
+          "insert_check": "((user_id = ( SELECT auth.uid() AS uid)) AND (gold = 0) AND (token = 0) AND (badge = 0) AND (locked_gold = 0))"
+        }
+      ]
+    }
+  ],
+  "edge_functions_compte": {
+    "Inazuma TCG": 0,
+    "Authentification": 0
+  }
+}

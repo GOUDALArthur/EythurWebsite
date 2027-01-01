@@ -1,5 +1,5 @@
 import { apiCall } from '@/lib/api/api';
-import type { DebugState, DebugTechnique } from '../types/debug';
+import type { DebugCollection, DebugState, DebugTechnique } from '../types/debug';
 
 const debugPath = '/inazuma/debug';
 
@@ -9,6 +9,18 @@ export function fetchDebugAccess(): Promise<{ allowed: boolean }> {
 
 export function fetchDebugState(): Promise<DebugState> {
     return apiCall(debugPath);
+}
+
+export function fetchDebugCollections(): Promise<DebugCollection[]> {
+    return apiCall(`${debugPath}/collections`);
+}
+
+export function saveDebugCollection(collection: DebugCollection): Promise<DebugCollection> {
+    const path = `${debugPath}/collections`;
+    return apiCall(collection.id ? `${path}/${collection.id}` : path, {
+        method: collection.id ? 'PUT' : 'POST',
+        body: JSON.stringify(collection),
+    });
 }
 
 export function fetchDebugTechniques(cardId: number): Promise<DebugTechnique[]> {

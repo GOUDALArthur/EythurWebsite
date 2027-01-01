@@ -38,3 +38,17 @@ data class DebugQuantityDTO(val quantity: Int)
 
 @Serializable
 data class DebugMasteryDTO(val masteryLevel: Int, val masteryProgress: Int)
+
+@Serializable
+data class DebugCollectionItemDTO(val cardId: Long, val quantity: Int, val condition: String? = null)
+
+@Serializable
+data class DebugCollectionDTO(
+    val name: String,
+    val players: List<DebugCollectionItemDTO>,
+    val techniques: List<DebugCollectionItemDTO>,
+    val playerRewards: List<DebugCollectionItemDTO>,
+    val techniqueRewards: List<DebugCollectionItemDTO>,
+    val id: Long? = null,
+    val version: String? = null
+)

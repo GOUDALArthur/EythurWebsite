@@ -569,37 +569,59 @@ try {
   await pageA.locator('[role="listbox"] button').first().click();
   await pageA.locator('[data-testid="market-empty"]').waitFor({ state: 'visible' });
 
-  // 3) Hidden 16th card model 104 -> finds Ad 4 ONLY!
-  // Also tests real UX: after selecting model 105 via mousedown.prevent, input remains focused — clicking/typing again MUST reopen listbox!
+  // 3) Hidden 16th card model 104 (available) -> finds Ad 4 ONLY!
+  // Distinguish reopening of [role="listbox"] while focused from presence of the matching model option.
   await searchInput.click();
   await searchInput.fill('Modele Cache 16e');
-  const listboxReopenedWhileFocused = await pageA.locator('[role="listbox"] button').first().isVisible().catch(() => false);
+  const listboxReopenedWhileFocused = await pageA.locator('[role="listbox"]').isVisible().catch(() => false);
   if (!listboxReopenedWhileFocused) {
     report.c1.searchReopenDefect = 'After selecting a model via @mousedown.prevent, input stays focused and clicking/typing again does NOT reopen [role="listbox"]!';
     if (process.env.MARKET_10C_COLLECT_ALL !== '1') {
       assert.fail(`C1_SEARCH_REOPEN_DEFECT: ${report.c1.searchReopenDefect}`);
     }
-    // Recover only in collect-all mode by blurring and refocusing
     await pageA.locator('h1').click();
     await searchInput.click();
     await searchInput.fill('Modele Cache 16e');
   }
-  await pageA.locator('[role="listbox"] button').first().click();
+  const model104Option = pageA.locator('[role="listbox"] button', { hasText: 'Modele Cache 16e' });
+  const model104OptionVisible = await model104Option.first().isVisible().catch(() => false);
+  assert.equal(model104OptionVisible, true, 'Available 16th-card model 104 (Modele Cache 16e) must be present in reopened search listbox');
+  await model104Option.first().click();
   await pageA.locator('[data-testid="market-grid"]').waitFor({ state: 'visible' });
   const found104 = (await getGridIds(pageA)).map((s) => s.id);
   assert.deepEqual(found104, ['4'], `Hidden 16th card search must find ONLY Ad 4, got ${found104}`);
+  // Verify model 104 is indeed hidden outside Ad 4's 3-card preview fan (strictly at position 16)
+  const ad4PreviewImgs = await pageA.locator('[data-ad-id="4"] img').evaluateAll((imgs) => imgs.map((i) => i.getAttribute('src') || ''));
+  assert.ok(ad4PreviewImgs.every((src) => !src.includes('m=104')), `Model 104 must remain hidden at position 16 outside preview fan: ${ad4PreviewImgs}`);
 
-  // 4) Reject false positive: Mark Evans + Prismatic -> Ad 3 (Mark Evans Foil + Axel Blaze Prismatic) MUST NOT match!
+  // 3b) Distinct negative control: unavailable model 110 (is_available=false) MUST remain excluded from search selector
+  await searchInput.click();
+  await searchInput.fill('Modele Indisponible');
+  assert.equal(await pageA.locator('[role="listbox"]').isVisible(), true, 'Listbox must reopen when typing an unavailable model');
+  assert.equal(await pageA.locator('[role="listbox"] button').count(), 0, 'Unavailable model 110 must remain excluded from search selector');
+  assert.ok(
+    (await pageA.locator('[role="listbox"]').textContent())?.includes('Aucun modèle trouvé dans le catalogue.'),
+    'Empty catalog notice expected for unavailable model 110',
+  );
+  await searchInput.fill('');
+  await pageA.keyboard.press('Escape');
+
+  // 4) Reject false positive: Mark Evans (Montagne / model 101) + Prismatic -> Ad 3 (Mark Evans Foil + Axel Blaze Feu Prismatic) MUST NOT match!
   await pageA.locator('[data-testid="reset-filters"]').click();
   await pageA.waitForFunction(() => document.querySelectorAll('[data-testid="market-grid"] [data-ad-id]').length === 24);
   await pageA.locator('[data-testid="toggle-filters"]').click();
   await pageA.locator('[data-testid="filters-panel"]').waitFor({ state: 'visible' });
-  await pageA.locator('[data-testid="filters-panel"] button', { hasText: /^Mark Evans$/ }).click();
+  await pageA.locator('[data-testid="filters-panel"] button', { hasText: /^Montagne$/ }).click();
   await pageA.locator('[data-testid="filters-panel"] button', { hasText: /^Prismatique$/ }).click();
   await pageA.waitForTimeout(250);
   const markPrismaticIds = (await getGridIds(pageA)).map((s) => s.id);
-  assert.ok(!markPrismaticIds.includes('3'), `False positive Ad 3 matched Mark Evans + Prismatic: ${markPrismaticIds}`);
-  assert.deepEqual(markPrismaticIds, ['4'], `Only Ad 4 (via card 219 model 104 Mark Evans + Prismatic) should match: ${markPrismaticIds}`);
+  assert.ok(!markPrismaticIds.includes('3'), `False positive Ad 3 matched Montagne (Mark Evans) + Prismatic: ${markPrismaticIds}`);
+  assert.deepEqual(markPrismaticIds, ['4'], `Only Ad 4 (via card 219 model 104 Mark Evans Montagne + Prismatic) should match: ${markPrismaticIds}`);
+  // Also reject Ad 3 when combining model 101 (Gardien Legendaire, Mark Evans) + Prismatic
+  await searchInput.click();
+  await searchInput.fill('Gardien Legendaire');
+  await pageA.locator('[role="listbox"] button', { hasText: 'Gardien Legendaire' }).first().click();
+  await pageA.locator('[data-testid="market-empty"]').waitFor({ state: 'visible' });
 
   // 5) Cumulative filters: Ownership MISSING + Price bounds [100..200] + Sort PRICE_ASC
   await pageA.locator('[data-testid="reset-filters"]').click();

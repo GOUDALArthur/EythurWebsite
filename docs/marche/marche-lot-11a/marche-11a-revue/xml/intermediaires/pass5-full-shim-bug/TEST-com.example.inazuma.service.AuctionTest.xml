@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.inazuma.service.AuctionTest" tests="21" skipped="0" failures="0" errors="0" timestamp="2026-12-28T19:31:45.245Z" hostname="&lt;LOCAL_HOST&gt;" time="21.61">
+  <properties/>
+  <testcase name="r1Aggregate" classname="com.example.inazuma.service.AuctionTest" time="1.492"/>
+  <testcase name="r1Credit" classname="com.example.inazuma.service.AuctionTest" time="1.09"/>
+  <testcase name="r2" classname="com.example.inazuma.service.AuctionTest" time="0.928"/>
+  <testcase name="r3" classname="com.example.inazuma.service.AuctionTest" time="0.803"/>
+  <testcase name="e01" classname="com.example.inazuma.service.AuctionTest" time="0.768"/>
+  <testcase name="e02" classname="com.example.inazuma.service.AuctionTest" time="0.776"/>
+  <testcase name="e03" classname="com.example.inazuma.service.AuctionTest" time="0.852"/>
+  <testcase name="e04" classname="com.example.inazuma.service.AuctionTest" time="0.779"/>
+  <testcase name="e05" classname="com.example.inazuma.service.AuctionTest" time="0.786"/>
+  <testcase name="e06" classname="com.example.inazuma.service.AuctionTest" time="0.951"/>
+  <testcase name="e07" classname="com.example.inazuma.service.AuctionTest" time="0.854"/>
+  <testcase name="e08" classname="com.example.inazuma.service.AuctionTest" time="0.889"/>
+  <testcase name="e09" classname="com.example.inazuma.service.AuctionTest" time="0.851"/>
+  <testcase name="e10" classname="com.example.inazuma.service.AuctionTest" time="0.926"/>
+  <testcase name="e11" classname="com.example.inazuma.service.AuctionTest" time="0.875"/>
+  <testcase name="e12" classname="com.example.inazuma.service.AuctionTest" time="0.933"/>
+  <testcase name="e13" classname="com.example.inazuma.service.AuctionTest" time="1.032"/>
+  <testcase name="e14" classname="com.example.inazuma.service.AuctionTest" time="2.0"/>
+  <testcase name="e15" classname="com.example.inazuma.service.AuctionTest" time="2.363"/>
+  <testcase name="r1Overflow" classname="com.example.inazuma.service.AuctionTest" time="0.832"/>
+  <testcase name="r1ConcurrentCredit" classname="com.example.inazuma.service.AuctionTest" time="0.827"/>
+  <system-out><![CDATA[E14 synthetic={"id":"9007199254740993","version":"3","state":"ACTIVE","serverTime":"2026-12-25T17:30:00Z","beginAt":"2026-12-25T17:30:00Z","endAt":"2026-12-25T18:00:00Z","card":{"modelId":"5000000001","matchesPlayed":"8","isFoil":false,"isPrismatic":true,"isFullArt":false,"isUpgraded":true,"isMaxed":false,"techniques":[{"techniqueId":"1","masteryLevel":1,"masteryProgress":31}]},"favoriteCount":"0","isFavorite":false,"isMine":false,"isLeading":false,"myAnonymous":true,"startingPrice":"5","currentPrice":"9600000000000000","minimum":"10080000000000000","step":"1","reserveReached":false,"canBid":false,"canCancel":false,"canDecide":false,"bids":[{"amount":"9600000000000000","createdAt":"2026-12-25T17:30:00Z","isMine":false,"username":"PublicBidder"},{"amount":"9007199254740993","createdAt":"2026-12-25T17:30:00Z","isMine":true}]}
+E15 independent n=108 conflicts=0 retries=0 ops/s=193.69181623381328 successes/s=193.69181623381328 poolUs=2/5 entryUs=4793/12132 afterUs=4495/7372 totalUs=9421/19077
+E15 sameAccount n=108 conflicts=0 retries=0 ops/s=234.96414403650124 successes/s=234.96414403650124 poolUs=2/3 entryUs=4090/9101 afterUs=3846/5779 totalUs=8100/13329
+E15 sameAuction n=108 conflicts=72 retries=0 ops/s=441.8874978979657 successes/s=147.29583263265525 poolUs=0/1 entryUs=3708/5409 afterUs=1380/3802 totalUs=5044/6975
+]]></system-out>
+  <system-err><![CDATA[SLF4J: No SLF4J providers were found.
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.
+]]></system-err>
+</testsuite>

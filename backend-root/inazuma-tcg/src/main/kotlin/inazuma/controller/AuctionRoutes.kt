@@ -16,9 +16,10 @@ private fun JsonObject.publication(): Publication {
     val duration = get("durationMinutes") as? JsonPrimitive ?: invalid()
     if (duration.isString) invalid()
     return Publication(
-        (get("cards") as? JsonArray)?.map { it.text().positive() } ?: invalid(),
+        cardsOrEmpty(requireLot = true),
         get("startingPrice")?.text().positive(), get("reservePrice")?.text().positive(),
-        duration.content.positive(), start, flag("anonymous"), flag("autoReject", true)
+        duration.content.positive(), start, flag("anonymous"), flag("autoReject", true),
+        techniquesOrEmpty()
     )
 }
 
@@ -32,7 +33,7 @@ internal fun Route.auctionRoutes(service: AuctionService, detail: AuctionDetail)
         }
         post("auctions") {
             call.marketResponse { actor ->
-                val body = call.body("cards", "startingPrice", "reservePrice", "durationMinutes", "beginAt", "anonymous", "autoReject")
+                val body = call.body("cards", "techniques", "startingPrice", "reservePrice", "durationMinutes", "beginAt", "anonymous", "autoReject")
                 service.publish(actor, body.key(), body.publication())
             }
         }

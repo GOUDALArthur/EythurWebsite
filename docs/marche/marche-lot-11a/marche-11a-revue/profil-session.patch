@@ -1,0 +1,84 @@
+--- a/frontend/src/modules/inazuma-tcg/stores/inazumaProfileStore.ts
++++ b/frontend/src/modules/inazuma-tcg/stores/inazumaProfileStore.ts
+@@ -80,6 +80,9 @@
+         if (curEpoch !== epoch || accountId.value !== userId || controller.signal.aborted) {
+           return false;
+         }
++        if (!result || result.userId !== userId) {
++          throw new Error("Impossible de confirmer le profil de cette session.");
++        }
+         profile.value = result;
+         initializedAccountId.value = userId;
+         status.value = 'ready';
+@@ -89,14 +92,13 @@
+         if (curEpoch !== epoch || accountId.value !== userId || controller.signal.aborted) {
+           return false;
+         }
+-        if (e instanceof DOMException && e.name === 'AbortError') {
+-          return false;
+-        }
++        // A deliberate cancellation or account switch was already handled above.
++        const interrupted = e instanceof DOMException && e.name === 'AbortError';
+         profile.value = null;
+         initializedAccountId.value = null;
+         status.value = 'error';
+         error.value =
+-          e instanceof Error && e.message
++          !interrupted && e instanceof Error && e.message
+             ? e.message
+             : "Impossible d'initialiser votre profil Inazuma TCG.";
+         return false;
+--- a/frontend/tests/profileInit.test.mjs
++++ b/frontend/tests/profileInit.test.mjs
+@@ -165,3 +165,51 @@
+   assert.equal(store.profile.userId, 'acct-A');
+   assert.equal(store.profile.gold, 2000);
+ });
++
++test('profile initialization rejects mismatched or absent account IDs and allows retry', async () => {
++  const valid = {
++    userId: 'acct-A', gold: 2000, lockedGold: 0, availableGold: 2000, token: 0, badge: 0,
++    createdAt: '2026-12-28T19:00:00Z', created: true,
++  };
++  for (const wrongId of ['acct-B', undefined]) {
++    setActivePinia(createPinia());
++    const store = useInazumaProfileStore();
++    globalThis.__profileInitMock = async () => ({ ...valid, userId: wrongId });
++    assert.equal(await store.ensureInitialized('acct-A'), false);
++    assert.equal(store.profile, null);
++    assert.equal(store.status, 'error');
++    assert.equal(store.isReadyFor('acct-A'), false);
++    assert.equal(store.isReadyFor('acct-B'), false);
++    globalThis.__profileInitMock = async () => valid;
++    assert.equal(await store.ensureInitialized('acct-A', { forceRetry: true }), true);
++    assert.equal(store.profile.userId, 'acct-A');
++  }
++});
++
++test('unexpected AbortError for the current request permits retry, deliberate cancellation stays idle', async () => {
++  setActivePinia(createPinia());
++  const store = useInazumaProfileStore();
++  let calls = 0;
++  globalThis.__profileInitMock = async () => {
++    calls++;
++    throw new DOMException('interrupted', 'AbortError');
++  };
++  assert.equal(await store.ensureInitialized('acct-A'), false);
++  assert.equal(store.status, 'error');
++  assert.equal(store.profile, null);
++  assert.equal(await store.ensureInitialized('acct-A'), false);
++  assert.equal(calls, 1);
++  const gate = deferred();
++  globalThis.__profileInitMock = async () => gate.promise;
++  const pending = store.ensureInitialized('acct-A', { forceRetry: true });
++  store.abortInFlight();
++  gate.reject(new DOMException('cancelled', 'AbortError'));
++  assert.equal(await pending, false);
++  assert.equal(store.status, 'idle');
++  assert.equal(store.error, null);
++  globalThis.__profileInitMock = async () => ({
++    userId: 'acct-A', gold: 2000, lockedGold: 0, availableGold: 2000, token: 0, badge: 0,
++    createdAt: '2026-12-28T19:00:00Z', created: true,
++  });
++  assert.equal(await store.ensureInitialized('acct-A'), true);
++});

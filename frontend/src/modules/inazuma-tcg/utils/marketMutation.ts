@@ -339,6 +339,8 @@ function formatRefusalError(status: number, code?: string): string {
   if (code === 'price_limit') return 'Montant maximal atteint pour cette enchère.';
   if (code === 'ineligible') return 'Action impossible sur cette annonce.';
   if (code === 'missing_profile') return 'Profil de solde non initialisé.';
+  if (code === 'capacity_exceeded') return 'La capacité de réception est dépassée. Vérifiez le lot.';
+  if (code === 'settlement_blocked') return 'Le règlement est bloqué. La transaction reste en attente.';
   if (code === 'previously_rejected') {
     return 'Cet ensemble d’exemplaires a déjà été refusé sur cette annonce.';
   }

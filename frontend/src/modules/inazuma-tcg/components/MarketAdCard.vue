@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { unitCount } from '../utils/market';
 import { computed, watch } from 'vue';
 import { useMarketStore } from '../stores/marketStore';
 import type { MarketAdSummary, MarketTab } from '../types/market';
@@ -23,7 +24,7 @@ const orderedFan = computed(() =>
   sortMarketCards(props.ad.previewCards, marketStore.rarityRankByModelId).slice(0, 3),
 );
 
-const hiddenCount = computed(() => Math.max(0, props.ad.cardCount - orderedFan.value.length));
+const hiddenCount = computed(() => Math.max(0, props.ad.cardCount - unitCount(orderedFan.value)));
 
 const hasDiode = computed(() => marketStore.adHasDiode(props.ad, props.tab));
 
@@ -115,7 +116,7 @@ function handleActivate() {
       <!-- Single card -->
       <div v-if="orderedFan.length === 1" class="single-card-wrap w-[136px] sm:w-[144px]">
         <MarketCardThumb
-          :model-id="orderedFan[0].modelId"
+          :technique-card-id="orderedFan[0].techniqueCardId" :quantity="orderedFan[0].quantity" :model-id="orderedFan[0].modelId"
           :is-foil="orderedFan[0].isFoil"
           :is-prismatic="orderedFan[0].isPrismatic"
           :is-full-art="orderedFan[0].isFullArt"
@@ -134,7 +135,7 @@ function handleActivate() {
           :class="fanCardClass(idx, orderedFan.length)"
         >
           <MarketCardThumb
-            :model-id="card.modelId"
+            :technique-card-id="card.techniqueCardId" :quantity="card.quantity" :model-id="card.modelId"
             :is-foil="card.isFoil"
             :is-prismatic="card.isPrismatic"
             :is-full-art="card.isFullArt"
@@ -175,8 +176,8 @@ function handleActivate() {
         </div>
 
         <MarketWishesTooltip
-          v-else-if="ad.type === 'TRADE' && ad.hasWishes && ad.wishes?.length"
-          :wishes="ad.wishes"
+          v-else-if="ad.type === 'TRADE' && ad.hasWishes"
+          :wishes="ad.wishes ?? []" :technique-wishes="ad.techniqueWishes"
           placement="top"
         />
 

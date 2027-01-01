@@ -254,6 +254,11 @@ try {
           offers: [],
         };
       }
+      if (endpoint === '/inazuma/users/me/initialize') {
+        const actor = window.__authStoreRef?.user?.id ?? 'sim-rt-user';
+        return { userId: actor, gold: '5000', lockedGold: '0', availableGold: '5000', token: 0, badge: 0, createdAt: ts, created: false };
+      }
+      if (endpoint.startsWith('/inazuma/techniques/cards')) return [];
       if (endpoint === '/inazuma/market/inventory') {
         return {
           lot: 16,

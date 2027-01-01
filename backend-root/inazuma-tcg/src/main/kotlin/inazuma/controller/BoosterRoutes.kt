@@ -23,8 +23,13 @@ fun Route.boosterRoutes(boosterService: BoosterService) {
                 return@post
             }
 
-            val userUuid = call.requireUserUuid() ?: return@post
-            val result = boosterService.openBooster(userUuid, boosterId)
+            val expected = call.request.queryParameters.getAll("expectedUserId")?.singleOrNull()
+                ?: return@post call.respond(HttpStatusCode.Forbidden, mapOf("error" to "Compte attendu requis"))
+            val userUuid = call.requireUserUuid(expected) ?: return@post
+            val operation = call.request.queryParameters["operationId"]?.let { raw ->
+                runCatching { java.util.UUID.fromString(raw) }.getOrNull()?.takeIf { it.toString() == raw }
+            } ?: return@post call.respond(HttpStatusCode.BadRequest, mapOf("error" to "Identifiant requis"))
+            val result = boosterService.openBooster(userUuid, boosterId, operation)
 
             if (result.success) {
                 call.respond(HttpStatusCode.OK, result)

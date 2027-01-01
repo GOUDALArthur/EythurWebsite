@@ -3,6 +3,7 @@ package com.example.inazuma.service
 import com.example.inazuma.database.InazumaDatabaseFactory
 import com.example.inazuma.dto.*
 import com.example.inazuma.entity.*
+import com.example.inazuma.repository.InventoryQuantities
 import com.example.inazuma.repository.InventoryTechniqueRepository
 import com.example.inazuma.repository.PlayerCardRepository
 import com.example.inazuma.repository.TechniqueCardRepository
@@ -19,11 +20,12 @@ class DebugService(
     private val inventory: InventoryTechniqueRepository,
     private val learning: TechniqueLearningRepository,
     private val users: com.example.inazuma.repository.UserRepository,
-    private val progression: UserCardService
+    private val progression: UserCardService,
+    private val clock: (() -> java.time.Instant)? = null
 ) {
     fun getState(userUuid: UUID): DebugStateDTO = transaction(InazumaDatabaseFactory.db) {
         val user = UserData.findById(userUuid) ?: fail("Compte Inazuma TCG introuvable")
-        val stock = inventory.getAllForUser(userUuid).associate { it.cardId to it.quantities.held }
+        val stock = inventory.getAllForUser(userUuid).mapValues { it.value.held }
         val players = playerCards.getAvailableDebugCards().sortedBy { it.label }
         val techniques = techniqueCards.getAvailableDebugCards().map { card ->
             card.copy(quantity = stock[card.id] ?: 0)
@@ -73,19 +75,20 @@ class DebugService(
         check(userCards.deleteUserCard(userUuid, cardId) == 1)
     }
 
-    fun changeManuscripts(userUuid: UUID, cardId: Long, quantity: Int, absolute: Boolean = false) = change(userUuid) {
-        if (techniqueCards.findCardById(cardId)?.isAvailable != true) fail("Manuscrit indisponible")
-        val current = inventory.findCard(userUuid, cardId, forUpdate = true)?.quantities
-        val previous = current?.held ?: 0
-        val held = adjustedQuantity(previous, quantity, absolute)
-        if (held == previous) return@change
-        if (current == null) {
-            inventory.insertCard(userUuid, cardId, held)
-        } else {
-            val obtained = if (held > previous) adjustedQuantity(current.obtained, held - previous) else current.obtained
-            inventory.updateCard(userUuid, cardId, obtained, held)
+    fun changeManuscripts(userUuid: UUID, cardId: Long, quantity: Int, absolute: Boolean = false) =
+        try {
+            change(userUuid, techniqueCardId = cardId) {
+                if (techniqueCards.findCardById(cardId)?.isAvailable != true) fail("Manuscrit indisponible")
+                val stock = TechniqueStock(this, inventory, userUuid, setOf(cardId))
+                val current = stock.values[cardId] ?: InventoryQuantities(0, 0)
+                val held = adjustedQuantity(current.held, quantity, absolute)
+                if (held < current.held - current.tradable) fail("Stock indisponible")
+                if (held > current.held) adjustedQuantity(current.obtained, held - current.held)
+                stock.adjust(cardId, held)
+            }
+        } catch (_: MarketConflict) {
+            fail("Stock indisponible")
         }
-    }
 
     fun setMastery(userUuid: UUID, cardId: Long, techniqueId: Long, mastery: DebugMasteryDTO) = change(userUuid, cardId) {
         val card = editable(userUuid, cardId)
@@ -132,10 +135,19 @@ class DebugService(
         return result.toInt()
     }
 
-    private fun change(userUuid: UUID, card: Long? = null, destruction: Boolean = false, action: () -> Unit) {
-        marketWrite(graph = destruction, evolution = card != null) {
+    private fun change(
+        userUuid: UUID,
+        card: Long? = null,
+        destruction: Boolean = false,
+        techniqueCardId: Long? = null,
+        action: MarketTx.() -> Unit
+    ) {
+        marketWrite(graph = destruction || card == null, evolution = card != null, clock = clock) {
             owners(listOf(userUuid))
-            val refs = card?.let { references(listOf(it)) }
+            val techTargets = listOfNotNull(techniqueCardId?.let { userUuid to setOf(it) })
+            val refs = if (card != null || techTargets.isNotEmpty()) {
+                references(listOfNotNull(card), techniqueTargets = techTargets)
+            } else null
             UserDatas.selectAll().where { UserDatas.id eq userUuid }.forUpdate().singleOrNull()
                 ?: fail("Compte Inazuma TCG introuvable")
             val affectedPending = if (destruction && card != null) {

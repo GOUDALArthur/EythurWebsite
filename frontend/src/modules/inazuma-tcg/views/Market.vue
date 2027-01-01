@@ -55,7 +55,7 @@ const emptyMessage = computed(() => {
   if (activeTab.value === 'MARKET') {
     return hasActivePublicFilters(marketStore.filters)
       ? 'Aucune annonce ne correspond à vos critères actuels.'
-      : 'Aucune annonce publique disponible pour le moment.';
+      : 'Aucune annonce disponible pour le moment.';
   }
   if (activeTab.value === 'MY_ADS') return "Vous n'avez aucune annonce active ou programmée.";
   if (activeTab.value === 'MY_OFFERS') return "Vous n'avez aucune participation consultable en cours.";
@@ -295,11 +295,14 @@ onBeforeUnmount(() => {
   <div class="min-h-screen bg-gray-900 pb-24 text-white">
 
 
+    <div class="fixed bottom-0 left-0 z-50">
+      <BackButton class="!absolute" aria-label="Retour à l’accueil" :to="{ name: 'InazumaHome' }" />
+    </div>
+
     <div class="mx-auto max-w-[1600px] px-4 pt-5 sm:px-6">
       <!-- Header: Title, exact gold balance, manual refresh -->
       <header class="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-yellow-500/30 pb-4">
         <div class="flex items-center gap-3 text-left">
-          <BackButton class="!static shrink-0" aria-label="Retour à l’accueil" :to="{ name: 'InazumaHome' }" />
           <h1 class="text-2xl font-extrabold uppercase tracking-wider text-yellow-400 sm:text-3xl">
             Marché des transferts
           </h1>
@@ -413,21 +416,21 @@ onBeforeUnmount(() => {
         </div>
 
         <div
-          v-if="!publishing"
+          v-if="!publishing && marketStore.hasPendingRefresh"
           role="status"
-          :class="{ invisible: !marketStore.hasPendingRefresh }"
-          :inert="!marketStore.hasPendingRefresh"
-          :data-testid="marketStore.hasPendingRefresh ? 'market-pending-refresh' : undefined"
-          class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-sky-400/50 bg-sky-950/50 px-4 py-2.5 text-sm text-sky-100"
+          data-testid="market-pending-refresh"
+          class="pointer-events-none fixed inset-x-3 top-3 z-[80] flex justify-center sm:inset-x-6 sm:bottom-6 sm:top-auto"
         >
-          <span>La liste a été mise à jour sur le serveur.</span>
-          <button
-            type="button"
-            class="rounded-full bg-sky-400 px-3.5 py-1 text-xs font-bold text-gray-950 hover:bg-sky-300"
-            @click="handleManualRefresh"
-          >
-            Actualiser la grille
-          </button>
+          <div class="pointer-events-auto flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1.5 rounded-2xl border border-sky-400/70 bg-gray-900/95 px-4 py-2 text-xs text-sky-100 shadow-2xl backdrop-blur-md sm:rounded-full sm:text-sm">
+            <span>La liste a été mise à jour sur le serveur.</span>
+            <button
+              type="button"
+              class="rounded-full bg-sky-400 px-3.5 py-1 text-xs font-bold text-gray-950 transition-colors hover:bg-sky-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+              @click="handleManualRefresh"
+            >
+              Actualiser la grille
+            </button>
+          </div>
         </div>
 
         <!-- Search, filters (MARKET tab only) and Sort (all 4 tabs) -->

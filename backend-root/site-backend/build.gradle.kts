@@ -29,4 +29,7 @@ dependencies {
     // Références vers les autres modules du projet
     implementation(project(":auth"))
     implementation(project(":inazuma-tcg"))
+
+    testImplementation(kotlin("test"))
+    testImplementation("org.postgresql:postgresql:42.7.2")
 }

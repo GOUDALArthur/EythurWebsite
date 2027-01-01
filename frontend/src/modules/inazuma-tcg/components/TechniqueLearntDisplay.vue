@@ -5,9 +5,12 @@ import { useTechniqueStore } from '../stores/techniqueStore'
 import { useTechniqueMasteryStore } from '../stores/techniqueMasteryStore'
 import '../styles/style.css'
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   techniqueLearnt: TechniqueLearnt
-}>()
+  wrap?: boolean
+}>(), {
+  wrap: false,
+})
 
 const techniqueStore = useTechniqueStore()
 const masteryStore = useTechniqueMasteryStore()
@@ -151,6 +154,7 @@ onBeforeUnmount(() => {
   <div
     ref="rootEl"
     class="technique-mastery-display"
+    :class="{ 'technique-mastery-display--wrap': wrap }"
     @pointerenter="showTooltip"
     @pointermove="moveTooltip"
     @pointerleave="hideTooltip"
@@ -197,10 +201,21 @@ onBeforeUnmount(() => {
   position: relative;
 }
 
+.technique-mastery-display--wrap {
+  align-items: flex-start;
+  max-width: 100%;
+  min-width: 0;
+}
+
 .level-text {
   font-family: sans-serif;
   font-weight: bold;
   font-size: 0.9rem;
+}
+
+.technique-mastery-display--wrap .level-text {
+  line-height: 14px;
+  flex-shrink: 0;
 }
 
 .progress-bars {
@@ -208,9 +223,17 @@ onBeforeUnmount(() => {
   gap: 3px;
 }
 
+.technique-mastery-display--wrap .progress-bars {
+  flex-wrap: wrap;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+}
+
 .progress-rect {
   width: 5px;
   height: 14px;
+  flex: 0 0 auto;
   background-color: rgba(210, 210, 210, 0.3);
   border: 1px solid rgba(180, 180, 180, 0.5);
   border-radius: 1px;
@@ -230,7 +253,9 @@ onBeforeUnmount(() => {
   border-radius: 6px;
   font-size: 0.8rem;
   line-height: 1.25;
-  white-space: nowrap;
+  max-width: calc(100vw - 16px);
+  white-space: normal;
+  overflow-wrap: anywhere;
   pointer-events: none;
   z-index: 400;
   opacity: 1;

@@ -40,7 +40,11 @@ class MarketCoreTest {
     }
 
     private fun scenario(block: Connection.() -> Unit) = MarketPostgresTest().database {
+        sql(File("src/test/resources/technique-11b.sql").readText())
         sql(File("src/test/resources/core.sql").readText())
+        sql(File("migrations/20261229120000_technique_stock.sql").readText())
+        sql(File("migrations/20261230120000_market_techniques_12c.sql").readText())
+        sql(File("migrations/20261230150000_market_settlement_scope_12c.sql").readText())
         DB.init(metaData.url + "?options=-c%20role=service_role%20-c%20lock_timeout=8000", "postgres", "").use {
             assertEquals(3, it.maximumPoolSize)
             marketWrite { assertEquals("service_role", query("SELECT current_user") { r -> r.getString(1) }.single()) }
@@ -92,8 +96,9 @@ class MarketCoreTest {
         ids("DELETE FROM ad WHERE id=? RETURNING id", id).single()
     }
 
+    private val profileRules = InazumaProfileRules(config("profile"))
     @Test fun a1() = scenario {
-        val service = UserService(users)
+        val service = UserService(users, profileRules)
         assertNull(service.findDataById(UUID.randomUUID()))
         debug.changeCurrency(a, "gold", 5000000000, true)
         assertEquals(5000000000L, service.findDataById(a)!!.availableGold)
@@ -139,13 +144,13 @@ class MarketCoreTest {
         verify("""NOT EXISTS(SELECT id,user_id,obtained_at FROM user_card EXCEPT TABLE user_card_owner)""")
         val count = progression.appearances(a).size
         debug.changeCurrency(a,"gold",100,true)
-        val before = UserService(users).findDataById(a)
+        val before = UserService(users, profileRules).findDataById(a)
         assertFalse(shop.openBooster(a,1).success)
         assertEquals(count, progression.appearances(a).size)
-        assertEquals(before, UserService(users).findDataById(a))
+        assertEquals(before, UserService(users, profileRules).findDataById(a))
         race({ assertFailsWith<DebugActionException> { debug.changeCurrency(a,"gold",-31) } },
              { assertFailsWith<DebugActionException> { debug.changeCurrency(a,"gold",69,true) } })
-        assertEquals(before, UserService(users).findDataById(a))
+        assertEquals(before, UserService(users, profileRules).findDataById(a))
         debug.changeCurrency(a,"gold",-30)
         verify("(SELECT gold=locked_gold FROM user_data WHERE user_id='$a')")
     }

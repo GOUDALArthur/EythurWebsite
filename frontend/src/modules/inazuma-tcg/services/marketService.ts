@@ -9,6 +9,8 @@ import type {
   MarketFilterState,
   MarketSort,
   MarketTab,
+  MarketTechniqueInventoryItem,
+  MarketTechniqueQty,
   TradeDetailResponse,
 } from '../types/market';
 import { buildMarketAdsQuery } from '../utils/market';
@@ -88,26 +90,36 @@ export interface MarketCopy extends MarketPreviewCard {
 }
 
 export type TradeCardBlockReason = 'UNAVAILABLE' | 'ENGAGED' | 'COOLDOWN' | 'INCOMPATIBLE';
+export type TradeTechniqueBlockReason = 'INSUFFICIENT' | 'INCOMPATIBLE' | 'CAPACITY';
 
 export interface TradeSelectionCheckResponse {
   version: string;
   compatible: boolean;
   previouslyRejected: boolean;
   unavailable: Record<string, TradeCardBlockReason>;
+  unavailableTechniques?: Record<string, TradeTechniqueBlockReason>;
 }
 
-export function inventory():Promise<{lot:number; cards:MarketCopy[]}> {
-  return apiCall('/inazuma/market/inventory')
+export function inventory(): Promise<{
+  lot: number;
+  serverTime?: string;
+  cards: MarketCopy[];
+  techniques?: MarketTechniqueInventoryItem[];
+}> {
+  return apiCall('/inazuma/market/inventory');
 }
 
 export function checkTradeSelection(
   adId: string,
   cards: string[],
   signal?: AbortSignal,
+  techniques?: MarketTechniqueQty[],
 ): Promise<TradeSelectionCheckResponse> {
+  const payload: { cards: string[]; techniques?: MarketTechniqueQty[] } = { cards };
+  if (techniques && techniques.length > 0) payload.techniques = techniques;
   return apiCall(`/inazuma/market/trades/${adId}/selection`, {
     method: 'POST',
-    body: JSON.stringify({ cards }),
+    body: JSON.stringify(payload),
     signal,
   });
 }

@@ -29,7 +29,9 @@ object InventoryTechniques : Table("inventory_technique") {
     val card = reference("card_id", TechniqueCards)
     val quantityObtained = integer("quantity_obtained")
     val quantityHeld = integer("quantity_held")
-    val obtainedAt = datetime("obtained_at").nullable()
+    val quantityBound = integer("quantity_bound")
+    val quantityConsumed = integer("quantity_consumed")
+    val obtainedAt = timestampWithTimeZone("obtained_at").databaseGenerated()
     override val primaryKey = PrimaryKey(userId, card)
 }
 

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { pendingStock } from '../services/stockIntent';
 import { canSpend } from '../utils/exactInteger';
 import { ref, onMounted, computed, watch } from 'vue';
 import { fetchBoosters } from '../services/boosterService';
@@ -22,7 +23,8 @@ const isOpening = ref(false);
 const error = ref<string | null>(null);
 const authStore = useAuthStore();
 const marketStore = useMarketSignalStore();
-const pendingBalanceRefresh = ref(false);
+let view = 0;
+let balanceRequest = 0;
 
 const activeOpeningResult = ref<BoosterOpeningResult | null>(null);
 const activeBooster = ref<Booster | null>(null);
@@ -40,6 +42,7 @@ const closeModal = () => {
 //--------------------------------------
 
 const loadUserData = async () => {
+  const request = ++balanceRequest;
   const userId = authStore.user?.id;
   if (!userId) {
     error.value = "Session utilisateur indisponible.";
@@ -47,18 +50,20 @@ const loadUserData = async () => {
   }
 
   try {
-    userData.value = await fetchUserData(userId);
+    const data = await fetchUserData(userId);
+    if (request === balanceRequest) userData.value = data;
   } catch (e) {
-    console.error(e);
+    if (request !== balanceRequest) return;
     error.value = "Impossible de charger les données utilisateur.";
   }
 }
 
-const loadBoosters = async () => {
+const loadBoosters = async (version: number) => {
   try {
-    boosters.value = await fetchBoosters();
+    const data = await fetchBoosters();
+    if (version === view) boosters.value = data;
   } catch (e) {
-    console.error(e);
+    if (version !== view) return;
     error.value = "Impossible de charger la boutique.";
   }
 };
@@ -83,63 +88,60 @@ const groupedBoosters = computed(() => {
   return groups;
 });
 
-const handleOpenBooster = async (booster: Booster) => {
-  if (!booster || !userData.value || isOpening.value || !canSpend(userData.value.availableGold, booster.price)) return;
+function unresolved(booster: Booster) {
+  const id = authStore.user?.id;
+  return id && pendingStock(id, `/inazuma/boosters/${booster.id}/open`);
+}
 
+const handleOpenBooster = async (booster: Booster) => {
+  if (!booster || !userData.value || isOpening.value || (!unresolved(booster) && !canSpend(userData.value.availableGold, booster.price))) return;
+
+  const version = view;
   isOpening.value = true;
   try {
     const result = await openBooster(booster.id);
+    if (version !== view) return;
     closeModal();
     activeBooster.value = booster;
     activeOpeningResult.value = result;
   } catch (err: any) {
-    alert(err.message);
+    if (version === view) alert(err.message);
   } finally {
-    isOpening.value = false;
+    if (version === view) isOpening.value = false;
   }
 };
 
 const onAnimationFinished = () => {
-  if (userData.value && activeOpeningResult.value) {
-    userData.value.availableGold = activeOpeningResult.value.availableGold;
-    userData.value.token = activeOpeningResult.value.newTokenBalance;
-    userData.value.gold = activeOpeningResult.value.newGoldBalance;
-  }
   activeOpeningResult.value = null;
   activeBooster.value = null;
-  if (pendingBalanceRefresh.value) {
-    pendingBalanceRefresh.value = false;
-    void loadUserData();
-  }
-}
+  void loadUserData();
+};
 
-watch(
-  () => marketStore.balanceVersion,
-  (next, prev) => {
-    if (next === prev || next === 0 || !authStore.user?.id) return;
-    if (isOpening.value || activeOpeningResult.value) {
-      pendingBalanceRefresh.value = true;
-      return;
-    }
-    void loadUserData();
-  },
-);
-
-onMounted(async () => {
-  loadStores();
-  isLoading.value = true;
-  error.value = null;
-  await Promise.all([loadUserData(), loadBoosters()]).catch(e => {
-    error.value = e.message;
-  })
-  isLoading.value = false;
+watch(() => marketStore.balanceVersion, (next, prev) => {
+  if (next !== prev && next && authStore.user && !activeOpeningResult.value) void loadUserData();
 });
+
+onMounted(() => { loadStores(); });
+watch(() => authStore.user?.id, async (id, _, cleanup) => {
+  const version = ++view;
+  cleanup(() => { view++; balanceRequest++; });
+  closeModal();
+  activeOpeningResult.value = null;
+  activeBooster.value = null;
+  userData.value = undefined;
+  isOpening.value = false;
+  isLoading.value = !!id;
+  error.value = null;
+  if (!id) return;
+  await Promise.all([loadUserData(), loadBoosters(version)]);
+  if (version === view) isLoading.value = false;
+}, { immediate: true, flush: 'sync' });
 </script>
 
 <template>
   <div class="bg-gray-900 text-white flex-1 overflow-x-hidden pt-3">
 
-    <BackButton :to="{ name: 'InazumaHome' }" />
+    <BackButton aria-label="Retour à l’accueil" :to="{ name: 'InazumaHome' }" />
 
     <div class="max-w-[1250px] mx-auto px-4">
 
@@ -159,6 +161,11 @@ onMounted(async () => {
             <span class="ml-2 text-gray-100 font-bold text-lg">{{ userData.token }}</span>
           </div>
         </div>
+        <button v-for="pack in boosters.filter(unresolved)" :key="pack.id"
+                class="p-3 text-yellow-300" :disabled="isOpening || !!activeOpeningResult"
+                @click="unresolved(pack) && handleOpenBooster(pack)">
+          Reprendre l’ouverture de {{ pack.name }}
+        </button>
         <BoostersGroup v-if="groupedBoosters[0]" :name="groupedBoosters[0].label" :boosters="groupedBoosters[0].boosters" :user-gold="userData.availableGold || 0" @open-modal="openModal" class="basis-3/5" @open-booster="handleOpenBooster" />
         <BoostersGroup v-if="groupedBoosters[1]" :name="groupedBoosters[1].label" :boosters="groupedBoosters[1].boosters" :user-gold="userData.availableGold || 0" @open-modal="openModal" class="mb-6" @open-booster="handleOpenBooster" />
         <div class="flex flex-row gap-6 ">

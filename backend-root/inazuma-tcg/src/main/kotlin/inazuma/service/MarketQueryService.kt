@@ -14,12 +14,17 @@ internal enum class MarketSort { TIME_ASC, TIME_DESC, PRICE_ASC, PRICE_DESC, LOT
 
 internal enum class MarketOwnership { OWNED, MISSING }
 
+internal enum class MarketFamily { PLAYER, TECHNIQUE }
+
 internal data class MarketFilter(
     val type: MarketType? = null,
+    val family: MarketFamily? = null,
     val minPrice: Long? = null,
     val maxPrice: Long? = null,
     val modelId: Long? = null,
-    val playerIds: Set<Long> = emptySet(),
+    val techniqueCardId: Long? = null,
+    val techniqueId: Long? = null,
+    val techniqueTypeIds: Set<Long> = emptySet(),
     val teamIds: Set<Long> = emptySet(),
     val positionIds: Set<Long> = emptySet(),
     val elementIds: Set<Long> = emptySet(),
@@ -32,27 +37,42 @@ internal data class MarketFilter(
     val isMaxed: Boolean = false,
     val ownership: MarketOwnership? = null
 ) {
+    fun hasPlayerOnlyCriteria(): Boolean =
+        modelId != null || teamIds.isNotEmpty() || positionIds.isNotEmpty() ||
+            isFoil || isPrismatic || isFullArt || isUpgraded || isMaxed
+
+    fun hasTechniqueOnlyCriteria(): Boolean =
+        techniqueCardId != null || techniqueId != null || techniqueTypeIds.isNotEmpty()
+
+    fun hasSharedCardCriteria(): Boolean =
+        elementIds.isNotEmpty() || rarityIds.isNotEmpty() || expansionIds.isNotEmpty() || ownership != null
+
     fun validate() {
         if (minPrice != null && minPrice <= 0) throw MarketConflict("invalid_price")
         if (maxPrice != null && maxPrice <= 0) throw MarketConflict("invalid_price")
         if (minPrice != null && maxPrice != null && minPrice > maxPrice) throw MarketConflict("invalid_price")
         if (type == MarketType.TRADE && (minPrice != null || maxPrice != null)) throw MarketConflict("invalid_price")
         if (modelId != null && modelId <= 0) throw MarketConflict("invalid_request")
-        val allIds = playerIds + teamIds + positionIds + elementIds + rarityIds + expansionIds
+        if (techniqueCardId != null && techniqueCardId <= 0) throw MarketConflict("invalid_request")
+        if (techniqueId != null && techniqueId <= 0) throw MarketConflict("invalid_request")
+        val allIds = teamIds + positionIds + elementIds + rarityIds + expansionIds + techniqueTypeIds
         if (allIds.any { it <= 0 }) throw MarketConflict("invalid_request")
+        if (family == MarketFamily.PLAYER && hasTechniqueOnlyCriteria()) throw MarketConflict("invalid_request")
+        if (family == MarketFamily.TECHNIQUE && hasPlayerOnlyCriteria()) throw MarketConflict("invalid_request")
     }
 
     fun hasCardCriteria(): Boolean =
-        modelId != null || playerIds.isNotEmpty() || teamIds.isNotEmpty() || positionIds.isNotEmpty() ||
-            elementIds.isNotEmpty() || rarityIds.isNotEmpty() || expansionIds.isNotEmpty() ||
-            isFoil || isPrismatic || isFullArt || isUpgraded || isMaxed || ownership != null
+        family != null || hasPlayerOnlyCriteria() || hasTechniqueOnlyCriteria() || hasSharedCardCriteria()
 
     fun canonical(): String = buildString {
         append("t=").append(type?.name.orEmpty())
+        append("|fam=").append(family?.name.orEmpty())
         append("|min=").append(minPrice?.toString().orEmpty())
         append("|max=").append(maxPrice?.toString().orEmpty())
         append("|m=").append(modelId?.toString().orEmpty())
-        append("|pl=").append(playerIds.sorted().joinToString(","))
+        append("|tc=").append(techniqueCardId?.toString().orEmpty())
+        append("|tq=").append(techniqueId?.toString().orEmpty())
+        append("|tt=").append(techniqueTypeIds.sorted().joinToString(","))
         append("|tm=").append(teamIds.sorted().joinToString(","))
         append("|po=").append(positionIds.sorted().joinToString(","))
         append("|el=").append(elementIds.sorted().joinToString(","))
@@ -191,6 +211,7 @@ internal class MarketQueryService(
     }
 
     fun inventory(actor: UUID): JsonObject = marketWrite(clock = clock) {
+        val at = now()
         val cards = query("""SELECT id,player_card_id,is_locked,sale_available_at,is_favorite,
             is_foil,is_prismatic,is_full_art,is_upgraded,is_maxed,
             row_number() over(partition by player_card_id order by id)
@@ -209,9 +230,53 @@ internal class MarketQueryService(
                 put("instanceNumber", row.getInt(11))
             }
         }
+        val nextAvailable = query(
+            """SELECT d.card_id, min(d.expires_at)
+               FROM technique_delay d
+               WHERE d.user_id=? AND d.expires_at>?
+                 AND d.remaining > coalesce((SELECT sum(a.quantity) FROM technique_allocation a WHERE a.delay_id=d.id), 0)
+               GROUP BY d.card_id""",
+            actor, at
+        ) { it.getLong(1) to it.getTimestamp(2).toInstant().toString() }.toMap()
+        val techniques = query(
+            """SELECT s.model, tc.technique_id, tc.rarity_id, tc.image_url, tc.is_available,
+                      s.obtained, s.held, s.bound, s.consumed, s.reserved, s.delayed, s.allocated
+               FROM technique_stock(?, ?) s
+               JOIN technique_card tc ON tc.id = s.model
+               ORDER BY s.model""",
+            actor, at
+        ) { row ->
+            val modelId = row.getLong(1)
+            val held = row.getInt(7)
+            val bound = row.getInt(8)
+            val reserved = row.getInt(10)
+            val delayed = row.getInt(11)
+            val allocated = row.getInt(12)
+            val learnable = held - reserved
+            val tradable = learnable - bound
+            val publishable = tradable - (delayed - allocated)
+            buildJsonObject {
+                put("techniqueCardId", modelId.toString())
+                put("techniqueId", row.getLong(2).toString())
+                put("rarityId", (row.getObject(3) as Number?)?.toLong()?.toString())
+                put("imageUrl", row.getString(4))
+                put("isAvailable", row.getBoolean(5))
+                put("quantityObtained", row.getInt(6))
+                put("quantityHeld", held)
+                put("quantityBound", bound)
+                put("quantityConsumed", row.getInt(9))
+                put("quantityReserved", reserved)
+                put("quantityLearnable", learnable)
+                put("quantityTradable", tradable)
+                put("quantityPublishable", publishable)
+                put("nextAvailableAt", nextAvailable[modelId])
+            }
+        }
         buildJsonObject {
             put("lot", rules.lot)
+            put("serverTime", at.toString())
             put("cards", JsonArray(cards))
+            put("techniques", JsonArray(techniques))
         }
     }
 
@@ -265,6 +330,28 @@ internal class MarketQueryService(
             }
         }
 
+        val techniqueModels = query(
+            """SELECT tc.id, tc.technique_id, t.name, tc.image_url, tc.is_available,
+                      tc.rarity_id, tc.expansion_id, t.element_id, t.type_id, t.power, t.mastery_id
+               FROM technique_card tc
+               JOIN technique t ON t.id = tc.technique_id
+               ORDER BY tc.id"""
+        ) { row ->
+            buildJsonObject {
+                put("id", row.getLong(1).toString())
+                put("techniqueId", row.getLong(2).toString())
+                put("name", row.getString(3))
+                put("imageUrl", row.getString(4))
+                put("isAvailable", row.getBoolean(5))
+                put("rarityId", (row.getObject(6) as Number?)?.toLong()?.toString())
+                put("expansionId", (row.getObject(7) as Number?)?.toLong()?.toString())
+                put("elementId", (row.getObject(8) as Number?)?.toLong()?.toString())
+                put("typeId", (row.getObject(9) as Number?)?.toLong()?.toString())
+                put("power", (row.getObject(10) as Number?)?.toInt())
+                put("masteryId", (row.getObject(11) as Number?)?.toLong()?.toString())
+            }
+        }
+
         val expansions = query("SELECT id, name FROM expansion ORDER BY name, id") {
             buildJsonObject {
                 put("id", it.getLong(1).toString())
@@ -273,10 +360,15 @@ internal class MarketQueryService(
         }
 
         val owned = ids("SELECT DISTINCT player_card_id FROM user_card WHERE user_id=? ORDER BY player_card_id", actor)
+        val ownedTechs = ids("SELECT card_id FROM inventory_technique WHERE user_id=? AND quantity_held>0 ORDER BY card_id", actor)
+        val discoveredTechs = ids("SELECT card_id FROM inventory_technique WHERE user_id=? AND quantity_obtained>0 ORDER BY card_id", actor)
         buildJsonObject {
             put("models", JsonArray(models))
+            put("techniqueModels", JsonArray(techniqueModels))
             put("expansions", JsonArray(expansions))
             putJsonArray("ownedModelIds") { owned.forEach { add(it.toString()) } }
+            putJsonArray("ownedTechniqueCardIds") { ownedTechs.forEach { add(it.toString()) } }
+            putJsonArray("discoveredTechniqueCardIds") { discoveredTechs.forEach { add(it.toString()) } }
         }
     }
 
@@ -517,54 +609,124 @@ internal class MarketQueryService(
                 args += filter.maxPrice
             }
             if (filter.hasCardCriteria()) {
-                val cardWhere = mutableListOf("s.ad_id = live.id")
-                if (filter.modelId != null) {
-                    cardWhere += "uc.player_card_id = ?"
-                    args += filter.modelId
-                }
-                if (filter.playerIds.isNotEmpty()) {
-                    cardWhere += "pv.player_id IN (${filter.playerIds.sorted().joinToString()})"
-                }
-                if (filter.teamIds.isNotEmpty()) {
-                    cardWhere += "EXISTS(SELECT 1 FROM card_team ct WHERE ct.id_card = pc.id AND ct.id_team IN (${filter.teamIds.sorted().joinToString()}))"
-                }
-                if (filter.positionIds.isNotEmpty()) {
-                    val pos = filter.positionIds.sorted().joinToString()
-                    cardWhere += "(pv.position_id IN ($pos) OR pv.second_position_id IN ($pos))"
-                }
-                if (filter.elementIds.isNotEmpty()) {
-                    cardWhere += "p.element_id IN (${filter.elementIds.sorted().joinToString()})"
-                }
-                if (filter.rarityIds.isNotEmpty()) {
-                    cardWhere += "pc.rarity_id IN (${filter.rarityIds.sorted().joinToString()})"
-                }
-                if (filter.expansionIds.isNotEmpty()) {
-                    cardWhere += "pc.expansion_id IN (${filter.expansionIds.sorted().joinToString()})"
-                }
-                if (filter.isFoil) cardWhere += "uc.is_foil"
-                if (filter.isPrismatic) cardWhere += "uc.is_prismatic"
-                if (filter.isFullArt) cardWhere += "uc.is_full_art"
-                if (filter.isUpgraded) cardWhere += "(uc.is_upgraded OR uc.is_maxed)"
-                if (filter.isMaxed) cardWhere += "uc.is_maxed"
-                when (filter.ownership) {
-                    MarketOwnership.OWNED -> {
-                        cardWhere += "EXISTS(SELECT 1 FROM user_card own WHERE own.user_id = ? AND own.player_card_id = uc.player_card_id)"
-                        args.add(actor)
+                val playerOnly = filter.hasPlayerOnlyCriteria()
+                val techOnly = filter.hasTechniqueOnlyCriteria()
+                if (playerOnly && techOnly) {
+                    where += "FALSE"
+                } else {
+                    fun buildPlayerMatch(): Pair<String, List<Any?>> {
+                        val cardWhere = mutableListOf("s.ad_id = live.id")
+                        val pArgs = mutableListOf<Any?>()
+                        if (filter.modelId != null) {
+                            cardWhere += "uc.player_card_id = ?"
+                            pArgs += filter.modelId
+                        }
+                        if (filter.teamIds.isNotEmpty()) {
+                            cardWhere += "EXISTS(SELECT 1 FROM card_team ct WHERE ct.id_card = pc.id AND ct.id_team IN (${filter.teamIds.sorted().joinToString()}))"
+                        }
+                        if (filter.positionIds.isNotEmpty()) {
+                            val pos = filter.positionIds.sorted().joinToString()
+                            cardWhere += "(pv.position_id IN ($pos) OR pv.second_position_id IN ($pos))"
+                        }
+                        if (filter.elementIds.isNotEmpty()) {
+                            cardWhere += "p.element_id IN (${filter.elementIds.sorted().joinToString()})"
+                        }
+                        if (filter.rarityIds.isNotEmpty()) {
+                            cardWhere += "pc.rarity_id IN (${filter.rarityIds.sorted().joinToString()})"
+                        }
+                        if (filter.expansionIds.isNotEmpty()) {
+                            cardWhere += "pc.expansion_id IN (${filter.expansionIds.sorted().joinToString()})"
+                        }
+                        if (filter.isFoil) cardWhere += "uc.is_foil"
+                        if (filter.isPrismatic) cardWhere += "uc.is_prismatic"
+                        if (filter.isFullArt) cardWhere += "uc.is_full_art"
+                        if (filter.isUpgraded) cardWhere += "(uc.is_upgraded OR uc.is_maxed)"
+                        if (filter.isMaxed) cardWhere += "uc.is_maxed"
+                        when (filter.ownership) {
+                            MarketOwnership.OWNED -> {
+                                cardWhere += "EXISTS(SELECT 1 FROM user_card own WHERE own.user_id = ? AND own.player_card_id = uc.player_card_id)"
+                                pArgs += actor
+                            }
+                            MarketOwnership.MISSING -> {
+                                cardWhere += "NOT EXISTS(SELECT 1 FROM user_card own WHERE own.user_id = ? AND own.player_card_id = uc.player_card_id)"
+                                pArgs += actor
+                            }
+                            null -> Unit
+                        }
+                        val sql = """EXISTS(
+                            SELECT 1 FROM to_sell s
+                            JOIN user_card uc ON uc.id = s.user_card_id
+                            JOIN player_card pc ON pc.id = uc.player_card_id
+                            JOIN player_variant pv ON pv.id = pc.player_id
+                            JOIN player p ON p.id = pv.player_id
+                            WHERE ${cardWhere.joinToString(" AND ")}
+                        )"""
+                        return sql to pArgs
                     }
-                    MarketOwnership.MISSING -> {
-                        cardWhere += "NOT EXISTS(SELECT 1 FROM user_card own WHERE own.user_id = ? AND own.player_card_id = uc.player_card_id)"
-                        args.add(actor)
+
+                    fun buildTechMatch(): Pair<String, List<Any?>> {
+                        val techWhere = mutableListOf("st.ad_id = live.id")
+                        val tArgs = mutableListOf<Any?>()
+                        if (filter.techniqueCardId != null) {
+                            techWhere += "st.technique_card_id = ?"
+                            tArgs += filter.techniqueCardId
+                        }
+                        if (filter.techniqueId != null) {
+                            techWhere += "tc.technique_id = ?"
+                            tArgs += filter.techniqueId
+                        }
+                        if (filter.techniqueTypeIds.isNotEmpty()) {
+                            techWhere += "t.type_id IN (${filter.techniqueTypeIds.sorted().joinToString()})"
+                        }
+                        if (filter.elementIds.isNotEmpty()) {
+                            techWhere += "t.element_id IN (${filter.elementIds.sorted().joinToString()})"
+                        }
+                        if (filter.rarityIds.isNotEmpty()) {
+                            techWhere += "tc.rarity_id IN (${filter.rarityIds.sorted().joinToString()})"
+                        }
+                        if (filter.expansionIds.isNotEmpty()) {
+                            techWhere += "tc.expansion_id IN (${filter.expansionIds.sorted().joinToString()})"
+                        }
+                        when (filter.ownership) {
+                            MarketOwnership.OWNED -> {
+                                techWhere += "EXISTS(SELECT 1 FROM inventory_technique own WHERE own.user_id = ? AND own.card_id = st.technique_card_id AND own.quantity_held > 0)"
+                                tArgs += actor
+                            }
+                            MarketOwnership.MISSING -> {
+                                techWhere += "NOT EXISTS(SELECT 1 FROM inventory_technique own WHERE own.user_id = ? AND own.card_id = st.technique_card_id AND own.quantity_held > 0)"
+                                tArgs += actor
+                            }
+                            null -> Unit
+                        }
+                        val sql = """EXISTS(
+                            SELECT 1 FROM to_sell_technique st
+                            JOIN technique_card tc ON tc.id = st.technique_card_id
+                            JOIN technique t ON t.id = tc.technique_id
+                            WHERE ${techWhere.joinToString(" AND ")}
+                        )"""
+                        return sql to tArgs
                     }
-                    null -> Unit
+
+                    when {
+                        filter.family == MarketFamily.PLAYER || playerOnly -> {
+                            val (sql, pArgs) = buildPlayerMatch()
+                            where += sql
+                            args.addAll(pArgs)
+                        }
+                        filter.family == MarketFamily.TECHNIQUE || techOnly -> {
+                            val (sql, tArgs) = buildTechMatch()
+                            where += sql
+                            args.addAll(tArgs)
+                        }
+                        else -> {
+                            val (pSql, pArgs) = buildPlayerMatch()
+                            val (tSql, tArgs) = buildTechMatch()
+                            where += "($pSql OR $tSql)"
+                            args.addAll(pArgs)
+                            args.addAll(tArgs)
+                        }
+                    }
                 }
-                where += """EXISTS(
-                    SELECT 1 FROM to_sell s
-                    JOIN user_card uc ON uc.id = s.user_card_id
-                    JOIN player_card pc ON pc.id = uc.player_card_id
-                    JOIN player_variant pv ON pv.id = pc.player_id
-                    JOIN player p ON p.id = pv.player_id
-                    WHERE ${cardWhere.joinToString(" AND ")}
-                )"""
             }
         }
 
@@ -581,7 +743,7 @@ internal class MarketQueryService(
             MarketSort.PRICE_ASC, MarketSort.PRICE_DESC ->
                 "(live.display_price IS NULL)::int" to "coalesce(live.display_price,0)"
             MarketSort.LOT_ASC, MarketSort.LOT_DESC ->
-                "0" to "(SELECT count(*) FROM to_sell sc WHERE sc.ad_id = live.id)"
+                "0" to "((SELECT count(*) FROM to_sell sc WHERE sc.ad_id = live.id) + (SELECT coalesce(sum(st.quantity), 0) FROM to_sell_technique st WHERE st.ad_id = live.id))"
         }
         val sign = if (sort.name.endsWith("_DESC")) "-" else ""
         val boundary = if (after == null) "" else {
@@ -670,7 +832,8 @@ internal class MarketQueryService(
               EXISTS(SELECT 1 FROM favorite_ad f WHERE f.user_id = ? AND f.ad_id = live.id) AS is_fav,
               EXISTS(SELECT 1 FROM to_sell s JOIN user_card_owner o ON o.user_card_id = s.user_card_id WHERE s.ad_id = live.id AND o.user_id = ?) AS prev_owner,
               live.display_price,
-              (SELECT count(*) FROM to_sell s WHERE s.ad_id = live.id) AS card_count,
+              ((SELECT count(*) FROM to_sell s WHERE s.ad_id = live.id)
+               + (SELECT coalesce(sum(st.quantity), 0) FROM to_sell_technique st WHERE st.ad_id = live.id)) AS card_count,
               (NOT live.is_auction AND EXISTS(SELECT 1 FROM trade_offer o WHERE o.ad_id = live.id AND o.state_id = 1)) AS has_pending,
               (live.leader_id = ?) AS is_leader,
               (SELECT max(b.amount) FROM bid b WHERE b.auction_id = live.id AND b.user_id = ?) AS my_max_bid
@@ -702,42 +865,80 @@ internal class MarketQueryService(
         if (headers.isEmpty()) return emptyMap()
         val liveIds = headers.map { it.id }.joinToString()
 
-        // Top 3 preview cards per ad ordered by rarity.rank DESC NULLS LAST, fullArt, foil, prismatic, modelId, cardId
+        // Top 3 preview cards per ad across BOTH families ordered by rarity.rank DESC NULLS LAST, fullArt, foil, prismatic, family, modelId, tieId
         val previewsByAd = query(
-            """SELECT ad_id, player_card_id, is_foil, is_prismatic, is_full_art, is_upgraded, is_maxed
+            """SELECT ad_id, family, model_id, technique_id, quantity, is_foil, is_prismatic, is_full_art, is_upgraded, is_maxed
             FROM (
               SELECT
-                s.ad_id,
-                uc.player_card_id,
-                uc.is_foil,
-                uc.is_prismatic,
-                uc.is_full_art,
-                uc.is_upgraded,
-                uc.is_maxed,
+                ad_id, family, model_id, technique_id, quantity,
+                is_foil, is_prismatic, is_full_art, is_upgraded, is_maxed,
                 ROW_NUMBER() OVER (
-                  PARTITION BY s.ad_id
-                  ORDER BY r.rank DESC NULLS LAST, uc.is_full_art DESC, uc.is_foil DESC, uc.is_prismatic DESC, uc.player_card_id ASC, uc.id ASC
+                  PARTITION BY ad_id
+                  ORDER BY rank DESC NULLS LAST, is_full_art DESC, is_foil DESC, is_prismatic DESC, family ASC, model_id ASC, tie_id ASC
                 ) AS rn
-              FROM to_sell s
-              JOIN user_card uc ON uc.id = s.user_card_id
-              JOIN player_card pc ON pc.id = uc.player_card_id
-              LEFT JOIN card_rarity r ON r.id = pc.rarity_id
-              WHERE s.ad_id IN ($liveIds)
+              FROM (
+                SELECT
+                  s.ad_id,
+                  'PLAYER'::text AS family,
+                  uc.player_card_id AS model_id,
+                  NULL::bigint AS technique_id,
+                  1::integer AS quantity,
+                  r.rank,
+                  uc.is_foil,
+                  uc.is_prismatic,
+                  uc.is_full_art,
+                  uc.is_upgraded,
+                  uc.is_maxed,
+                  uc.id AS tie_id
+                FROM to_sell s
+                JOIN user_card uc ON uc.id = s.user_card_id
+                JOIN player_card pc ON pc.id = uc.player_card_id
+                LEFT JOIN card_rarity r ON r.id = pc.rarity_id
+                WHERE s.ad_id IN ($liveIds)
+                UNION ALL
+                SELECT
+                  st.ad_id,
+                  'TECHNIQUE'::text AS family,
+                  st.technique_card_id AS model_id,
+                  tc.technique_id AS technique_id,
+                  st.quantity AS quantity,
+                  r.rank,
+                  false AS is_foil,
+                  false AS is_prismatic,
+                  false AS is_full_art,
+                  false AS is_upgraded,
+                  false AS is_maxed,
+                  st.technique_card_id AS tie_id
+                FROM to_sell_technique st
+                JOIN technique_card tc ON tc.id = st.technique_card_id
+                LEFT JOIN card_rarity r ON r.id = tc.rarity_id
+                WHERE st.ad_id IN ($liveIds)
+              ) combined
             ) ranked
             WHERE rn <= 3
             ORDER BY ad_id, rn"""
         ) { row ->
-            row.getLong(1) to buildJsonObject {
-                put("modelId", row.getLong(2).toString())
-                put("isFoil", row.getBoolean(3))
-                put("isPrismatic", row.getBoolean(4))
-                put("isFullArt", row.getBoolean(5))
-                put("isUpgraded", row.getBoolean(6))
-                put("isMaxed", row.getBoolean(7))
+            val family = row.getString(2)
+            row.getLong(1) to if (family == "PLAYER") {
+                buildJsonObject {
+                    put("modelId", row.getLong(3).toString())
+                    put("isFoil", row.getBoolean(6))
+                    put("isPrismatic", row.getBoolean(7))
+                    put("isFullArt", row.getBoolean(8))
+                    put("isUpgraded", row.getBoolean(9))
+                    put("isMaxed", row.getBoolean(10))
+                }
+            } else {
+                buildJsonObject {
+                    put("family", "TECHNIQUE")
+                    put("techniqueCardId", row.getLong(3).toString())
+                    put("techniqueId", row.getLong(4).toString())
+                    put("quantity", row.getInt(5).toString())
+                }
             }
         }.groupBy({ it.first }, { it.second })
 
-        // Trade wishes in one batch query for all trade ads on the page
+        // Trade wishes in one batch query for all trade ads on the page (both families)
         val tradeIds = headers.filter { !it.isAuction }.map { it.id }
         val wishesByAd = if (tradeIds.isEmpty()) emptyMap() else query(
             """SELECT ad_id, player_card_id, quantity, is_foil, is_prismatic, is_full_art, is_upgraded, is_maxed
@@ -747,6 +948,13 @@ internal class MarketQueryService(
                 row.getLong(2), row.getLong(3), row.getBoolean(4), row.getBoolean(5),
                 row.getBoolean(6), row.getBoolean(7), row.getBoolean(8)
             ).json()
+        }.groupBy({ it.first }, { it.second })
+
+        val techWishesByAd = if (tradeIds.isEmpty()) emptyMap() else query(
+            """SELECT ad_id, technique_card_id, quantity
+            FROM trade_wish_technique WHERE ad_id IN (${tradeIds.joinToString()}) ORDER BY ad_id, technique_card_id"""
+        ) { row ->
+            row.getLong(1) to TechniqueWish(row.getLong(2), row.getLong(3)).json()
         }.groupBy({ it.first }, { it.second })
 
         // Participant trade offer states for non-mine trades on the page
@@ -784,6 +992,7 @@ internal class MarketQueryService(
                 }
             }
             val wishes = if (h.isAuction) emptyList() else wishesByAd[h.id].orEmpty()
+            val techWishes = if (h.isAuction) emptyList() else techWishesByAd[h.id].orEmpty()
             h.id to buildJsonObject {
                 put("id", h.id.toString())
                 put("version", h.version.toString())
@@ -797,8 +1006,9 @@ internal class MarketQueryService(
                 put("canFavorite", !h.isMine)
                 put("ineligibleByHistory", h.ineligibleByHistory)
                 if (h.isAuction) put("displayPrice", h.displayPrice)
-                put("hasWishes", wishes.isNotEmpty())
+                put("hasWishes", wishes.isNotEmpty() || techWishes.isNotEmpty())
                 if (wishes.isNotEmpty()) put("wishes", JsonArray(wishes))
+                if (techWishes.isNotEmpty()) put("techniqueWishes", JsonArray(techWishes))
                 put("cardCount", h.cardCount)
                 put("previewCards", JsonArray(previewsByAd[h.id].orEmpty()))
                 put("sellerActionRequired", sellerAction)

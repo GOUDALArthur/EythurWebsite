@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useElementStore } from '../stores/elementStore';
 import { useTechniqueTypeStore } from '../stores/techniqueTypeStore';
 import type { Technique } from '../types/technique';
+import { getImageUrl } from '../utils/imageHelper';
 
 const NAME_MARQUEE_SPEED_PIXELS_PER_SECOND = 20;
 const NAME_MARQUEE_START_PAUSE_MS = 500;
@@ -19,8 +20,20 @@ const props = withDefaults(defineProps<{
   forcedLearnt: false
 });
 
-const type = techniqueTypeStore.getTechniqueType(props.technique.typeId);
-const element = elementStore.getElement(props.technique.elementId);
+const type = computed(() => techniqueTypeStore.getTechniqueType(props.technique.typeId));
+const element = computed(() => elementStore.getElement(props.technique.elementId));
+const typeIconUrl = computed(() => getImageUrl(type.value?.imageUrl));
+const elementIconUrl = computed(() => getImageUrl(element.value?.imageUrl));
+const typeIconFailed = ref(false);
+const elementIconFailed = ref(false);
+
+watch(typeIconUrl, () => {
+  typeIconFailed.value = false;
+});
+
+watch(elementIconUrl, () => {
+  elementIconFailed.value = false;
+});
 
 const learnt = computed(() => props.forcedLearnt);
 
@@ -114,15 +127,35 @@ defineEmits<{
 
     <div class="flex min-w-0 flex-1 flex-row items-center gap-3">
       <img
-          :src="type?.imageUrl"
+          v-if="typeIconUrl && !typeIconFailed"
+          :src="typeIconUrl"
           :alt="type?.label"
           class="technique-icon"
-          :class="learnt ? '' : 'is-locked'" />
+          :class="learnt ? '' : 'is-locked'"
+          @error="typeIconFailed = true" />
+      <span
+          v-else-if="type"
+          :title="type.label"
+          :aria-label="type.label"
+          class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/25 bg-gray-800 text-xs font-black text-white"
+          :class="learnt ? '' : 'opacity-60'">
+        {{ type.label.slice(0, 1).toUpperCase() }}
+      </span>
       <img
-          :src="element?.imageUrl"
+          v-if="elementIconUrl && !elementIconFailed"
+          :src="elementIconUrl"
           :alt="element?.label"
           class="technique-icon"
-          :class="learnt ? '' : 'is-locked'" />
+          :class="learnt ? '' : 'is-locked'"
+          @error="elementIconFailed = true" />
+      <span
+          v-else-if="element"
+          :title="element.label"
+          :aria-label="element.label"
+          class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/25 bg-gray-800 text-xs font-black text-white"
+          :class="learnt ? '' : 'opacity-60'">
+        {{ element.label.slice(0, 1).toUpperCase() }}
+      </span>
       <span
           ref="nameViewport"
           class="technique-name"

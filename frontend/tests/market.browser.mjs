@@ -121,14 +121,16 @@ try {
   const integrationCalls = [];
   let lost;
   let tokenA = '';
+  let tokenASub = '';
   let tokenB = '';
   if (port) {
     assert.match(port, /^[0-9]+$/);
     const lines = (await import('node:fs')).readFileSync(0, 'utf8').trim().split(/\r?\n/);
     tokenA = lines[0].trim();
+    tokenASub = JSON.parse(Buffer.from(tokenA.split('.')[1], 'base64url').toString('utf8')).sub;
     tokenB = (lines[1] || '').trim();
     const callKtor = async (tok, endpoint, options = {}) => {
-      assert.ok(endpoint.startsWith('/inazuma/market/'));
+      assert.ok(endpoint.startsWith('/inazuma/market/') || endpoint === '/inazuma/users/me/initialize');
       const response = await fetch(`http://127.0.0.1:${port}/api${endpoint}`, {
         method: options.method || 'GET',
         body: options.body,
@@ -144,7 +146,7 @@ try {
       if (status !== 200) {
         return { __httpError: true, status, code: body.code, message: body.error || 'Opération indisponible' };
       }
-      if (options.method === 'POST' && !endpoint.endsWith('/operations')) {
+      if (options.method === 'POST' && !endpoint.endsWith('/operations') && endpoint !== '/inazuma/users/me/initialize') {
         assert.deepEqual(body, { ok: true });
         const data = JSON.parse(options.body);
         console.log('P06', endpoint, JSON.stringify({ ...data, operationId: undefined }));
@@ -188,7 +190,10 @@ try {
   }
 
   async function mountMarketApp(targetPage, initialRoute = '/inazuma/home') {
-    await targetPage.evaluate(async (startRoute) => {
+    await targetPage.evaluate(async ({ startRoute, initialUserId }) => {
+      if (initialUserId) {
+        window.__initialAuthUser = { id: initialUserId };
+      }
       await import('/src/lib/styles/style.css');
       const origin = location.origin;
       const img = (rel) => `${origin}/images/inz-tcg/${rel}`;
@@ -211,7 +216,7 @@ try {
       },
       {
         id: '104', title: 'Meneur Sans Rareté', general: 79, strike: 74, attack: 83, defense: 76, speed: 85, physical: 72, agility: 84,
-        imageUrl: img('cards/meneur_de_genie_fullart.jpg'), isAvailable: false, canBeFullArt: false, playerId: '2', rarityId: null, expansionId: '2',
+        imageUrl: img('cards/meneur_de_genie_fullart.jpg'), isAvailable: true, canBeFullArt: false, playerId: '2', rarityId: null, expansionId: '2',
         teams: [{ teamId: '2', teamOrder: 1 }], techniquesIds: ['2'],
       },
       {
@@ -426,13 +431,26 @@ try {
     }
 
     window.__marketApi = async (endpoint, options = {}) => {
-      if (window.localMarket && endpoint.startsWith('/inazuma/market/')) {
+      if (window.localMarket && (endpoint.startsWith('/inazuma/market/') || endpoint === '/inazuma/users/me/initialize')) {
         const res = await window.localMarket(endpoint, { method: options.method, body: options.body });
         if (res && res.__httpError) {
           const { ApiError } = await import('/src/lib/api/api.ts');
           throw new ApiError(res.message, res.status, res.code);
         }
         return res;
+      }
+      if (endpoint === '/inazuma/users/me/initialize') {
+        const actor = getActor();
+        return {
+          userId: actor,
+          gold: actor === 'acct-alpha' ? '18014398509481992' : '50000',
+          lockedGold: actor === 'acct-alpha' ? '9007199254740993' : '10000',
+          availableGold: actor === 'acct-alpha' ? '9007199254740999' : '40000',
+          token: 0,
+          badge: 0,
+          createdAt: state.serverTime,
+          created: false,
+        };
       }
       state.calls.push({ endpoint, method: options.method || 'GET', body: options.body || null });
       const actor = getActor();
@@ -783,7 +801,7 @@ try {
     window.__marketStoreRef = useMarketStore(pinia);
     await router.push(startRoute);
     app.mount('#app');
-  }, initialRoute);
+  }, { startRoute: initialRoute, initialUserId: tokenASub || null });
   }
 
   await page.goto('http://127.0.0.1:5491/market-fixture.html');
@@ -924,6 +942,17 @@ try {
     await page.locator('[data-ad-id="4"]').waitFor();
     assert.equal(await page.locator('[data-testid="market-pending-refresh"]').count(), 0);
     assert.equal(await page.locator('[data-ad-id="4"]').count(), 1, 'Aucun doublon après actualisation');
+    // Negative control in search selector: unavailable model 103 (Homonyme Libero) excluded; available null-rarity model 104 included
+    await page.locator('#market-model-search').click();
+    await page.locator('#market-model-search').fill('Homonyme Libero');
+    await page.locator('ul[role="listbox"]').waitFor({ state: 'visible' });
+    assert.equal(await page.locator('ul[role="listbox"] button').count(), 0, 'Modèle indisponible 103 exclu de la recherche marché');
+    assert.ok((await page.locator('ul[role="listbox"]').innerText()).includes('Aucun modèle trouvé dans le catalogue.'));
+    await page.locator('#market-model-search').fill('Modele Sans Rarete');
+    await page.locator('ul[role="listbox"] button', { hasText: 'Modele Sans Rarete' }).waitFor({ state: 'visible' });
+    assert.ok((await page.locator('ul[role="listbox"]').innerText()).includes('Sans rareté'));
+    await page.locator('#market-model-search').fill('');
+    await page.keyboard.press('Escape');
     await tab('MY_ADS');
 
     // Open Ad 4 detail, open cancel dialog (check certain cooldown "72 h" and NO "peut s’appliquer"),
@@ -984,8 +1013,11 @@ try {
     await page.locator('dialog[open] button').filter({ hasText: 'MAX' }).click();
     await button('Valider').click();
 
-    // Wish 2: model 104 (canBeFullArt=false) -> Full Art button hidden, qty 1
+    // Wish 2: model 104 (available, rarity NULL, canBeFullArt=false) -> Full Art button hidden, qty 1
+    // Negative control in wish selector: unavailable model 103 (Homonyme Libero) must remain excluded
     await button('Ajouter un souhait').click();
+    await page.locator('dialog[open] .grid button').first().waitFor({ state: 'visible' });
+    assert.equal(await page.locator('dialog[open] .grid button').filter({ hasText: 'Homonyme Libero' }).count(), 0, 'Modèle indisponible 103 exclu du sélecteur de souhaits');
     await page.locator('dialog[open] .grid button').filter({ hasText: 'Modele Sans Rarete' }).first().click();
     assert.equal(await page.locator('dialog[open] button', { hasText: 'Full Art' }).count(), 0, 'Full Art masqué si indisponible');
     await button('Valider').click();
@@ -1157,6 +1189,13 @@ try {
   // --- N04 & N05 & N06: Open search & filters panel, verify complete catalog + invalid price bounds ---
   await page.click('[data-testid="toggle-filters"]');
   await page.waitForSelector('[data-testid="filters-panel"]');
+  assert.equal(await page.locator('[data-testid="filters-panel"]').getByText('Joueur', { exact: true }).count(), 0);
+  await page.fill('#market-model-search', 'Mark Evans');
+  await page.waitForSelector('ul[role="listbox"] button');
+  assert.match(await page.locator('ul[role="listbox"]').innerText(), /Mark Evans/);
+  await page.fill('#market-model-search', 'Homonyme');
+  await page.waitForSelector('ul[role="listbox"]');
+  assert.equal(await page.locator('ul[role="listbox"] button').count(), 0);
   await page.fill('#market-model-search', 'Sans Rareté');
   await page.waitForSelector('ul[role="listbox"] button');
   const optionText = await page.locator('ul[role="listbox"]').innerText();
@@ -1555,6 +1594,12 @@ try {
   };
   await clickTab('PUBLISH');
   await btn('Échange').click();
+  // Negative control in wish selector (simulated): unavailable model 103 (Homonyme) excluded; available null-rarity 104 present
+  await btn('Ajouter un souhait').click();
+  await page.locator('dialog[open] .grid button').first().waitFor({ state: 'visible' });
+  assert.equal(await page.locator('dialog[open] .grid button').filter({ hasText: 'Homonyme' }).count(), 0, 'Modèle indisponible 103 exclu du sélecteur de souhaits simulé');
+  assert.equal(await page.locator('dialog[open] .grid button').filter({ hasText: 'Meneur Sans Rareté' }).count(), 1, 'Modèle disponible sans rareté 104 présent dans le sélecteur de souhaits simulé');
+  await page.keyboard.press('Escape');
   await pick(1);
   assert.equal(await page.locator('dialog[open] tr[aria-disabled=true]').count(),1);
   await page.keyboard.press('Escape');

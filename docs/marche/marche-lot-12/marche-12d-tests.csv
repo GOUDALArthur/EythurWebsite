@@ -1,0 +1,937 @@
+﻿passage;scénario;catégorie;suite;nom;durée;unité;statut;chemin;archive
+node1;Régression;Build;Frontend;npm.log;non mesuré;;OK;preuves/node1/npm.log;marche-12d-sources.zip
+node1;Régression;Build;Frontend;vite.log;non mesuré;;OK;preuves/node1/vite.log;marche-12d-sources.zip
+node1;Régression;Simulation;Edge;market.browser.log;non mesuré;;ECHEC;preuves/node1/market.browser.log;marche-12d-sources.zip
+node1;Régression;Simulation;Edge;auction.sim.browser.log;non mesuré;;ECHEC;preuves/node1/auction.sim.browser.log;marche-12d-sources.zip
+node1;Régression;Simulation;Edge;trade.sim.browser.log;non mesuré;;ECHEC;preuves/node1/trade.sim.browser.log;marche-12d-sources.zip
+node1;Régression;Simulation;Edge;realtime.sim.browser.log;non mesuré;;ECHEC;preuves/node1/realtime.sim.browser.log;marche-12d-sources.zip
+node2;Régression;Build;Frontend;npm.log;non mesuré;;OK;preuves/node2/npm.log;marche-12d-sources.zip
+node2;Régression;Build;Frontend;vite.log;non mesuré;;OK;preuves/node2/vite.log;marche-12d-sources.zip
+node2;Régression;Simulation;Edge;market.browser.log;non mesuré;;ECHEC;preuves/node2/market.browser.log;marche-12d-sources.zip
+node2;Régression;Simulation;Edge;auction.sim.browser.log;non mesuré;;OK;preuves/node2/auction.sim.browser.log;marche-12d-sources.zip
+node2;Régression;Simulation;Edge;trade.sim.browser.log;non mesuré;;OK;preuves/node2/trade.sim.browser.log;marche-12d-sources.zip
+node2;Régression;Simulation;Edge;realtime.sim.browser.log;non mesuré;;ECHEC;preuves/node2/realtime.sim.browser.log;marche-12d-sources.zip
+node3;Régression;Build;Frontend;npm.log;non mesuré;;OK;preuves/node3/npm.log;marche-12d-sources.zip
+node3;Régression;Build;Frontend;vite.log;non mesuré;;OK;preuves/node3/vite.log;marche-12d-sources.zip
+node3;Régression;Simulation;Edge;market.browser.log;non mesuré;;OK;preuves/node3/market.browser.log;marche-12d-sources.zip
+node3;Régression;Simulation;Edge;auction.sim.browser.log;non mesuré;;OK;preuves/node3/auction.sim.browser.log;marche-12d-sources.zip
+node3;Régression;Simulation;Edge;trade.sim.browser.log;non mesuré;;OK;preuves/node3/trade.sim.browser.log;marche-12d-sources.zip
+node3;Régression;Simulation;Edge;realtime.sim.browser.log;non mesuré;;OK;preuves/node3/realtime.sim.browser.log;marche-12d-sources.zip
+schema;Banc;Environnement;PostgreSQL;cleanup.json;non mesuré;;OK;preuves/schema/cleanup.json;marche-12d-sources.zip
+jvm1;Banc;Environnement;PostgreSQL;cleanup.json;non mesuré;;OK;preuves/jvm1/cleanup.json;marche-12d-sources.zip
+jvm2;Banc;Environnement;PostgreSQL;cleanup.json;non mesuré;;OK;preuves/jvm2/cleanup.json;marche-12d-sources.zip
+jvm3;Banc;Environnement;PostgreSQL;cleanup.json;non mesuré;;OK;preuves/jvm3/cleanup.json;marche-12d-sources.zip
+session;Banc;Environnement;PostgreSQL;cleanup.json;non mesuré;;OK;preuves/session/cleanup.json;marche-12d-sources.zip
+banc;Banc;Environnement;PostgreSQL;cleanup.json;non mesuré;;OK;preuves/banc/cleanup.json;marche-12d-sources.zip
+banc;11B;Session;Edge;learning;non mesuré;;OK;preuves/banc/learning.json;marche-12d-sources.zip
+banc;11B;Session;Edge;check;non mesuré;;OK;preuves/banc/check.json;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.AuctionTest;r1Aggregate;1.98;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.AuctionTest;r1Credit;1.265;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.AuctionTest;r2;1.104;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.AuctionTest;r3;1.0;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.AuctionTest;e01;0.943;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.AuctionTest;e02;0.957;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.AuctionTest;e03;0.991;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.AuctionTest;e04;1.003;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.AuctionTest;e05;1.083;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.AuctionTest;e06;1.16;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.AuctionTest;e07;1.081;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.AuctionTest;e08;1.184;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.AuctionTest;e09;1.222;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.AuctionTest;e10;1.215;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.AuctionTest;e11;1.03;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.AuctionTest;e12;1.145;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.AuctionTest;e13;0.985;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.AuctionTest;e14;2.156;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.AuctionTest;e15;2.98;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.AuctionTest;r1Overflow;0.896;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.AuctionTest;r1ConcurrentCredit;0.97;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.InazumaLocalConfigAndRelayTest;b2ConfigRejectsTransactionPoolerAndMismatchedDatabaseAndRemoteInLocalOnly;0.011;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.InazumaLocalConfigAndRelayTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.InazumaLocalConfigAndRelayTest;b2ConfigRequiresExplicitRelayUrlWithoutSilentFallback;0.002;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.InazumaLocalConfigAndRelayTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.InazumaLocalConfigAndRelayTest;localRelayRejectsAnotherClusterWithSameDatabaseName;0.001;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.InazumaLocalConfigAndRelayTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.InazumaLocalConfigAndRelayTest;b2DedicatedRelayApplicationNameTargetedBackendKillRecoveryAndNoDuplicate;1.861;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.InazumaLocalConfigAndRelayTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.LineupPostgresTest;lifecycle;1.586;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.LineupPostgresTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.LineupRulesTest;limits;0.002;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.LineupRulesTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.LineupRulesTest;unicode;0.001;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.LineupRulesTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.LineupRulesTest;identityOwnershipAndRoles;0.0;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.LineupRulesTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.LineupRulesTest;structure;0.0;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.LineupRulesTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketContinuousJourneysTest;eContinuousTradeJourney;1.26;s;ECHEC;preuves/jvm1/TEST-com.example.inazuma.service.MarketContinuousJourneysTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketContinuousJourneysTest;vContinuousAuctionJourney;1.206;s;ECHEC;preuves/jvm1/TEST-com.example.inazuma.service.MarketContinuousJourneysTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketCoreTest;a1;0.843;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketCoreTest;a2;0.882;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketCoreTest;a3;0.968;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketCoreTest;a4;1.429;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketCoreTest;b1;0.974;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketCoreTest;b2;1.012;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketCoreTest;b3;1.07;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketCoreTest;b4;1.079;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketCoreTest;b5;1.342;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketCoreTest;c1;1.015;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketCoreTest;c2;1.243;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketCoreTest;c3;1.145;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketCoreTest;c4;1.066;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketCoreTest;bidAtAdmission;0.956;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketCoreTest;outbidAndIntegrity;0.863;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketLot10bTest;b3_c09_10_concurrentValidationsSharedCardWithUnsharedCardsEachLot;1.225;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketLot10bTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketLot10bTest;b3_c09_06_rejectedReorderedThenRealReplacementWithNewAnonymity;1.046;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketLot10bTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketLot10bTest;b3_z09_midTransactionFailureRollbackAndUniqueRetry;1.139;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketLot10bTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketLot10bTest;b4ConfidentialityRightsAndPrivateTransition;1.891;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketLot10bTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketLot10bTest;b1RelayOrderingAndAckEchoDeduplication;1.374;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketLot10bTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketLot10bTest;b3_c09_05_lastWithdrawalInDecisionRevokesAccessAndSetsSellerCooldown;1.122;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketLot10bTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketLot10bTest;b3_c09_07_startingEqualsReserveNoBidsCancelAndExpirySeparately;0.996;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketLot10bTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketLot10bTest;b3_c09_09_concurrentBidsAndShopSpendReconcileBestBidsLockedAndDebit;1.226;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketLot10bTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketLot10bTest;b4BrowserSameContextSessionSwitchAndLateResponse;1.11;s;ECHEC;preuves/jvm1/TEST-com.example.inazuma.service.MarketLot10bTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketLot10cTest;c3AndC4ReadabilityTooltipsKeyboardTouchAndHome;1.23;s;ECHEC;preuves/jvm1/TEST-com.example.inazuma.service.MarketLot10cTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketLot10cTest;c1AndC2SearchSortThreePagesAndStableReturn;1.526;s;ECHEC;preuves/jvm1/TEST-com.example.inazuma.service.MarketLot10cTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketLot10dTest;d02NonTrivialReturnWithActiveFilterAndCustomSort;1.485;s;ECHEC;preuves/jvm1/TEST-com.example.inazuma.service.MarketLot10dTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketLot10dTest;d03ExclusionsAndRetentionAudit;1.051;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketLot10dTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketLot10dTest;d01TouchScrollZoomComparisonAndSettlement;1.19;s;ECHEC;preuves/jvm1/TEST-com.example.inazuma.service.MarketLot10dTest.xml;marche-12d-sources.zip
+jvm1;R01c;JVM;com.example.inazuma.service.MarketLot12cRepriseTest;R01c_decisionExpirySweepWithMixedValidatedAndIndividualControlsAndRollbackAndIncoherence;1.36;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketLot12cRepriseTest.xml;marche-12d-sources.zip
+jvm1;R03;JVM;com.example.inazuma.service.MarketLot12cRepriseTest;R03_C13_deterministicBarriersReverseMixedLotsAndBoosterCredit;2.57;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketLot12cRepriseTest.xml;marche-12d-sources.zip
+jvm1;R02b;JVM;com.example.inazuma.service.MarketLot12cRepriseTest;R02b_manualDecisionTradeAndBelowReserveAuctionOverflowAndExplicitRetryAfterCorrection;1.266;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketLot12cRepriseTest.xml;marche-12d-sources.zip
+jvm1;R01b;JVM;com.example.inazuma.service.MarketLot12cRepriseTest;R01b_directPendingAcceptAndValidatedMixedAcceptWithCompetingMixedValidated;1.303;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketLot12cRepriseTest.xml;marche-12d-sources.zip
+jvm1;R04;JVM;com.example.inazuma.service.MarketLot12cRepriseTest;R04_C14_sseCutDuringValidationAndMixedPendingPruneAndThirdPartyIsolation;1.949;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketLot12cRepriseTest.xml;marche-12d-sources.zip
+jvm1;R02d;JVM;com.example.inazuma.service.MarketLot12cRepriseTest;R02d_migrationRepriseRollbackRaceAfterRollbackAndStaleMarkerNeverMasks;1.916;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketLot12cRepriseTest.xml;marche-12d-sources.zip
+jvm1;R02a;JVM;com.example.inazuma.service.MarketLot12cRepriseTest;R02a_manualTradeAcceptOverflowPreservesCalendarOtherChoicesAndNormalExpiry;1.076;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketLot12cRepriseTest.xml;marche-12d-sources.zip
+jvm1;R01a;JVM;com.example.inazuma.service.MarketLot12cRepriseTest;R01a_cancelWithValidatedMixedOfferAndHttpAndReplay;1.265;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketLot12cRepriseTest.xml;marche-12d-sources.zip
+jvm1;R02c;JVM;com.example.inazuma.service.MarketLot12cRepriseTest;R02c_automaticTradeAndAuctionBlockedRecoveryAfterRestartAndRepeatedReadsNoLoop;1.276;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketLot12cRepriseTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;C06_pendingPruningOnFreeDropBoundAndBoundLearning;1.216;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;C04_previouslyRejectedSignatureAndIndependence;1.15;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;C11_tradeEndingsAndDecisionPrivateMatrix;1.37;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;migration12cDeltaRollbackAndReplay;0.809;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;C08_validatedAcceptVsDirectAcceptAndReplayAndStaleVersion;2.106;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;C07_deterministicRacesLearnVsValidateAndDirectAcceptAndDualValidate;7.235;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;C02_wishesBothFamiliesAndLimits;1.039;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;C03_overlapRuleSameTechniqueDifferentEditionAndPureTechTrade;0.967;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;C13_reverseMixedLotsConcurrentBoosterLastCreditFailureAndCapacityOverflow;1.511;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;C09_exactCooldownAtT71hAndT73hWithdrawRejectAccept;5.708;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;C05_scheduledReservationActivationAndCancelCooldown;1.084;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;C10_latestExpiryPriorityAndExactBoundary;1.264;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm1;C14;JVM;com.example.inazuma.service.MarketLot12cTest;C14_httpRoutesFiltersPaginationAndDualAccountSseRecovery;1.78;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;C01_lotLimitsAndAggregation;1.318;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;C12_techniqueAuctionLifecycleSaleHistoryAndRestart;1.335;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;n04AndN05CatalogSearchAndSingleCopyFilters;1.102;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;localBrowser;1.134;s;ECHEC;preuves/jvm1/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;x13AndX14DecisionLifecycleAndCooldowns;1.221;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;n06PricesAndSorting;0.963;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;lot08TradeBrowser;1.158;s;ECHEC;preuves/jvm1/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;p11ConcurrentPublication;1.216;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;p14AndP15SellerConflictsAndCooldown;1.169;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;n01BalanceAndAuth;0.868;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;n02FourTabsMatrix;1.319;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;n14VolumeAndSqlPlans;1.276;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;n12AndN13DiodesAndNotices;1.198;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;n09AndN11HttpSummaryAndAccessLoss;1.109;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;n03Favorites;1.11;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;n07PaginationSnapshotAndSecurity;1.027;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;continuationAcrossWindows;1.171;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;n03RepeatClosureRace;6.174;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;lot07AuctionBrowser;1.048;s;ECHEC;preuves/jvm1/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketPostgresTest;destructionAndFusion;0.652;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketPostgresTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketPostgresTest;concurrentUniqueness;0.874;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketPostgresTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketPostgresTest;plans;3.691;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketPostgresTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketPostgresTest;effectiveRoles;0.66;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketPostgresTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketRealtimeTest;y03RelayDropReconnectAndResync;1.491;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketRealtimeTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketRealtimeTest;y15BurstSlowReaderIsolationAndCleanShutdown;0.921;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketRealtimeTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketRealtimeTest;lot09RealtimeDualInstanceBrowser;1.54;s;ECHEC;preuves/jvm1/TEST-com.example.inazuma.service.MarketRealtimeTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketRealtimeTest;y13AndY14NoticesAckSecurityAndExactSevenDayExpiry;2.087;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketRealtimeTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketRealtimeTest;y01AuthUrlTokenRejectionExpiryAndIsolation;1.346;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketRealtimeTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketRealtimeTest;y02DualInstanceCommitRollbackReplayEchoAndPrivacy;2.275;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketRealtimeTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketRealtimeTest;y06RefusalUnderReserve;1.052;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketRealtimeTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketRestartRecoveryTest;b2RealProcessRestartRecoveryAcrossAllDeadlines;8.828;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketRestartRecoveryTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.MarketWishTest;distinctWishesIgnoreQuantity;0.0;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.MarketWishTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;B06_debug;0.908;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;B11_bothOrders;4.163;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;B04_capacity;0.85;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;malformedAllocationsAndMixedLots;1.016;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;B12_atomicity;0.881;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;incompatibleLockedOrRemovedInstance;0.879;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;B09_delayAndApproval;0.903;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;groupedPlanAndLimits;2.127;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;B02_decision339;0.719;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;B01_schemaRightsAndRoundTrip;1.518;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;delayedReleaseAndDeparture;3.699;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;rejectUnexpectedSchemaAndUnrepairableRows;0.651;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;B08_discoveryAfterDeparture;1.027;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;B07_sharedProgression;0.926;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;B10_concurrentCollections;1.065;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;restoreLogicalSnapshotOnAnotherCopy;1.299;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;B03_concurrentFirstCreditAndBoosterReceipt;0.942;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;B05_learningReceipt;1.07;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;mixedDelaysExactExpiry;1.101;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TechniqueTransferTest;badgesFollowAllTechniques;0.0;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TechniqueTransferTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TechniqueTransferTest;eligibilityAndIdentity;0.0;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TechniqueTransferTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TechniqueTransferTest;equalRankRequiresUpgradeOnlyAcrossModels;0.0;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TechniqueTransferTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TechniqueTransferTest;conservesEveryManuscript;0.001;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TechniqueTransferTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TradeTest;t07BeforeDeadline;1.14;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TradeTest;t12Mixed;1.21;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TradeTest;t12ForeignLock;1.176;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TradeTest;t10ExplicitDecision;1.267;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TradeTest;a04;1.383;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TradeTest;t01;1.032;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TradeTest;t02;1.016;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TradeTest;t03;1.159;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TradeTest;t04;1.046;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TradeTest;t05;1.055;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TradeTest;t06;1.037;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TradeTest;t07;1.067;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TradeTest;t08;1.084;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TradeTest;t09;1.1;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TradeTest;t10;1.36;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TradeTest;t11;1.178;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TradeTest;t12;1.036;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TradeTest;t13;1.026;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TradeTest;t14;1.169;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TradeTest;t15;1.05;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TradeTest;t16;2.939;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.TradeTest;t07ExpiredDestruction;1.013;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.UserProfileInitializationTest;p05SecurityValidationAndTransactionalFailureRecovery;0.975;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.UserProfileInitializationTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.UserProfileInitializationTest;p02ConcurrentDoubleInitLostResponseAndPostSpendReplay;1.068;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.UserProfileInitializationTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.UserProfileInitializationTest;p04IsolatedRestartWithDifferentConfigAndInvalidConfigs;0.901;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.UserProfileInitializationTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.UserProfileInitializationTest;p03ExistingProfilesPreservedAndThirdPartyUntouched;0.935;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.UserProfileInitializationTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.UserProfileInitializationTest;p06BrowserDirectRoutesLateAuthReloadReconnectErrorAndSwitch;1.03;s;ECHEC;preuves/jvm1/TEST-com.example.inazuma.service.UserProfileInitializationTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.inazuma.service.UserProfileInitializationTest;p01MissingProfileLegacyGetsAndFirstInit;0.995;s;OK;preuves/jvm1/TEST-com.example.inazuma.service.UserProfileInitializationTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.SiteBackendLocalBenchTest;b3CorsConfigExplicitOriginsAndStrictValidation;0.096;s;OK;preuves/jvm1/TEST-com.example.SiteBackendLocalBenchTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.SiteBackendLocalBenchTest;b1B2B3FullSiteBackendStartupCorsRelayProfileAndIsolationOnDisposablePostgres;6.028;s;OK;preuves/jvm1/TEST-com.example.SiteBackendLocalBenchTest.xml;marche-12d-sources.zip
+jvm1;Régression;JVM;com.example.SiteBackendLocalBenchTest;b1LocalConfigTemplateFailsFastWithoutRemoteFallbackAndLoadsRequiredConfigs;0.017;s;OK;preuves/jvm1/TEST-com.example.SiteBackendLocalBenchTest.xml;marche-12d-sources.zip
+jvm2;Régression;Historique;com.example.inazuma.service.MarketCoreTest;acquisitionGuard;1.68;s;OK;preuves/jvm2/legacy/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm2;Régression;Historique;com.example.inazuma.service.MarketPostgresTest;setsAndCleanup;0.728;s;OK;preuves/jvm2/legacy/TEST-com.example.inazuma.service.MarketPostgresTest.xml;marche-12d-sources.zip
+jvm2;Régression;Historique;com.example.inazuma.service.MarketPostgresTest;concurrentBackfill;2.452;s;OK;preuves/jvm2/legacy/TEST-com.example.inazuma.service.MarketPostgresTest.xml;marche-12d-sources.zip
+jvm2;Régression;Historique;com.example.inazuma.service.MarketPostgresTest;balancesAndRollbackGuard;0.694;s;OK;preuves/jvm2/legacy/TEST-com.example.inazuma.service.MarketPostgresTest.xml;marche-12d-sources.zip
+jvm2;Régression;Historique;com.example.inazuma.service.MarketPostgresTest;installationsAndCleanRollback;3.532;s;OK;preuves/jvm2/legacy/TEST-com.example.inazuma.service.MarketPostgresTest.xml;marche-12d-sources.zip
+jvm2;Régression;Historique;com.example.inazuma.service.MarketPostgresTest;specializationAndDates;0.667;s;OK;preuves/jvm2/legacy/TEST-com.example.inazuma.service.MarketPostgresTest.xml;marche-12d-sources.zip
+jvm2;Régression;Historique;com.example.inazuma.service.MarketPostgresTest;atomicFailures;1.099;s;OK;preuves/jvm2/legacy/TEST-com.example.inazuma.service.MarketPostgresTest.xml;marche-12d-sources.zip
+jvm2;Régression;Historique;com.example.inazuma.service.MarketPostgresTest;ownersAndPlacements;0.671;s;OK;preuves/jvm2/legacy/TEST-com.example.inazuma.service.MarketPostgresTest.xml;marche-12d-sources.zip
+jvm2;Régression;Historique;com.example.inazuma.service.MarketPostgresTest;privateObjectsAndIndependentRollbackGuards;0.842;s;OK;preuves/jvm2/legacy/TEST-com.example.inazuma.service.MarketPostgresTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.AuctionTest;r1Aggregate;2.147;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.AuctionTest;r1Credit;1.377;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.AuctionTest;r2;1.13;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.AuctionTest;r3;1.173;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.AuctionTest;e01;1.054;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.AuctionTest;e02;1.023;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.AuctionTest;e03;1.061;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.AuctionTest;e04;1.049;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.AuctionTest;e05;1.222;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.AuctionTest;e06;1.343;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.AuctionTest;e07;1.129;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.AuctionTest;e08;1.614;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.AuctionTest;e09;1.496;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.AuctionTest;e10;1.296;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.AuctionTest;e11;1.278;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.AuctionTest;e12;1.233;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.AuctionTest;e13;1.24;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.AuctionTest;e14;2.307;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.AuctionTest;e15;2.997;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.AuctionTest;r1Overflow;0.955;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.AuctionTest;r1ConcurrentCredit;1.028;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.InazumaLocalConfigAndRelayTest;b2ConfigRejectsTransactionPoolerAndMismatchedDatabaseAndRemoteInLocalOnly;0.011;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.InazumaLocalConfigAndRelayTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.InazumaLocalConfigAndRelayTest;b2ConfigRequiresExplicitRelayUrlWithoutSilentFallback;0.002;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.InazumaLocalConfigAndRelayTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.InazumaLocalConfigAndRelayTest;localRelayRejectsAnotherClusterWithSameDatabaseName;0.001;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.InazumaLocalConfigAndRelayTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.InazumaLocalConfigAndRelayTest;b2DedicatedRelayApplicationNameTargetedBackendKillRecoveryAndNoDuplicate;1.891;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.InazumaLocalConfigAndRelayTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.LineupPostgresTest;lifecycle;1.59;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.LineupPostgresTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.LineupRulesTest;limits;0.001;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.LineupRulesTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.LineupRulesTest;unicode;0.001;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.LineupRulesTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.LineupRulesTest;identityOwnershipAndRoles;0.0;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.LineupRulesTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.LineupRulesTest;structure;0.0;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.LineupRulesTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketContinuousJourneysTest;eContinuousTradeJourney;21.495;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketContinuousJourneysTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketContinuousJourneysTest;vContinuousAuctionJourney;12.458;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketContinuousJourneysTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketCoreTest;a1;0.968;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketCoreTest;a2;1.087;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketCoreTest;a3;1.154;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketCoreTest;a4;1.428;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketCoreTest;b1;1.136;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketCoreTest;b2;1.129;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketCoreTest;b3;1.244;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketCoreTest;b4;1.242;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketCoreTest;b5;1.194;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketCoreTest;c1;1.055;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketCoreTest;c2;1.176;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketCoreTest;c3;0.933;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketCoreTest;c4;1.165;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketCoreTest;bidAtAdmission;1.139;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketCoreTest;outbidAndIntegrity;0.891;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketLot10bTest;b3_c09_10_concurrentValidationsSharedCardWithUnsharedCardsEachLot;1.232;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketLot10bTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketLot10bTest;b3_c09_06_rejectedReorderedThenRealReplacementWithNewAnonymity;1.119;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketLot10bTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketLot10bTest;b3_z09_midTransactionFailureRollbackAndUniqueRetry;1.146;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketLot10bTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketLot10bTest;b4ConfidentialityRightsAndPrivateTransition;1.757;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketLot10bTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketLot10bTest;b1RelayOrderingAndAckEchoDeduplication;1.264;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketLot10bTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketLot10bTest;b3_c09_05_lastWithdrawalInDecisionRevokesAccessAndSetsSellerCooldown;1.262;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketLot10bTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketLot10bTest;b3_c09_07_startingEqualsReserveNoBidsCancelAndExpirySeparately;1.146;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketLot10bTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketLot10bTest;b3_c09_09_concurrentBidsAndShopSpendReconcileBestBidsLockedAndDebit;1.175;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketLot10bTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketLot10bTest;b4BrowserSameContextSessionSwitchAndLateResponse;8.866;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketLot10bTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketLot10cTest;c3AndC4ReadabilityTooltipsKeyboardTouchAndHome;26.049;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketLot10cTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketLot10cTest;c1AndC2SearchSortThreePagesAndStableReturn;16.236;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketLot10cTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketLot10dTest;d02NonTrivialReturnWithActiveFilterAndCustomSort;8.935;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketLot10dTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketLot10dTest;d03ExclusionsAndRetentionAudit;1.172;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketLot10dTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketLot10dTest;d01TouchScrollZoomComparisonAndSettlement;35.205;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketLot10dTest.xml;marche-12d-sources.zip
+jvm2;R01c;JVM;com.example.inazuma.service.MarketLot12cRepriseTest;R01c_decisionExpirySweepWithMixedValidatedAndIndividualControlsAndRollbackAndIncoherence;1.473;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketLot12cRepriseTest.xml;marche-12d-sources.zip
+jvm2;R03;JVM;com.example.inazuma.service.MarketLot12cRepriseTest;R03_C13_deterministicBarriersReverseMixedLotsAndBoosterCredit;2.875;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketLot12cRepriseTest.xml;marche-12d-sources.zip
+jvm2;R02b;JVM;com.example.inazuma.service.MarketLot12cRepriseTest;R02b_manualDecisionTradeAndBelowReserveAuctionOverflowAndExplicitRetryAfterCorrection;1.352;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketLot12cRepriseTest.xml;marche-12d-sources.zip
+jvm2;R01b;JVM;com.example.inazuma.service.MarketLot12cRepriseTest;R01b_directPendingAcceptAndValidatedMixedAcceptWithCompetingMixedValidated;1.341;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketLot12cRepriseTest.xml;marche-12d-sources.zip
+jvm2;R04;JVM;com.example.inazuma.service.MarketLot12cRepriseTest;R04_C14_sseCutDuringValidationAndMixedPendingPruneAndThirdPartyIsolation;2.018;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketLot12cRepriseTest.xml;marche-12d-sources.zip
+jvm2;R02d;JVM;com.example.inazuma.service.MarketLot12cRepriseTest;R02d_migrationRepriseRollbackRaceAfterRollbackAndStaleMarkerNeverMasks;1.989;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketLot12cRepriseTest.xml;marche-12d-sources.zip
+jvm2;R02a;JVM;com.example.inazuma.service.MarketLot12cRepriseTest;R02a_manualTradeAcceptOverflowPreservesCalendarOtherChoicesAndNormalExpiry;1.18;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketLot12cRepriseTest.xml;marche-12d-sources.zip
+jvm2;R01a;JVM;com.example.inazuma.service.MarketLot12cRepriseTest;R01a_cancelWithValidatedMixedOfferAndHttpAndReplay;1.502;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketLot12cRepriseTest.xml;marche-12d-sources.zip
+jvm2;R02c;JVM;com.example.inazuma.service.MarketLot12cRepriseTest;R02c_automaticTradeAndAuctionBlockedRecoveryAfterRestartAndRepeatedReadsNoLoop;1.523;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketLot12cRepriseTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;C06_pendingPruningOnFreeDropBoundAndBoundLearning;1.316;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;C04_previouslyRejectedSignatureAndIndependence;1.176;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;C11_tradeEndingsAndDecisionPrivateMatrix;1.517;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;migration12cDeltaRollbackAndReplay;0.845;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;C08_validatedAcceptVsDirectAcceptAndReplayAndStaleVersion;2.297;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;C07_deterministicRacesLearnVsValidateAndDirectAcceptAndDualValidate;7.935;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;C02_wishesBothFamiliesAndLimits;1.286;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;C03_overlapRuleSameTechniqueDifferentEditionAndPureTechTrade;1.256;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;C13_reverseMixedLotsConcurrentBoosterLastCreditFailureAndCapacityOverflow;1.79;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;C09_exactCooldownAtT71hAndT73hWithdrawRejectAccept;6.415;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;C05_scheduledReservationActivationAndCancelCooldown;1.178;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;C10_latestExpiryPriorityAndExactBoundary;1.244;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm2;C14;JVM;com.example.inazuma.service.MarketLot12cTest;C14_httpRoutesFiltersPaginationAndDualAccountSseRecovery;1.635;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;C01_lotLimitsAndAggregation;1.285;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;C12_techniqueAuctionLifecycleSaleHistoryAndRestart;1.267;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;n04AndN05CatalogSearchAndSingleCopyFilters;1.142;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;localBrowser;13.757;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;x13AndX14DecisionLifecycleAndCooldowns;1.296;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;n06PricesAndSorting;1.052;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;lot08TradeBrowser;12.55;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;p11ConcurrentPublication;1.08;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;p14AndP15SellerConflictsAndCooldown;1.305;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;n01BalanceAndAuth;1.051;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;n02FourTabsMatrix;1.202;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;n14VolumeAndSqlPlans;1.324;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;n12AndN13DiodesAndNotices;1.192;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;n09AndN11HttpSummaryAndAccessLoss;1.147;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;n03Favorites;1.224;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;n07PaginationSnapshotAndSecurity;1.103;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;continuationAcrossWindows;1.217;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;n03RepeatClosureRace;5.802;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;lot07AuctionBrowser;12.438;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketPostgresTest;destructionAndFusion;0.713;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketPostgresTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketPostgresTest;concurrentUniqueness;0.912;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketPostgresTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketPostgresTest;plans;3.47;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketPostgresTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketPostgresTest;effectiveRoles;0.639;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketPostgresTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketRealtimeTest;y03RelayDropReconnectAndResync;1.301;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketRealtimeTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketRealtimeTest;y15BurstSlowReaderIsolationAndCleanShutdown;0.981;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketRealtimeTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketRealtimeTest;lot09RealtimeDualInstanceBrowser;25.859;s;ECHEC;preuves/jvm2/TEST-com.example.inazuma.service.MarketRealtimeTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketRealtimeTest;y13AndY14NoticesAckSecurityAndExactSevenDayExpiry;2.077;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketRealtimeTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketRealtimeTest;y01AuthUrlTokenRejectionExpiryAndIsolation;1.555;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketRealtimeTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketRealtimeTest;y02DualInstanceCommitRollbackReplayEchoAndPrivacy;2.265;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketRealtimeTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketRealtimeTest;y06RefusalUnderReserve;1.051;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketRealtimeTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketRestartRecoveryTest;b2RealProcessRestartRecoveryAcrossAllDeadlines;8.826;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketRestartRecoveryTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.MarketWishTest;distinctWishesIgnoreQuantity;0.0;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.MarketWishTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;B06_debug;0.95;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;B11_bothOrders;4.204;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;B04_capacity;0.89;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;malformedAllocationsAndMixedLots;1.016;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;B12_atomicity;0.903;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;incompatibleLockedOrRemovedInstance;0.944;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;B09_delayAndApproval;0.972;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;groupedPlanAndLimits;2.141;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;B02_decision339;0.743;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;B01_schemaRightsAndRoundTrip;1.581;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;delayedReleaseAndDeparture;3.784;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;rejectUnexpectedSchemaAndUnrepairableRows;0.675;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;B08_discoveryAfterDeparture;0.906;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;B07_sharedProgression;0.932;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;B10_concurrentCollections;0.949;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;restoreLogicalSnapshotOnAnotherCopy;1.475;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;B03_concurrentFirstCreditAndBoosterReceipt;1.136;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;B05_learningReceipt;1.122;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;mixedDelaysExactExpiry;1.016;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TechniqueTransferTest;badgesFollowAllTechniques;0.0;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TechniqueTransferTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TechniqueTransferTest;eligibilityAndIdentity;0.0;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TechniqueTransferTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TechniqueTransferTest;equalRankRequiresUpgradeOnlyAcrossModels;0.0;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TechniqueTransferTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TechniqueTransferTest;conservesEveryManuscript;0.001;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TechniqueTransferTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TradeTest;t07BeforeDeadline;0.939;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TradeTest;t12Mixed;1.145;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TradeTest;t12ForeignLock;1.021;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TradeTest;t10ExplicitDecision;1.108;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TradeTest;a04;1.268;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TradeTest;t01;1.264;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TradeTest;t02;1.061;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TradeTest;t03;1.102;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TradeTest;t04;1.071;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TradeTest;t05;1.173;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TradeTest;t06;1.105;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TradeTest;t07;1.122;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TradeTest;t08;1.16;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TradeTest;t09;1.265;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TradeTest;t10;1.386;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TradeTest;t11;1.288;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TradeTest;t12;1.139;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TradeTest;t13;1.085;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TradeTest;t14;1.203;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TradeTest;t15;1.099;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TradeTest;t16;3.015;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.TradeTest;t07ExpiredDestruction;1.019;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.UserProfileInitializationTest;p05SecurityValidationAndTransactionalFailureRecovery;0.951;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.UserProfileInitializationTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.UserProfileInitializationTest;p02ConcurrentDoubleInitLostResponseAndPostSpendReplay;1.025;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.UserProfileInitializationTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.UserProfileInitializationTest;p04IsolatedRestartWithDifferentConfigAndInvalidConfigs;0.964;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.UserProfileInitializationTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.UserProfileInitializationTest;p03ExistingProfilesPreservedAndThirdPartyUntouched;0.896;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.UserProfileInitializationTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.UserProfileInitializationTest;p06BrowserDirectRoutesLateAuthReloadReconnectErrorAndSwitch;9.22;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.UserProfileInitializationTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.inazuma.service.UserProfileInitializationTest;p01MissingProfileLegacyGetsAndFirstInit;0.739;s;OK;preuves/jvm2/TEST-com.example.inazuma.service.UserProfileInitializationTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.SiteBackendLocalBenchTest;b3CorsConfigExplicitOriginsAndStrictValidation;0.104;s;OK;preuves/jvm2/TEST-com.example.SiteBackendLocalBenchTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.SiteBackendLocalBenchTest;b1B2B3FullSiteBackendStartupCorsRelayProfileAndIsolationOnDisposablePostgres;6.059;s;OK;preuves/jvm2/TEST-com.example.SiteBackendLocalBenchTest.xml;marche-12d-sources.zip
+jvm2;Régression;JVM;com.example.SiteBackendLocalBenchTest;b1LocalConfigTemplateFailsFastWithoutRemoteFallbackAndLoadsRequiredConfigs;0.017;s;OK;preuves/jvm2/TEST-com.example.SiteBackendLocalBenchTest.xml;marche-12d-sources.zip
+jvm3;Régression;Historique;com.example.inazuma.service.MarketCoreTest;acquisitionGuard;1.87;s;OK;preuves/jvm3/legacy/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm3;Régression;Historique;com.example.inazuma.service.MarketPostgresTest;setsAndCleanup;0.846;s;OK;preuves/jvm3/legacy/TEST-com.example.inazuma.service.MarketPostgresTest.xml;marche-12d-sources.zip
+jvm3;Régression;Historique;com.example.inazuma.service.MarketPostgresTest;concurrentBackfill;2.477;s;OK;preuves/jvm3/legacy/TEST-com.example.inazuma.service.MarketPostgresTest.xml;marche-12d-sources.zip
+jvm3;Régression;Historique;com.example.inazuma.service.MarketPostgresTest;balancesAndRollbackGuard;0.775;s;OK;preuves/jvm3/legacy/TEST-com.example.inazuma.service.MarketPostgresTest.xml;marche-12d-sources.zip
+jvm3;Régression;Historique;com.example.inazuma.service.MarketPostgresTest;installationsAndCleanRollback;3.967;s;OK;preuves/jvm3/legacy/TEST-com.example.inazuma.service.MarketPostgresTest.xml;marche-12d-sources.zip
+jvm3;Régression;Historique;com.example.inazuma.service.MarketPostgresTest;specializationAndDates;0.757;s;OK;preuves/jvm3/legacy/TEST-com.example.inazuma.service.MarketPostgresTest.xml;marche-12d-sources.zip
+jvm3;Régression;Historique;com.example.inazuma.service.MarketPostgresTest;atomicFailures;1.128;s;OK;preuves/jvm3/legacy/TEST-com.example.inazuma.service.MarketPostgresTest.xml;marche-12d-sources.zip
+jvm3;Régression;Historique;com.example.inazuma.service.MarketPostgresTest;ownersAndPlacements;0.879;s;OK;preuves/jvm3/legacy/TEST-com.example.inazuma.service.MarketPostgresTest.xml;marche-12d-sources.zip
+jvm3;Régression;Historique;com.example.inazuma.service.MarketPostgresTest;privateObjectsAndIndependentRollbackGuards;0.959;s;OK;preuves/jvm3/legacy/TEST-com.example.inazuma.service.MarketPostgresTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.AuctionTest;r1Aggregate;2.302;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.AuctionTest;r1Credit;1.507;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.AuctionTest;r2;1.27;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.AuctionTest;r3;1.173;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.AuctionTest;e01;1.25;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.AuctionTest;e02;1.271;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.AuctionTest;e03;1.724;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.AuctionTest;e04;1.404;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.AuctionTest;e05;1.346;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.AuctionTest;e06;1.414;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.AuctionTest;e07;1.373;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.AuctionTest;e08;1.326;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.AuctionTest;e09;1.276;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.AuctionTest;e10;1.353;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.AuctionTest;e11;1.202;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.AuctionTest;e12;1.257;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.AuctionTest;e13;1.276;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.AuctionTest;e14;2.591;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.AuctionTest;e15;3.229;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.AuctionTest;r1Overflow;1.079;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.AuctionTest;r1ConcurrentCredit;1.296;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.AuctionTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.InazumaLocalConfigAndRelayTest;b2ConfigRejectsTransactionPoolerAndMismatchedDatabaseAndRemoteInLocalOnly;0.011;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.InazumaLocalConfigAndRelayTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.InazumaLocalConfigAndRelayTest;b2ConfigRequiresExplicitRelayUrlWithoutSilentFallback;0.002;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.InazumaLocalConfigAndRelayTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.InazumaLocalConfigAndRelayTest;localRelayRejectsAnotherClusterWithSameDatabaseName;0.002;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.InazumaLocalConfigAndRelayTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.InazumaLocalConfigAndRelayTest;b2DedicatedRelayApplicationNameTargetedBackendKillRecoveryAndNoDuplicate;2.011;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.InazumaLocalConfigAndRelayTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.LineupPostgresTest;lifecycle;1.78;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.LineupPostgresTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.LineupRulesTest;limits;0.002;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.LineupRulesTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.LineupRulesTest;unicode;0.001;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.LineupRulesTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.LineupRulesTest;identityOwnershipAndRoles;0.0;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.LineupRulesTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.LineupRulesTest;structure;0.0;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.LineupRulesTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketContinuousJourneysTest;eContinuousTradeJourney;24.144;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketContinuousJourneysTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketContinuousJourneysTest;vContinuousAuctionJourney;13.51;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketContinuousJourneysTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketCoreTest;a1;1.146;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketCoreTest;a2;1.181;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketCoreTest;a3;1.21;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketCoreTest;a4;1.815;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketCoreTest;b1;1.762;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketCoreTest;b2;2.022;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketCoreTest;b3;1.358;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketCoreTest;b4;1.34;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketCoreTest;b5;1.359;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketCoreTest;c1;0.985;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketCoreTest;c2;1.236;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketCoreTest;c3;1.071;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketCoreTest;c4;1.059;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketCoreTest;bidAtAdmission;1.061;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketCoreTest;outbidAndIntegrity;1.048;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketCoreTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketLot10bTest;b3_c09_10_concurrentValidationsSharedCardWithUnsharedCardsEachLot;1.47;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketLot10bTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketLot10bTest;b3_c09_06_rejectedReorderedThenRealReplacementWithNewAnonymity;1.275;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketLot10bTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketLot10bTest;b3_z09_midTransactionFailureRollbackAndUniqueRetry;1.324;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketLot10bTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketLot10bTest;b4ConfidentialityRightsAndPrivateTransition;1.964;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketLot10bTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketLot10bTest;b1RelayOrderingAndAckEchoDeduplication;1.429;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketLot10bTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketLot10bTest;b3_c09_05_lastWithdrawalInDecisionRevokesAccessAndSetsSellerCooldown;1.301;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketLot10bTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketLot10bTest;b3_c09_07_startingEqualsReserveNoBidsCancelAndExpirySeparately;1.19;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketLot10bTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketLot10bTest;b3_c09_09_concurrentBidsAndShopSpendReconcileBestBidsLockedAndDebit;1.37;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketLot10bTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketLot10bTest;b4BrowserSameContextSessionSwitchAndLateResponse;9.628;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketLot10bTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketLot10cTest;c3AndC4ReadabilityTooltipsKeyboardTouchAndHome;25.651;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketLot10cTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketLot10cTest;c1AndC2SearchSortThreePagesAndStableReturn;16.488;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketLot10cTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketLot10dTest;d02NonTrivialReturnWithActiveFilterAndCustomSort;9.627;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketLot10dTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketLot10dTest;d03ExclusionsAndRetentionAudit;1.285;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketLot10dTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketLot10dTest;d01TouchScrollZoomComparisonAndSettlement;36.306;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketLot10dTest.xml;marche-12d-sources.zip
+jvm3;R01c;JVM;com.example.inazuma.service.MarketLot12cRepriseTest;R01c_decisionExpirySweepWithMixedValidatedAndIndividualControlsAndRollbackAndIncoherence;1.709;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketLot12cRepriseTest.xml;marche-12d-sources.zip
+jvm3;R03;JVM;com.example.inazuma.service.MarketLot12cRepriseTest;R03_C13_deterministicBarriersReverseMixedLotsAndBoosterCredit;3.013;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketLot12cRepriseTest.xml;marche-12d-sources.zip
+jvm3;R02b;JVM;com.example.inazuma.service.MarketLot12cRepriseTest;R02b_manualDecisionTradeAndBelowReserveAuctionOverflowAndExplicitRetryAfterCorrection;1.397;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketLot12cRepriseTest.xml;marche-12d-sources.zip
+jvm3;R01b;JVM;com.example.inazuma.service.MarketLot12cRepriseTest;R01b_directPendingAcceptAndValidatedMixedAcceptWithCompetingMixedValidated;1.921;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketLot12cRepriseTest.xml;marche-12d-sources.zip
+jvm3;R04;JVM;com.example.inazuma.service.MarketLot12cRepriseTest;R04_C14_sseCutDuringValidationAndMixedPendingPruneAndThirdPartyIsolation;2.27;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketLot12cRepriseTest.xml;marche-12d-sources.zip
+jvm3;R02d;JVM;com.example.inazuma.service.MarketLot12cRepriseTest;R02d_migrationRepriseRollbackRaceAfterRollbackAndStaleMarkerNeverMasks;2.27;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketLot12cRepriseTest.xml;marche-12d-sources.zip
+jvm3;R02a;JVM;com.example.inazuma.service.MarketLot12cRepriseTest;R02a_manualTradeAcceptOverflowPreservesCalendarOtherChoicesAndNormalExpiry;1.319;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketLot12cRepriseTest.xml;marche-12d-sources.zip
+jvm3;R01a;JVM;com.example.inazuma.service.MarketLot12cRepriseTest;R01a_cancelWithValidatedMixedOfferAndHttpAndReplay;1.486;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketLot12cRepriseTest.xml;marche-12d-sources.zip
+jvm3;R02c;JVM;com.example.inazuma.service.MarketLot12cRepriseTest;R02c_automaticTradeAndAuctionBlockedRecoveryAfterRestartAndRepeatedReadsNoLoop;1.599;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketLot12cRepriseTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;C06_pendingPruningOnFreeDropBoundAndBoundLearning;1.424;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;C04_previouslyRejectedSignatureAndIndependence;1.352;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;C11_tradeEndingsAndDecisionPrivateMatrix;1.609;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;migration12cDeltaRollbackAndReplay;0.973;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;C08_validatedAcceptVsDirectAcceptAndReplayAndStaleVersion;2.588;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;C07_deterministicRacesLearnVsValidateAndDirectAcceptAndDualValidate;9.168;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;C02_wishesBothFamiliesAndLimits;1.243;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;C03_overlapRuleSameTechniqueDifferentEditionAndPureTechTrade;1.329;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;C13_reverseMixedLotsConcurrentBoosterLastCreditFailureAndCapacityOverflow;1.992;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;C09_exactCooldownAtT71hAndT73hWithdrawRejectAccept;7.355;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;C05_scheduledReservationActivationAndCancelCooldown;1.568;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;C10_latestExpiryPriorityAndExactBoundary;1.309;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm3;C14;JVM;com.example.inazuma.service.MarketLot12cTest;C14_httpRoutesFiltersPaginationAndDualAccountSseRecovery;1.907;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;C01_lotLimitsAndAggregation;1.46;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketLot12cTest;C12_techniqueAuctionLifecycleSaleHistoryAndRestart;1.451;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketLot12cTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;n04AndN05CatalogSearchAndSingleCopyFilters;1.36;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;localBrowser;15.995;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;x13AndX14DecisionLifecycleAndCooldowns;1.494;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;n06PricesAndSorting;1.29;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;lot08TradeBrowser;13.071;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;p11ConcurrentPublication;1.333;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;p14AndP15SellerConflictsAndCooldown;1.329;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;n01BalanceAndAuth;1.06;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;n02FourTabsMatrix;1.387;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;n14VolumeAndSqlPlans;1.596;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;n12AndN13DiodesAndNotices;1.322;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;n09AndN11HttpSummaryAndAccessLoss;1.295;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;n03Favorites;1.402;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;n07PaginationSnapshotAndSecurity;1.359;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;continuationAcrossWindows;1.451;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;n03RepeatClosureRace;6.607;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketNavigationTest;lot07AuctionBrowser;13.342;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketNavigationTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketPostgresTest;destructionAndFusion;0.787;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketPostgresTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketPostgresTest;concurrentUniqueness;1.166;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketPostgresTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketPostgresTest;plans;3.966;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketPostgresTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketPostgresTest;effectiveRoles;0.885;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketPostgresTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketRealtimeTest;y03RelayDropReconnectAndResync;1.73;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketRealtimeTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketRealtimeTest;y15BurstSlowReaderIsolationAndCleanShutdown;1.153;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketRealtimeTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketRealtimeTest;lot09RealtimeDualInstanceBrowser;46.282;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketRealtimeTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketRealtimeTest;y13AndY14NoticesAckSecurityAndExactSevenDayExpiry;2.242;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketRealtimeTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketRealtimeTest;y01AuthUrlTokenRejectionExpiryAndIsolation;1.473;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketRealtimeTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketRealtimeTest;y02DualInstanceCommitRollbackReplayEchoAndPrivacy;2.484;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketRealtimeTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketRealtimeTest;y06RefusalUnderReserve;1.295;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketRealtimeTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketRestartRecoveryTest;b2RealProcessRestartRecoveryAcrossAllDeadlines;9.269;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketRestartRecoveryTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.MarketWishTest;distinctWishesIgnoreQuantity;0.0;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.MarketWishTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;B06_debug;1.105;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;B11_bothOrders;5.256;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;B04_capacity;1.016;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;malformedAllocationsAndMixedLots;1.264;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;B12_atomicity;1.086;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;incompatibleLockedOrRemovedInstance;1.084;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;B09_delayAndApproval;1.101;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;groupedPlanAndLimits;2.475;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;B02_decision339;0.88;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;B01_schemaRightsAndRoundTrip;1.827;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;delayedReleaseAndDeparture;4.38;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;rejectUnexpectedSchemaAndUnrepairableRows;0.889;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;B08_discoveryAfterDeparture;1.103;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;B07_sharedProgression;1.081;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;B10_concurrentCollections;1.249;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;restoreLogicalSnapshotOnAnotherCopy;1.645;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;B03_concurrentFirstCreditAndBoosterReceipt;1.229;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;B05_learningReceipt;1.208;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TechniqueStockTest;mixedDelaysExactExpiry;1.437;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TechniqueStockTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TechniqueTransferTest;badgesFollowAllTechniques;0.001;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TechniqueTransferTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TechniqueTransferTest;eligibilityAndIdentity;0.0;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TechniqueTransferTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TechniqueTransferTest;equalRankRequiresUpgradeOnlyAcrossModels;0.0;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TechniqueTransferTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TechniqueTransferTest;conservesEveryManuscript;0.001;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TechniqueTransferTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TradeTest;t07BeforeDeadline;1.348;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TradeTest;t12Mixed;1.26;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TradeTest;t12ForeignLock;1.382;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TradeTest;t10ExplicitDecision;1.297;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TradeTest;a04;1.424;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TradeTest;t01;1.188;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TradeTest;t02;1.211;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TradeTest;t03;1.284;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TradeTest;t04;1.262;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TradeTest;t05;1.334;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TradeTest;t06;1.281;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TradeTest;t07;1.271;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TradeTest;t08;1.353;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TradeTest;t09;1.271;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TradeTest;t10;1.629;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TradeTest;t11;1.524;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TradeTest;t12;1.274;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TradeTest;t13;1.241;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TradeTest;t14;1.357;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TradeTest;t15;1.191;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TradeTest;t16;3.234;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.TradeTest;t07ExpiredDestruction;1.169;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.TradeTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.UserProfileInitializationTest;p05SecurityValidationAndTransactionalFailureRecovery;1.153;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.UserProfileInitializationTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.UserProfileInitializationTest;p02ConcurrentDoubleInitLostResponseAndPostSpendReplay;1.275;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.UserProfileInitializationTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.UserProfileInitializationTest;p04IsolatedRestartWithDifferentConfigAndInvalidConfigs;1.192;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.UserProfileInitializationTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.UserProfileInitializationTest;p03ExistingProfilesPreservedAndThirdPartyUntouched;1.115;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.UserProfileInitializationTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.UserProfileInitializationTest;p06BrowserDirectRoutesLateAuthReloadReconnectErrorAndSwitch;9.877;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.UserProfileInitializationTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.inazuma.service.UserProfileInitializationTest;p01MissingProfileLegacyGetsAndFirstInit;0.863;s;OK;preuves/jvm3/TEST-com.example.inazuma.service.UserProfileInitializationTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.SiteBackendLocalBenchTest;b3CorsConfigExplicitOriginsAndStrictValidation;0.112;s;OK;preuves/jvm3/TEST-com.example.SiteBackendLocalBenchTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.SiteBackendLocalBenchTest;b1B2B3FullSiteBackendStartupCorsRelayProfileAndIsolationOnDisposablePostgres;6.647;s;OK;preuves/jvm3/TEST-com.example.SiteBackendLocalBenchTest.xml;marche-12d-sources.zip
+jvm3;Régression;JVM;com.example.SiteBackendLocalBenchTest;b1LocalConfigTemplateFailsFastWithoutRemoteFallbackAndLoadsRequiredConfigs;0.017;s;OK;preuves/jvm3/TEST-com.example.SiteBackendLocalBenchTest.xml;marche-12d-sources.zip
+node1;Régression;Node;auction.test;U03 · prix de départ, 99 -> 104, 150 -> 158, pas configuré différent, > 2^53 et dépassement bigint;1.4141;ms;OK;preuves/node1/auction.test.tap;marche-12d-sources.zip
+node1;Régression;Node;auction.test;U04 · solde 100 000 (30 000 engagés -> 70 000), limites 70 000 / 70 001, entrées invalides et boutons −/+ aux bornes;1.2071;ms;OK;preuves/node1/auction.test.tap;marche-12d-sources.zip
+node1;Régression;Node;auction.test;U06 · préférence d’anonymat partagée par compte et verrouillage myAnonymous (y compris false) sans écraser la préférence globale;1.2594;ms;OK;preuves/node1/auction.test.tap;marche-12d-sources.zip
+node1;Régression;Node;continuousAckCheck.test;valide un flux nominal A et B complets avec disparition SQL et témoin C muet;2.3144;ms;OK;preuves/node1/continuousAckCheck.test.tap;marche-12d-sources.zip
+node1;Régression;Node;continuousAckCheck.test;échoue si l’ACK d’un acteur (A ou B) est manquant;1.2541;ms;OK;preuves/node1/continuousAckCheck.test.tap;marche-12d-sources.zip
+node1;Régression;Node;continuousAckCheck.test;échoue si l’ACK porte un mauvais identifiant d’avis;0.3698;ms;OK;preuves/node1/continuousAckCheck.test.tap;marche-12d-sources.zip
+node1;Régression;Node;continuousAckCheck.test;échoue si la réponse HTTP d’ACK est en erreur ou si l’avis persiste en SQL;0.8627;ms;OK;preuves/node1/continuousAckCheck.test.tap;marche-12d-sources.zip
+node1;Régression;Node;continuousAckCheck.test;échoue si le témoin C reçoit un avis ou une trame SSE privée;0.4164;ms;OK;preuves/node1/continuousAckCheck.test.tap;marche-12d-sources.zip
+node1;Régression;Node;exactInteger.test;large ids survive response, route and request without rounding;1.2761;ms;OK;preuves/node1/exactInteger.test.tap;marche-12d-sources.zip
+node1;Régression;Node;fusion.test;Ordre total, égalités stables et absence de cumul artificiel;1.4872;ms;OK;preuves/node1/fusion.test.tap;marche-12d-sources.zip
+node1;Régression;Node;fusion.test;Éligibilité indépendante du stock, des favoris et de la progression;0.249;ms;OK;preuves/node1/fusion.test.tap;marche-12d-sources.zip
+node1;Régression;Node;fusion.test;Le premier trou est comblé sans décaler les cartes suivantes;0.9475;ms;OK;preuves/node1/fusion.test.tap;marche-12d-sources.zip
+node1;Régression;Node;instanceTechniques.test;variant techniques display even when the model has no extra techniques;1.8841;ms;OK;preuves/node1/instanceTechniques.test.tap;marche-12d-sources.zip
+node1;Régression;Node;instanceTechniques.test;variant and model techniques are deduplicated and retain instance progress;0.2273;ms;OK;preuves/node1/instanceTechniques.test.tap;marche-12d-sources.zip
+node1;Régression;Node;lot10bLateResponse.test;B4 · Client marketStore · Réponse tardive non avortée sur bascule A -> B -> A sans vider les préférences;13.5125;ms;OK;preuves/node1/lot10bLateResponse.test.tap;marche-12d-sources.zip
+node1;Régression;Node;lot10cC1LateSearch.test;C1 · Une réponse de recherche/filtre tardive non avortée est ignorée après changement de critères;9.9271;ms;OK;preuves/node1/lot10cC1LateSearch.test.tap;marche-12d-sources.zip
+node1;Régression;Node;market.test;balance hides zero locked gold;1.5006;ms;OK;preuves/node1/market.test.tap;marche-12d-sources.zip
+node1;Régression;Node;market.test;exact bigint balance and price bounds never round via Number;0.3763;ms;OK;preuves/node1/market.test.tap;marche-12d-sources.zip
+node1;Régression;Node;market.test;sortMarketCards orders by rarity DESC, Full Art, Foil, Prismatic, modelId ASC with missing rarity last;1.2106;ms;OK;preuves/node1/market.test.tap;marche-12d-sources.zip
+node1;Régression;Node;market.test;buildMarketAdsQuery transmits public filters only on MARKET and strips prices on TRADE;0.6296;ms;OK;preuves/node1/market.test.tap;marche-12d-sources.zip
+node1;Régression;Node;market.test;monotone clock sync and countdown transitions across scheduled, active, and decision;0.5359;ms;OK;preuves/node1/market.test.tap;marche-12d-sources.zip
+node1;Régression;Node;market.test;alert key extraction distinguishes new outbids and offer transitions without relying on ad version;0.498;ms;OK;preuves/node1/market.test.tap;marche-12d-sources.zip
+node1;Régression;Node;market.test;sessionStorage prefs and localStorage read markers are strictly isolated per account;1.3626;ms;OK;preuves/node1/market.test.tap;marche-12d-sources.zip
+node1;Régression;Node;market12d.test;D01 same numeric ID has independent ranks;2.1982;ms;OK;preuves/node1/market12d.test.tap;marche-12d-sources.zip
+node1;Régression;Node;market12d.test;D02 visible quantity is counted in full;0.27;ms;OK;preuves/node1/market12d.test.tap;marche-12d-sources.zip
+node1;Régression;Node;market12d.test;D02 existing amount is replaceable and delayed units can be offered;0.4106;ms;OK;preuves/node1/market12d.test.tap;marche-12d-sources.zip
+node1;Régression;Node;market12d.test;D02 exact wishes and distinct key ceiling;0.5816;ms;OK;preuves/node1/market12d.test.tap;marche-12d-sources.zip
+node1;Régression;Node;marketMutation.test;R3 · départ avant accusé, résolution tardive {ok:true}, brouillon intact effacé et pas de bascule forcée;11.3285;ms;OK;preuves/node1/marketMutation.test.tap;marche-12d-sources.zip
+node1;Régression;Node;marketMutation.test;R3 · départ puis remontage AVANT réponse : la nouvelle instance résout son état dès réception de l’accusé;1.6565;ms;OK;preuves/node1/marketMutation.test.tap;marche-12d-sources.zip
+node1;Régression;Node;marketMutation.test;R3 · aller-retour A -> B -> A pendant l’envoi : isolation stricte des comptes et stockages;1.5172;ms;OK;preuves/node1/marketMutation.test.tap;marche-12d-sources.zip
+node1;Régression;Node;marketMutation.test;R3 · ne jamais effacer une commande plus récente ni un brouillon modifié depuis l’envoi;1.7058;ms;OK;preuves/node1/marketMutation.test.tap;marche-12d-sources.zip
+node1;Régression;Node;marketMutation.test;R3 · refus certain (409), perte de réponse avec rechargement/rejeu identique et expiration;3.5487;ms;OK;preuves/node1/marketMutation.test.tap;marche-12d-sources.zip
+node1;Régression;Node;marketMutation.test;R3 · modification des souhaits et annulation vendeur : accusé tardif consommé et purge locale;2.8465;ms;OK;preuves/node1/marketMutation.test.tap;marche-12d-sources.zip
+node1;Régression;Node;marketMutation.test;A06 · perte de réponse (stockage normal), remontage sans auto-renvoi, rejeu identique et A->B->A;1.8113;ms;OK;preuves/node1/marketMutation.test.tap;marche-12d-sources.zip
+node1;Régression;Node;marketMutation.test;A06 · perte de réponse (stockage quota), remontage sans auto-renvoi, rejeu identique et A->B->A;1.3058;ms;OK;preuves/node1/marketMutation.test.tap;marche-12d-sources.zip
+node1;Régression;Node;marketMutation.test;A06 · perte de réponse (stockage interdit), remontage sans auto-renvoi, rejeu identique et A->B->A;1.6037;ms;OK;preuves/node1/marketMutation.test.tap;marche-12d-sources.zip
+node1;Régression;Node;marketMutation.test;A06 · jamais d’ancienne intention persistée, clé corps/enveloppe, anti-résurrection et 5 issues distinctes;2.4493;ms;OK;preuves/node1/marketMutation.test.tap;marche-12d-sources.zip
+node1;Régression;Node;marketMutation.test;A07 · lecture/suppression/vérification momentanément illisibles : succès, refus certain, nettoyage différé et A->B->A;3.386;ms;OK;preuves/node1/marketMutation.test.tap;marche-12d-sources.zip
+node1;Régression;Node;marketMutation.test;Lot 08 · distinction stricte des routes d’échange et refus d’offre non terminal (ne jamais purger sur /reject);30.4125;ms;OK;preuves/node1/marketMutation.test.tap;marche-12d-sources.zip
+node1;Régression;Node;marketRealtime12cReprise.test;12C reprise C14 client chain: explicit duplicate event, stale-version event, resync and unique v2 notice ack;1293.9798;ms;OK;preuves/node1/marketRealtime12cReprise.test.tap;marche-12d-sources.zip
+node1;Régression;Node;marketSync.test;D1 · Dédupliquer deux pages qui se chevauchent après reconstruction;10.1222;ms;OK;preuves/node1/marketSync.test.tap;marche-12d-sources.zip
+node1;Régression;Node;marketSync.test;D2 · Un détail encore autorisé reste ouvert au passage en décision;3.17;ms;OK;preuves/node1/marketSync.test.tap;marche-12d-sources.zip
+node1;Régression;Node;marketSync.test;D3 · Une synchronisation couvre aussi la troisième page affichée;5.3284;ms;OK;preuves/node1/marketSync.test.tap;marche-12d-sources.zip
+node1;Régression;Node;marketSync.test;D4 · Une ancienne page ne restaure pas une annonce purgée;1.1644;ms;OK;preuves/node1/marketSync.test.tap;marche-12d-sources.zip
+node1;Régression;Node;marketSync.test;D5 · Une ancienne synchronisation ne remplace pas la version 3 par la 2;1.7763;ms;OK;preuves/node1/marketSync.test.tap;marche-12d-sources.zip
+node1;Régression;Node;marketSync.test;D4 · purge après réception puis nouvelle lecture autorisée;1.0596;ms;OK;preuves/node1/marketSync.test.tap;marche-12d-sources.zip
+node1;Régression;Node;marketSync.test;D5 · versions exactes, phase et favori à version égale;1.4171;ms;OK;preuves/node1/marketSync.test.tap;marche-12d-sources.zip
+node1;Régression;Node;marketSync.test;Rang puis sortie de filtre sans perte de droits;2.0088;ms;OK;preuves/node1/marketSync.test.tap;marche-12d-sources.zip
+node1;Régression;Node;marketSync.test;D2 · relecture avant le détail, phase calculée à version stable;8.7557;ms;OK;preuves/node1/marketSync.test.tap;marche-12d-sources.zip
+node1;Régression;Node;marketSync.test;D5 · réponses dans l’ordre et lecture du compte précédent;1.9638;ms;OK;preuves/node1/marketSync.test.tap;marche-12d-sources.zip
+node1;Régression;Node;marketSync.test;Bornes simultanées et reprise automatique après incident;2.8283;ms;OK;preuves/node1/marketSync.test.tap;marche-12d-sources.zip
+node1;Régression;Node;marketSync.test;Favori sans révision métier et réponse après aller-retour du compte;2.0518;ms;OK;preuves/node1/marketSync.test.tap;marche-12d-sources.zip
+node1;Régression;Node;marketSync.test;Page sans nouvel identifiant puis continuation;1.2;ms;OK;preuves/node1/marketSync.test.tap;marche-12d-sources.zip
+node1;Régression;Node;marketSync.test;R1 · Grille publique vide découvre la nouvelle annonce après publication (MARKET -> MY_ADS -> MARKET);1.3784;ms;OK;preuves/node1/marketSync.test.tap;marche-12d-sources.zip
+node1;Régression;Node;marketSync.test;R1 · Grille personnelle paginée triée et erreur de lecture isolée après succès de publication;1.4162;ms;OK;preuves/node1/marketSync.test.tap;marche-12d-sources.zip
+node1;Régression;Node;marketSync.test;R1 · Grille publique filtrée 3 pages : publication incluse signale le renouvellement, publication exclue ignorée, pas de doublon;4.8144;ms;OK;preuves/node1/marketSync.test.tap;marche-12d-sources.zip
+node1;Régression;Node;marketSync.test;R2 · Actualisation non destructive de la grille masquée (pages, ancre, défilement, filtres et tri conservés);2.5995;ms;OK;preuves/node1/marketSync.test.tap;marche-12d-sources.zip
+node1;Régression;Node;marketSync.test;U07/U15 · isolation de saisie par compte et annonce, Mes offres déjà chargé actualisé après enchère sans détruire MARKET;3.0861;ms;OK;preuves/node1/marketSync.test.tap;marche-12d-sources.zip
+node1;Régression;Node;marketSync.test;U14 · décision vendeur tardive (accept/reject) ferme proprement sans faux avis de perte de droits;0.7979;ms;OK;preuves/node1/marketSync.test.tap;marche-12d-sources.zip
+node1;Régression;Node;marketSync.test;X12/X16 · priorité de la modale de concurrence sur la fermeture générique, Mes offres actualisé et refus d’offre non terminal;1.4108;ms;OK;preuves/node1/marketSync.test.tap;marche-12d-sources.zip
+node1;Régression;Node;marketTechniques12c.test;12C family and technique query parameters are emitted on MARKET only;1.3887;ms;OK;preuves/node1/marketTechniques12c.test.tap;marche-12d-sources.zip
+node1;Régression;Node;marketTechniques12c.test;12C versioned v2 notices format technique auctions, pure technique trades, and mixed lots while preserving v1 player notices;1.394;ms;OK;preuves/node1/marketTechniques12c.test.tap;marche-12d-sources.zip
+node1;Régression;Node;placement.test;direct replacement removes the source and the displaced copy;1.9911;ms;OK;preuves/node1/placement.test.tap;marche-12d-sources.zip
+node1;Régression;Node;placement.test;swap only checks the dragged copy and can displace an incompatible keeper;0.2416;ms;OK;preuves/node1/placement.test.tap;marche-12d-sources.zip
+node1;Régression;Node;placement.test;virtual removal, adjacency, cancellation and stable dirty state;0.3637;ms;OK;preuves/node1/placement.test.tap;marche-12d-sources.zip
+node1;Régression;Node;profileInit.test;anonymous/null session triggers zero initialization requests;3.9108;ms;OK;preuves/node1/profileInit.test.tap;marche-12d-sources.zip
+node1;Régression;Node;profileInit.test;single initialization per account, deduplicates concurrent calls, no re-POST on repeated navigation;1.6434;ms;OK;preuves/node1/profileInit.test.tap;marche-12d-sources.zip
+node1;Régression;Node;profileInit.test;"failure stops without auto-retry loop or fake balance; explicit forceRetry recovers cleanly";0.8485;ms;OK;preuves/node1/profileInit.test.tap;marche-12d-sources.zip
+node1;Régression;Node;profileInit.test;account switch A -> B -> A ignores non-aborted late response from old session A;0.763;ms;OK;preuves/node1/profileInit.test.tap;marche-12d-sources.zip
+node1;Régression;Node;profileInit.test;profile initialization rejects mismatched or absent account IDs and allows retry;1.1155;ms;OK;preuves/node1/profileInit.test.tap;marche-12d-sources.zip
+node1;Régression;Node;profileInit.test;unexpected AbortError for the current request permits retry, deliberate cancellation stays idle;0.6806;ms;OK;preuves/node1/profileInit.test.tap;marche-12d-sources.zip
+node1;Régression;Node;publication.test;Délai de remise en vente arrondi à la minute supérieure;1.3084;ms;OK;preuves/node1/publication.test.tap;marche-12d-sources.zip
+node1;Régression;Node;publication.test;P04 prix décimaux positifs exacts;0.2966;ms;OK;preuves/node1/publication.test.tap;marche-12d-sources.zip
+node1;Régression;Node;publication.test;P05 P06 édition, fusion, plafond et égalité stricte;1.4407;ms;OK;preuves/node1/publication.test.tap;marche-12d-sources.zip
+node1;Régression;Node;publication.test;P07 minuit, secondes et limites variables;2.2608;ms;OK;preuves/node1/publication.test.tap;marche-12d-sources.zip
+node1;Régression;Node;publication.test;R4 · Europe/Paris repli du 25 octobre 2026 (occurrence unique, double occurrence et restauration périmée);114.5432;ms;OK;preuves/node1/publication.test.tap;marche-12d-sources.zip
+node1;Régression;Node;publication.test;R4 · Europe/Paris saut du 29 mars 2026 à 02:30 refusé sans décalage silencieux;115.2415;ms;OK;preuves/node1/publication.test.tap;marche-12d-sources.zip
+node1;Régression;Node;publication.test;R4 · Cas ordinaire sous UTC et rejet hors plage;109.7494;ms;OK;preuves/node1/publication.test.tap;marche-12d-sources.zip
+node1;Régression;Node;realtime.test;D:\\marche12d_68dc\\work\\frontend\\tests\\realtime.test.mjs;181.358;ms;ECHEC;preuves/node1/realtime.test.tap;marche-12d-sources.zip
+node1;Régression;Node;stockIntent.test;Lost response after commit retries the original intent only once;7.1627;ms;OK;preuves/node1/stockIntent.test.tap;marche-12d-sources.zip
+node1;Régression;Node;stockIntent.test;Unresolved credit survives retry, account isolation and definite conflict;0.8578;ms;OK;preuves/node1/stockIntent.test.tap;marche-12d-sources.zip
+node1;Régression;Node;stockSession.test;open switch;37.2426;ms;OK;preuves/node1/stockSession.test.tap;marche-12d-sources.zip
+node1;Régression;Node;stockSession.test;open logout;1.2887;ms;OK;preuves/node1/stockSession.test.tap;marche-12d-sources.zip
+node1;Régression;Node;stockSession.test;open before;2.8908;ms;OK;preuves/node1/stockSession.test.tap;marche-12d-sources.zip
+node1;Régression;Node;stockSession.test;open 401;1.5514;ms;OK;preuves/node1/stockSession.test.tap;marche-12d-sources.zip
+node1;Régression;Node;stockSession.test;open renew;1.1891;ms;OK;preuves/node1/stockSession.test.tap;marche-12d-sources.zip
+node1;Régression;Node;stockSession.test;open business;0.8045;ms;OK;preuves/node1/stockSession.test.tap;marche-12d-sources.zip
+node1;Régression;Node;stockSession.test;open ABA;0.7943;ms;OK;preuves/node1/stockSession.test.tap;marche-12d-sources.zip
+node1;Régression;Node;stockSession.test;open ABA-loss;0.7832;ms;OK;preuves/node1/stockSession.test.tap;marche-12d-sources.zip
+node1;Régression;Node;stockSession.test;open forbidden;1.32;ms;OK;preuves/node1/stockSession.test.tap;marche-12d-sources.zip
+node1;Régression;Node;stockSession.test;learn switch;1.1952;ms;OK;preuves/node1/stockSession.test.tap;marche-12d-sources.zip
+node1;Régression;Node;stockSession.test;learn logout;0.6502;ms;OK;preuves/node1/stockSession.test.tap;marche-12d-sources.zip
+node1;Régression;Node;stockSession.test;learn before;0.7029;ms;OK;preuves/node1/stockSession.test.tap;marche-12d-sources.zip
+node1;Régression;Node;stockSession.test;learn 401;0.6746;ms;OK;preuves/node1/stockSession.test.tap;marche-12d-sources.zip
+node1;Régression;Node;stockSession.test;learn renew;0.5316;ms;OK;preuves/node1/stockSession.test.tap;marche-12d-sources.zip
+node1;Régression;Node;stockSession.test;learn business;1.4374;ms;OK;preuves/node1/stockSession.test.tap;marche-12d-sources.zip
+node1;Régression;Node;stockSession.test;learn ABA;0.6793;ms;OK;preuves/node1/stockSession.test.tap;marche-12d-sources.zip
+node1;Régression;Node;stockSession.test;learn ABA-loss;0.6503;ms;OK;preuves/node1/stockSession.test.tap;marche-12d-sources.zip
+node1;Régression;Node;stockSession.test;learn forbidden;0.5813;ms;OK;preuves/node1/stockSession.test.tap;marche-12d-sources.zip
+node1;Régression;Node;stockViews.test;learning B success;61.1536;ms;OK;preuves/node1/stockViews.test.tap;marche-12d-sources.zip
+node1;Régression;Node;stockViews.test;learning B error;7.0168;ms;OK;preuves/node1/stockViews.test.tap;marche-12d-sources.zip
+node1;Régression;Node;stockViews.test;learning ABA success;5.3942;ms;OK;preuves/node1/stockViews.test.tap;marche-12d-sources.zip
+node1;Régression;Node;stockViews.test;learning ABA error;3.4162;ms;OK;preuves/node1/stockViews.test.tap;marche-12d-sources.zip
+node1;Régression;Node;stockViews.test;learning card success;4.1177;ms;OK;preuves/node1/stockViews.test.tap;marche-12d-sources.zip
+node1;Régression;Node;stockViews.test;learning card error;3.9617;ms;OK;preuves/node1/stockViews.test.tap;marche-12d-sources.zip
+node1;Régression;Node;stockViews.test;opening B success;2.7646;ms;OK;preuves/node1/stockViews.test.tap;marche-12d-sources.zip
+node1;Régression;Node;stockViews.test;opening B error;2.4999;ms;OK;preuves/node1/stockViews.test.tap;marche-12d-sources.zip
+node1;Régression;Node;stockViews.test;opening ABA success;2.0687;ms;OK;preuves/node1/stockViews.test.tap;marche-12d-sources.zip
+node1;Régression;Node;stockViews.test;opening ABA error;1.8772;ms;OK;preuves/node1/stockViews.test.tap;marche-12d-sources.zip
+node1;Régression;Node;trade.test;X02 · 3 grilles ordonnées (VALIDATED/REJECTED/PENDING), offres personnelles en tête, auto-ouverture et repli manuel conservé;2.8306;ms;OK;preuves/node1/trade.test.tap;marche-12d-sources.zip
+node1;Régression;Node;trade.test;X05/X06 · identifiants > 2^53 exacts, découpage par paquets <= 16, délai autorisé en offre et motifs d’indisponibilité;0.6425;ms;OK;preuves/node1/trade.test.tap;marche-12d-sources.zip
+node1;Régression;Node;trade.test;X07/X08 · édition exige un changement d’ensemble d’exemplaires, séparation vérification en cours vs refus antérieur;0.4964;ms;OK;preuves/node1/trade.test.tap;marche-12d-sources.zip
+node1;Régression;Node;trade.test;X15 · description explicite de chaque action d’offre en attente sur le périmètre trades/{id};0.7848;ms;OK;preuves/node1/trade.test.tap;marche-12d-sources.zip
+node2;Régression;Node;auction.test;U03 · prix de départ, 99 -> 104, 150 -> 158, pas configuré différent, > 2^53 et dépassement bigint;0.9101;ms;OK;preuves/node2/auction.test.tap;marche-12d-sources.zip
+node2;Régression;Node;auction.test;U04 · solde 100 000 (30 000 engagés -> 70 000), limites 70 000 / 70 001, entrées invalides et boutons −/+ aux bornes;0.7549;ms;OK;preuves/node2/auction.test.tap;marche-12d-sources.zip
+node2;Régression;Node;auction.test;U06 · préférence d’anonymat partagée par compte et verrouillage myAnonymous (y compris false) sans écraser la préférence globale;0.7935;ms;OK;preuves/node2/auction.test.tap;marche-12d-sources.zip
+node2;Régression;Node;continuousAckCheck.test;valide un flux nominal A et B complets avec disparition SQL et témoin C muet;1.9335;ms;OK;preuves/node2/continuousAckCheck.test.tap;marche-12d-sources.zip
+node2;Régression;Node;continuousAckCheck.test;échoue si l’ACK d’un acteur (A ou B) est manquant;0.9151;ms;OK;preuves/node2/continuousAckCheck.test.tap;marche-12d-sources.zip
+node2;Régression;Node;continuousAckCheck.test;échoue si l’ACK porte un mauvais identifiant d’avis;0.2971;ms;OK;preuves/node2/continuousAckCheck.test.tap;marche-12d-sources.zip
+node2;Régression;Node;continuousAckCheck.test;échoue si la réponse HTTP d’ACK est en erreur ou si l’avis persiste en SQL;0.631;ms;OK;preuves/node2/continuousAckCheck.test.tap;marche-12d-sources.zip
+node2;Régression;Node;continuousAckCheck.test;échoue si le témoin C reçoit un avis ou une trame SSE privée;0.3782;ms;OK;preuves/node2/continuousAckCheck.test.tap;marche-12d-sources.zip
+node2;Régression;Node;exactInteger.test;large ids survive response, route and request without rounding;1.0237;ms;OK;preuves/node2/exactInteger.test.tap;marche-12d-sources.zip
+node2;Régression;Node;fusion.test;Ordre total, égalités stables et absence de cumul artificiel;1.4011;ms;OK;preuves/node2/fusion.test.tap;marche-12d-sources.zip
+node2;Régression;Node;fusion.test;Éligibilité indépendante du stock, des favoris et de la progression;0.2679;ms;OK;preuves/node2/fusion.test.tap;marche-12d-sources.zip
+node2;Régression;Node;fusion.test;Le premier trou est comblé sans décaler les cartes suivantes;0.8416;ms;OK;preuves/node2/fusion.test.tap;marche-12d-sources.zip
+node2;Régression;Node;instanceTechniques.test;variant techniques display even when the model has no extra techniques;1.722;ms;OK;preuves/node2/instanceTechniques.test.tap;marche-12d-sources.zip
+node2;Régression;Node;instanceTechniques.test;variant and model techniques are deduplicated and retain instance progress;0.2148;ms;OK;preuves/node2/instanceTechniques.test.tap;marche-12d-sources.zip
+node2;Régression;Node;lot10bLateResponse.test;B4 · Client marketStore · Réponse tardive non avortée sur bascule A -> B -> A sans vider les préférences;9.1187;ms;OK;preuves/node2/lot10bLateResponse.test.tap;marche-12d-sources.zip
+node2;Régression;Node;lot10cC1LateSearch.test;C1 · Une réponse de recherche/filtre tardive non avortée est ignorée après changement de critères;7.088;ms;OK;preuves/node2/lot10cC1LateSearch.test.tap;marche-12d-sources.zip
+node2;Régression;Node;market.test;balance hides zero locked gold;1.44;ms;OK;preuves/node2/market.test.tap;marche-12d-sources.zip
+node2;Régression;Node;market.test;exact bigint balance and price bounds never round via Number;0.3422;ms;OK;preuves/node2/market.test.tap;marche-12d-sources.zip
+node2;Régression;Node;market.test;sortMarketCards orders by rarity DESC, Full Art, Foil, Prismatic, modelId ASC with missing rarity last;1.575;ms;OK;preuves/node2/market.test.tap;marche-12d-sources.zip
+node2;Régression;Node;market.test;buildMarketAdsQuery transmits public filters only on MARKET and strips prices on TRADE;0.6161;ms;OK;preuves/node2/market.test.tap;marche-12d-sources.zip
+node2;Régression;Node;market.test;monotone clock sync and countdown transitions across scheduled, active, and decision;0.3474;ms;OK;preuves/node2/market.test.tap;marche-12d-sources.zip
+node2;Régression;Node;market.test;alert key extraction distinguishes new outbids and offer transitions without relying on ad version;0.3801;ms;OK;preuves/node2/market.test.tap;marche-12d-sources.zip
+node2;Régression;Node;market.test;sessionStorage prefs and localStorage read markers are strictly isolated per account;1.2595;ms;OK;preuves/node2/market.test.tap;marche-12d-sources.zip
+node2;Régression;Node;market12d.test;D01 same numeric ID has independent ranks;1.6004;ms;OK;preuves/node2/market12d.test.tap;marche-12d-sources.zip
+node2;Régression;Node;market12d.test;D02 visible quantity is counted in full;0.1791;ms;OK;preuves/node2/market12d.test.tap;marche-12d-sources.zip
+node2;Régression;Node;market12d.test;D02 existing amount is replaceable and delayed units can be offered;0.368;ms;OK;preuves/node2/market12d.test.tap;marche-12d-sources.zip
+node2;Régression;Node;market12d.test;D02 exact wishes and distinct key ceiling;0.3213;ms;OK;preuves/node2/market12d.test.tap;marche-12d-sources.zip
+node2;Régression;Node;marketMutation.test;R3 · départ avant accusé, résolution tardive {ok:true}, brouillon intact effacé et pas de bascule forcée;8.896;ms;OK;preuves/node2/marketMutation.test.tap;marche-12d-sources.zip
+node2;Régression;Node;marketMutation.test;R3 · départ puis remontage AVANT réponse : la nouvelle instance résout son état dès réception de l’accusé;1.2544;ms;OK;preuves/node2/marketMutation.test.tap;marche-12d-sources.zip
+node2;Régression;Node;marketMutation.test;R3 · aller-retour A -> B -> A pendant l’envoi : isolation stricte des comptes et stockages;1.2681;ms;OK;preuves/node2/marketMutation.test.tap;marche-12d-sources.zip
+node2;Régression;Node;marketMutation.test;R3 · ne jamais effacer une commande plus récente ni un brouillon modifié depuis l’envoi;1.493;ms;OK;preuves/node2/marketMutation.test.tap;marche-12d-sources.zip
+node2;Régression;Node;marketMutation.test;R3 · refus certain (409), perte de réponse avec rechargement/rejeu identique et expiration;3.1245;ms;OK;preuves/node2/marketMutation.test.tap;marche-12d-sources.zip
+node2;Régression;Node;marketMutation.test;R3 · modification des souhaits et annulation vendeur : accusé tardif consommé et purge locale;2.6624;ms;OK;preuves/node2/marketMutation.test.tap;marche-12d-sources.zip
+node2;Régression;Node;marketMutation.test;A06 · perte de réponse (stockage normal), remontage sans auto-renvoi, rejeu identique et A->B->A;1.6685;ms;OK;preuves/node2/marketMutation.test.tap;marche-12d-sources.zip
+node2;Régression;Node;marketMutation.test;A06 · perte de réponse (stockage quota), remontage sans auto-renvoi, rejeu identique et A->B->A;1.0038;ms;OK;preuves/node2/marketMutation.test.tap;marche-12d-sources.zip
+node2;Régression;Node;marketMutation.test;A06 · perte de réponse (stockage interdit), remontage sans auto-renvoi, rejeu identique et A->B->A;1.3726;ms;OK;preuves/node2/marketMutation.test.tap;marche-12d-sources.zip
+node2;Régression;Node;marketMutation.test;A06 · jamais d’ancienne intention persistée, clé corps/enveloppe, anti-résurrection et 5 issues distinctes;1.9049;ms;OK;preuves/node2/marketMutation.test.tap;marche-12d-sources.zip
+node2;Régression;Node;marketMutation.test;A07 · lecture/suppression/vérification momentanément illisibles : succès, refus certain, nettoyage différé et A->B->A;2.2384;ms;OK;preuves/node2/marketMutation.test.tap;marche-12d-sources.zip
+node2;Régression;Node;marketMutation.test;Lot 08 · distinction stricte des routes d’échange et refus d’offre non terminal (ne jamais purger sur /reject);36.6524;ms;OK;preuves/node2/marketMutation.test.tap;marche-12d-sources.zip
+node2;Régression;Node;marketRealtime12cReprise.test;12C reprise C14 client chain: explicit duplicate event, stale-version event, resync and unique v2 notice ack;1278.213;ms;OK;preuves/node2/marketRealtime12cReprise.test.tap;marche-12d-sources.zip
+node2;Régression;Node;marketSync.test;D1 · Dédupliquer deux pages qui se chevauchent après reconstruction;7.2106;ms;OK;preuves/node2/marketSync.test.tap;marche-12d-sources.zip
+node2;Régression;Node;marketSync.test;D2 · Un détail encore autorisé reste ouvert au passage en décision;2.4217;ms;OK;preuves/node2/marketSync.test.tap;marche-12d-sources.zip
+node2;Régression;Node;marketSync.test;D3 · Une synchronisation couvre aussi la troisième page affichée;4.0448;ms;OK;preuves/node2/marketSync.test.tap;marche-12d-sources.zip
+node2;Régression;Node;marketSync.test;D4 · Une ancienne page ne restaure pas une annonce purgée;0.989;ms;OK;preuves/node2/marketSync.test.tap;marche-12d-sources.zip
+node2;Régression;Node;marketSync.test;D5 · Une ancienne synchronisation ne remplace pas la version 3 par la 2;1.2741;ms;OK;preuves/node2/marketSync.test.tap;marche-12d-sources.zip
+node2;Régression;Node;marketSync.test;D4 · purge après réception puis nouvelle lecture autorisée;0.742;ms;OK;preuves/node2/marketSync.test.tap;marche-12d-sources.zip
+node2;Régression;Node;marketSync.test;D5 · versions exactes, phase et favori à version égale;1.0591;ms;OK;preuves/node2/marketSync.test.tap;marche-12d-sources.zip
+node2;Régression;Node;marketSync.test;Rang puis sortie de filtre sans perte de droits;1.4626;ms;OK;preuves/node2/marketSync.test.tap;marche-12d-sources.zip
+node2;Régression;Node;marketSync.test;D2 · relecture avant le détail, phase calculée à version stable;9.2096;ms;OK;preuves/node2/marketSync.test.tap;marche-12d-sources.zip
+node2;Régression;Node;marketSync.test;D5 · réponses dans l’ordre et lecture du compte précédent;1.8946;ms;OK;preuves/node2/marketSync.test.tap;marche-12d-sources.zip
+node2;Régression;Node;marketSync.test;Bornes simultanées et reprise automatique après incident;2.5399;ms;OK;preuves/node2/marketSync.test.tap;marche-12d-sources.zip
+node2;Régression;Node;marketSync.test;Favori sans révision métier et réponse après aller-retour du compte;1.6609;ms;OK;preuves/node2/marketSync.test.tap;marche-12d-sources.zip
+node2;Régression;Node;marketSync.test;Page sans nouvel identifiant puis continuation;1.0234;ms;OK;preuves/node2/marketSync.test.tap;marche-12d-sources.zip
+node2;Régression;Node;marketSync.test;R1 · Grille publique vide découvre la nouvelle annonce après publication (MARKET -> MY_ADS -> MARKET);1.3051;ms;OK;preuves/node2/marketSync.test.tap;marche-12d-sources.zip
+node2;Régression;Node;marketSync.test;R1 · Grille personnelle paginée triée et erreur de lecture isolée après succès de publication;1.0622;ms;OK;preuves/node2/marketSync.test.tap;marche-12d-sources.zip
+node2;Régression;Node;marketSync.test;R1 · Grille publique filtrée 3 pages : publication incluse signale le renouvellement, publication exclue ignorée, pas de doublon;3.2025;ms;OK;preuves/node2/marketSync.test.tap;marche-12d-sources.zip
+node2;Régression;Node;marketSync.test;R2 · Actualisation non destructive de la grille masquée (pages, ancre, défilement, filtres et tri conservés);1.9232;ms;OK;preuves/node2/marketSync.test.tap;marche-12d-sources.zip
+node2;Régression;Node;marketSync.test;U07/U15 · isolation de saisie par compte et annonce, Mes offres déjà chargé actualisé après enchère sans détruire MARKET;2.431;ms;OK;preuves/node2/marketSync.test.tap;marche-12d-sources.zip
+node2;Régression;Node;marketSync.test;U14 · décision vendeur tardive (accept/reject) ferme proprement sans faux avis de perte de droits;0.7834;ms;OK;preuves/node2/marketSync.test.tap;marche-12d-sources.zip
+node2;Régression;Node;marketSync.test;X12/X16 · priorité de la modale de concurrence sur la fermeture générique, Mes offres actualisé et refus d’offre non terminal;1.2199;ms;OK;preuves/node2/marketSync.test.tap;marche-12d-sources.zip
+node2;Régression;Node;marketTechniques12c.test;12C family and technique query parameters are emitted on MARKET only;1.4847;ms;OK;preuves/node2/marketTechniques12c.test.tap;marche-12d-sources.zip
+node2;Régression;Node;marketTechniques12c.test;12C versioned v2 notices format technique auctions, pure technique trades, and mixed lots while preserving v1 player notices;1.9641;ms;OK;preuves/node2/marketTechniques12c.test.tap;marche-12d-sources.zip
+node2;Régression;Node;placement.test;direct replacement removes the source and the displaced copy;1.364;ms;OK;preuves/node2/placement.test.tap;marche-12d-sources.zip
+node2;Régression;Node;placement.test;swap only checks the dragged copy and can displace an incompatible keeper;0.2079;ms;OK;preuves/node2/placement.test.tap;marche-12d-sources.zip
+node2;Régression;Node;placement.test;virtual removal, adjacency, cancellation and stable dirty state;0.347;ms;OK;preuves/node2/placement.test.tap;marche-12d-sources.zip
+node2;Régression;Node;profileInit.test;anonymous/null session triggers zero initialization requests;3.6134;ms;OK;preuves/node2/profileInit.test.tap;marche-12d-sources.zip
+node2;Régression;Node;profileInit.test;single initialization per account, deduplicates concurrent calls, no re-POST on repeated navigation;1.2904;ms;OK;preuves/node2/profileInit.test.tap;marche-12d-sources.zip
+node2;Régression;Node;profileInit.test;"failure stops without auto-retry loop or fake balance; explicit forceRetry recovers cleanly";0.7084;ms;OK;preuves/node2/profileInit.test.tap;marche-12d-sources.zip
+node2;Régression;Node;profileInit.test;account switch A -> B -> A ignores non-aborted late response from old session A;0.6531;ms;OK;preuves/node2/profileInit.test.tap;marche-12d-sources.zip
+node2;Régression;Node;profileInit.test;profile initialization rejects mismatched or absent account IDs and allows retry;0.9317;ms;OK;preuves/node2/profileInit.test.tap;marche-12d-sources.zip
+node2;Régression;Node;profileInit.test;unexpected AbortError for the current request permits retry, deliberate cancellation stays idle;0.5979;ms;OK;preuves/node2/profileInit.test.tap;marche-12d-sources.zip
+node2;Régression;Node;publication.test;Délai de remise en vente arrondi à la minute supérieure;1.0659;ms;OK;preuves/node2/publication.test.tap;marche-12d-sources.zip
+node2;Régression;Node;publication.test;P04 prix décimaux positifs exacts;0.3001;ms;OK;preuves/node2/publication.test.tap;marche-12d-sources.zip
+node2;Régression;Node;publication.test;P05 P06 édition, fusion, plafond et égalité stricte;1.2525;ms;OK;preuves/node2/publication.test.tap;marche-12d-sources.zip
+node2;Régression;Node;publication.test;P07 minuit, secondes et limites variables;1.688;ms;OK;preuves/node2/publication.test.tap;marche-12d-sources.zip
+node2;Régression;Node;publication.test;R4 · Europe/Paris repli du 25 octobre 2026 (occurrence unique, double occurrence et restauration périmée);100.7596;ms;OK;preuves/node2/publication.test.tap;marche-12d-sources.zip
+node2;Régression;Node;publication.test;R4 · Europe/Paris saut du 29 mars 2026 à 02:30 refusé sans décalage silencieux;86.0767;ms;OK;preuves/node2/publication.test.tap;marche-12d-sources.zip
+node2;Régression;Node;publication.test;R4 · Cas ordinaire sous UTC et rejet hors plage;81.5488;ms;OK;preuves/node2/publication.test.tap;marche-12d-sources.zip
+node2;Régression;Node;realtime.test;Y03 · SSE parser handles split multi-byte UTF-8, multiple frames per chunk, CRLF and comments;2.0878;ms;OK;preuves/node2/realtime.test.tap;marche-12d-sources.zip
+node2;Régression;Node;realtime.test;Y01/Y03 · Bounded deduplicator, jittered backoff, and 401/403 no-loop policy;0.3399;ms;OK;preuves/node2/realtime.test.tap;marche-12d-sources.zip
+node2;Régression;Node;realtime.test;Y11 · Role-based notice formatting without username leaks and terminal refusal toast grouping;0.6479;ms;OK;preuves/node2/realtime.test.tap;marche-12d-sources.zip
+node2;Régression;Node;realtime.test;Y01 · Single SSE stream, no reconnect loop on 401/403, and A -> B -> A late response invalidation;3183.5077;ms;OK;preuves/node2/realtime.test.tap;marche-12d-sources.zip
+node2;Régression;Node;realtime.test;Y12/Y13 · Frozen recap subset ack, concurrent arrival preserved, ack retry only on presented IDs, cross-device sync;156.3848;ms;OK;preuves/node2/realtime.test.tap;marche-12d-sources.zip
+node2;Régression;Node;realtime.test;Y04/Y15 · Coalesced burst updates in place without reordering, ignores stale versions, purges on access loss;198.0475;ms;OK;preuves/node2/realtime.test.tap;marche-12d-sources.zip
+node2;Régression;Node;realtime.test;Y10 · Storage helpers tolerate getItem and setItem failures;0.4153;ms;OK;preuves/node2/realtime.test.tap;marche-12d-sources.zip
+node2;Régression;Node;realtime.test;Y03/A09 · Subscription gap and repeated SSE loss outside Market;1247.2626;ms;OK;preuves/node2/realtime.test.tap;marche-12d-sources.zip
+node2;Régression;Node;realtime.test;Y13 · 101 notices in one recap, acknowledged in two batches with concurrent arrival preserved;46.368;ms;OK;preuves/node2/realtime.test.tap;marche-12d-sources.zip
+node2;Régression;Node;realtime.test;A09b · Signal inventaire des éditeurs après reconnexion SSE dans le marché;599.535;ms;OK;preuves/node2/realtime.test.tap;marche-12d-sources.zip
+node2;Régression;Node;realtime.test;Z11 · retry only the failed second batch and stop on account change;1138.9412;ms;OK;preuves/node2/realtime.test.tap;marche-12d-sources.zip
+node2;Régression;Node;stockIntent.test;Lost response after commit retries the original intent only once;4.4947;ms;OK;preuves/node2/stockIntent.test.tap;marche-12d-sources.zip
+node2;Régression;Node;stockIntent.test;Unresolved credit survives retry, account isolation and definite conflict;0.6123;ms;OK;preuves/node2/stockIntent.test.tap;marche-12d-sources.zip
+node2;Régression;Node;stockSession.test;open switch;28.7989;ms;OK;preuves/node2/stockSession.test.tap;marche-12d-sources.zip
+node2;Régression;Node;stockSession.test;open logout;1.5578;ms;OK;preuves/node2/stockSession.test.tap;marche-12d-sources.zip
+node2;Régression;Node;stockSession.test;open before;1.0171;ms;OK;preuves/node2/stockSession.test.tap;marche-12d-sources.zip
+node2;Régression;Node;stockSession.test;open 401;1.3611;ms;OK;preuves/node2/stockSession.test.tap;marche-12d-sources.zip
+node2;Régression;Node;stockSession.test;open renew;0.8939;ms;OK;preuves/node2/stockSession.test.tap;marche-12d-sources.zip
+node2;Régression;Node;stockSession.test;open business;0.7676;ms;OK;preuves/node2/stockSession.test.tap;marche-12d-sources.zip
+node2;Régression;Node;stockSession.test;open ABA;0.8219;ms;OK;preuves/node2/stockSession.test.tap;marche-12d-sources.zip
+node2;Régression;Node;stockSession.test;open ABA-loss;0.7065;ms;OK;preuves/node2/stockSession.test.tap;marche-12d-sources.zip
+node2;Régression;Node;stockSession.test;open forbidden;0.8937;ms;OK;preuves/node2/stockSession.test.tap;marche-12d-sources.zip
+node2;Régression;Node;stockSession.test;learn switch;0.882;ms;OK;preuves/node2/stockSession.test.tap;marche-12d-sources.zip
+node2;Régression;Node;stockSession.test;learn logout;0.6225;ms;OK;preuves/node2/stockSession.test.tap;marche-12d-sources.zip
+node2;Régression;Node;stockSession.test;learn before;0.7157;ms;OK;preuves/node2/stockSession.test.tap;marche-12d-sources.zip
+node2;Régression;Node;stockSession.test;learn 401;0.7998;ms;OK;preuves/node2/stockSession.test.tap;marche-12d-sources.zip
+node2;Régression;Node;stockSession.test;learn renew;0.4939;ms;OK;preuves/node2/stockSession.test.tap;marche-12d-sources.zip
+node2;Régression;Node;stockSession.test;learn business;1.3215;ms;OK;preuves/node2/stockSession.test.tap;marche-12d-sources.zip
+node2;Régression;Node;stockSession.test;learn ABA;0.4325;ms;OK;preuves/node2/stockSession.test.tap;marche-12d-sources.zip
+node2;Régression;Node;stockSession.test;learn ABA-loss;0.6032;ms;OK;preuves/node2/stockSession.test.tap;marche-12d-sources.zip
+node2;Régression;Node;stockSession.test;learn forbidden;0.6131;ms;OK;preuves/node2/stockSession.test.tap;marche-12d-sources.zip
+node2;Régression;Node;stockViews.test;learning B success;42.5127;ms;OK;preuves/node2/stockViews.test.tap;marche-12d-sources.zip
+node2;Régression;Node;stockViews.test;learning B error;5.483;ms;OK;preuves/node2/stockViews.test.tap;marche-12d-sources.zip
+node2;Régression;Node;stockViews.test;learning ABA success;4.2329;ms;OK;preuves/node2/stockViews.test.tap;marche-12d-sources.zip
+node2;Régression;Node;stockViews.test;learning ABA error;3.2095;ms;OK;preuves/node2/stockViews.test.tap;marche-12d-sources.zip
+node2;Régression;Node;stockViews.test;learning card success;3.8061;ms;OK;preuves/node2/stockViews.test.tap;marche-12d-sources.zip
+node2;Régression;Node;stockViews.test;learning card error;2.563;ms;OK;preuves/node2/stockViews.test.tap;marche-12d-sources.zip
+node2;Régression;Node;stockViews.test;opening B success;2.1554;ms;OK;preuves/node2/stockViews.test.tap;marche-12d-sources.zip
+node2;Régression;Node;stockViews.test;opening B error;2.1958;ms;OK;preuves/node2/stockViews.test.tap;marche-12d-sources.zip
+node2;Régression;Node;stockViews.test;opening ABA success;1.8891;ms;OK;preuves/node2/stockViews.test.tap;marche-12d-sources.zip
+node2;Régression;Node;stockViews.test;opening ABA error;1.4456;ms;OK;preuves/node2/stockViews.test.tap;marche-12d-sources.zip
+node2;Régression;Node;trade.test;X02 · 3 grilles ordonnées (VALIDATED/REJECTED/PENDING), offres personnelles en tête, auto-ouverture et repli manuel conservé;2.3583;ms;OK;preuves/node2/trade.test.tap;marche-12d-sources.zip
+node2;Régression;Node;trade.test;X05/X06 · identifiants > 2^53 exacts, découpage par paquets <= 16, délai autorisé en offre et motifs d’indisponibilité;0.5632;ms;OK;preuves/node2/trade.test.tap;marche-12d-sources.zip
+node2;Régression;Node;trade.test;X07/X08 · édition exige un changement d’ensemble d’exemplaires, séparation vérification en cours vs refus antérieur;0.3871;ms;OK;preuves/node2/trade.test.tap;marche-12d-sources.zip
+node2;Régression;Node;trade.test;X15 · description explicite de chaque action d’offre en attente sur le périmètre trades/{id};0.5318;ms;OK;preuves/node2/trade.test.tap;marche-12d-sources.zip
+node3;Régression;Node;auction.test;U03 · prix de départ, 99 -> 104, 150 -> 158, pas configuré différent, > 2^53 et dépassement bigint;1.1177;ms;OK;preuves/node3/auction.test.tap;marche-12d-sources.zip
+node3;Régression;Node;auction.test;U04 · solde 100 000 (30 000 engagés -> 70 000), limites 70 000 / 70 001, entrées invalides et boutons −/+ aux bornes;0.7575;ms;OK;preuves/node3/auction.test.tap;marche-12d-sources.zip
+node3;Régression;Node;auction.test;U06 · préférence d’anonymat partagée par compte et verrouillage myAnonymous (y compris false) sans écraser la préférence globale;0.8651;ms;OK;preuves/node3/auction.test.tap;marche-12d-sources.zip
+node3;Régression;Node;continuousAckCheck.test;valide un flux nominal A et B complets avec disparition SQL et témoin C muet;2.0182;ms;OK;preuves/node3/continuousAckCheck.test.tap;marche-12d-sources.zip
+node3;Régression;Node;continuousAckCheck.test;échoue si l’ACK d’un acteur (A ou B) est manquant;1.0425;ms;OK;preuves/node3/continuousAckCheck.test.tap;marche-12d-sources.zip
+node3;Régression;Node;continuousAckCheck.test;échoue si l’ACK porte un mauvais identifiant d’avis;0.2883;ms;OK;preuves/node3/continuousAckCheck.test.tap;marche-12d-sources.zip
+node3;Régression;Node;continuousAckCheck.test;échoue si la réponse HTTP d’ACK est en erreur ou si l’avis persiste en SQL;0.6596;ms;OK;preuves/node3/continuousAckCheck.test.tap;marche-12d-sources.zip
+node3;Régression;Node;continuousAckCheck.test;échoue si le témoin C reçoit un avis ou une trame SSE privée;0.3717;ms;OK;preuves/node3/continuousAckCheck.test.tap;marche-12d-sources.zip
+node3;Régression;Node;exactInteger.test;large ids survive response, route and request without rounding;1.2341;ms;OK;preuves/node3/exactInteger.test.tap;marche-12d-sources.zip
+node3;Régression;Node;fusion.test;Ordre total, égalités stables et absence de cumul artificiel;1.0773;ms;OK;preuves/node3/fusion.test.tap;marche-12d-sources.zip
+node3;Régression;Node;fusion.test;Éligibilité indépendante du stock, des favoris et de la progression;0.1868;ms;OK;preuves/node3/fusion.test.tap;marche-12d-sources.zip
+node3;Régression;Node;fusion.test;Le premier trou est comblé sans décaler les cartes suivantes;0.6747;ms;OK;preuves/node3/fusion.test.tap;marche-12d-sources.zip
+node3;Régression;Node;instanceTechniques.test;variant techniques display even when the model has no extra techniques;1.9898;ms;OK;preuves/node3/instanceTechniques.test.tap;marche-12d-sources.zip
+node3;Régression;Node;instanceTechniques.test;variant and model techniques are deduplicated and retain instance progress;0.2053;ms;OK;preuves/node3/instanceTechniques.test.tap;marche-12d-sources.zip
+node3;Régression;Node;lot10bLateResponse.test;B4 · Client marketStore · Réponse tardive non avortée sur bascule A -> B -> A sans vider les préférences;9.3039;ms;OK;preuves/node3/lot10bLateResponse.test.tap;marche-12d-sources.zip
+node3;Régression;Node;lot10cC1LateSearch.test;C1 · Une réponse de recherche/filtre tardive non avortée est ignorée après changement de critères;9.4891;ms;OK;preuves/node3/lot10cC1LateSearch.test.tap;marche-12d-sources.zip
+node3;Régression;Node;market.test;balance hides zero locked gold;0.9756;ms;OK;preuves/node3/market.test.tap;marche-12d-sources.zip
+node3;Régression;Node;market.test;exact bigint balance and price bounds never round via Number;0.2716;ms;OK;preuves/node3/market.test.tap;marche-12d-sources.zip
+node3;Régression;Node;market.test;sortMarketCards orders by rarity DESC, Full Art, Foil, Prismatic, modelId ASC with missing rarity last;0.7693;ms;OK;preuves/node3/market.test.tap;marche-12d-sources.zip
+node3;Régression;Node;market.test;buildMarketAdsQuery transmits public filters only on MARKET and strips prices on TRADE;0.5068;ms;OK;preuves/node3/market.test.tap;marche-12d-sources.zip
+node3;Régression;Node;market.test;monotone clock sync and countdown transitions across scheduled, active, and decision;0.3324;ms;OK;preuves/node3/market.test.tap;marche-12d-sources.zip
+node3;Régression;Node;market.test;alert key extraction distinguishes new outbids and offer transitions without relying on ad version;0.3442;ms;OK;preuves/node3/market.test.tap;marche-12d-sources.zip
+node3;Régression;Node;market.test;sessionStorage prefs and localStorage read markers are strictly isolated per account;1.0462;ms;OK;preuves/node3/market.test.tap;marche-12d-sources.zip
+node3;Régression;Node;market12d.test;D01 same numeric ID has independent ranks;1.4336;ms;OK;preuves/node3/market12d.test.tap;marche-12d-sources.zip
+node3;Régression;Node;market12d.test;D02 visible quantity is counted in full;0.225;ms;OK;preuves/node3/market12d.test.tap;marche-12d-sources.zip
+node3;Régression;Node;market12d.test;D02 existing amount is replaceable and delayed units can be offered;0.2555;ms;OK;preuves/node3/market12d.test.tap;marche-12d-sources.zip
+node3;Régression;Node;market12d.test;D02 exact wishes and distinct key ceiling;0.3106;ms;OK;preuves/node3/market12d.test.tap;marche-12d-sources.zip
+node3;Régression;Node;marketMutation.test;R3 · départ avant accusé, résolution tardive {ok:true}, brouillon intact effacé et pas de bascule forcée;8.8233;ms;OK;preuves/node3/marketMutation.test.tap;marche-12d-sources.zip
+node3;Régression;Node;marketMutation.test;R3 · départ puis remontage AVANT réponse : la nouvelle instance résout son état dès réception de l’accusé;1.3199;ms;OK;preuves/node3/marketMutation.test.tap;marche-12d-sources.zip
+node3;Régression;Node;marketMutation.test;R3 · aller-retour A -> B -> A pendant l’envoi : isolation stricte des comptes et stockages;1.2334;ms;OK;preuves/node3/marketMutation.test.tap;marche-12d-sources.zip
+node3;Régression;Node;marketMutation.test;R3 · ne jamais effacer une commande plus récente ni un brouillon modifié depuis l’envoi;1.2608;ms;OK;preuves/node3/marketMutation.test.tap;marche-12d-sources.zip
+node3;Régression;Node;marketMutation.test;R3 · refus certain (409), perte de réponse avec rechargement/rejeu identique et expiration;2.6003;ms;OK;preuves/node3/marketMutation.test.tap;marche-12d-sources.zip
+node3;Régression;Node;marketMutation.test;R3 · modification des souhaits et annulation vendeur : accusé tardif consommé et purge locale;2.4462;ms;OK;preuves/node3/marketMutation.test.tap;marche-12d-sources.zip
+node3;Régression;Node;marketMutation.test;A06 · perte de réponse (stockage normal), remontage sans auto-renvoi, rejeu identique et A->B->A;1.7809;ms;OK;preuves/node3/marketMutation.test.tap;marche-12d-sources.zip
+node3;Régression;Node;marketMutation.test;A06 · perte de réponse (stockage quota), remontage sans auto-renvoi, rejeu identique et A->B->A;1.0722;ms;OK;preuves/node3/marketMutation.test.tap;marche-12d-sources.zip
+node3;Régression;Node;marketMutation.test;A06 · perte de réponse (stockage interdit), remontage sans auto-renvoi, rejeu identique et A->B->A;1.2799;ms;OK;preuves/node3/marketMutation.test.tap;marche-12d-sources.zip
+node3;Régression;Node;marketMutation.test;A06 · jamais d’ancienne intention persistée, clé corps/enveloppe, anti-résurrection et 5 issues distinctes;1.8924;ms;OK;preuves/node3/marketMutation.test.tap;marche-12d-sources.zip
+node3;Régression;Node;marketMutation.test;A07 · lecture/suppression/vérification momentanément illisibles : succès, refus certain, nettoyage différé et A->B->A;2.3265;ms;OK;preuves/node3/marketMutation.test.tap;marche-12d-sources.zip
+node3;Régression;Node;marketMutation.test;Lot 08 · distinction stricte des routes d’échange et refus d’offre non terminal (ne jamais purger sur /reject);38.6644;ms;OK;preuves/node3/marketMutation.test.tap;marche-12d-sources.zip
+node3;Régression;Node;marketRealtime12cReprise.test;12C reprise C14 client chain: explicit duplicate event, stale-version event, resync and unique v2 notice ack;1287.9505;ms;OK;preuves/node3/marketRealtime12cReprise.test.tap;marche-12d-sources.zip
+node3;Régression;Node;marketSync.test;D1 · Dédupliquer deux pages qui se chevauchent après reconstruction;7.8123;ms;OK;preuves/node3/marketSync.test.tap;marche-12d-sources.zip
+node3;Régression;Node;marketSync.test;D2 · Un détail encore autorisé reste ouvert au passage en décision;2.1248;ms;OK;preuves/node3/marketSync.test.tap;marche-12d-sources.zip
+node3;Régression;Node;marketSync.test;D3 · Une synchronisation couvre aussi la troisième page affichée;4.3551;ms;OK;preuves/node3/marketSync.test.tap;marche-12d-sources.zip
+node3;Régression;Node;marketSync.test;D4 · Une ancienne page ne restaure pas une annonce purgée;0.987;ms;OK;preuves/node3/marketSync.test.tap;marche-12d-sources.zip
+node3;Régression;Node;marketSync.test;D5 · Une ancienne synchronisation ne remplace pas la version 3 par la 2;1.2165;ms;OK;preuves/node3/marketSync.test.tap;marche-12d-sources.zip
+node3;Régression;Node;marketSync.test;D4 · purge après réception puis nouvelle lecture autorisée;0.8139;ms;OK;preuves/node3/marketSync.test.tap;marche-12d-sources.zip
+node3;Régression;Node;marketSync.test;D5 · versions exactes, phase et favori à version égale;1.1089;ms;OK;preuves/node3/marketSync.test.tap;marche-12d-sources.zip
+node3;Régression;Node;marketSync.test;Rang puis sortie de filtre sans perte de droits;1.4238;ms;OK;preuves/node3/marketSync.test.tap;marche-12d-sources.zip
+node3;Régression;Node;marketSync.test;D2 · relecture avant le détail, phase calculée à version stable;9.0381;ms;OK;preuves/node3/marketSync.test.tap;marche-12d-sources.zip
+node3;Régression;Node;marketSync.test;D5 · réponses dans l’ordre et lecture du compte précédent;1.6254;ms;OK;preuves/node3/marketSync.test.tap;marche-12d-sources.zip
+node3;Régression;Node;marketSync.test;Bornes simultanées et reprise automatique après incident;2.2327;ms;OK;preuves/node3/marketSync.test.tap;marche-12d-sources.zip
+node3;Régression;Node;marketSync.test;Favori sans révision métier et réponse après aller-retour du compte;1.8692;ms;OK;preuves/node3/marketSync.test.tap;marche-12d-sources.zip
+node3;Régression;Node;marketSync.test;Page sans nouvel identifiant puis continuation;1.0151;ms;OK;preuves/node3/marketSync.test.tap;marche-12d-sources.zip
+node3;Régression;Node;marketSync.test;R1 · Grille publique vide découvre la nouvelle annonce après publication (MARKET -> MY_ADS -> MARKET);1.3087;ms;OK;preuves/node3/marketSync.test.tap;marche-12d-sources.zip
+node3;Régression;Node;marketSync.test;R1 · Grille personnelle paginée triée et erreur de lecture isolée après succès de publication;1.173;ms;OK;preuves/node3/marketSync.test.tap;marche-12d-sources.zip
+node3;Régression;Node;marketSync.test;R1 · Grille publique filtrée 3 pages : publication incluse signale le renouvellement, publication exclue ignorée, pas de doublon;3.2692;ms;OK;preuves/node3/marketSync.test.tap;marche-12d-sources.zip
+node3;Régression;Node;marketSync.test;R2 · Actualisation non destructive de la grille masquée (pages, ancre, défilement, filtres et tri conservés);1.6819;ms;OK;preuves/node3/marketSync.test.tap;marche-12d-sources.zip
+node3;Régression;Node;marketSync.test;U07/U15 · isolation de saisie par compte et annonce, Mes offres déjà chargé actualisé après enchère sans détruire MARKET;2.8273;ms;OK;preuves/node3/marketSync.test.tap;marche-12d-sources.zip
+node3;Régression;Node;marketSync.test;U14 · décision vendeur tardive (accept/reject) ferme proprement sans faux avis de perte de droits;0.649;ms;OK;preuves/node3/marketSync.test.tap;marche-12d-sources.zip
+node3;Régression;Node;marketSync.test;X12/X16 · priorité de la modale de concurrence sur la fermeture générique, Mes offres actualisé et refus d’offre non terminal;1.039;ms;OK;preuves/node3/marketSync.test.tap;marche-12d-sources.zip
+node3;Régression;Node;marketTechniques12c.test;12C family and technique query parameters are emitted on MARKET only;1.1465;ms;OK;preuves/node3/marketTechniques12c.test.tap;marche-12d-sources.zip
+node3;Régression;Node;marketTechniques12c.test;12C versioned v2 notices format technique auctions, pure technique trades, and mixed lots while preserving v1 player notices;0.8462;ms;OK;preuves/node3/marketTechniques12c.test.tap;marche-12d-sources.zip
+node3;Régression;Node;placement.test;direct replacement removes the source and the displaced copy;1.8113;ms;OK;preuves/node3/placement.test.tap;marche-12d-sources.zip
+node3;Régression;Node;placement.test;swap only checks the dragged copy and can displace an incompatible keeper;0.2204;ms;OK;preuves/node3/placement.test.tap;marche-12d-sources.zip
+node3;Régression;Node;placement.test;virtual removal, adjacency, cancellation and stable dirty state;0.3991;ms;OK;preuves/node3/placement.test.tap;marche-12d-sources.zip
+node3;Régression;Node;profileInit.test;anonymous/null session triggers zero initialization requests;3.2971;ms;OK;preuves/node3/profileInit.test.tap;marche-12d-sources.zip
+node3;Régression;Node;profileInit.test;single initialization per account, deduplicates concurrent calls, no re-POST on repeated navigation;2.3461;ms;OK;preuves/node3/profileInit.test.tap;marche-12d-sources.zip
+node3;Régression;Node;profileInit.test;"failure stops without auto-retry loop or fake balance; explicit forceRetry recovers cleanly";0.6804;ms;OK;preuves/node3/profileInit.test.tap;marche-12d-sources.zip
+node3;Régression;Node;profileInit.test;account switch A -> B -> A ignores non-aborted late response from old session A;0.7012;ms;OK;preuves/node3/profileInit.test.tap;marche-12d-sources.zip
+node3;Régression;Node;profileInit.test;profile initialization rejects mismatched or absent account IDs and allows retry;0.9942;ms;OK;preuves/node3/profileInit.test.tap;marche-12d-sources.zip
+node3;Régression;Node;profileInit.test;unexpected AbortError for the current request permits retry, deliberate cancellation stays idle;0.6626;ms;OK;preuves/node3/profileInit.test.tap;marche-12d-sources.zip
+node3;Régression;Node;publication.test;Délai de remise en vente arrondi à la minute supérieure;2.7262;ms;OK;preuves/node3/publication.test.tap;marche-12d-sources.zip
+node3;Régression;Node;publication.test;P04 prix décimaux positifs exacts;0.2984;ms;OK;preuves/node3/publication.test.tap;marche-12d-sources.zip
+node3;Régression;Node;publication.test;P05 P06 édition, fusion, plafond et égalité stricte;1.9103;ms;OK;preuves/node3/publication.test.tap;marche-12d-sources.zip
+node3;Régression;Node;publication.test;P07 minuit, secondes et limites variables;5.1602;ms;OK;preuves/node3/publication.test.tap;marche-12d-sources.zip
+node3;Régression;Node;publication.test;R4 · Europe/Paris repli du 25 octobre 2026 (occurrence unique, double occurrence et restauration périmée);146.6328;ms;OK;preuves/node3/publication.test.tap;marche-12d-sources.zip
+node3;Régression;Node;publication.test;R4 · Europe/Paris saut du 29 mars 2026 à 02:30 refusé sans décalage silencieux;134.4913;ms;OK;preuves/node3/publication.test.tap;marche-12d-sources.zip
+node3;Régression;Node;publication.test;R4 · Cas ordinaire sous UTC et rejet hors plage;97.8025;ms;OK;preuves/node3/publication.test.tap;marche-12d-sources.zip
+node3;Régression;Node;realtime.test;Y03 · SSE parser handles split multi-byte UTF-8, multiple frames per chunk, CRLF and comments;2.4896;ms;OK;preuves/node3/realtime.test.tap;marche-12d-sources.zip
+node3;Régression;Node;realtime.test;Y01/Y03 · Bounded deduplicator, jittered backoff, and 401/403 no-loop policy;0.4632;ms;OK;preuves/node3/realtime.test.tap;marche-12d-sources.zip
+node3;Régression;Node;realtime.test;Y11 · Role-based notice formatting without username leaks and terminal refusal toast grouping;1.6884;ms;OK;preuves/node3/realtime.test.tap;marche-12d-sources.zip
+node3;Régression;Node;realtime.test;Y01 · Single SSE stream, no reconnect loop on 401/403, and A -> B -> A late response invalidation;3229.6342;ms;OK;preuves/node3/realtime.test.tap;marche-12d-sources.zip
+node3;Régression;Node;realtime.test;Y12/Y13 · Frozen recap subset ack, concurrent arrival preserved, ack retry only on presented IDs, cross-device sync;187.666;ms;OK;preuves/node3/realtime.test.tap;marche-12d-sources.zip
+node3;Régression;Node;realtime.test;Y04/Y15 · Coalesced burst updates in place without reordering, ignores stale versions, purges on access loss;188.4503;ms;OK;preuves/node3/realtime.test.tap;marche-12d-sources.zip
+node3;Régression;Node;realtime.test;Y10 · Storage helpers tolerate getItem and setItem failures;0.4239;ms;OK;preuves/node3/realtime.test.tap;marche-12d-sources.zip
+node3;Régression;Node;realtime.test;Y03/A09 · Subscription gap and repeated SSE loss outside Market;1054.3381;ms;OK;preuves/node3/realtime.test.tap;marche-12d-sources.zip
+node3;Régression;Node;realtime.test;Y13 · 101 notices in one recap, acknowledged in two batches with concurrent arrival preserved;47.1285;ms;OK;preuves/node3/realtime.test.tap;marche-12d-sources.zip
+node3;Régression;Node;realtime.test;A09b · Signal inventaire des éditeurs après reconnexion SSE dans le marché;483.2312;ms;OK;preuves/node3/realtime.test.tap;marche-12d-sources.zip
+node3;Régression;Node;realtime.test;Z11 · retry only the failed second batch and stop on account change;952.2365;ms;OK;preuves/node3/realtime.test.tap;marche-12d-sources.zip
+node3;Régression;Node;stockIntent.test;Lost response after commit retries the original intent only once;4.5508;ms;OK;preuves/node3/stockIntent.test.tap;marche-12d-sources.zip
+node3;Régression;Node;stockIntent.test;Unresolved credit survives retry, account isolation and definite conflict;0.7557;ms;OK;preuves/node3/stockIntent.test.tap;marche-12d-sources.zip
+node3;Régression;Node;stockSession.test;open switch;26.0512;ms;OK;preuves/node3/stockSession.test.tap;marche-12d-sources.zip
+node3;Régression;Node;stockSession.test;open logout;1.1749;ms;OK;preuves/node3/stockSession.test.tap;marche-12d-sources.zip
+node3;Régression;Node;stockSession.test;open before;1.2253;ms;OK;preuves/node3/stockSession.test.tap;marche-12d-sources.zip
+node3;Régression;Node;stockSession.test;open 401;1.351;ms;OK;preuves/node3/stockSession.test.tap;marche-12d-sources.zip
+node3;Régression;Node;stockSession.test;open renew;0.8382;ms;OK;preuves/node3/stockSession.test.tap;marche-12d-sources.zip
+node3;Régression;Node;stockSession.test;open business;0.7298;ms;OK;preuves/node3/stockSession.test.tap;marche-12d-sources.zip
+node3;Régression;Node;stockSession.test;open ABA;0.8453;ms;OK;preuves/node3/stockSession.test.tap;marche-12d-sources.zip
+node3;Régression;Node;stockSession.test;open ABA-loss;0.7094;ms;OK;preuves/node3/stockSession.test.tap;marche-12d-sources.zip
+node3;Régression;Node;stockSession.test;open forbidden;0.847;ms;OK;preuves/node3/stockSession.test.tap;marche-12d-sources.zip
+node3;Régression;Node;stockSession.test;learn switch;1.1111;ms;OK;preuves/node3/stockSession.test.tap;marche-12d-sources.zip
+node3;Régression;Node;stockSession.test;learn logout;0.6954;ms;OK;preuves/node3/stockSession.test.tap;marche-12d-sources.zip
+node3;Régression;Node;stockSession.test;learn before;0.7222;ms;OK;preuves/node3/stockSession.test.tap;marche-12d-sources.zip
+node3;Régression;Node;stockSession.test;learn 401;0.7196;ms;OK;preuves/node3/stockSession.test.tap;marche-12d-sources.zip
+node3;Régression;Node;stockSession.test;learn renew;0.446;ms;OK;preuves/node3/stockSession.test.tap;marche-12d-sources.zip
+node3;Régression;Node;stockSession.test;learn business;1.3448;ms;OK;preuves/node3/stockSession.test.tap;marche-12d-sources.zip
+node3;Régression;Node;stockSession.test;learn ABA;0.648;ms;OK;preuves/node3/stockSession.test.tap;marche-12d-sources.zip
+node3;Régression;Node;stockSession.test;learn ABA-loss;0.5805;ms;OK;preuves/node3/stockSession.test.tap;marche-12d-sources.zip
+node3;Régression;Node;stockSession.test;learn forbidden;0.554;ms;OK;preuves/node3/stockSession.test.tap;marche-12d-sources.zip
+node3;Régression;Node;stockViews.test;learning B success;42.949;ms;OK;preuves/node3/stockViews.test.tap;marche-12d-sources.zip
+node3;Régression;Node;stockViews.test;learning B error;5.6221;ms;OK;preuves/node3/stockViews.test.tap;marche-12d-sources.zip
+node3;Régression;Node;stockViews.test;learning ABA success;3.7996;ms;OK;preuves/node3/stockViews.test.tap;marche-12d-sources.zip
+node3;Régression;Node;stockViews.test;learning ABA error;2.9889;ms;OK;preuves/node3/stockViews.test.tap;marche-12d-sources.zip
+node3;Régression;Node;stockViews.test;learning card success;3.5393;ms;OK;preuves/node3/stockViews.test.tap;marche-12d-sources.zip
+node3;Régression;Node;stockViews.test;learning card error;2.798;ms;OK;preuves/node3/stockViews.test.tap;marche-12d-sources.zip
+node3;Régression;Node;stockViews.test;opening B success;1.8495;ms;OK;preuves/node3/stockViews.test.tap;marche-12d-sources.zip
+node3;Régression;Node;stockViews.test;opening B error;1.9558;ms;OK;preuves/node3/stockViews.test.tap;marche-12d-sources.zip
+node3;Régression;Node;stockViews.test;opening ABA success;1.6253;ms;OK;preuves/node3/stockViews.test.tap;marche-12d-sources.zip
+node3;Régression;Node;stockViews.test;opening ABA error;1.4143;ms;OK;preuves/node3/stockViews.test.tap;marche-12d-sources.zip
+node3;Régression;Node;trade.test;X02 · 3 grilles ordonnées (VALIDATED/REJECTED/PENDING), offres personnelles en tête, auto-ouverture et repli manuel conservé;2.5569;ms;OK;preuves/node3/trade.test.tap;marche-12d-sources.zip
+node3;Régression;Node;trade.test;X05/X06 · identifiants > 2^53 exacts, découpage par paquets <= 16, délai autorisé en offre et motifs d’indisponibilité;0.5515;ms;OK;preuves/node3/trade.test.tap;marche-12d-sources.zip
+node3;Régression;Node;trade.test;X07/X08 · édition exige un changement d’ensemble d’exemplaires, séparation vérification en cours vs refus antérieur;0.4121;ms;OK;preuves/node3/trade.test.tap;marche-12d-sources.zip
+node3;Régression;Node;trade.test;X15 · description explicite de chaque action d’offre en attente sur le périmètre trades/{id};0.558;ms;OK;preuves/node3/trade.test.tap;marche-12d-sources.zip
+apres;D01,D02,D03;Session;Edge;trace.json;non mesuré;;OK;preuves/apres/trace.json;marche-12d-sources.zip
+avant;D01,D02,D03;Session;Edge;trace.json;non mesuré;;OK;preuves/avant/trace.json;marche-12d-sources.zip
+conflict1;D02,D04,D05;Session;Edge;trace.json;non mesuré;;OK;preuves/conflict1/trace.json;marche-12d-sources.zip
+delay1;D04;Session;Edge;trace.json;non mesuré;;OK;preuves/delay1/trace.json;marche-12d-sources.zip
+historic1;D03;Session;historic;trace.json;non mesuré;;OK;preuves/historic1/trace.json;marche-12d-sources.zip
+mixed1;D01,D02;Session;Edge;trace.json;non mesuré;;ECHEC;preuves/mixed1/trace.json;marche-12d-sources.zip
+mixed2;D01,D02,D04,D05;Session;Edge;trace.json;non mesuré;;OK;preuves/mixed2/trace.json;marche-12d-sources.zip
+notices1;D04;Session;Edge;trace.json;non mesuré;;OK;preuves/notices1/trace.json;marche-12d-sources.zip
+offline1;D01,D02,D04;Session;Edge;trace.json;non mesuré;;ECHEC;preuves/offline1/trace.json;marche-12d-sources.zip
+oldpack1;D03;Session;oldpack;trace.json;non mesuré;;OK;preuves/oldpack1/trace.json;marche-12d-sources.zip
+opening1;12B;Session;opening;trace.json;non mesuré;;OK;preuves/opening1/trace.json;marche-12d-sources.zip
+pages1;D01,D03;Session;Edge;trace.json;non mesuré;;OK;preuves/pages1/trace.json;marche-12d-sources.zip
+player1;D01,D02,D05;Session;Edge;trace.json;non mesuré;;ECHEC;preuves/player1/trace.json;marche-12d-sources.zip
+player2;D05;Session;Edge;trace.json;non mesuré;;OK;preuves/player2/trace.json;marche-12d-sources.zip
+probe1;12B;Session;probe12c;trace.json;non mesuré;;OK;preuves/probe1/trace.json;marche-12d-sources.zip
+release1;D01,D03;Session;Edge;trace.json;non mesuré;;OK;preuves/release1/trace.json;marche-12d-sources.zip
+sale1;D01,D02;Session;Edge;trace.json;non mesuré;;ECHEC;preuves/sale1/trace.json;marche-12d-sources.zip
+sale2;D03,D05;Session;Edge;trace.json;non mesuré;;OK;preuves/sale2/trace.json;marche-12d-sources.zip
+session1;D01,D02;Session;Edge;trace.json;non mesuré;;ECHEC;preuves/session1/trace.json;marche-12d-sources.zip
+session2;D01,D02;Session;Edge;trace.json;non mesuré;;ECHEC;preuves/session2/trace.json;marche-12d-sources.zip
+session3;D01,D03;Session;Edge;trace.json;non mesuré;;OK;preuves/session3/trace.json;marche-12d-sources.zip
+trade1;D01,D02;Session;Edge;trace.json;non mesuré;;ECHEC;preuves/trade1/trace.json;marche-12d-sources.zip
+trade2;D01,D02;Session;Edge;trace.json;non mesuré;;ECHEC;preuves/trade2/trace.json;marche-12d-sources.zip
+trade3;D05;Session;Edge;trace.json;non mesuré;;OK;preuves/trade3/trace.json;marche-12d-sources.zip
+winner1;D05;Session;Edge;trace.json;non mesuré;;OK;preuves/winner1/trace.json;marche-12d-sources.zip
+withdraw1;D01,D02;Session;Edge;trace.json;non mesuré;;OK;preuves/withdraw1/trace.json;marche-12d-sources.zip

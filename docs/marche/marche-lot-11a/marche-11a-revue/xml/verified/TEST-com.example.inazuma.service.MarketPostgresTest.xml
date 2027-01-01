@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.inazuma.service.MarketPostgresTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-28T19:40:04.138Z" hostname="&lt;LOCAL_HOST&gt;" time="16.768">
+  <properties/>
+  <testcase name="destructionAndFusion" classname="com.example.inazuma.service.MarketPostgresTest" time="0.722"/>
+  <testcase name="concurrentUniqueness" classname="com.example.inazuma.service.MarketPostgresTest" time="0.892"/>
+  <testcase name="setsAndCleanup" classname="com.example.inazuma.service.MarketPostgresTest" time="0.827"/>
+  <testcase name="concurrentBackfill" classname="com.example.inazuma.service.MarketPostgresTest" time="2.297"/>
+  <testcase name="balancesAndRollbackGuard" classname="com.example.inazuma.service.MarketPostgresTest" time="0.714"/>
+  <testcase name="installationsAndCleanRollback" classname="com.example.inazuma.service.MarketPostgresTest" time="3.433"/>
+  <testcase name="plans" classname="com.example.inazuma.service.MarketPostgresTest" time="3.756"/>
+  <testcase name="specializationAndDates" classname="com.example.inazuma.service.MarketPostgresTest" time="0.702"/>
+  <testcase name="atomicFailures" classname="com.example.inazuma.service.MarketPostgresTest" time="1.044"/>
+  <testcase name="ownersAndPlacements" classname="com.example.inazuma.service.MarketPostgresTest" time="0.802"/>
+  <testcase name="privateObjectsAndIndependentRollbackGuards" classname="com.example.inazuma.service.MarketPostgresTest" time="0.848"/>
+  <testcase name="effectiveRoles" classname="com.example.inazuma.service.MarketPostgresTest" time="0.73"/>
+  <system-out><![CDATA[SELECT id FROM ad WHERE state_id=1 ORDER BY begin_at,id LIMIT 30
+Limit  (cost=0.28..3.32 rows=30 width=16) (actual time=0.084..0.093 rows=30 loops=1)
+  Buffers: shared hit=4
+  ->  Index Only Scan using ad_start on ad  (cost=0.28..405.40 rows=4000 width=16) (actual time=0.084..0.090 rows=30 loops=1)
+        Heap Fetches: 30
+        Buffers: shared hit=4
+Planning:
+  Buffers: shared hit=61
+Planning Time: 2.593 ms
+Execution Time: 0.105 ms
+SELECT id FROM ad WHERE state_id=2 ORDER BY end_at,id LIMIT 30
+Limit  (cost=0.28..3.32 rows=30 width=16) (actual time=0.009..0.017 rows=30 loops=1)
+  Buffers: shared hit=4
+  ->  Index Only Scan using ad_end on ad  (cost=0.28..405.40 rows=4000 width=16) (actual time=0.009..0.014 rows=30 loops=1)
+        Heap Fetches: 30
+        Buffers: shared hit=4
+Planning:
+  Buffers: shared hit=3
+Planning Time: 0.077 ms
+Execution Time: 0.026 ms
+SELECT id FROM ad WHERE state_id=3 ORDER BY decision_at,id LIMIT 30
+Limit  (cost=0.28..3.32 rows=30 width=16) (actual time=0.009..0.017 rows=30 loops=1)
+  Buffers: shared hit=4
+  ->  Index Only Scan using ad_decision on ad  (cost=0.28..405.40 rows=4000 width=16) (actual time=0.009..0.014 rows=30 loops=1)
+        Heap Fetches: 30
+        Buffers: shared hit=4
+Planning:
+  Buffers: shared hit=3
+Planning Time: 0.076 ms
+Execution Time: 0.025 ms
+SELECT id FROM ad WHERE user_id=md5('42')::uuid
+Index Only Scan using ad_seller on ad  (cost=0.29..8.30 rows=1 width=8) (actual time=0.006..0.007 rows=1 loops=1)
+  Index Cond: (user_id = 'a1d0c6e8-3f02-7327-d846-1063f4ac58a6'::uuid)
+  Heap Fetches: 1
+  Buffers: shared hit=3
+Planning:
+  Buffers: shared hit=3
+Planning Time: 0.083 ms
+Execution Time: 0.013 ms
+SELECT id FROM user_card WHERE user_id=md5('42')::uuid AND player_card_id=5000000001
+Index Only Scan using user_card_owned_model on user_card  (cost=0.29..8.30 rows=1 width=8) (actual time=0.065..0.066 rows=1 loops=1)
+  Index Cond: ((user_id = 'a1d0c6e8-3f02-7327-d846-1063f4ac58a6'::uuid) AND (player_card_id = '5000000001'::bigint))
+  Heap Fetches: 1
+  Buffers: shared hit=3
+Planning:
+  Buffers: shared hit=35
+Planning Time: 1.953 ms
+Execution Time: 0.072 ms
+SELECT auction_id FROM bid WHERE user_id=md5('6100')::uuid
+Index Only Scan using bid_participant on bid  (cost=0.28..8.30 rows=1 width=8) (actual time=0.062..0.063 rows=1 loops=1)
+  Index Cond: (user_id = '802a5fd4-efb3-6391-dfa8-f1991fd0f849'::uuid)
+  Heap Fetches: 1
+  Buffers: shared hit=3
+Planning:
+  Buffers: shared hit=31
+Planning Time: 1.855 ms
+Execution Time: 0.070 ms
+SELECT amount FROM bid WHERE auction_id=6100 ORDER BY amount DESC LIMIT 1
+Limit  (cost=0.28..8.30 rows=1 width=8) (actual time=0.007..0.008 rows=1 loops=1)
+  Buffers: shared hit=3
+  ->  Index Only Scan Backward using bid_auction_id_amount_key on bid  (cost=0.28..8.30 rows=1 width=8) (actual time=0.007..0.007 rows=1 loops=1)
+        Index Cond: (auction_id = 6100)
+        Heap Fetches: 1
+        Buffers: shared hit=3
+Planning:
+  Buffers: shared hit=7
+Planning Time: 0.076 ms
+Execution Time: 0.015 ms
+SELECT ad_id FROM trade_offer WHERE user_id=md5('42')::uuid
+Index Only Scan using trade_offer_author on trade_offer  (cost=0.28..8.30 rows=1 width=8) (actual time=0.115..0.116 rows=1 loops=1)
+  Index Cond: (user_id = 'a1d0c6e8-3f02-7327-d846-1063f4ac58a6'::uuid)
+  Heap Fetches: 1
+  Buffers: shared hit=3
+Planning:
+  Buffers: shared hit=39
+Planning Time: 2.354 ms
+Execution Time: 0.123 ms
+SELECT id FROM trade_offer WHERE ad_id=42 AND state_id=1 ORDER BY id
+Index Only Scan using trade_offer_decision on trade_offer  (cost=0.28..8.30 rows=1 width=8) (actual time=0.006..0.007 rows=1 loops=1)
+  Index Cond: ((ad_id = 42) AND (state_id = 1))
+  Heap Fetches: 1
+  Buffers: shared hit=3
+Planning:
+  Buffers: shared hit=28
+Planning Time: 0.140 ms
+Execution Time: 0.013 ms
+SELECT trade_offer_id FROM to_form WHERE user_card_id=142
+Index Only Scan using to_form_card on to_form  (cost=0.28..8.30 rows=1 width=8) (actual time=0.068..0.069 rows=1 loops=1)
+  Index Cond: (user_card_id = 142)
+  Heap Fetches: 1
+  Buffers: shared hit=3
+Planning:
+  Buffers: shared hit=24
+Planning Time: 1.456 ms
+Execution Time: 0.076 ms
+SELECT ad_id FROM to_sell WHERE user_card_id=6200
+Index Scan using to_sell_user_card_id_key on to_sell  (cost=0.28..8.30 rows=1 width=8) (actual time=0.005..0.006 rows=1 loops=1)
+  Index Cond: (user_card_id = 6200)
+  Buffers: shared hit=3
+Planning:
+  Buffers: shared hit=24
+Planning Time: 1.388 ms
+Execution Time: 0.013 ms
+SELECT count(*) FROM favorite_ad WHERE ad_id=42
+Aggregate  (cost=8.30..8.31 rows=1 width=8) (actual time=0.070..0.071 rows=1 loops=1)
+  Buffers: shared hit=3
+  ->  Index Only Scan using favorite_ad_count on favorite_ad  (cost=0.29..8.30 rows=1 width=0) (actual time=0.067..0.068 rows=1 loops=1)
+        Index Cond: (ad_id = 42)
+        Heap Fetches: 1
+        Buffers: shared hit=3
+Planning:
+  Buffers: shared hit=27
+Planning Time: 1.411 ms
+Execution Time: 0.083 ms
+SELECT id FROM market_notification WHERE user_id=md5('42')::uuid ORDER BY created_at,id
+Index Only Scan using market_notification_recipient on market_notification  (cost=0.29..8.30 rows=1 width=16) (actual time=0.066..0.067 rows=1 loops=1)
+  Index Cond: (user_id = 'a1d0c6e8-3f02-7327-d846-1063f4ac58a6'::uuid)
+  Heap Fetches: 1
+  Buffers: shared hit=3
+Planning:
+  Buffers: shared hit=44
+Planning Time: 2.293 ms
+Execution Time: 0.075 ms
+SELECT id FROM market_notification ORDER BY created_at LIMIT 30
+Limit  (cost=0.29..1.44 rows=30 width=16) (actual time=0.013..0.022 rows=30 loops=1)
+  Buffers: shared hit=3
+  ->  Index Scan using market_notification_expiry on market_notification  (cost=0.29..460.29 rows=12000 width=16) (actual time=0.012..0.018 rows=30 loops=1)
+        Buffers: shared hit=3
+Planning Time: 0.068 ms
+Execution Time: 0.029 ms
+SELECT operation_id FROM market_command ORDER BY expires_at LIMIT 30
+Limit  (cost=0.29..1.40 rows=30 width=24) (actual time=0.010..0.019 rows=30 loops=1)
+  Buffers: shared hit=3
+  ->  Index Scan using market_command_expiry on market_command  (cost=0.29..447.29 rows=12000 width=24) (actual time=0.010..0.016 rows=30 loops=1)
+        Buffers: shared hit=3
+Planning:
+  Buffers: shared hit=24
+Planning Time: 1.358 ms
+Execution Time: 0.028 ms
+SELECT ad_id FROM ad_auction ORDER BY coalesce(current_price,starting_price) LIMIT 30
+Limit  (cost=282.21..282.28 rows=30 width=16) (actual time=1.883..1.887 rows=30 loops=1)
+  Buffers: shared hit=45
+  ->  Sort  (cost=282.21..297.21 rows=6000 width=16) (actual time=1.883..1.885 rows=30 loops=1)
+        Sort Key: (COALESCE(current_price, starting_price))
+        Sort Method: top-N heapsort  Memory: 26kB
+        Buffers: shared hit=45
+        ->  Seq Scan on ad_auction  (cost=0.00..105.00 rows=6000 width=16) (actual time=0.010..0.921 rows=6000 loops=1)
+              Buffers: shared hit=45
+Planning:
+  Buffers: shared hit=20
+Planning Time: 1.035 ms
+Execution Time: 1.899 ms
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

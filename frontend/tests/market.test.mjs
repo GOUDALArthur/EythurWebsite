@@ -32,6 +32,11 @@ function memoryStorage() {
   };
 }
 
+test('balance hides zero locked gold', () => {
+  assert.equal(formatMarketBalance('70000', '0'), '70\u202F000');
+  assert.equal(formatMarketBalance('0', '0'), '0');
+});
+
 test('exact bigint balance and price bounds never round via Number', () => {
   assert.equal(formatExactAmount('9007199254740993'), '9\u202F007\u202F199\u202F254\u202F740\u202F993');
   assert.equal(

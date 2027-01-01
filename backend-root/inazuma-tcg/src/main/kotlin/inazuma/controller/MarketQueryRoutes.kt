@@ -39,15 +39,21 @@ private fun Parameters.parseFilter(): MarketFilter {
     val type = get("type")?.takeIf { it.isNotEmpty() }?.let { raw ->
         MarketType.entries.firstOrNull { it.name == raw } ?: invalid()
     }
+    val family = get("family")?.takeIf { it.isNotEmpty() }?.let { raw ->
+        MarketFamily.entries.firstOrNull { it.name == raw } ?: invalid()
+    }
     val ownership = get("ownership")?.takeIf { it.isNotEmpty() }?.let { raw ->
         MarketOwnership.entries.firstOrNull { it.name == raw } ?: invalid()
     }
     return MarketFilter(
         type = type,
+        family = family,
         minPrice = positiveOpt("minPrice"),
         maxPrice = positiveOpt("maxPrice"),
         modelId = positiveOpt("modelId"),
-        playerIds = positiveList("playerIds"),
+        techniqueCardId = positiveOpt("techniqueCardId"),
+        techniqueId = positiveOpt("techniqueId"),
+        techniqueTypeIds = positiveList("techniqueTypeIds"),
         teamIds = positiveList("teamIds"),
         positionIds = positiveList("positionIds"),
         elementIds = positiveList("elementIds"),
@@ -79,8 +85,9 @@ internal fun Route.marketQueryRoutes(query: MarketQueryService) {
                 val params = call.request.queryParameters
                 val allowed = setOf(
                     "ids", "tab", "sort", "limit", "cursor", "anchor", "neighbors",
-                    "type", "minPrice", "maxPrice", "modelId",
-                    "playerIds", "teamIds", "positionIds", "elementIds", "rarityIds", "expansionIds",
+                    "type", "family", "minPrice", "maxPrice", "modelId",
+                    "techniqueCardId", "techniqueId", "techniqueTypeIds",
+                    "teamIds", "positionIds", "elementIds", "rarityIds", "expansionIds",
                     "isFoil", "isPrismatic", "isFullArt", "isUpgraded", "isMaxed", "ownership"
                 )
                 if (params.names().any { it !in allowed }) invalid()

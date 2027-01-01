@@ -30,6 +30,19 @@ const type = computed(() => {
   return techniqueTypeStore.getTechniqueType(technique.value.typeId);
 });
 
+const elementIconUrl = computed(() => getImageUrl(element.value?.imageUrl));
+const typeIconUrl = computed(() => getImageUrl(type.value?.imageUrl));
+const elementIconFailed = ref(false);
+const typeIconFailed = ref(false);
+
+watch(elementIconUrl, () => {
+  elementIconFailed.value = false;
+});
+
+watch(typeIconUrl, () => {
+  typeIconFailed.value = false;
+});
+
 const techniqueBadges = computed(() => {
   const current = technique.value;
   if (!current) return [];
@@ -124,10 +137,21 @@ watch([titleRef, () => technique.value?.name], ([element], _, onCleanup) => {
 
       <div class="flex justify-between items-center gap-1 bg-black/40 p-1 rounded relative z-10 border border-white/10 shadow-sm">
         <img
-          :src="element.imageUrl"
+          v-if="elementIconUrl && !elementIconFailed"
+          :src="elementIconUrl"
           :alt="element.label"
           class="w-3.5 h-3.5 shrink-0 object-contain drop-shadow-md"
+          @error="elementIconFailed = true"
         />
+        <span
+          v-else
+          data-testid="technique-element-fallback"
+          :title="element.label"
+          :aria-label="element.label"
+          class="inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full border border-white/30 bg-gray-800/90 text-[8px] font-black leading-none text-white"
+        >
+          {{ element.label.slice(0, 1).toUpperCase() }}
+        </span>
         <span
           ref="titleRef"
           class="flex-1 min-w-0 font-bold text-[10px] text-center truncate"
@@ -135,10 +159,21 @@ watch([titleRef, () => technique.value?.name], ([element], _, onCleanup) => {
           {{ technique.name }}
         </span>
         <img
-          :src="type.imageUrl"
+          v-if="typeIconUrl && !typeIconFailed"
+          :src="typeIconUrl"
           :alt="type.label"
           class="w-3.5 h-3.5 shrink-0 object-contain drop-shadow-md"
+          @error="typeIconFailed = true"
         />
+        <span
+          v-else
+          data-testid="technique-type-fallback"
+          :title="type.label"
+          :aria-label="type.label"
+          class="inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full border border-white/30 bg-gray-800/90 text-[8px] font-black leading-none text-white"
+        >
+          {{ type.label.slice(0, 1).toUpperCase() }}
+        </span>
       </div>
 
       <div class="w-full h-32 relative z-0"></div>

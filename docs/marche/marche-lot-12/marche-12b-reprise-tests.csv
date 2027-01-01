@@ -1,0 +1,736 @@
+﻿passage;scénario;catégorie;suite;durée;unité;statut;preuve
+avant;open switch;Node 24;before;25.7428;ms;ECHEC;preuves/avant/before.tap
+avant;open logout;Node 24;before;1.175;ms;OK;preuves/avant/before.tap
+avant;open before;Node 24;before;0.7336;ms;ECHEC;preuves/avant/before.tap
+avant;open 401;Node 24;before;0.6581;ms;ECHEC;preuves/avant/before.tap
+avant;open renew;Node 24;before;0.582;ms;OK;preuves/avant/before.tap
+avant;open business;Node 24;before;0.6135;ms;OK;preuves/avant/before.tap
+avant;open ABA;Node 24;before;0.5959;ms;ECHEC;preuves/avant/before.tap
+avant;learn switch;Node 24;before;0.5944;ms;ECHEC;preuves/avant/before.tap
+avant;learn logout;Node 24;before;0.85;ms;OK;preuves/avant/before.tap
+avant;learn before;Node 24;before;0.723;ms;ECHEC;preuves/avant/before.tap
+avant;learn 401;Node 24;before;0.7469;ms;ECHEC;preuves/avant/before.tap
+avant;learn renew;Node 24;before;0.3209;ms;OK;preuves/avant/before.tap
+avant;learn business;Node 24;before;0.3127;ms;OK;preuves/avant/before.tap
+avant;learn ABA;Node 24;before;0.3389;ms;ECHEC;preuves/avant/before.tap
+temoin18;open switch;Node 24;baseline18;32.2776;ms;ECHEC;preuves/temoin18/baseline18.tap
+temoin18;open logout;Node 24;baseline18;0.9335;ms;ECHEC;preuves/temoin18/baseline18.tap
+temoin18;open before;Node 24;baseline18;0.9536;ms;ECHEC;preuves/temoin18/baseline18.tap
+temoin18;open 401;Node 24;baseline18;1.0015;ms;ECHEC;preuves/temoin18/baseline18.tap
+temoin18;open renew;Node 24;baseline18;0.9552;ms;OK;preuves/temoin18/baseline18.tap
+temoin18;open business;Node 24;baseline18;0.7356;ms;OK;preuves/temoin18/baseline18.tap
+temoin18;open ABA;Node 24;baseline18;0.7368;ms;ECHEC;preuves/temoin18/baseline18.tap
+temoin18;open ABA-loss;Node 24;baseline18;0.8066;ms;ECHEC;preuves/temoin18/baseline18.tap
+temoin18;open forbidden;Node 24;baseline18;1.4758;ms;OK;preuves/temoin18/baseline18.tap
+temoin18;learn switch;Node 24;baseline18;0.7786;ms;ECHEC;preuves/temoin18/baseline18.tap
+temoin18;learn logout;Node 24;baseline18;0.5156;ms;ECHEC;preuves/temoin18/baseline18.tap
+temoin18;learn before;Node 24;baseline18;0.4883;ms;ECHEC;preuves/temoin18/baseline18.tap
+temoin18;learn 401;Node 24;baseline18;0.4562;ms;ECHEC;preuves/temoin18/baseline18.tap
+temoin18;learn renew;Node 24;baseline18;0.452;ms;OK;preuves/temoin18/baseline18.tap
+temoin18;learn business;Node 24;baseline18;0.3589;ms;OK;preuves/temoin18/baseline18.tap
+temoin18;learn ABA;Node 24;baseline18;0.5188;ms;ECHEC;preuves/temoin18/baseline18.tap
+temoin18;learn ABA-loss;Node 24;baseline18;0.4459;ms;ECHEC;preuves/temoin18/baseline18.tap
+temoin18;learn forbidden;Node 24;baseline18;0.7204;ms;OK;preuves/temoin18/baseline18.tap
+intermediaire;open switch;Node 24;after;26.428;ms;OK;preuves/intermediaire/after.tap
+intermediaire;open logout;Node 24;after;1.0185;ms;OK;preuves/intermediaire/after.tap
+intermediaire;open before;Node 24;after;0.7876;ms;OK;preuves/intermediaire/after.tap
+intermediaire;open 401;Node 24;after;0.961;ms;OK;preuves/intermediaire/after.tap
+intermediaire;open renew;Node 24;after;0.6996;ms;OK;preuves/intermediaire/after.tap
+intermediaire;open business;Node 24;after;0.6556;ms;OK;preuves/intermediaire/after.tap
+intermediaire;open ABA;Node 24;after;0.6323;ms;OK;preuves/intermediaire/after.tap
+intermediaire;learn switch;Node 24;after;0.5944;ms;OK;preuves/intermediaire/after.tap
+intermediaire;learn logout;Node 24;after;0.6073;ms;OK;preuves/intermediaire/after.tap
+intermediaire;learn before;Node 24;after;0.8954;ms;OK;preuves/intermediaire/after.tap
+intermediaire;learn 401;Node 24;after;1.2816;ms;OK;preuves/intermediaire/after.tap
+intermediaire;learn renew;Node 24;after;0.3185;ms;OK;preuves/intermediaire/after.tap
+intermediaire;learn business;Node 24;after;0.3041;ms;OK;preuves/intermediaire/after.tap
+intermediaire;learn ABA;Node 24;after;0.5177;ms;OK;preuves/intermediaire/after.tap
+renforce;open switch;Node 24;new;35.8959;ms;OK;preuves/renforce/new.tap
+renforce;open logout;Node 24;new;1.4078;ms;OK;preuves/renforce/new.tap
+renforce;open before;Node 24;new;1.2037;ms;OK;preuves/renforce/new.tap
+renforce;open 401;Node 24;new;1.5011;ms;OK;preuves/renforce/new.tap
+renforce;open renew;Node 24;new;1.1038;ms;OK;preuves/renforce/new.tap
+renforce;open business;Node 24;new;0.7255;ms;OK;preuves/renforce/new.tap
+renforce;open ABA;Node 24;new;0.677;ms;OK;preuves/renforce/new.tap
+renforce;open ABA-loss;Node 24;new;0.6567;ms;OK;preuves/renforce/new.tap
+renforce;open forbidden;Node 24;new;1.374;ms;OK;preuves/renforce/new.tap
+renforce;learn switch;Node 24;new;1.2256;ms;OK;preuves/renforce/new.tap
+renforce;learn logout;Node 24;new;1.5757;ms;OK;preuves/renforce/new.tap
+renforce;learn before;Node 24;new;0.8284;ms;OK;preuves/renforce/new.tap
+renforce;learn 401;Node 24;new;0.7574;ms;OK;preuves/renforce/new.tap
+renforce;learn renew;Node 24;new;0.4162;ms;OK;preuves/renforce/new.tap
+renforce;learn business;Node 24;new;0.3487;ms;OK;preuves/renforce/new.tap
+renforce;learn ABA;Node 24;new;0.7014;ms;OK;preuves/renforce/new.tap
+renforce;learn ABA-loss;Node 24;new;0.759;ms;OK;preuves/renforce/new.tap
+renforce;learn forbidden;Node 24;new;0.7385;ms;OK;preuves/renforce/new.tap
+essai-vues;learning B success;Node 24;views;55.8892;ms;OK;preuves/essai-vues/views.tap
+essai-vues;learning B error;Node 24;views;5.2005;ms;OK;preuves/essai-vues/views.tap
+essai-vues;learning ABA success;Node 24;views;4.0422;ms;OK;preuves/essai-vues/views.tap
+essai-vues;learning ABA error;Node 24;views;3.4318;ms;OK;preuves/essai-vues/views.tap
+essai-vues;learning card success;Node 24;views;3.7497;ms;OK;preuves/essai-vues/views.tap
+essai-vues;learning card error;Node 24;views;3.4226;ms;OK;preuves/essai-vues/views.tap
+essai-vues;opening B success;Node 24;views;2.7271;ms;ECHEC;preuves/essai-vues/views.tap
+essai-vues;opening B error;Node 24;views;4.1446;ms;ECHEC;preuves/essai-vues/views.tap
+essai-vues;opening ABA success;Node 24;views;2.2031;ms;ECHEC;preuves/essai-vues/views.tap
+essai-vues;opening ABA error;Node 24;views;2.2671;ms;ECHEC;preuves/essai-vues/views.tap
+node-final;U03 · prix de départ, 99 -> 104, 150 -> 158, pas configuré différent, > 2^53 et dépassement bigint;Node 24;final-auction.test;0.9947;ms;OK;preuves/node-final/final-auction.test.tap
+node-final;U04 · solde 100 000 (30 000 engagés -> 70 000), limites 70 000 / 70 001, entrées invalides et boutons −/+ aux bornes;Node 24;final-auction.test;0.7593;ms;OK;preuves/node-final/final-auction.test.tap
+node-final;U06 · préférence d’anonymat partagée par compte et verrouillage myAnonymous (y compris false) sans écraser la préférence globale;Node 24;final-auction.test;0.8201;ms;OK;preuves/node-final/final-auction.test.tap
+node-final;valide un flux nominal A et B complets avec disparition SQL et témoin C muet;Node 24;final-continuousAckCheck.test;2.4175;ms;OK;preuves/node-final/final-continuousAckCheck.test.tap
+node-final;échoue si l’ACK d’un acteur (A ou B) est manquant;Node 24;final-continuousAckCheck.test;1.231;ms;OK;preuves/node-final/final-continuousAckCheck.test.tap
+node-final;échoue si l’ACK porte un mauvais identifiant d’avis;Node 24;final-continuousAckCheck.test;0.4437;ms;OK;preuves/node-final/final-continuousAckCheck.test.tap
+node-final;échoue si la réponse HTTP d’ACK est en erreur ou si l’avis persiste en SQL;Node 24;final-continuousAckCheck.test;0.9746;ms;OK;preuves/node-final/final-continuousAckCheck.test.tap
+node-final;échoue si le témoin C reçoit un avis ou une trame SSE privée;Node 24;final-continuousAckCheck.test;0.493;ms;OK;preuves/node-final/final-continuousAckCheck.test.tap
+node-final;large ids survive response, route and request without rounding;Node 24;final-exactInteger.test;1.2867;ms;OK;preuves/node-final/final-exactInteger.test.tap
+node-final;Ordre total, égalités stables et absence de cumul artificiel;Node 24;final-fusion.test;1.1294;ms;OK;preuves/node-final/final-fusion.test.tap
+node-final;Éligibilité indépendante du stock, des favoris et de la progression;Node 24;final-fusion.test;0.1971;ms;OK;preuves/node-final/final-fusion.test.tap
+node-final;Le premier trou est comblé sans décaler les cartes suivantes;Node 24;final-fusion.test;0.6885;ms;OK;preuves/node-final/final-fusion.test.tap
+node-final;variant techniques display even when the model has no extra techniques;Node 24;final-instanceTechniques.test;1.6912;ms;OK;preuves/node-final/final-instanceTechniques.test.tap
+node-final;variant and model techniques are deduplicated and retain instance progress;Node 24;final-instanceTechniques.test;0.2048;ms;OK;preuves/node-final/final-instanceTechniques.test.tap
+node-final;B4 · Client marketStore · Réponse tardive non avortée sur bascule A -> B -> A sans vider les préférences;Node 24;final-lot10bLateResponse.test;11.6587;ms;OK;preuves/node-final/final-lot10bLateResponse.test.tap
+node-final;C1 · Une réponse de recherche/filtre tardive non avortée est ignorée après changement de critères;Node 24;final-lot10cC1LateSearch.test;10.1851;ms;OK;preuves/node-final/final-lot10cC1LateSearch.test.tap
+node-final;balance hides zero locked gold;Node 24;final-market.test;1.2823;ms;OK;preuves/node-final/final-market.test.tap
+node-final;exact bigint balance and price bounds never round via Number;Node 24;final-market.test;0.3267;ms;OK;preuves/node-final/final-market.test.tap
+node-final;sortMarketCards orders by rarity DESC, Full Art, Foil, Prismatic, modelId ASC with missing rarity last;Node 24;final-market.test;1.0688;ms;OK;preuves/node-final/final-market.test.tap
+node-final;buildMarketAdsQuery transmits public filters only on MARKET and strips prices on TRADE;Node 24;final-market.test;0.706;ms;OK;preuves/node-final/final-market.test.tap
+node-final;monotone clock sync and countdown transitions across scheduled, active, and decision;Node 24;final-market.test;0.5827;ms;OK;preuves/node-final/final-market.test.tap
+node-final;alert key extraction distinguishes new outbids and offer transitions without relying on ad version;Node 24;final-market.test;0.4714;ms;OK;preuves/node-final/final-market.test.tap
+node-final;sessionStorage prefs and localStorage read markers are strictly isolated per account;Node 24;final-market.test;1.3605;ms;OK;preuves/node-final/final-market.test.tap
+node-final;R3 · départ avant accusé, résolution tardive {ok:true}, brouillon intact effacé et pas de bascule forcée;Node 24;final-marketMutation.test;10.8149;ms;OK;preuves/node-final/final-marketMutation.test.tap
+node-final;R3 · départ puis remontage AVANT réponse : la nouvelle instance résout son état dès réception de l’accusé;Node 24;final-marketMutation.test;1.7572;ms;OK;preuves/node-final/final-marketMutation.test.tap
+node-final;R3 · aller-retour A -> B -> A pendant l’envoi : isolation stricte des comptes et stockages;Node 24;final-marketMutation.test;1.6095;ms;OK;preuves/node-final/final-marketMutation.test.tap
+node-final;R3 · ne jamais effacer une commande plus récente ni un brouillon modifié depuis l’envoi;Node 24;final-marketMutation.test;1.4766;ms;OK;preuves/node-final/final-marketMutation.test.tap
+node-final;R3 · refus certain (409), perte de réponse avec rechargement/rejeu identique et expiration;Node 24;final-marketMutation.test;3.2425;ms;OK;preuves/node-final/final-marketMutation.test.tap
+node-final;R3 · modification des souhaits et annulation vendeur : accusé tardif consommé et purge locale;Node 24;final-marketMutation.test;2.8156;ms;OK;preuves/node-final/final-marketMutation.test.tap
+node-final;A06 · perte de réponse (stockage normal), remontage sans auto-renvoi, rejeu identique et A->B->A;Node 24;final-marketMutation.test;1.7612;ms;OK;preuves/node-final/final-marketMutation.test.tap
+node-final;A06 · perte de réponse (stockage quota), remontage sans auto-renvoi, rejeu identique et A->B->A;Node 24;final-marketMutation.test;0.8321;ms;OK;preuves/node-final/final-marketMutation.test.tap
+node-final;A06 · perte de réponse (stockage interdit), remontage sans auto-renvoi, rejeu identique et A->B->A;Node 24;final-marketMutation.test;1.2708;ms;OK;preuves/node-final/final-marketMutation.test.tap
+node-final;A06 · jamais d’ancienne intention persistée, clé corps/enveloppe, anti-résurrection et 5 issues distinctes;Node 24;final-marketMutation.test;2.5008;ms;OK;preuves/node-final/final-marketMutation.test.tap
+node-final;A07 · lecture/suppression/vérification momentanément illisibles : succès, refus certain, nettoyage différé et A->B->A;Node 24;final-marketMutation.test;2.1295;ms;OK;preuves/node-final/final-marketMutation.test.tap
+node-final;Lot 08 · distinction stricte des routes d’échange et refus d’offre non terminal (ne jamais purger sur /reject);Node 24;final-marketMutation.test;19.5688;ms;OK;preuves/node-final/final-marketMutation.test.tap
+node-final;D1 · Dédupliquer deux pages qui se chevauchent après reconstruction;Node 24;final-marketSync.test;9.34;ms;OK;preuves/node-final/final-marketSync.test.tap
+node-final;D2 · Un détail encore autorisé reste ouvert au passage en décision;Node 24;final-marketSync.test;2.8495;ms;OK;preuves/node-final/final-marketSync.test.tap
+node-final;D3 · Une synchronisation couvre aussi la troisième page affichée;Node 24;final-marketSync.test;4.7683;ms;OK;preuves/node-final/final-marketSync.test.tap
+node-final;D4 · Une ancienne page ne restaure pas une annonce purgée;Node 24;final-marketSync.test;0.8551;ms;OK;preuves/node-final/final-marketSync.test.tap
+node-final;D5 · Une ancienne synchronisation ne remplace pas la version 3 par la 2;Node 24;final-marketSync.test;0.9867;ms;OK;preuves/node-final/final-marketSync.test.tap
+node-final;D4 · purge après réception puis nouvelle lecture autorisée;Node 24;final-marketSync.test;0.8605;ms;OK;preuves/node-final/final-marketSync.test.tap
+node-final;D5 · versions exactes, phase et favori à version égale;Node 24;final-marketSync.test;1.1566;ms;OK;preuves/node-final/final-marketSync.test.tap
+node-final;Rang puis sortie de filtre sans perte de droits;Node 24;final-marketSync.test;2.2231;ms;OK;preuves/node-final/final-marketSync.test.tap
+node-final;D2 · relecture avant le détail, phase calculée à version stable;Node 24;final-marketSync.test;8.79;ms;OK;preuves/node-final/final-marketSync.test.tap
+node-final;D5 · réponses dans l’ordre et lecture du compte précédent;Node 24;final-marketSync.test;2.1292;ms;OK;preuves/node-final/final-marketSync.test.tap
+node-final;Bornes simultanées et reprise automatique après incident;Node 24;final-marketSync.test;2.3198;ms;OK;preuves/node-final/final-marketSync.test.tap
+node-final;Favori sans révision métier et réponse après aller-retour du compte;Node 24;final-marketSync.test;1.9262;ms;OK;preuves/node-final/final-marketSync.test.tap
+node-final;Page sans nouvel identifiant puis continuation;Node 24;final-marketSync.test;1.2016;ms;OK;preuves/node-final/final-marketSync.test.tap
+node-final;R1 · Grille publique vide découvre la nouvelle annonce après publication (MARKET -> MY_ADS -> MARKET);Node 24;final-marketSync.test;1.6662;ms;OK;preuves/node-final/final-marketSync.test.tap
+node-final;R1 · Grille personnelle paginée triée et erreur de lecture isolée après succès de publication;Node 24;final-marketSync.test;1.5441;ms;OK;preuves/node-final/final-marketSync.test.tap
+node-final;R1 · Grille publique filtrée 3 pages : publication incluse signale le renouvellement, publication exclue ignorée, pas de doublon;Node 24;final-marketSync.test;4.7281;ms;OK;preuves/node-final/final-marketSync.test.tap
+node-final;R2 · Actualisation non destructive de la grille masquée (pages, ancre, défilement, filtres et tri conservés);Node 24;final-marketSync.test;2.35;ms;OK;preuves/node-final/final-marketSync.test.tap
+node-final;U07/U15 · isolation de saisie par compte et annonce, Mes offres déjà chargé actualisé après enchère sans détruire MARKET;Node 24;final-marketSync.test;3.3105;ms;OK;preuves/node-final/final-marketSync.test.tap
+node-final;U14 · décision vendeur tardive (accept/reject) ferme proprement sans faux avis de perte de droits;Node 24;final-marketSync.test;0.8082;ms;OK;preuves/node-final/final-marketSync.test.tap
+node-final;X12/X16 · priorité de la modale de concurrence sur la fermeture générique, Mes offres actualisé et refus d’offre non terminal;Node 24;final-marketSync.test;1.3901;ms;OK;preuves/node-final/final-marketSync.test.tap
+node-final;direct replacement removes the source and the displaced copy;Node 24;final-placement.test;1.8203;ms;OK;preuves/node-final/final-placement.test.tap
+node-final;swap only checks the dragged copy and can displace an incompatible keeper;Node 24;final-placement.test;0.282;ms;OK;preuves/node-final/final-placement.test.tap
+node-final;virtual removal, adjacency, cancellation and stable dirty state;Node 24;final-placement.test;0.4873;ms;OK;preuves/node-final/final-placement.test.tap
+node-final;anonymous/null session triggers zero initialization requests;Node 24;final-profileInit.test;3.6954;ms;OK;preuves/node-final/final-profileInit.test.tap
+node-final;single initialization per account, deduplicates concurrent calls, no re-POST on repeated navigation;Node 24;final-profileInit.test;1.9688;ms;OK;preuves/node-final/final-profileInit.test.tap
+node-final;"failure stops without auto-retry loop or fake balance; explicit forceRetry recovers cleanly";Node 24;final-profileInit.test;0.806;ms;OK;preuves/node-final/final-profileInit.test.tap
+node-final;account switch A -> B -> A ignores non-aborted late response from old session A;Node 24;final-profileInit.test;0.9263;ms;OK;preuves/node-final/final-profileInit.test.tap
+node-final;profile initialization rejects mismatched or absent account IDs and allows retry;Node 24;final-profileInit.test;1.2539;ms;OK;preuves/node-final/final-profileInit.test.tap
+node-final;unexpected AbortError for the current request permits retry, deliberate cancellation stays idle;Node 24;final-profileInit.test;0.8539;ms;OK;preuves/node-final/final-profileInit.test.tap
+node-final;Délai de remise en vente arrondi à la minute supérieure;Node 24;final-publication.test;1.2381;ms;OK;preuves/node-final/final-publication.test.tap
+node-final;P04 prix décimaux positifs exacts;Node 24;final-publication.test;0.2909;ms;OK;preuves/node-final/final-publication.test.tap
+node-final;P05 P06 édition, fusion, plafond et égalité stricte;Node 24;final-publication.test;1.0956;ms;OK;preuves/node-final/final-publication.test.tap
+node-final;P07 minuit, secondes et limites variables;Node 24;final-publication.test;1.8316;ms;OK;preuves/node-final/final-publication.test.tap
+node-final;R4 · Europe/Paris repli du 25 octobre 2026 (occurrence unique, double occurrence et restauration périmée);Node 24;final-publication.test;121.9361;ms;OK;preuves/node-final/final-publication.test.tap
+node-final;R4 · Europe/Paris saut du 29 mars 2026 à 02:30 refusé sans décalage silencieux;Node 24;final-publication.test;101.7681;ms;OK;preuves/node-final/final-publication.test.tap
+node-final;R4 · Cas ordinaire sous UTC et rejet hors plage;Node 24;final-publication.test;102.3086;ms;OK;preuves/node-final/final-publication.test.tap
+node-final;Y03 · SSE parser handles split multi-byte UTF-8, multiple frames per chunk, CRLF and comments;Node 24;final-realtime.test;2.6838;ms;OK;preuves/node-final/final-realtime.test.tap
+node-final;Y01/Y03 · Bounded deduplicator, jittered backoff, and 401/403 no-loop policy;Node 24;final-realtime.test;0.4526;ms;OK;preuves/node-final/final-realtime.test.tap
+node-final;Y11 · Role-based notice formatting without username leaks and terminal refusal toast grouping;Node 24;final-realtime.test;0.9998;ms;OK;preuves/node-final/final-realtime.test.tap
+node-final;Y01 · Single SSE stream, no reconnect loop on 401/403, and A -> B -> A late response invalidation;Node 24;final-realtime.test;3203.0016;ms;OK;preuves/node-final/final-realtime.test.tap
+node-final;Y12/Y13 · Frozen recap subset ack, concurrent arrival preserved, ack retry only on presented IDs, cross-device sync;Node 24;final-realtime.test;185.6374;ms;OK;preuves/node-final/final-realtime.test.tap
+node-final;Y04/Y15 · Coalesced burst updates in place without reordering, ignores stale versions, purges on access loss;Node 24;final-realtime.test;187.7658;ms;OK;preuves/node-final/final-realtime.test.tap
+node-final;Y10 · Storage helpers tolerate getItem and setItem failures;Node 24;final-realtime.test;0.5642;ms;OK;preuves/node-final/final-realtime.test.tap
+node-final;Y03/A09 · Subscription gap and repeated SSE loss outside Market;Node 24;final-realtime.test;1025.7964;ms;OK;preuves/node-final/final-realtime.test.tap
+node-final;Y13 · 101 notices in one recap, acknowledged in two batches with concurrent arrival preserved;Node 24;final-realtime.test;48.8839;ms;OK;preuves/node-final/final-realtime.test.tap
+node-final;A09b · Signal inventaire des éditeurs après reconnexion SSE dans le marché;Node 24;final-realtime.test;497.0519;ms;OK;preuves/node-final/final-realtime.test.tap
+node-final;Z11 · retry only the failed second batch and stop on account change;Node 24;final-realtime.test;1338.1503;ms;OK;preuves/node-final/final-realtime.test.tap
+node-final;Lost response after commit retries the original intent only once;Node 24;final-stockIntent.test;5.5871;ms;OK;preuves/node-final/final-stockIntent.test.tap
+node-final;Unresolved credit survives retry, account isolation and definite conflict;Node 24;final-stockIntent.test;0.9283;ms;OK;preuves/node-final/final-stockIntent.test.tap
+node-final;open switch;Node 24;final-stockSession.test;36.2362;ms;OK;preuves/node-final/final-stockSession.test.tap
+node-final;open logout;Node 24;final-stockSession.test;1.4468;ms;OK;preuves/node-final/final-stockSession.test.tap
+node-final;open before;Node 24;final-stockSession.test;1.1272;ms;OK;preuves/node-final/final-stockSession.test.tap
+node-final;open 401;Node 24;final-stockSession.test;1.3563;ms;OK;preuves/node-final/final-stockSession.test.tap
+node-final;open renew;Node 24;final-stockSession.test;0.9324;ms;OK;preuves/node-final/final-stockSession.test.tap
+node-final;open business;Node 24;final-stockSession.test;1.0285;ms;OK;preuves/node-final/final-stockSession.test.tap
+node-final;open ABA;Node 24;final-stockSession.test;1.342;ms;OK;preuves/node-final/final-stockSession.test.tap
+node-final;open ABA-loss;Node 24;final-stockSession.test;0.8857;ms;OK;preuves/node-final/final-stockSession.test.tap
+node-final;open forbidden;Node 24;final-stockSession.test;0.9699;ms;OK;preuves/node-final/final-stockSession.test.tap
+node-final;learn switch;Node 24;final-stockSession.test;1.1897;ms;OK;preuves/node-final/final-stockSession.test.tap
+node-final;learn logout;Node 24;final-stockSession.test;1.6186;ms;OK;preuves/node-final/final-stockSession.test.tap
+node-final;learn before;Node 24;final-stockSession.test;0.6476;ms;OK;preuves/node-final/final-stockSession.test.tap
+node-final;learn 401;Node 24;final-stockSession.test;0.7557;ms;OK;preuves/node-final/final-stockSession.test.tap
+node-final;learn renew;Node 24;final-stockSession.test;0.4302;ms;OK;preuves/node-final/final-stockSession.test.tap
+node-final;learn business;Node 24;final-stockSession.test;0.3438;ms;OK;preuves/node-final/final-stockSession.test.tap
+node-final;learn ABA;Node 24;final-stockSession.test;0.6252;ms;OK;preuves/node-final/final-stockSession.test.tap
+node-final;learn ABA-loss;Node 24;final-stockSession.test;0.683;ms;OK;preuves/node-final/final-stockSession.test.tap
+node-final;learn forbidden;Node 24;final-stockSession.test;0.7248;ms;OK;preuves/node-final/final-stockSession.test.tap
+node-final;learning B success;Node 24;final-stockViews.test;50.1841;ms;OK;preuves/node-final/final-stockViews.test.tap
+node-final;learning B error;Node 24;final-stockViews.test;5.3682;ms;OK;preuves/node-final/final-stockViews.test.tap
+node-final;learning ABA success;Node 24;final-stockViews.test;4.1575;ms;OK;preuves/node-final/final-stockViews.test.tap
+node-final;learning ABA error;Node 24;final-stockViews.test;3.7881;ms;OK;preuves/node-final/final-stockViews.test.tap
+node-final;learning card success;Node 24;final-stockViews.test;3.708;ms;OK;preuves/node-final/final-stockViews.test.tap
+node-final;learning card error;Node 24;final-stockViews.test;3.4429;ms;OK;preuves/node-final/final-stockViews.test.tap
+node-final;opening B success;Node 24;final-stockViews.test;2.3452;ms;OK;preuves/node-final/final-stockViews.test.tap
+node-final;opening B error;Node 24;final-stockViews.test;2.5339;ms;OK;preuves/node-final/final-stockViews.test.tap
+node-final;opening ABA success;Node 24;final-stockViews.test;1.7511;ms;OK;preuves/node-final/final-stockViews.test.tap
+node-final;opening ABA error;Node 24;final-stockViews.test;1.9596;ms;OK;preuves/node-final/final-stockViews.test.tap
+node-final;X02 · 3 grilles ordonnées (VALIDATED/REJECTED/PENDING), offres personnelles en tête, auto-ouverture et repli manuel conservé;Node 24;final-trade.test;2.6486;ms;OK;preuves/node-final/final-trade.test.tap
+node-final;X05/X06 · identifiants > 2^53 exacts, découpage par paquets <= 16, délai autorisé en offre et motifs d’indisponibilité;Node 24;final-trade.test;0.6681;ms;OK;preuves/node-final/final-trade.test.tap
+node-final;X07/X08 · édition exige un changement d’ensemble d’exemplaires, séparation vérification en cours vs refus antérieur;Node 24;final-trade.test;0.5512;ms;OK;preuves/node-final/final-trade.test.tap
+node-final;X15 · description explicite de chaque action d’offre en attente sur le périmètre trades/{id};Node 24;final-trade.test;0.8366;ms;OK;preuves/node-final/final-trade.test.tap
+sim-brut;market;simulation;Edge;non mesuré;;ECHEC;preuves/sim-brut/market.log
+sim-brut;auction.sim;simulation;Edge;non mesuré;;ECHEC;preuves/sim-brut/auction.sim.log
+sim-brut;trade.sim;simulation;Edge;non mesuré;;ECHEC;preuves/sim-brut/trade.sim.log
+sim-brut;realtime.sim;simulation;Edge;non mesuré;;ECHEC;preuves/sim-brut/realtime.sim.log
+sim-sansPCM;market;simulation;Edge;non mesuré;;OK;preuves/sim-sansPCM/isolated-market.log
+sim-sansPCM;auction.sim;simulation;Edge;non mesuré;;OK;preuves/sim-sansPCM/isolated-auction.sim.log
+sim-sansPCM;trade.sim;simulation;Edge;non mesuré;;ECHEC;preuves/sim-sansPCM/isolated-trade.sim.log
+sim-sansPCM;realtime.sim;simulation;Edge;non mesuré;;ECHEC;preuves/sim-sansPCM/isolated-realtime.sim.log
+sim-regression;market;simulation;Edge;non mesuré;;ECHEC;preuves/sim-regression/final-market.log
+sim-regression;auction.sim;simulation;Edge;non mesuré;;ECHEC;preuves/sim-regression/final-auction.sim.log
+sim-regression;trade.sim;simulation;Edge;non mesuré;;ECHEC;preuves/sim-regression/final-trade.sim.log
+sim-regression;realtime.sim;simulation;Edge;non mesuré;;ECHEC;preuves/sim-regression/final-realtime.sim.log
+sim-final;market;simulation;Edge;non mesuré;;OK;preuves/sim-final/fixed-market.log
+sim-final;auction.sim;simulation;Edge;non mesuré;;OK;preuves/sim-final/fixed-auction.sim.log
+sim-final;trade.sim;simulation;Edge;non mesuré;;OK;preuves/sim-final/fixed-trade.sim.log
+sim-final;realtime.sim;simulation;Edge;non mesuré;;OK;preuves/sim-final/fixed-realtime.sim.log
+build-raw;npm;build;frontend;non mesuré;;ECHEC;preuves/build-raw/rawnpm.log
+build-raw;vite;build;frontend;non mesuré;;ECHEC;preuves/build-raw/rawvite.log
+build-sansPCM;npm;build;frontend;non mesuré;;OK;preuves/build-sansPCM/sansPCMnpm.log
+build-sansPCM;vite;build;frontend;non mesuré;;OK;preuves/build-sansPCM/sansPCMvite.log
+compilation;compileKotlin;build;inazuma-tcg;non mesuré;;OK;preuves/compilation/kotlin.log
+stock;B06_debug;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;4.353;s;OK;preuves/stock/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+stock;B11_bothOrders;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;5.829;s;OK;preuves/stock/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+stock;B04_capacity;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.166;s;OK;preuves/stock/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+stock;malformedAllocationsAndMixedLots;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.055;s;OK;preuves/stock/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+stock;B12_atomicity;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.023;s;OK;preuves/stock/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+stock;incompatibleLockedOrRemovedInstance;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.299;s;OK;preuves/stock/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+stock;B09_delayAndApproval;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.225;s;OK;preuves/stock/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+stock;groupedPlanAndLimits;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;3.349;s;OK;preuves/stock/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+stock;B02_decision339;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.077;s;OK;preuves/stock/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+stock;B01_schemaRightsAndRoundTrip;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;2.089;s;OK;preuves/stock/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+stock;delayedReleaseAndDeparture;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;4.66;s;OK;preuves/stock/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+stock;rejectUnexpectedSchemaAndUnrepairableRows;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;0.81;s;OK;preuves/stock/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+stock;B08_discoveryAfterDeparture;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.069;s;OK;preuves/stock/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+stock;B07_sharedProgression;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.181;s;OK;preuves/stock/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+stock;B10_concurrentCollections;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.297;s;OK;preuves/stock/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+stock;restoreLogicalSnapshotOnAnotherCopy;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.72;s;OK;preuves/stock/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+stock;B03_concurrentFirstCreditAndBoosterReceipt;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.557;s;OK;preuves/stock/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+stock;B05_learningReceipt;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.327;s;OK;preuves/stock/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+stock;mixedDelaysExactExpiry;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.406;s;OK;preuves/stock/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+generale;r1Aggregate;JVM;TEST-com.example.inazuma.service.AuctionTest;2.343;s;OK;preuves/generale/TEST-com.example.inazuma.service.AuctionTest.xml
+generale;r1Credit;JVM;TEST-com.example.inazuma.service.AuctionTest;1.385;s;OK;preuves/generale/TEST-com.example.inazuma.service.AuctionTest.xml
+generale;r2;JVM;TEST-com.example.inazuma.service.AuctionTest;1.206;s;OK;preuves/generale/TEST-com.example.inazuma.service.AuctionTest.xml
+generale;r3;JVM;TEST-com.example.inazuma.service.AuctionTest;1.916;s;OK;preuves/generale/TEST-com.example.inazuma.service.AuctionTest.xml
+generale;e01;JVM;TEST-com.example.inazuma.service.AuctionTest;1.868;s;OK;preuves/generale/TEST-com.example.inazuma.service.AuctionTest.xml
+generale;e02;JVM;TEST-com.example.inazuma.service.AuctionTest;1.031;s;OK;preuves/generale/TEST-com.example.inazuma.service.AuctionTest.xml
+generale;e03;JVM;TEST-com.example.inazuma.service.AuctionTest;1.198;s;OK;preuves/generale/TEST-com.example.inazuma.service.AuctionTest.xml
+generale;e04;JVM;TEST-com.example.inazuma.service.AuctionTest;1.33;s;OK;preuves/generale/TEST-com.example.inazuma.service.AuctionTest.xml
+generale;e05;JVM;TEST-com.example.inazuma.service.AuctionTest;1.167;s;OK;preuves/generale/TEST-com.example.inazuma.service.AuctionTest.xml
+generale;e06;JVM;TEST-com.example.inazuma.service.AuctionTest;1.446;s;OK;preuves/generale/TEST-com.example.inazuma.service.AuctionTest.xml
+generale;e07;JVM;TEST-com.example.inazuma.service.AuctionTest;1.442;s;OK;preuves/generale/TEST-com.example.inazuma.service.AuctionTest.xml
+generale;e08;JVM;TEST-com.example.inazuma.service.AuctionTest;1.69;s;OK;preuves/generale/TEST-com.example.inazuma.service.AuctionTest.xml
+generale;e09;JVM;TEST-com.example.inazuma.service.AuctionTest;1.164;s;OK;preuves/generale/TEST-com.example.inazuma.service.AuctionTest.xml
+generale;e10;JVM;TEST-com.example.inazuma.service.AuctionTest;1.169;s;OK;preuves/generale/TEST-com.example.inazuma.service.AuctionTest.xml
+generale;e11;JVM;TEST-com.example.inazuma.service.AuctionTest;1.227;s;OK;preuves/generale/TEST-com.example.inazuma.service.AuctionTest.xml
+generale;e12;JVM;TEST-com.example.inazuma.service.AuctionTest;1.319;s;OK;preuves/generale/TEST-com.example.inazuma.service.AuctionTest.xml
+generale;e13;JVM;TEST-com.example.inazuma.service.AuctionTest;1.042;s;OK;preuves/generale/TEST-com.example.inazuma.service.AuctionTest.xml
+generale;e14;JVM;TEST-com.example.inazuma.service.AuctionTest;2.372;s;OK;preuves/generale/TEST-com.example.inazuma.service.AuctionTest.xml
+generale;e15;JVM;TEST-com.example.inazuma.service.AuctionTest;3.221;s;OK;preuves/generale/TEST-com.example.inazuma.service.AuctionTest.xml
+generale;r1Overflow;JVM;TEST-com.example.inazuma.service.AuctionTest;1.398;s;OK;preuves/generale/TEST-com.example.inazuma.service.AuctionTest.xml
+generale;r1ConcurrentCredit;JVM;TEST-com.example.inazuma.service.AuctionTest;2.69;s;OK;preuves/generale/TEST-com.example.inazuma.service.AuctionTest.xml
+generale;b2ConfigRejectsTransactionPoolerAndMismatchedDatabaseAndRemoteInLocalOnly;JVM;TEST-com.example.inazuma.service.InazumaLocalConfigAndRelayTest;0.011;s;OK;preuves/generale/TEST-com.example.inazuma.service.InazumaLocalConfigAndRelayTest.xml
+generale;b2ConfigRequiresExplicitRelayUrlWithoutSilentFallback;JVM;TEST-com.example.inazuma.service.InazumaLocalConfigAndRelayTest;0.001;s;OK;preuves/generale/TEST-com.example.inazuma.service.InazumaLocalConfigAndRelayTest.xml
+generale;localRelayRejectsAnotherClusterWithSameDatabaseName;JVM;TEST-com.example.inazuma.service.InazumaLocalConfigAndRelayTest;0.001;s;OK;preuves/generale/TEST-com.example.inazuma.service.InazumaLocalConfigAndRelayTest.xml
+generale;b2DedicatedRelayApplicationNameTargetedBackendKillRecoveryAndNoDuplicate;JVM;TEST-com.example.inazuma.service.InazumaLocalConfigAndRelayTest;1.949;s;OK;preuves/generale/TEST-com.example.inazuma.service.InazumaLocalConfigAndRelayTest.xml
+generale;lifecycle;JVM;TEST-com.example.inazuma.service.LineupPostgresTest;2.049;s;OK;preuves/generale/TEST-com.example.inazuma.service.LineupPostgresTest.xml
+generale;limits;JVM;TEST-com.example.inazuma.service.LineupRulesTest;0.002;s;OK;preuves/generale/TEST-com.example.inazuma.service.LineupRulesTest.xml
+generale;unicode;JVM;TEST-com.example.inazuma.service.LineupRulesTest;0.001;s;OK;preuves/generale/TEST-com.example.inazuma.service.LineupRulesTest.xml
+generale;identityOwnershipAndRoles;JVM;TEST-com.example.inazuma.service.LineupRulesTest;0.001;s;OK;preuves/generale/TEST-com.example.inazuma.service.LineupRulesTest.xml
+generale;structure;JVM;TEST-com.example.inazuma.service.LineupRulesTest;0.0;s;OK;preuves/generale/TEST-com.example.inazuma.service.LineupRulesTest.xml
+generale;eContinuousTradeJourney;JVM;TEST-com.example.inazuma.service.MarketContinuousJourneysTest;14.331;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketContinuousJourneysTest.xml
+generale;vContinuousAuctionJourney;JVM;TEST-com.example.inazuma.service.MarketContinuousJourneysTest;15.625;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketContinuousJourneysTest.xml
+generale;a1;JVM;TEST-com.example.inazuma.service.MarketCoreTest;1.063;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketCoreTest.xml
+generale;a2;JVM;TEST-com.example.inazuma.service.MarketCoreTest;1.259;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketCoreTest.xml
+generale;a3;JVM;TEST-com.example.inazuma.service.MarketCoreTest;1.245;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketCoreTest.xml
+generale;a4;JVM;TEST-com.example.inazuma.service.MarketCoreTest;2.259;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketCoreTest.xml
+generale;b1;JVM;TEST-com.example.inazuma.service.MarketCoreTest;1.291;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketCoreTest.xml
+generale;b2;JVM;TEST-com.example.inazuma.service.MarketCoreTest;1.407;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketCoreTest.xml
+generale;b3;JVM;TEST-com.example.inazuma.service.MarketCoreTest;1.466;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketCoreTest.xml
+generale;b4;JVM;TEST-com.example.inazuma.service.MarketCoreTest;1.509;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketCoreTest.xml
+generale;b5;JVM;TEST-com.example.inazuma.service.MarketCoreTest;1.433;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketCoreTest.xml
+generale;c1;JVM;TEST-com.example.inazuma.service.MarketCoreTest;1.137;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketCoreTest.xml
+generale;c2;JVM;TEST-com.example.inazuma.service.MarketCoreTest;1.667;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketCoreTest.xml
+generale;c3;JVM;TEST-com.example.inazuma.service.MarketCoreTest;1.33;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketCoreTest.xml
+generale;c4;JVM;TEST-com.example.inazuma.service.MarketCoreTest;1.098;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketCoreTest.xml
+generale;bidAtAdmission;JVM;TEST-com.example.inazuma.service.MarketCoreTest;1.111;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketCoreTest.xml
+generale;outbidAndIntegrity;JVM;TEST-com.example.inazuma.service.MarketCoreTest;1.089;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketCoreTest.xml
+generale;b3_c09_10_concurrentValidationsSharedCardWithUnsharedCardsEachLot;JVM;TEST-com.example.inazuma.service.MarketLot10bTest;1.437;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketLot10bTest.xml
+generale;b3_c09_06_rejectedReorderedThenRealReplacementWithNewAnonymity;JVM;TEST-com.example.inazuma.service.MarketLot10bTest;1.558;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketLot10bTest.xml
+generale;b3_z09_midTransactionFailureRollbackAndUniqueRetry;JVM;TEST-com.example.inazuma.service.MarketLot10bTest;1.321;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketLot10bTest.xml
+generale;b4ConfidentialityRightsAndPrivateTransition;JVM;TEST-com.example.inazuma.service.MarketLot10bTest;2.088;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketLot10bTest.xml
+generale;b1RelayOrderingAndAckEchoDeduplication;JVM;TEST-com.example.inazuma.service.MarketLot10bTest;1.869;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketLot10bTest.xml
+generale;b3_c09_05_lastWithdrawalInDecisionRevokesAccessAndSetsSellerCooldown;JVM;TEST-com.example.inazuma.service.MarketLot10bTest;1.597;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketLot10bTest.xml
+generale;b3_c09_07_startingEqualsReserveNoBidsCancelAndExpirySeparately;JVM;TEST-com.example.inazuma.service.MarketLot10bTest;1.141;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketLot10bTest.xml
+generale;b3_c09_09_concurrentBidsAndShopSpendReconcileBestBidsLockedAndDebit;JVM;TEST-com.example.inazuma.service.MarketLot10bTest;1.568;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketLot10bTest.xml
+generale;b4BrowserSameContextSessionSwitchAndLateResponse;JVM;TEST-com.example.inazuma.service.MarketLot10bTest;10.89;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketLot10bTest.xml
+generale;c3AndC4ReadabilityTooltipsKeyboardTouchAndHome;JVM;TEST-com.example.inazuma.service.MarketLot10cTest;26.77;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketLot10cTest.xml
+generale;c1AndC2SearchSortThreePagesAndStableReturn;JVM;TEST-com.example.inazuma.service.MarketLot10cTest;11.294;s;ECHEC;preuves/generale/TEST-com.example.inazuma.service.MarketLot10cTest.xml
+generale;d02NonTrivialReturnWithActiveFilterAndCustomSort;JVM;TEST-com.example.inazuma.service.MarketLot10dTest;9.742;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketLot10dTest.xml
+generale;d03ExclusionsAndRetentionAudit;JVM;TEST-com.example.inazuma.service.MarketLot10dTest;1.56;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketLot10dTest.xml
+generale;d01TouchScrollZoomComparisonAndSettlement;JVM;TEST-com.example.inazuma.service.MarketLot10dTest;36.321;s;ECHEC;preuves/generale/TEST-com.example.inazuma.service.MarketLot10dTest.xml
+generale;n04AndN05CatalogSearchAndSingleCopyFilters;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;1.258;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+generale;localBrowser;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;17.134;s;ECHEC;preuves/generale/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+generale;x13AndX14DecisionLifecycleAndCooldowns;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;1.328;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+generale;n06PricesAndSorting;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;0.995;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+generale;lot08TradeBrowser;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;13.377;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+generale;p11ConcurrentPublication;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;1.3;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+generale;p14AndP15SellerConflictsAndCooldown;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;1.222;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+generale;n01BalanceAndAuth;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;0.911;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+generale;n02FourTabsMatrix;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;1.294;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+generale;n14VolumeAndSqlPlans;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;1.254;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+generale;n12AndN13DiodesAndNotices;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;1.152;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+generale;n09AndN11HttpSummaryAndAccessLoss;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;1.154;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+generale;n03Favorites;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;1.195;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+generale;n07PaginationSnapshotAndSecurity;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;1.105;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+generale;continuationAcrossWindows;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;1.235;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+generale;n03RepeatClosureRace;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;5.958;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+generale;lot07AuctionBrowser;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;12.77;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+generale;destructionAndFusion;JVM;TEST-com.example.inazuma.service.MarketPostgresTest;0.709;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+generale;concurrentUniqueness;JVM;TEST-com.example.inazuma.service.MarketPostgresTest;0.849;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+generale;plans;JVM;TEST-com.example.inazuma.service.MarketPostgresTest;3.191;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+generale;effectiveRoles;JVM;TEST-com.example.inazuma.service.MarketPostgresTest;0.668;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+generale;y03RelayDropReconnectAndResync;JVM;TEST-com.example.inazuma.service.MarketRealtimeTest;1.395;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+generale;y15BurstSlowReaderIsolationAndCleanShutdown;JVM;TEST-com.example.inazuma.service.MarketRealtimeTest;0.927;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+generale;lot09RealtimeDualInstanceBrowser;JVM;TEST-com.example.inazuma.service.MarketRealtimeTest;8.802;s;ECHEC;preuves/generale/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+generale;y13AndY14NoticesAckSecurityAndExactSevenDayExpiry;JVM;TEST-com.example.inazuma.service.MarketRealtimeTest;2.133;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+generale;y01AuthUrlTokenRejectionExpiryAndIsolation;JVM;TEST-com.example.inazuma.service.MarketRealtimeTest;1.807;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+generale;y02DualInstanceCommitRollbackReplayEchoAndPrivacy;JVM;TEST-com.example.inazuma.service.MarketRealtimeTest;2.623;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+generale;y06RefusalUnderReserve;JVM;TEST-com.example.inazuma.service.MarketRealtimeTest;1.043;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+generale;b2RealProcessRestartRecoveryAcrossAllDeadlines;JVM;TEST-com.example.inazuma.service.MarketRestartRecoveryTest;8.805;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketRestartRecoveryTest.xml
+generale;distinctWishesIgnoreQuantity;JVM;TEST-com.example.inazuma.service.MarketWishTest;0.0;s;OK;preuves/generale/TEST-com.example.inazuma.service.MarketWishTest.xml
+generale;B06_debug;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;0.92;s;OK;preuves/generale/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+generale;B11_bothOrders;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;3.944;s;OK;preuves/generale/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+generale;B04_capacity;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.028;s;OK;preuves/generale/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+generale;malformedAllocationsAndMixedLots;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.023;s;OK;preuves/generale/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+generale;B12_atomicity;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.04;s;OK;preuves/generale/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+generale;incompatibleLockedOrRemovedInstance;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;0.967;s;OK;preuves/generale/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+generale;B09_delayAndApproval;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;0.946;s;OK;preuves/generale/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+generale;groupedPlanAndLimits;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;2.146;s;OK;preuves/generale/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+generale;B02_decision339;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;0.808;s;OK;preuves/generale/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+generale;B01_schemaRightsAndRoundTrip;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.576;s;OK;preuves/generale/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+generale;delayedReleaseAndDeparture;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;3.814;s;OK;preuves/generale/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+generale;rejectUnexpectedSchemaAndUnrepairableRows;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;0.636;s;OK;preuves/generale/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+generale;B08_discoveryAfterDeparture;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.008;s;OK;preuves/generale/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+generale;B07_sharedProgression;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;0.913;s;OK;preuves/generale/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+generale;B10_concurrentCollections;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;0.96;s;OK;preuves/generale/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+generale;restoreLogicalSnapshotOnAnotherCopy;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.338;s;OK;preuves/generale/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+generale;B03_concurrentFirstCreditAndBoosterReceipt;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.109;s;OK;preuves/generale/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+generale;B05_learningReceipt;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.069;s;OK;preuves/generale/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+generale;mixedDelaysExactExpiry;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.089;s;OK;preuves/generale/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+generale;badgesFollowAllTechniques;JVM;TEST-com.example.inazuma.service.TechniqueTransferTest;0.001;s;OK;preuves/generale/TEST-com.example.inazuma.service.TechniqueTransferTest.xml
+generale;eligibilityAndIdentity;JVM;TEST-com.example.inazuma.service.TechniqueTransferTest;0.0;s;OK;preuves/generale/TEST-com.example.inazuma.service.TechniqueTransferTest.xml
+generale;equalRankRequiresUpgradeOnlyAcrossModels;JVM;TEST-com.example.inazuma.service.TechniqueTransferTest;0.0;s;OK;preuves/generale/TEST-com.example.inazuma.service.TechniqueTransferTest.xml
+generale;conservesEveryManuscript;JVM;TEST-com.example.inazuma.service.TechniqueTransferTest;0.001;s;OK;preuves/generale/TEST-com.example.inazuma.service.TechniqueTransferTest.xml
+generale;t07BeforeDeadline;JVM;TEST-com.example.inazuma.service.TradeTest;0.906;s;OK;preuves/generale/TEST-com.example.inazuma.service.TradeTest.xml
+generale;t12Mixed;JVM;TEST-com.example.inazuma.service.TradeTest;0.99;s;OK;preuves/generale/TEST-com.example.inazuma.service.TradeTest.xml
+generale;t12ForeignLock;JVM;TEST-com.example.inazuma.service.TradeTest;1.114;s;OK;preuves/generale/TEST-com.example.inazuma.service.TradeTest.xml
+generale;t10ExplicitDecision;JVM;TEST-com.example.inazuma.service.TradeTest;1.12;s;OK;preuves/generale/TEST-com.example.inazuma.service.TradeTest.xml
+generale;a04;JVM;TEST-com.example.inazuma.service.TradeTest;1.246;s;OK;preuves/generale/TEST-com.example.inazuma.service.TradeTest.xml
+generale;t01;JVM;TEST-com.example.inazuma.service.TradeTest;1.046;s;OK;preuves/generale/TEST-com.example.inazuma.service.TradeTest.xml
+generale;t02;JVM;TEST-com.example.inazuma.service.TradeTest;1.0;s;OK;preuves/generale/TEST-com.example.inazuma.service.TradeTest.xml
+generale;t03;JVM;TEST-com.example.inazuma.service.TradeTest;1.026;s;OK;preuves/generale/TEST-com.example.inazuma.service.TradeTest.xml
+generale;t04;JVM;TEST-com.example.inazuma.service.TradeTest;1.124;s;OK;preuves/generale/TEST-com.example.inazuma.service.TradeTest.xml
+generale;t05;JVM;TEST-com.example.inazuma.service.TradeTest;1.089;s;OK;preuves/generale/TEST-com.example.inazuma.service.TradeTest.xml
+generale;t06;JVM;TEST-com.example.inazuma.service.TradeTest;1.152;s;OK;preuves/generale/TEST-com.example.inazuma.service.TradeTest.xml
+generale;t07;JVM;TEST-com.example.inazuma.service.TradeTest;1.138;s;OK;preuves/generale/TEST-com.example.inazuma.service.TradeTest.xml
+generale;t08;JVM;TEST-com.example.inazuma.service.TradeTest;1.089;s;OK;preuves/generale/TEST-com.example.inazuma.service.TradeTest.xml
+generale;t09;JVM;TEST-com.example.inazuma.service.TradeTest;1.314;s;OK;preuves/generale/TEST-com.example.inazuma.service.TradeTest.xml
+generale;t10;JVM;TEST-com.example.inazuma.service.TradeTest;1.434;s;OK;preuves/generale/TEST-com.example.inazuma.service.TradeTest.xml
+generale;t11;JVM;TEST-com.example.inazuma.service.TradeTest;1.188;s;OK;preuves/generale/TEST-com.example.inazuma.service.TradeTest.xml
+generale;t12;JVM;TEST-com.example.inazuma.service.TradeTest;1.181;s;OK;preuves/generale/TEST-com.example.inazuma.service.TradeTest.xml
+generale;t13;JVM;TEST-com.example.inazuma.service.TradeTest;1.229;s;OK;preuves/generale/TEST-com.example.inazuma.service.TradeTest.xml
+generale;t14;JVM;TEST-com.example.inazuma.service.TradeTest;1.138;s;OK;preuves/generale/TEST-com.example.inazuma.service.TradeTest.xml
+generale;t15;JVM;TEST-com.example.inazuma.service.TradeTest;1.049;s;OK;preuves/generale/TEST-com.example.inazuma.service.TradeTest.xml
+generale;t16;JVM;TEST-com.example.inazuma.service.TradeTest;2.709;s;OK;preuves/generale/TEST-com.example.inazuma.service.TradeTest.xml
+generale;t07ExpiredDestruction;JVM;TEST-com.example.inazuma.service.TradeTest;1.023;s;OK;preuves/generale/TEST-com.example.inazuma.service.TradeTest.xml
+generale;p05SecurityValidationAndTransactionalFailureRecovery;JVM;TEST-com.example.inazuma.service.UserProfileInitializationTest;0.903;s;OK;preuves/generale/TEST-com.example.inazuma.service.UserProfileInitializationTest.xml
+generale;p02ConcurrentDoubleInitLostResponseAndPostSpendReplay;JVM;TEST-com.example.inazuma.service.UserProfileInitializationTest;0.997;s;OK;preuves/generale/TEST-com.example.inazuma.service.UserProfileInitializationTest.xml
+generale;p04IsolatedRestartWithDifferentConfigAndInvalidConfigs;JVM;TEST-com.example.inazuma.service.UserProfileInitializationTest;0.977;s;OK;preuves/generale/TEST-com.example.inazuma.service.UserProfileInitializationTest.xml
+generale;p03ExistingProfilesPreservedAndThirdPartyUntouched;JVM;TEST-com.example.inazuma.service.UserProfileInitializationTest;0.977;s;OK;preuves/generale/TEST-com.example.inazuma.service.UserProfileInitializationTest.xml
+generale;p06BrowserDirectRoutesLateAuthReloadReconnectErrorAndSwitch;JVM;TEST-com.example.inazuma.service.UserProfileInitializationTest;34.943;s;ECHEC;preuves/generale/TEST-com.example.inazuma.service.UserProfileInitializationTest.xml
+generale;p01MissingProfileLegacyGetsAndFirstInit;JVM;TEST-com.example.inazuma.service.UserProfileInitializationTest;0.897;s;OK;preuves/generale/TEST-com.example.inazuma.service.UserProfileInitializationTest.xml
+generale;b3CorsConfigExplicitOriginsAndStrictValidation;JVM;TEST-com.example.SiteBackendLocalBenchTest;0.075;s;OK;preuves/generale/TEST-com.example.SiteBackendLocalBenchTest.xml
+generale;b1B2B3FullSiteBackendStartupCorsRelayProfileAndIsolationOnDisposablePostgres;JVM;TEST-com.example.SiteBackendLocalBenchTest;7.656;s;OK;preuves/generale/TEST-com.example.SiteBackendLocalBenchTest.xml
+generale;b1LocalConfigTemplateFailsFastWithoutRemoteFallbackAndLoadsRequiredConfigs;JVM;TEST-com.example.SiteBackendLocalBenchTest;0.015;s;OK;preuves/generale/TEST-com.example.SiteBackendLocalBenchTest.xml
+node-generale;U03 · prix de départ, 99 -> 104, 150 -> 158, pas configuré différent, > 2^53 et dépassement bigint;Node 24;auction.test;1.499;ms;OK;preuves/node-generale/auction.test.tap
+node-generale;U04 · solde 100 000 (30 000 engagés -> 70 000), limites 70 000 / 70 001, entrées invalides et boutons −/+ aux bornes;Node 24;auction.test;2.0007;ms;OK;preuves/node-generale/auction.test.tap
+node-generale;U06 · préférence d’anonymat partagée par compte et verrouillage myAnonymous (y compris false) sans écraser la préférence globale;Node 24;auction.test;1.4606;ms;OK;preuves/node-generale/auction.test.tap
+node-generale;valide un flux nominal A et B complets avec disparition SQL et témoin C muet;Node 24;continuousAckCheck.test;2.5388;ms;OK;preuves/node-generale/continuousAckCheck.test.tap
+node-generale;échoue si l’ACK d’un acteur (A ou B) est manquant;Node 24;continuousAckCheck.test;1.3779;ms;OK;preuves/node-generale/continuousAckCheck.test.tap
+node-generale;échoue si l’ACK porte un mauvais identifiant d’avis;Node 24;continuousAckCheck.test;0.4044;ms;OK;preuves/node-generale/continuousAckCheck.test.tap
+node-generale;échoue si la réponse HTTP d’ACK est en erreur ou si l’avis persiste en SQL;Node 24;continuousAckCheck.test;1.1737;ms;OK;preuves/node-generale/continuousAckCheck.test.tap
+node-generale;échoue si le témoin C reçoit un avis ou une trame SSE privée;Node 24;continuousAckCheck.test;0.4906;ms;OK;preuves/node-generale/continuousAckCheck.test.tap
+node-generale;large ids survive response, route and request without rounding;Node 24;exactInteger.test;1.6829;ms;OK;preuves/node-generale/exactInteger.test.tap
+node-generale;Ordre total, égalités stables et absence de cumul artificiel;Node 24;fusion.test;1.6446;ms;OK;preuves/node-generale/fusion.test.tap
+node-generale;Éligibilité indépendante du stock, des favoris et de la progression;Node 24;fusion.test;0.2624;ms;OK;preuves/node-generale/fusion.test.tap
+node-generale;Le premier trou est comblé sans décaler les cartes suivantes;Node 24;fusion.test;1.118;ms;OK;preuves/node-generale/fusion.test.tap
+node-generale;variant techniques display even when the model has no extra techniques;Node 24;instanceTechniques.test;2.4532;ms;OK;preuves/node-generale/instanceTechniques.test.tap
+node-generale;variant and model techniques are deduplicated and retain instance progress;Node 24;instanceTechniques.test;0.2195;ms;OK;preuves/node-generale/instanceTechniques.test.tap
+node-generale;B4 · Client marketStore · Réponse tardive non avortée sur bascule A -> B -> A sans vider les préférences;Node 24;lot10bLateResponse.test;12.754;ms;OK;preuves/node-generale/lot10bLateResponse.test.tap
+node-generale;C1 · Une réponse de recherche/filtre tardive non avortée est ignorée après changement de critères;Node 24;lot10cC1LateSearch.test;13.5144;ms;OK;preuves/node-generale/lot10cC1LateSearch.test.tap
+node-generale;balance hides zero locked gold;Node 24;market.test;1.6112;ms;OK;preuves/node-generale/market.test.tap
+node-generale;exact bigint balance and price bounds never round via Number;Node 24;market.test;0.4521;ms;OK;preuves/node-generale/market.test.tap
+node-generale;sortMarketCards orders by rarity DESC, Full Art, Foil, Prismatic, modelId ASC with missing rarity last;Node 24;market.test;1.1468;ms;OK;preuves/node-generale/market.test.tap
+node-generale;buildMarketAdsQuery transmits public filters only on MARKET and strips prices on TRADE;Node 24;market.test;1.3336;ms;OK;preuves/node-generale/market.test.tap
+node-generale;monotone clock sync and countdown transitions across scheduled, active, and decision;Node 24;market.test;0.5761;ms;OK;preuves/node-generale/market.test.tap
+node-generale;alert key extraction distinguishes new outbids and offer transitions without relying on ad version;Node 24;market.test;0.5908;ms;OK;preuves/node-generale/market.test.tap
+node-generale;sessionStorage prefs and localStorage read markers are strictly isolated per account;Node 24;market.test;0.948;ms;OK;preuves/node-generale/market.test.tap
+node-generale;R3 · départ avant accusé, résolution tardive {ok:true}, brouillon intact effacé et pas de bascule forcée;Node 24;marketMutation.test;13.6889;ms;OK;preuves/node-generale/marketMutation.test.tap
+node-generale;R3 · départ puis remontage AVANT réponse : la nouvelle instance résout son état dès réception de l’accusé;Node 24;marketMutation.test;1.9888;ms;OK;preuves/node-generale/marketMutation.test.tap
+node-generale;R3 · aller-retour A -> B -> A pendant l’envoi : isolation stricte des comptes et stockages;Node 24;marketMutation.test;1.8417;ms;OK;preuves/node-generale/marketMutation.test.tap
+node-generale;R3 · ne jamais effacer une commande plus récente ni un brouillon modifié depuis l’envoi;Node 24;marketMutation.test;1.845;ms;OK;preuves/node-generale/marketMutation.test.tap
+node-generale;R3 · refus certain (409), perte de réponse avec rechargement/rejeu identique et expiration;Node 24;marketMutation.test;4.269;ms;OK;preuves/node-generale/marketMutation.test.tap
+node-generale;R3 · modification des souhaits et annulation vendeur : accusé tardif consommé et purge locale;Node 24;marketMutation.test;3.9801;ms;OK;preuves/node-generale/marketMutation.test.tap
+node-generale;A06 · perte de réponse (stockage normal), remontage sans auto-renvoi, rejeu identique et A->B->A;Node 24;marketMutation.test;2.1958;ms;OK;preuves/node-generale/marketMutation.test.tap
+node-generale;A06 · perte de réponse (stockage quota), remontage sans auto-renvoi, rejeu identique et A->B->A;Node 24;marketMutation.test;1.4441;ms;OK;preuves/node-generale/marketMutation.test.tap
+node-generale;A06 · perte de réponse (stockage interdit), remontage sans auto-renvoi, rejeu identique et A->B->A;Node 24;marketMutation.test;1.7734;ms;OK;preuves/node-generale/marketMutation.test.tap
+node-generale;A06 · jamais d’ancienne intention persistée, clé corps/enveloppe, anti-résurrection et 5 issues distinctes;Node 24;marketMutation.test;4.506;ms;OK;preuves/node-generale/marketMutation.test.tap
+node-generale;A07 · lecture/suppression/vérification momentanément illisibles : succès, refus certain, nettoyage différé et A->B->A;Node 24;marketMutation.test;2.8196;ms;OK;preuves/node-generale/marketMutation.test.tap
+node-generale;Lot 08 · distinction stricte des routes d’échange et refus d’offre non terminal (ne jamais purger sur /reject);Node 24;marketMutation.test;27.3261;ms;OK;preuves/node-generale/marketMutation.test.tap
+node-generale;D1 · Dédupliquer deux pages qui se chevauchent après reconstruction;Node 24;marketSync.test;8.3372;ms;OK;preuves/node-generale/marketSync.test.tap
+node-generale;D2 · Un détail encore autorisé reste ouvert au passage en décision;Node 24;marketSync.test;3.7199;ms;OK;preuves/node-generale/marketSync.test.tap
+node-generale;D3 · Une synchronisation couvre aussi la troisième page affichée;Node 24;marketSync.test;6.9492;ms;OK;preuves/node-generale/marketSync.test.tap
+node-generale;D4 · Une ancienne page ne restaure pas une annonce purgée;Node 24;marketSync.test;2.1797;ms;OK;preuves/node-generale/marketSync.test.tap
+node-generale;D5 · Une ancienne synchronisation ne remplace pas la version 3 par la 2;Node 24;marketSync.test;2.1633;ms;OK;preuves/node-generale/marketSync.test.tap
+node-generale;D4 · purge après réception puis nouvelle lecture autorisée;Node 24;marketSync.test;1.1229;ms;OK;preuves/node-generale/marketSync.test.tap
+node-generale;D5 · versions exactes, phase et favori à version égale;Node 24;marketSync.test;1.4923;ms;OK;preuves/node-generale/marketSync.test.tap
+node-generale;Rang puis sortie de filtre sans perte de droits;Node 24;marketSync.test;1.6094;ms;OK;preuves/node-generale/marketSync.test.tap
+node-generale;D2 · relecture avant le détail, phase calculée à version stable;Node 24;marketSync.test;10.6304;ms;OK;preuves/node-generale/marketSync.test.tap
+node-generale;D5 · réponses dans l’ordre et lecture du compte précédent;Node 24;marketSync.test;2.3826;ms;OK;preuves/node-generale/marketSync.test.tap
+node-generale;Bornes simultanées et reprise automatique après incident;Node 24;marketSync.test;3.3246;ms;OK;preuves/node-generale/marketSync.test.tap
+node-generale;Favori sans révision métier et réponse après aller-retour du compte;Node 24;marketSync.test;2.6705;ms;OK;preuves/node-generale/marketSync.test.tap
+node-generale;Page sans nouvel identifiant puis continuation;Node 24;marketSync.test;1.1775;ms;OK;preuves/node-generale/marketSync.test.tap
+node-generale;R1 · Grille publique vide découvre la nouvelle annonce après publication (MARKET -> MY_ADS -> MARKET);Node 24;marketSync.test;1.8022;ms;OK;preuves/node-generale/marketSync.test.tap
+node-generale;R1 · Grille personnelle paginée triée et erreur de lecture isolée après succès de publication;Node 24;marketSync.test;3.1798;ms;OK;preuves/node-generale/marketSync.test.tap
+node-generale;R1 · Grille publique filtrée 3 pages : publication incluse signale le renouvellement, publication exclue ignorée, pas de doublon;Node 24;marketSync.test;6.6103;ms;OK;preuves/node-generale/marketSync.test.tap
+node-generale;R2 · Actualisation non destructive de la grille masquée (pages, ancre, défilement, filtres et tri conservés);Node 24;marketSync.test;2.6632;ms;OK;preuves/node-generale/marketSync.test.tap
+node-generale;U07/U15 · isolation de saisie par compte et annonce, Mes offres déjà chargé actualisé après enchère sans détruire MARKET;Node 24;marketSync.test;4.0677;ms;OK;preuves/node-generale/marketSync.test.tap
+node-generale;U14 · décision vendeur tardive (accept/reject) ferme proprement sans faux avis de perte de droits;Node 24;marketSync.test;0.9771;ms;OK;preuves/node-generale/marketSync.test.tap
+node-generale;X12/X16 · priorité de la modale de concurrence sur la fermeture générique, Mes offres actualisé et refus d’offre non terminal;Node 24;marketSync.test;2.1943;ms;OK;preuves/node-generale/marketSync.test.tap
+node-generale;direct replacement removes the source and the displaced copy;Node 24;placement.test;2.3701;ms;OK;preuves/node-generale/placement.test.tap
+node-generale;swap only checks the dragged copy and can displace an incompatible keeper;Node 24;placement.test;0.2897;ms;OK;preuves/node-generale/placement.test.tap
+node-generale;virtual removal, adjacency, cancellation and stable dirty state;Node 24;placement.test;0.5419;ms;OK;preuves/node-generale/placement.test.tap
+node-generale;anonymous/null session triggers zero initialization requests;Node 24;profileInit.test;7.0877;ms;OK;preuves/node-generale/profileInit.test.tap
+node-generale;single initialization per account, deduplicates concurrent calls, no re-POST on repeated navigation;Node 24;profileInit.test;2.1048;ms;OK;preuves/node-generale/profileInit.test.tap
+node-generale;"failure stops without auto-retry loop or fake balance; explicit forceRetry recovers cleanly";Node 24;profileInit.test;1.1711;ms;OK;preuves/node-generale/profileInit.test.tap
+node-generale;account switch A -> B -> A ignores non-aborted late response from old session A;Node 24;profileInit.test;1.1361;ms;OK;preuves/node-generale/profileInit.test.tap
+node-generale;profile initialization rejects mismatched or absent account IDs and allows retry;Node 24;profileInit.test;1.4028;ms;OK;preuves/node-generale/profileInit.test.tap
+node-generale;unexpected AbortError for the current request permits retry, deliberate cancellation stays idle;Node 24;profileInit.test;0.6124;ms;OK;preuves/node-generale/profileInit.test.tap
+node-generale;Délai de remise en vente arrondi à la minute supérieure;Node 24;publication.test;2.0358;ms;OK;preuves/node-generale/publication.test.tap
+node-generale;P04 prix décimaux positifs exacts;Node 24;publication.test;0.3433;ms;OK;preuves/node-generale/publication.test.tap
+node-generale;P05 P06 édition, fusion, plafond et égalité stricte;Node 24;publication.test;3.203;ms;OK;preuves/node-generale/publication.test.tap
+node-generale;P07 minuit, secondes et limites variables;Node 24;publication.test;5.372;ms;OK;preuves/node-generale/publication.test.tap
+node-generale;R4 · Europe/Paris repli du 25 octobre 2026 (occurrence unique, double occurrence et restauration périmée);Node 24;publication.test;202.7916;ms;OK;preuves/node-generale/publication.test.tap
+node-generale;R4 · Europe/Paris saut du 29 mars 2026 à 02:30 refusé sans décalage silencieux;Node 24;publication.test;144.6828;ms;OK;preuves/node-generale/publication.test.tap
+node-generale;R4 · Cas ordinaire sous UTC et rejet hors plage;Node 24;publication.test;129.6974;ms;OK;preuves/node-generale/publication.test.tap
+node-generale;Y03 · SSE parser handles split multi-byte UTF-8, multiple frames per chunk, CRLF and comments;Node 24;realtime.test;2.1925;ms;OK;preuves/node-generale/realtime.test.tap
+node-generale;Y01/Y03 · Bounded deduplicator, jittered backoff, and 401/403 no-loop policy;Node 24;realtime.test;0.4759;ms;OK;preuves/node-generale/realtime.test.tap
+node-generale;Y11 · Role-based notice formatting without username leaks and terminal refusal toast grouping;Node 24;realtime.test;0.7489;ms;OK;preuves/node-generale/realtime.test.tap
+node-generale;Y01 · Single SSE stream, no reconnect loop on 401/403, and A -> B -> A late response invalidation;Node 24;realtime.test;3189.3864;ms;OK;preuves/node-generale/realtime.test.tap
+node-generale;Y12/Y13 · Frozen recap subset ack, concurrent arrival preserved, ack retry only on presented IDs, cross-device sync;Node 24;realtime.test;173.195;ms;OK;preuves/node-generale/realtime.test.tap
+node-generale;Y04/Y15 · Coalesced burst updates in place without reordering, ignores stale versions, purges on access loss;Node 24;realtime.test;185.2633;ms;OK;preuves/node-generale/realtime.test.tap
+node-generale;Y10 · Storage helpers tolerate getItem and setItem failures;Node 24;realtime.test;0.8076;ms;OK;preuves/node-generale/realtime.test.tap
+node-generale;Y03/A09 · Subscription gap and repeated SSE loss outside Market;Node 24;realtime.test;1274.3584;ms;OK;preuves/node-generale/realtime.test.tap
+node-generale;Y13 · 101 notices in one recap, acknowledged in two batches with concurrent arrival preserved;Node 24;realtime.test;45.3101;ms;OK;preuves/node-generale/realtime.test.tap
+node-generale;A09b · Signal inventaire des éditeurs après reconnexion SSE dans le marché;Node 24;realtime.test;433.83;ms;OK;preuves/node-generale/realtime.test.tap
+node-generale;Z11 · retry only the failed second batch and stop on account change;Node 24;realtime.test;1164.5379;ms;OK;preuves/node-generale/realtime.test.tap
+node-generale;Lost response after commit retries the original intent only once;Node 24;stockIntent.test;6.9302;ms;OK;preuves/node-generale/stockIntent.test.tap
+node-generale;Unresolved credit survives retry, account isolation and definite conflict;Node 24;stockIntent.test;1.0692;ms;OK;preuves/node-generale/stockIntent.test.tap
+node-generale;open switch;Node 24;stockSession.test;49.6921;ms;OK;preuves/node-generale/stockSession.test.tap
+node-generale;open logout;Node 24;stockSession.test;4.395;ms;OK;preuves/node-generale/stockSession.test.tap
+node-generale;open before;Node 24;stockSession.test;2.2678;ms;OK;preuves/node-generale/stockSession.test.tap
+node-generale;open 401;Node 24;stockSession.test;6.5362;ms;OK;preuves/node-generale/stockSession.test.tap
+node-generale;open renew;Node 24;stockSession.test;2.4267;ms;OK;preuves/node-generale/stockSession.test.tap
+node-generale;open business;Node 24;stockSession.test;1.4135;ms;OK;preuves/node-generale/stockSession.test.tap
+node-generale;open ABA;Node 24;stockSession.test;2.108;ms;OK;preuves/node-generale/stockSession.test.tap
+node-generale;learn switch;Node 24;stockSession.test;1.829;ms;OK;preuves/node-generale/stockSession.test.tap
+node-generale;learn logout;Node 24;stockSession.test;1.2625;ms;OK;preuves/node-generale/stockSession.test.tap
+node-generale;learn before;Node 24;stockSession.test;1.4892;ms;OK;preuves/node-generale/stockSession.test.tap
+node-generale;learn 401;Node 24;stockSession.test;0.7877;ms;OK;preuves/node-generale/stockSession.test.tap
+node-generale;learn renew;Node 24;stockSession.test;1.3827;ms;OK;preuves/node-generale/stockSession.test.tap
+node-generale;learn business;Node 24;stockSession.test;0.3926;ms;OK;preuves/node-generale/stockSession.test.tap
+node-generale;learn ABA;Node 24;stockSession.test;0.8495;ms;OK;preuves/node-generale/stockSession.test.tap
+node-generale;X02 · 3 grilles ordonnées (VALIDATED/REJECTED/PENDING), offres personnelles en tête, auto-ouverture et repli manuel conservé;Node 24;trade.test;3.5134;ms;OK;preuves/node-generale/trade.test.tap
+node-generale;X05/X06 · identifiants > 2^53 exacts, découpage par paquets <= 16, délai autorisé en offre et motifs d’indisponibilité;Node 24;trade.test;0.7764;ms;OK;preuves/node-generale/trade.test.tap
+node-generale;X07/X08 · édition exige un changement d’ensemble d’exemplaires, séparation vérification en cours vs refus antérieur;Node 24;trade.test;0.4401;ms;OK;preuves/node-generale/trade.test.tap
+node-generale;X15 · description explicite de chaque action d’offre en attente sur le périmètre trades/{id};Node 24;trade.test;0.5683;ms;OK;preuves/node-generale/trade.test.tap
+build-generale;npm-build;banc;11B;33336;ms;OK;preuves/generale/npm-build.log
+build-generale;vite-build;banc;11B;8733;ms;OK;preuves/generale/vite-build.log
+sim-generale;market.browser;banc;11B;26543;ms;OK;preuves/generale/market.browser.log
+sim-generale;auction.sim.browser;banc;11B;8085;ms;OK;preuves/generale/auction.sim.browser.log
+sim-generale;trade.sim.browser;banc;11B;16774;ms;OK;preuves/generale/trade.sim.browser.log
+sim-generale;realtime.sim.browser;banc;11B;8303;ms;OK;preuves/generale/realtime.sim.browser.log
+session;learning;Edge + Ktor + PostgreSQL;11B;non mesuré;;OK;preuves/session/learning.json
+session;opening;Edge + Ktor + PostgreSQL;11B;non mesuré;;OK;preuves/session/opening.json
+session;historic;Edge + Ktor + PostgreSQL;11B;non mesuré;;OK;preuves/session/historic.json
+session;oldpack;Edge + Ktor + PostgreSQL;11B;non mesuré;;OK;preuves/session/oldpack.json
+isole-base;c1AndC2SearchSortThreePagesAndStableReturn;JVM;TEST-com.example.inazuma.service.MarketLot10cTest;20.803;s;ECHEC;preuves/isole-base/base0-TEST-com.example.inazuma.service.MarketLot10cTest.xml
+isole-base;lot09RealtimeDualInstanceBrowser;JVM;TEST-com.example.inazuma.service.MarketRealtimeTest;12.166;s;ECHEC;preuves/isole-base/base1-TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+isole-base;localBrowser;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;19.76;s;ECHEC;preuves/isole-base/base2-TEST-com.example.inazuma.service.MarketNavigationTest.xml
+isole-base;d01TouchScrollZoomComparisonAndSettlement;JVM;TEST-com.example.inazuma.service.MarketLot10dTest;38.153;s;ECHEC;preuves/isole-base/base3-TEST-com.example.inazuma.service.MarketLot10dTest.xml
+isole-base;p06BrowserDirectRoutesLateAuthReloadReconnectErrorAndSwitch;JVM;TEST-com.example.inazuma.service.UserProfileInitializationTest;37.545;s;ECHEC;preuves/isole-base/base4-TEST-com.example.inazuma.service.UserProfileInitializationTest.xml
+historique;acquisitionGuard;JVM;TEST-com.example.inazuma.service.MarketCoreTest;2.213;s;OK;preuves/historique/legacy0-TEST-com.example.inazuma.service.MarketCoreTest.xml
+historique;installationsAndCleanRollback;JVM;TEST-com.example.inazuma.service.MarketPostgresTest;4.743;s;OK;preuves/historique/legacy1-TEST-com.example.inazuma.service.MarketPostgresTest.xml
+historique;balancesAndRollbackGuard;JVM;TEST-com.example.inazuma.service.MarketPostgresTest;1.116;s;OK;preuves/historique/legacy2-TEST-com.example.inazuma.service.MarketPostgresTest.xml
+historique;ownersAndPlacements;JVM;TEST-com.example.inazuma.service.MarketPostgresTest;1.083;s;OK;preuves/historique/legacy3-TEST-com.example.inazuma.service.MarketPostgresTest.xml
+historique;specializationAndDates;JVM;TEST-com.example.inazuma.service.MarketPostgresTest;1.348;s;OK;preuves/historique/legacy4-TEST-com.example.inazuma.service.MarketPostgresTest.xml
+historique;setsAndCleanup;JVM;TEST-com.example.inazuma.service.MarketPostgresTest;2.025;s;OK;preuves/historique/legacy5-TEST-com.example.inazuma.service.MarketPostgresTest.xml
+historique;concurrentBackfill;JVM;TEST-com.example.inazuma.service.MarketPostgresTest;2.883;s;OK;preuves/historique/legacy6-TEST-com.example.inazuma.service.MarketPostgresTest.xml
+historique;privateObjectsAndIndependentRollbackGuards;JVM;TEST-com.example.inazuma.service.MarketPostgresTest;1.402;s;OK;preuves/historique/legacy7-TEST-com.example.inazuma.service.MarketPostgresTest.xml
+historique;atomicFailures;JVM;TEST-com.example.inazuma.service.MarketPostgresTest;1.608;s;OK;preuves/historique/legacy8-TEST-com.example.inazuma.service.MarketPostgresTest.xml
+final-impact;c3AndC4ReadabilityTooltipsKeyboardTouchAndHome;JVM;TEST-com.example.inazuma.service.MarketLot10cTest;33.668;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.MarketLot10cTest.xml
+final-impact;c1AndC2SearchSortThreePagesAndStableReturn;JVM;TEST-com.example.inazuma.service.MarketLot10cTest;12.065;s;ECHEC;preuves/final-impact/test-TEST-com.example.inazuma.service.MarketLot10cTest.xml
+final-impact;d02NonTrivialReturnWithActiveFilterAndCustomSort;JVM;TEST-com.example.inazuma.service.MarketLot10dTest;10.149;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.MarketLot10dTest.xml
+final-impact;d03ExclusionsAndRetentionAudit;JVM;TEST-com.example.inazuma.service.MarketLot10dTest;1.607;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.MarketLot10dTest.xml
+final-impact;d01TouchScrollZoomComparisonAndSettlement;JVM;TEST-com.example.inazuma.service.MarketLot10dTest;39.697;s;ECHEC;preuves/final-impact/test-TEST-com.example.inazuma.service.MarketLot10dTest.xml
+final-impact;n04AndN05CatalogSearchAndSingleCopyFilters;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;1.363;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.MarketNavigationTest.xml
+final-impact;localBrowser;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;19.817;s;ECHEC;preuves/final-impact/test-TEST-com.example.inazuma.service.MarketNavigationTest.xml
+final-impact;x13AndX14DecisionLifecycleAndCooldowns;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;1.458;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.MarketNavigationTest.xml
+final-impact;n06PricesAndSorting;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;1.366;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.MarketNavigationTest.xml
+final-impact;lot08TradeBrowser;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;13.906;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.MarketNavigationTest.xml
+final-impact;p11ConcurrentPublication;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;1.261;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.MarketNavigationTest.xml
+final-impact;p14AndP15SellerConflictsAndCooldown;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;1.196;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.MarketNavigationTest.xml
+final-impact;n01BalanceAndAuth;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;1.076;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.MarketNavigationTest.xml
+final-impact;n02FourTabsMatrix;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;1.257;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.MarketNavigationTest.xml
+final-impact;n14VolumeAndSqlPlans;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;1.419;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.MarketNavigationTest.xml
+final-impact;n12AndN13DiodesAndNotices;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;1.206;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.MarketNavigationTest.xml
+final-impact;n09AndN11HttpSummaryAndAccessLoss;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;1.181;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.MarketNavigationTest.xml
+final-impact;n03Favorites;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;1.304;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.MarketNavigationTest.xml
+final-impact;n07PaginationSnapshotAndSecurity;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;1.154;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.MarketNavigationTest.xml
+final-impact;continuationAcrossWindows;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;1.257;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.MarketNavigationTest.xml
+final-impact;n03RepeatClosureRace;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;6.819;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.MarketNavigationTest.xml
+final-impact;lot07AuctionBrowser;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;14.267;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.MarketNavigationTest.xml
+final-impact;y03RelayDropReconnectAndResync;JVM;TEST-com.example.inazuma.service.MarketRealtimeTest;1.533;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+final-impact;y15BurstSlowReaderIsolationAndCleanShutdown;JVM;TEST-com.example.inazuma.service.MarketRealtimeTest;0.919;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+final-impact;lot09RealtimeDualInstanceBrowser;JVM;TEST-com.example.inazuma.service.MarketRealtimeTest;9.071;s;ECHEC;preuves/final-impact/test-TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+final-impact;y13AndY14NoticesAckSecurityAndExactSevenDayExpiry;JVM;TEST-com.example.inazuma.service.MarketRealtimeTest;2.17;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+final-impact;y01AuthUrlTokenRejectionExpiryAndIsolation;JVM;TEST-com.example.inazuma.service.MarketRealtimeTest;1.625;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+final-impact;y02DualInstanceCommitRollbackReplayEchoAndPrivacy;JVM;TEST-com.example.inazuma.service.MarketRealtimeTest;2.298;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+final-impact;y06RefusalUnderReserve;JVM;TEST-com.example.inazuma.service.MarketRealtimeTest;1.137;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+final-impact;B06_debug;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;0.988;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.TechniqueStockTest.xml
+final-impact;B11_bothOrders;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;4.574;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.TechniqueStockTest.xml
+final-impact;B04_capacity;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;0.952;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.TechniqueStockTest.xml
+final-impact;malformedAllocationsAndMixedLots;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.076;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.TechniqueStockTest.xml
+final-impact;B12_atomicity;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;0.957;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.TechniqueStockTest.xml
+final-impact;incompatibleLockedOrRemovedInstance;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.033;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.TechniqueStockTest.xml
+final-impact;B09_delayAndApproval;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.061;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.TechniqueStockTest.xml
+final-impact;groupedPlanAndLimits;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;2.713;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.TechniqueStockTest.xml
+final-impact;B02_decision339;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.035;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.TechniqueStockTest.xml
+final-impact;B01_schemaRightsAndRoundTrip;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;2.014;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.TechniqueStockTest.xml
+final-impact;delayedReleaseAndDeparture;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;4.794;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.TechniqueStockTest.xml
+final-impact;rejectUnexpectedSchemaAndUnrepairableRows;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;0.831;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.TechniqueStockTest.xml
+final-impact;B08_discoveryAfterDeparture;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.097;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.TechniqueStockTest.xml
+final-impact;B07_sharedProgression;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.2;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.TechniqueStockTest.xml
+final-impact;B10_concurrentCollections;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.138;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.TechniqueStockTest.xml
+final-impact;restoreLogicalSnapshotOnAnotherCopy;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.785;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.TechniqueStockTest.xml
+final-impact;B03_concurrentFirstCreditAndBoosterReceipt;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.161;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.TechniqueStockTest.xml
+final-impact;B05_learningReceipt;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.45;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.TechniqueStockTest.xml
+final-impact;mixedDelaysExactExpiry;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.35;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.TechniqueStockTest.xml
+final-impact;p05SecurityValidationAndTransactionalFailureRecovery;JVM;TEST-com.example.inazuma.service.UserProfileInitializationTest;1.326;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.UserProfileInitializationTest.xml
+final-impact;p02ConcurrentDoubleInitLostResponseAndPostSpendReplay;JVM;TEST-com.example.inazuma.service.UserProfileInitializationTest;1.383;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.UserProfileInitializationTest.xml
+final-impact;p04IsolatedRestartWithDifferentConfigAndInvalidConfigs;JVM;TEST-com.example.inazuma.service.UserProfileInitializationTest;1.268;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.UserProfileInitializationTest.xml
+final-impact;p03ExistingProfilesPreservedAndThirdPartyUntouched;JVM;TEST-com.example.inazuma.service.UserProfileInitializationTest;1.113;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.UserProfileInitializationTest.xml
+final-impact;p06BrowserDirectRoutesLateAuthReloadReconnectErrorAndSwitch;JVM;TEST-com.example.inazuma.service.UserProfileInitializationTest;10.259;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.UserProfileInitializationTest.xml
+final-impact;p01MissingProfileLegacyGetsAndFirstInit;JVM;TEST-com.example.inazuma.service.UserProfileInitializationTest;0.975;s;OK;preuves/final-impact/test-TEST-com.example.inazuma.service.UserProfileInitializationTest.xml
+isole-work;c1AndC2SearchSortThreePagesAndStableReturn;JVM;TEST-com.example.inazuma.service.MarketLot10cTest;13.106;s;ECHEC;preuves/isole-work/work0-TEST-com.example.inazuma.service.MarketLot10cTest.xml
+isole-work;lot09RealtimeDualInstanceBrowser;JVM;TEST-com.example.inazuma.service.MarketRealtimeTest;7.599;s;ECHEC;preuves/isole-work/work1-TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+isole-work;localBrowser;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;20.934;s;ECHEC;preuves/isole-work/work2-TEST-com.example.inazuma.service.MarketNavigationTest.xml
+isole-work;d01TouchScrollZoomComparisonAndSettlement;JVM;TEST-com.example.inazuma.service.MarketLot10dTest;40.042;s;ECHEC;preuves/isole-work/work3-TEST-com.example.inazuma.service.MarketLot10dTest.xml
+isole-work;p06BrowserDirectRoutesLateAuthReloadReconnectErrorAndSwitch;JVM;TEST-com.example.inazuma.service.UserProfileInitializationTest;15.24;s;OK;preuves/isole-work/work4-TEST-com.example.inazuma.service.UserProfileInitializationTest.xml
+sonde;d01TouchScrollZoomComparisonAndSettlement;JVM;TEST-com.example.inazuma.service.MarketLot10dTest;40.5;s;OK;preuves/sonde/TEST-com.example.inazuma.service.MarketLot10dTest.xml
+sonde;lot09RealtimeDualInstanceBrowser;JVM;TEST-com.example.inazuma.service.MarketRealtimeTest;11.092;s;ECHEC;preuves/sonde/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+session-finale;learning;Edge + Ktor + PostgreSQL;11B;non mesuré;;OK;preuves/session-finale/learning.json
+session-finale;opening;Edge + Ktor + PostgreSQL;11B;non mesuré;;OK;preuves/session-finale/opening.json
+session-finale;historic;Edge + Ktor + PostgreSQL;11B;non mesuré;;OK;preuves/session-finale/historic.json
+session-finale;oldpack;Edge + Ktor + PostgreSQL;11B;non mesuré;;OK;preuves/session-finale/oldpack.json
+final5;c1AndC2SearchSortThreePagesAndStableReturn;JVM;TEST-com.example.inazuma.service.MarketLot10cTest;12.011;s;ECHEC;preuves/final5/TEST-com.example.inazuma.service.MarketLot10cTest.xml
+final5;d01TouchScrollZoomComparisonAndSettlement;JVM;TEST-com.example.inazuma.service.MarketLot10dTest;35.302;s;OK;preuves/final5/TEST-com.example.inazuma.service.MarketLot10dTest.xml
+final5;localBrowser;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;17.304;s;ECHEC;preuves/final5/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+final5;lot09RealtimeDualInstanceBrowser;JVM;TEST-com.example.inazuma.service.MarketRealtimeTest;12.558;s;ECHEC;preuves/final5/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+final5;p06BrowserDirectRoutesLateAuthReloadReconnectErrorAndSwitch;JVM;TEST-com.example.inazuma.service.UserProfileInitializationTest;9.297;s;OK;preuves/final5/TEST-com.example.inazuma.service.UserProfileInitializationTest.xml
+all;r1Aggregate;JVM;TEST-com.example.inazuma.service.AuctionTest;1.006;s;OK;preuves/all/TEST-com.example.inazuma.service.AuctionTest.xml
+all;r1Credit;JVM;TEST-com.example.inazuma.service.AuctionTest;1.046;s;OK;preuves/all/TEST-com.example.inazuma.service.AuctionTest.xml
+all;r2;JVM;TEST-com.example.inazuma.service.AuctionTest;0.999;s;OK;preuves/all/TEST-com.example.inazuma.service.AuctionTest.xml
+all;r3;JVM;TEST-com.example.inazuma.service.AuctionTest;1.028;s;OK;preuves/all/TEST-com.example.inazuma.service.AuctionTest.xml
+all;e01;JVM;TEST-com.example.inazuma.service.AuctionTest;0.901;s;OK;preuves/all/TEST-com.example.inazuma.service.AuctionTest.xml
+all;e02;JVM;TEST-com.example.inazuma.service.AuctionTest;1.151;s;OK;preuves/all/TEST-com.example.inazuma.service.AuctionTest.xml
+all;e03;JVM;TEST-com.example.inazuma.service.AuctionTest;1.106;s;OK;preuves/all/TEST-com.example.inazuma.service.AuctionTest.xml
+all;e04;JVM;TEST-com.example.inazuma.service.AuctionTest;0.915;s;OK;preuves/all/TEST-com.example.inazuma.service.AuctionTest.xml
+all;e05;JVM;TEST-com.example.inazuma.service.AuctionTest;1.055;s;OK;preuves/all/TEST-com.example.inazuma.service.AuctionTest.xml
+all;e06;JVM;TEST-com.example.inazuma.service.AuctionTest;1.22;s;OK;preuves/all/TEST-com.example.inazuma.service.AuctionTest.xml
+all;e07;JVM;TEST-com.example.inazuma.service.AuctionTest;1.121;s;OK;preuves/all/TEST-com.example.inazuma.service.AuctionTest.xml
+all;e08;JVM;TEST-com.example.inazuma.service.AuctionTest;1.07;s;OK;preuves/all/TEST-com.example.inazuma.service.AuctionTest.xml
+all;e09;JVM;TEST-com.example.inazuma.service.AuctionTest;1.103;s;OK;preuves/all/TEST-com.example.inazuma.service.AuctionTest.xml
+all;e10;JVM;TEST-com.example.inazuma.service.AuctionTest;1.094;s;OK;preuves/all/TEST-com.example.inazuma.service.AuctionTest.xml
+all;e11;JVM;TEST-com.example.inazuma.service.AuctionTest;1.212;s;OK;preuves/all/TEST-com.example.inazuma.service.AuctionTest.xml
+all;e12;JVM;TEST-com.example.inazuma.service.AuctionTest;1.069;s;OK;preuves/all/TEST-com.example.inazuma.service.AuctionTest.xml
+all;e13;JVM;TEST-com.example.inazuma.service.AuctionTest;0.99;s;OK;preuves/all/TEST-com.example.inazuma.service.AuctionTest.xml
+all;e14;JVM;TEST-com.example.inazuma.service.AuctionTest;1.125;s;OK;preuves/all/TEST-com.example.inazuma.service.AuctionTest.xml
+all;e15;JVM;TEST-com.example.inazuma.service.AuctionTest;2.598;s;OK;preuves/all/TEST-com.example.inazuma.service.AuctionTest.xml
+all;r1Overflow;JVM;TEST-com.example.inazuma.service.AuctionTest;0.949;s;OK;preuves/all/TEST-com.example.inazuma.service.AuctionTest.xml
+all;r1ConcurrentCredit;JVM;TEST-com.example.inazuma.service.AuctionTest;1.058;s;OK;preuves/all/TEST-com.example.inazuma.service.AuctionTest.xml
+all;b2ConfigRejectsTransactionPoolerAndMismatchedDatabaseAndRemoteInLocalOnly;JVM;TEST-com.example.inazuma.service.InazumaLocalConfigAndRelayTest;0.007;s;OK;preuves/all/TEST-com.example.inazuma.service.InazumaLocalConfigAndRelayTest.xml
+all;b2ConfigRequiresExplicitRelayUrlWithoutSilentFallback;JVM;TEST-com.example.inazuma.service.InazumaLocalConfigAndRelayTest;0.002;s;OK;preuves/all/TEST-com.example.inazuma.service.InazumaLocalConfigAndRelayTest.xml
+all;localRelayRejectsAnotherClusterWithSameDatabaseName;JVM;TEST-com.example.inazuma.service.InazumaLocalConfigAndRelayTest;0.0;s;OK;preuves/all/TEST-com.example.inazuma.service.InazumaLocalConfigAndRelayTest.xml
+all;b2DedicatedRelayApplicationNameTargetedBackendKillRecoveryAndNoDuplicate;JVM;TEST-com.example.inazuma.service.InazumaLocalConfigAndRelayTest;1.705;s;OK;preuves/all/TEST-com.example.inazuma.service.InazumaLocalConfigAndRelayTest.xml
+all;lifecycle;JVM;TEST-com.example.inazuma.service.LineupPostgresTest;1.611;s;OK;preuves/all/TEST-com.example.inazuma.service.LineupPostgresTest.xml
+all;limits;JVM;TEST-com.example.inazuma.service.LineupRulesTest;0.001;s;OK;preuves/all/TEST-com.example.inazuma.service.LineupRulesTest.xml
+all;unicode;JVM;TEST-com.example.inazuma.service.LineupRulesTest;0.001;s;OK;preuves/all/TEST-com.example.inazuma.service.LineupRulesTest.xml
+all;identityOwnershipAndRoles;JVM;TEST-com.example.inazuma.service.LineupRulesTest;0.0;s;OK;preuves/all/TEST-com.example.inazuma.service.LineupRulesTest.xml
+all;structure;JVM;TEST-com.example.inazuma.service.LineupRulesTest;0.0;s;OK;preuves/all/TEST-com.example.inazuma.service.LineupRulesTest.xml
+all;eContinuousTradeJourney;JVM;TEST-com.example.inazuma.service.MarketContinuousJourneysTest;13.879;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketContinuousJourneysTest.xml
+all;vContinuousAuctionJourney;JVM;TEST-com.example.inazuma.service.MarketContinuousJourneysTest;12.377;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketContinuousJourneysTest.xml
+all;a1;JVM;TEST-com.example.inazuma.service.MarketCoreTest;0.858;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketCoreTest.xml
+all;a2;JVM;TEST-com.example.inazuma.service.MarketCoreTest;0.906;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketCoreTest.xml
+all;a3;JVM;TEST-com.example.inazuma.service.MarketCoreTest;1.109;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketCoreTest.xml
+all;a4;JVM;TEST-com.example.inazuma.service.MarketCoreTest;1.508;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketCoreTest.xml
+all;b1;JVM;TEST-com.example.inazuma.service.MarketCoreTest;1.112;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketCoreTest.xml
+all;b2;JVM;TEST-com.example.inazuma.service.MarketCoreTest;1.042;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketCoreTest.xml
+all;b3;JVM;TEST-com.example.inazuma.service.MarketCoreTest;0.992;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketCoreTest.xml
+all;b4;JVM;TEST-com.example.inazuma.service.MarketCoreTest;1.342;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketCoreTest.xml
+all;b5;JVM;TEST-com.example.inazuma.service.MarketCoreTest;1.187;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketCoreTest.xml
+all;c1;JVM;TEST-com.example.inazuma.service.MarketCoreTest;0.818;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketCoreTest.xml
+all;c2;JVM;TEST-com.example.inazuma.service.MarketCoreTest;0.998;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketCoreTest.xml
+all;c3;JVM;TEST-com.example.inazuma.service.MarketCoreTest;0.879;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketCoreTest.xml
+all;c4;JVM;TEST-com.example.inazuma.service.MarketCoreTest;0.902;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketCoreTest.xml
+all;bidAtAdmission;JVM;TEST-com.example.inazuma.service.MarketCoreTest;0.891;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketCoreTest.xml
+all;outbidAndIntegrity;JVM;TEST-com.example.inazuma.service.MarketCoreTest;0.894;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketCoreTest.xml
+all;b3_c09_10_concurrentValidationsSharedCardWithUnsharedCardsEachLot;JVM;TEST-com.example.inazuma.service.MarketLot10bTest;1.098;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketLot10bTest.xml
+all;b3_c09_06_rejectedReorderedThenRealReplacementWithNewAnonymity;JVM;TEST-com.example.inazuma.service.MarketLot10bTest;1.062;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketLot10bTest.xml
+all;b3_z09_midTransactionFailureRollbackAndUniqueRetry;JVM;TEST-com.example.inazuma.service.MarketLot10bTest;1.158;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketLot10bTest.xml
+all;b4ConfidentialityRightsAndPrivateTransition;JVM;TEST-com.example.inazuma.service.MarketLot10bTest;1.617;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketLot10bTest.xml
+all;b1RelayOrderingAndAckEchoDeduplication;JVM;TEST-com.example.inazuma.service.MarketLot10bTest;1.224;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketLot10bTest.xml
+all;b3_c09_05_lastWithdrawalInDecisionRevokesAccessAndSetsSellerCooldown;JVM;TEST-com.example.inazuma.service.MarketLot10bTest;1.076;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketLot10bTest.xml
+all;b3_c09_07_startingEqualsReserveNoBidsCancelAndExpirySeparately;JVM;TEST-com.example.inazuma.service.MarketLot10bTest;1.028;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketLot10bTest.xml
+all;b3_c09_09_concurrentBidsAndShopSpendReconcileBestBidsLockedAndDebit;JVM;TEST-com.example.inazuma.service.MarketLot10bTest;1.147;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketLot10bTest.xml
+all;b4BrowserSameContextSessionSwitchAndLateResponse;JVM;TEST-com.example.inazuma.service.MarketLot10bTest;8.95;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketLot10bTest.xml
+all;c3AndC4ReadabilityTooltipsKeyboardTouchAndHome;JVM;TEST-com.example.inazuma.service.MarketLot10cTest;30.773;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketLot10cTest.xml
+all;c1AndC2SearchSortThreePagesAndStableReturn;JVM;TEST-com.example.inazuma.service.MarketLot10cTest;9.954;s;ECHEC;preuves/all/TEST-com.example.inazuma.service.MarketLot10cTest.xml
+all;d02NonTrivialReturnWithActiveFilterAndCustomSort;JVM;TEST-com.example.inazuma.service.MarketLot10dTest;8.688;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketLot10dTest.xml
+all;d03ExclusionsAndRetentionAudit;JVM;TEST-com.example.inazuma.service.MarketLot10dTest;1.136;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketLot10dTest.xml
+all;d01TouchScrollZoomComparisonAndSettlement;JVM;TEST-com.example.inazuma.service.MarketLot10dTest;34.86;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketLot10dTest.xml
+all;n04AndN05CatalogSearchAndSingleCopyFilters;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;1.152;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+all;localBrowser;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;17.229;s;ECHEC;preuves/all/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+all;x13AndX14DecisionLifecycleAndCooldowns;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;1.384;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+all;n06PricesAndSorting;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;1.103;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+all;lot08TradeBrowser;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;12.879;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+all;p11ConcurrentPublication;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;0.96;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+all;p14AndP15SellerConflictsAndCooldown;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;1.133;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+all;n01BalanceAndAuth;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;1.031;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+all;n02FourTabsMatrix;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;1.201;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+all;n14VolumeAndSqlPlans;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;1.308;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+all;n12AndN13DiodesAndNotices;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;1.151;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+all;n09AndN11HttpSummaryAndAccessLoss;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;1.381;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+all;n03Favorites;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;1.258;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+all;n07PaginationSnapshotAndSecurity;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;1.158;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+all;continuationAcrossWindows;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;1.345;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+all;n03RepeatClosureRace;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;5.782;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+all;lot07AuctionBrowser;JVM;TEST-com.example.inazuma.service.MarketNavigationTest;12.683;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketNavigationTest.xml
+all;destructionAndFusion;JVM;TEST-com.example.inazuma.service.MarketPostgresTest;0.687;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+all;concurrentUniqueness;JVM;TEST-com.example.inazuma.service.MarketPostgresTest;0.866;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+all;plans;JVM;TEST-com.example.inazuma.service.MarketPostgresTest;3.849;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+all;effectiveRoles;JVM;TEST-com.example.inazuma.service.MarketPostgresTest;0.703;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketPostgresTest.xml
+all;y03RelayDropReconnectAndResync;JVM;TEST-com.example.inazuma.service.MarketRealtimeTest;1.411;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+all;y15BurstSlowReaderIsolationAndCleanShutdown;JVM;TEST-com.example.inazuma.service.MarketRealtimeTest;0.945;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+all;lot09RealtimeDualInstanceBrowser;JVM;TEST-com.example.inazuma.service.MarketRealtimeTest;9.054;s;ECHEC;preuves/all/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+all;y13AndY14NoticesAckSecurityAndExactSevenDayExpiry;JVM;TEST-com.example.inazuma.service.MarketRealtimeTest;2.209;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+all;y01AuthUrlTokenRejectionExpiryAndIsolation;JVM;TEST-com.example.inazuma.service.MarketRealtimeTest;1.779;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+all;y02DualInstanceCommitRollbackReplayEchoAndPrivacy;JVM;TEST-com.example.inazuma.service.MarketRealtimeTest;2.404;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+all;y06RefusalUnderReserve;JVM;TEST-com.example.inazuma.service.MarketRealtimeTest;1.0;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketRealtimeTest.xml
+all;b2RealProcessRestartRecoveryAcrossAllDeadlines;JVM;TEST-com.example.inazuma.service.MarketRestartRecoveryTest;8.995;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketRestartRecoveryTest.xml
+all;distinctWishesIgnoreQuantity;JVM;TEST-com.example.inazuma.service.MarketWishTest;0.0;s;OK;preuves/all/TEST-com.example.inazuma.service.MarketWishTest.xml
+all;B06_debug;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.015;s;OK;preuves/all/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+all;B11_bothOrders;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;4.21;s;OK;preuves/all/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+all;B04_capacity;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;0.869;s;OK;preuves/all/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+all;malformedAllocationsAndMixedLots;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.099;s;OK;preuves/all/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+all;B12_atomicity;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;0.907;s;OK;preuves/all/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+all;incompatibleLockedOrRemovedInstance;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;0.918;s;OK;preuves/all/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+all;B09_delayAndApproval;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.084;s;OK;preuves/all/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+all;groupedPlanAndLimits;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;2.188;s;OK;preuves/all/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+all;B02_decision339;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;0.735;s;OK;preuves/all/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+all;B01_schemaRightsAndRoundTrip;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.706;s;OK;preuves/all/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+all;delayedReleaseAndDeparture;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;3.916;s;OK;preuves/all/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+all;rejectUnexpectedSchemaAndUnrepairableRows;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;0.67;s;OK;preuves/all/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+all;B08_discoveryAfterDeparture;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;0.911;s;OK;preuves/all/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+all;B07_sharedProgression;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;0.997;s;OK;preuves/all/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+all;B10_concurrentCollections;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;0.927;s;OK;preuves/all/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+all;restoreLogicalSnapshotOnAnotherCopy;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.38;s;OK;preuves/all/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+all;B03_concurrentFirstCreditAndBoosterReceipt;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.041;s;ECHEC;preuves/all/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+all;B05_learningReceipt;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.016;s;OK;preuves/all/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+all;mixedDelaysExactExpiry;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.014;s;OK;preuves/all/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+all;badgesFollowAllTechniques;JVM;TEST-com.example.inazuma.service.TechniqueTransferTest;0.001;s;OK;preuves/all/TEST-com.example.inazuma.service.TechniqueTransferTest.xml
+all;eligibilityAndIdentity;JVM;TEST-com.example.inazuma.service.TechniqueTransferTest;0.0;s;OK;preuves/all/TEST-com.example.inazuma.service.TechniqueTransferTest.xml
+all;equalRankRequiresUpgradeOnlyAcrossModels;JVM;TEST-com.example.inazuma.service.TechniqueTransferTest;0.0;s;OK;preuves/all/TEST-com.example.inazuma.service.TechniqueTransferTest.xml
+all;conservesEveryManuscript;JVM;TEST-com.example.inazuma.service.TechniqueTransferTest;0.001;s;OK;preuves/all/TEST-com.example.inazuma.service.TechniqueTransferTest.xml
+all;t07BeforeDeadline;JVM;TEST-com.example.inazuma.service.TradeTest;0.933;s;OK;preuves/all/TEST-com.example.inazuma.service.TradeTest.xml
+all;t12Mixed;JVM;TEST-com.example.inazuma.service.TradeTest;1.023;s;OK;preuves/all/TEST-com.example.inazuma.service.TradeTest.xml
+all;t12ForeignLock;JVM;TEST-com.example.inazuma.service.TradeTest;1.004;s;OK;preuves/all/TEST-com.example.inazuma.service.TradeTest.xml
+all;t10ExplicitDecision;JVM;TEST-com.example.inazuma.service.TradeTest;1.014;s;OK;preuves/all/TEST-com.example.inazuma.service.TradeTest.xml
+all;a04;JVM;TEST-com.example.inazuma.service.TradeTest;1.139;s;OK;preuves/all/TEST-com.example.inazuma.service.TradeTest.xml
+all;t01;JVM;TEST-com.example.inazuma.service.TradeTest;1.019;s;OK;preuves/all/TEST-com.example.inazuma.service.TradeTest.xml
+all;t02;JVM;TEST-com.example.inazuma.service.TradeTest;1.0;s;OK;preuves/all/TEST-com.example.inazuma.service.TradeTest.xml
+all;t03;JVM;TEST-com.example.inazuma.service.TradeTest;1.168;s;OK;preuves/all/TEST-com.example.inazuma.service.TradeTest.xml
+all;t04;JVM;TEST-com.example.inazuma.service.TradeTest;1.019;s;OK;preuves/all/TEST-com.example.inazuma.service.TradeTest.xml
+all;t05;JVM;TEST-com.example.inazuma.service.TradeTest;1.067;s;OK;preuves/all/TEST-com.example.inazuma.service.TradeTest.xml
+all;t06;JVM;TEST-com.example.inazuma.service.TradeTest;1.06;s;OK;preuves/all/TEST-com.example.inazuma.service.TradeTest.xml
+all;t07;JVM;TEST-com.example.inazuma.service.TradeTest;1.087;s;OK;preuves/all/TEST-com.example.inazuma.service.TradeTest.xml
+all;t08;JVM;TEST-com.example.inazuma.service.TradeTest;1.048;s;OK;preuves/all/TEST-com.example.inazuma.service.TradeTest.xml
+all;t09;JVM;TEST-com.example.inazuma.service.TradeTest;1.083;s;OK;preuves/all/TEST-com.example.inazuma.service.TradeTest.xml
+all;t10;JVM;TEST-com.example.inazuma.service.TradeTest;1.414;s;OK;preuves/all/TEST-com.example.inazuma.service.TradeTest.xml
+all;t11;JVM;TEST-com.example.inazuma.service.TradeTest;1.178;s;OK;preuves/all/TEST-com.example.inazuma.service.TradeTest.xml
+all;t12;JVM;TEST-com.example.inazuma.service.TradeTest;1.054;s;OK;preuves/all/TEST-com.example.inazuma.service.TradeTest.xml
+all;t13;JVM;TEST-com.example.inazuma.service.TradeTest;1.276;s;OK;preuves/all/TEST-com.example.inazuma.service.TradeTest.xml
+all;t14;JVM;TEST-com.example.inazuma.service.TradeTest;1.233;s;OK;preuves/all/TEST-com.example.inazuma.service.TradeTest.xml
+all;t15;JVM;TEST-com.example.inazuma.service.TradeTest;1.106;s;OK;preuves/all/TEST-com.example.inazuma.service.TradeTest.xml
+all;t16;JVM;TEST-com.example.inazuma.service.TradeTest;2.964;s;OK;preuves/all/TEST-com.example.inazuma.service.TradeTest.xml
+all;t07ExpiredDestruction;JVM;TEST-com.example.inazuma.service.TradeTest;1.059;s;OK;preuves/all/TEST-com.example.inazuma.service.TradeTest.xml
+all;p05SecurityValidationAndTransactionalFailureRecovery;JVM;TEST-com.example.inazuma.service.UserProfileInitializationTest;0.961;s;OK;preuves/all/TEST-com.example.inazuma.service.UserProfileInitializationTest.xml
+all;p02ConcurrentDoubleInitLostResponseAndPostSpendReplay;JVM;TEST-com.example.inazuma.service.UserProfileInitializationTest;1.058;s;OK;preuves/all/TEST-com.example.inazuma.service.UserProfileInitializationTest.xml
+all;p04IsolatedRestartWithDifferentConfigAndInvalidConfigs;JVM;TEST-com.example.inazuma.service.UserProfileInitializationTest;1.066;s;OK;preuves/all/TEST-com.example.inazuma.service.UserProfileInitializationTest.xml
+all;p03ExistingProfilesPreservedAndThirdPartyUntouched;JVM;TEST-com.example.inazuma.service.UserProfileInitializationTest;0.898;s;OK;preuves/all/TEST-com.example.inazuma.service.UserProfileInitializationTest.xml
+all;p06BrowserDirectRoutesLateAuthReloadReconnectErrorAndSwitch;JVM;TEST-com.example.inazuma.service.UserProfileInitializationTest;9.425;s;OK;preuves/all/TEST-com.example.inazuma.service.UserProfileInitializationTest.xml
+all;p01MissingProfileLegacyGetsAndFirstInit;JVM;TEST-com.example.inazuma.service.UserProfileInitializationTest;0.784;s;OK;preuves/all/TEST-com.example.inazuma.service.UserProfileInitializationTest.xml
+all;b3CorsConfigExplicitOriginsAndStrictValidation;JVM;TEST-com.example.SiteBackendLocalBenchTest;0.08;s;OK;preuves/all/TEST-com.example.SiteBackendLocalBenchTest.xml
+all;b1B2B3FullSiteBackendStartupCorsRelayProfileAndIsolationOnDisposablePostgres;JVM;TEST-com.example.SiteBackendLocalBenchTest;4.028;s;OK;preuves/all/TEST-com.example.SiteBackendLocalBenchTest.xml
+all;b1LocalConfigTemplateFailsFastWithoutRemoteFallbackAndLoadsRequiredConfigs;JVM;TEST-com.example.SiteBackendLocalBenchTest;0.016;s;OK;preuves/all/TEST-com.example.SiteBackendLocalBenchTest.xml
+stock-final;B06_debug;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;2.889;s;OK;preuves/stock-final/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+stock-final;B11_bothOrders;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;4.123;s;OK;preuves/stock-final/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+stock-final;B04_capacity;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;0.936;s;OK;preuves/stock-final/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+stock-final;malformedAllocationsAndMixedLots;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.042;s;OK;preuves/stock-final/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+stock-final;B12_atomicity;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.022;s;OK;preuves/stock-final/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+stock-final;incompatibleLockedOrRemovedInstance;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.038;s;OK;preuves/stock-final/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+stock-final;B09_delayAndApproval;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;0.939;s;OK;preuves/stock-final/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+stock-final;groupedPlanAndLimits;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;2.155;s;OK;preuves/stock-final/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+stock-final;B02_decision339;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;0.915;s;OK;preuves/stock-final/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+stock-final;B01_schemaRightsAndRoundTrip;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.625;s;OK;preuves/stock-final/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+stock-final;delayedReleaseAndDeparture;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;3.722;s;OK;preuves/stock-final/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+stock-final;rejectUnexpectedSchemaAndUnrepairableRows;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;0.668;s;OK;preuves/stock-final/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+stock-final;B08_discoveryAfterDeparture;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.025;s;OK;preuves/stock-final/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+stock-final;B07_sharedProgression;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;0.958;s;OK;preuves/stock-final/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+stock-final;B10_concurrentCollections;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;0.944;s;OK;preuves/stock-final/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+stock-final;restoreLogicalSnapshotOnAnotherCopy;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.333;s;OK;preuves/stock-final/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+stock-final;B03_concurrentFirstCreditAndBoosterReceipt;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.227;s;OK;preuves/stock-final/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+stock-final;B05_learningReceipt;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.032;s;OK;preuves/stock-final/TEST-com.example.inazuma.service.TechniqueStockTest.xml
+stock-final;mixedDelaysExactExpiry;JVM;TEST-com.example.inazuma.service.TechniqueStockTest;1.092;s;OK;preuves/stock-final/TEST-com.example.inazuma.service.TechniqueStockTest.xml

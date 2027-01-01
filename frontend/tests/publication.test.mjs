@@ -8,11 +8,19 @@ import {
   localMinute,
   maximum,
   duration,
+  formatResaleDelay,
   minutes,
   resolveLocalMinuteCandidates,
   resolveSchedule,
   scheduleInputBounds,
 } from '../src/modules/inazuma-tcg/utils/publication.ts';
+
+test('Délai de remise en vente arrondi à la minute supérieure', () => {
+  assert.equal(formatResaleDelay(1), '1 min');
+  assert.equal(formatResaleDelay(3_599_999), '1 h');
+  assert.equal(formatResaleDelay(86_400_000), '1 j');
+  assert.equal(formatResaleDelay(3075 * 60_000), '2 j 3 h 15 min');
+});
 
 test('P04 prix décimaux positifs exacts', () => {
   for (const s of ['0', '-1', '', '1.5', '2e4', '9223372036854775808', 42]) assert.equal(positive(s), false);
@@ -32,7 +40,12 @@ const wish = {
 test('P05 P06 édition, fusion, plafond et égalité stricte', () => {
   const rows = [wish, { ...wish, isMaxed: false, quantity: '3' }];
   assert.deepEqual(mergeWish(rows, 1, { ...wish, quantity: '3' }, 16), [{ ...wish, quantity: '16' }]);
-  assert.equal(mergeWish(rows, 1, { ...wish, quantity: '4' }, 16), null);
+  assert.deepEqual(mergeWish(rows, 1, { ...wish, quantity: '4' }, 16), [{ ...wish, quantity: '17' }]);
+  const full = Array.from({ length: 16 }, (_, i) => ({ ...wish, modelId: String(i + 1), quantity: '20' }));
+  assert.equal(mergeWish(full, -1, { ...wish, modelId: '17' }, 16), null);
+  assert.equal(mergeWish(full, -1, full[0], 16)[0].quantity, '40');
+  assert.equal(mergeWish(full, 1, full[0], 16).length, 15);
+  assert.equal(mergeWish(full, -1, { ...full[0], quantity: '9223372036854775807' }, 16), null);
   for (const k of ['isMaxed', 'isUpgraded', 'isFoil', 'isPrismatic', 'isFullArt']) {
     assert.equal(mergeWish(rows, 1, { ...wish, quantity: '3', [k]: !wish[k] }, 16).length, 2);
   }

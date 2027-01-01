@@ -7,3 +7,7 @@ export interface UserData {
     badge: number | string;
     createdAt: string;
 }
+
+export interface UserProfileInitialization extends UserData {
+    created: boolean;
+}

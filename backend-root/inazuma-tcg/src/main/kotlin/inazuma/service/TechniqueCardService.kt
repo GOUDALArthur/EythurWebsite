@@ -33,11 +33,20 @@ class TechniqueCardService(
 
     private fun associateQuantities(cards: List<TechniqueCard>, userUuid: UUID): List<TechniqueCardDTO> {
         val inventoryMap = inventoryTechniqueService.getUserInventoryMap(userUuid)
+        val nextAvailableMap = inventoryTechniqueService.getUserNextAvailableAtMap(userUuid)
 
         return cards.map { card ->
             val cardId = card.id.value
             val quantities = inventoryMap[cardId] ?: InventoryQuantities(0, 0)
-            TechniqueCardDTO.fromEntity(card, quantities.obtained, quantities.held)
+            TechniqueCardDTO.fromEntity(card, quantities.obtained, quantities.held).copy(
+                quantityBound = quantities.bound,
+                quantityConsumed = quantities.consumed,
+                quantityReserved = quantities.reserved,
+                quantityLearnable = quantities.learnable,
+                quantityTradable = quantities.tradable,
+                quantityPublishable = quantities.publishable,
+                nextAvailableAt = nextAvailableMap[cardId]?.toString()
+            )
         }
     }
 }

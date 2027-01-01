@@ -13,6 +13,25 @@ internal enum class Outcome(val id: Long) {
 @Serializable
 internal data class Notice(val id: String, val type: Outcome, val createdAt: String, val payload: JsonObject)
 
+internal data class NoticeItem(val family: String, val id: Long, val quantity: Int = 1) {
+    init {
+        require(family == "PLAYER" || family == "TECHNIQUE")
+        require(id > 0 && quantity > 0)
+    }
+
+    fun json() = buildJsonObject {
+        put("family", family)
+        if (family == "PLAYER") put("modelId", id.toString())
+        else put("techniqueCardId", id.toString())
+        put("quantity", quantity.toString())
+    }
+
+    companion object {
+        fun player(modelId: Long, quantity: Int = 1) = NoticeItem("PLAYER", modelId, quantity)
+        fun technique(techniqueCardId: Long, quantity: Int = 1) = NoticeItem("TECHNIQUE", techniqueCardId, quantity)
+    }
+}
+
 internal class MarketNotifications(private val rules: MarketRules, private val clock: (() -> Instant)? = null) {
     fun record(tx: MarketTx, event: UUID, recipient: UUID, type: Outcome, models: List<Long>,
                amount: Long? = null, given: List<Long> = emptyList(), role: String? = null) = with(tx) {
@@ -27,6 +46,42 @@ internal class MarketNotifications(private val rules: MarketRules, private val c
             if (given.isNotEmpty()) putJsonArray("given") { given.forEach { add(it.toString()) } }
             if (role != null) put("role", role)
         }
+        insertNotice(event, recipient, type, payload)
+    }
+
+    fun recordTyped(tx: MarketTx, event: UUID, recipient: UUID, type: Outcome,
+                    items: List<NoticeItem>, amount: Long? = null,
+                    givenItems: List<NoticeItem> = emptyList(), role: String? = null) = with(tx) {
+        val recvTotal = items.sumOf { it.quantity }
+        val givenTotal = givenItems.sumOf { it.quantity }
+        require(recvTotal in 1..rules.lot && givenTotal <= rules.lot)
+        require((type == Outcome.TRADE_COMPLETED) == givenItems.isNotEmpty())
+        require((type == Outcome.AUCTION_WON || type == Outcome.AUCTION_SOLD) == (amount != null))
+        require(amount == null || amount > 0)
+        val hasTechnique = (items + givenItems).any { it.family == "TECHNIQUE" }
+        if (!hasTechnique) {
+            val models = items.flatMap { item -> List(item.quantity) { item.id } }
+            val given = givenItems.flatMap { item -> List(item.quantity) { item.id } }
+            record(this, event, recipient, type, models, amount, given, role)
+            return@with
+        }
+        val playerModels = items.filter { it.family == "PLAYER" }.flatMap { item -> List(item.quantity) { item.id } }
+        val playerGiven = givenItems.filter { it.family == "PLAYER" }.flatMap { item -> List(item.quantity) { item.id } }
+        val payload = buildJsonObject {
+            put("payloadVersion", 2)
+            putJsonArray("items") { items.forEach { add(it.json()) } }
+            putJsonArray("models") { playerModels.forEach { add(it.toString()) } }
+            if (amount != null) put("amount", amount.toString())
+            if (givenItems.isNotEmpty()) {
+                putJsonArray("givenItems") { givenItems.forEach { add(it.json()) } }
+                if (playerGiven.isNotEmpty()) putJsonArray("given") { playerGiven.forEach { add(it.toString()) } }
+            }
+            if (role != null) put("role", role)
+        }
+        insertNotice(event, recipient, type, payload)
+    }
+
+    private fun MarketTx.insertNotice(event: UUID, recipient: UUID, type: Outcome, payload: JsonObject) {
         val added = ids("""INSERT INTO market_notification(event_id,user_id,type_id,created_at,payload)
             VALUES(?,?,?,?,?::jsonb) ON CONFLICT(event_id,user_id) DO NOTHING RETURNING id""",
             event, recipient, type.id, now(), payload.toString())

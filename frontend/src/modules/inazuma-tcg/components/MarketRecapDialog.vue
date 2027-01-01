@@ -8,7 +8,7 @@ const realtime = useMarketRealtimeStore();
 
 const formattedRows = computed(() =>
   realtime.recapNotices.map((notice) => ({
-    ...formatMarketNotice(notice, realtime.resolveModelName),
+    ...formatMarketNotice(notice, realtime.resolveModelName, realtime.resolveTechniqueName),
     createdAt: notice.createdAt,
   })),
 );

@@ -106,8 +106,10 @@ internal class TradeTest : MarketScenario() {
         trade.publish(a,key(),listOf(10),30,start.plusSeconds(60),wishes=lines)
         verify("(SELECT count(*)=4 AND sum(quantity)=16 AND max(quantity)=6 FROM trade_wish)")
         fun replace(values: List<Wish>) = trade.mutate(a,key(),1,version(1),WISHES,wishes=values)
-        for (invalid in listOf(lines+Wish(2,1),listOf(Wish(2,0)),listOf(Wish(3,1)),listOf(Wish(5000000001,1,fullArt=true)),listOf(w,Wish(2,Long.MAX_VALUE))))
+        for (invalid in listOf(listOf(Wish(2,0)),listOf(Wish(3,1)),listOf(Wish(5000000001,1,fullArt=true)),listOf(w,w.copy(quantity=Long.MAX_VALUE))))
             rejected("invalid_wish") { replace(invalid) }
+        replace(lines + Wish(2, 20))
+        verify("(SELECT count(*)=5 AND sum(quantity)=36 FROM trade_wish)")
         replace(listOf(w))
         replace(emptyList())
         time = start.plusSeconds(60)

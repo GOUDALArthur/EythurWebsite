@@ -6,6 +6,8 @@ import { inventory } from '../services/marketService';
 import { formatExactAmount } from '../utils/market';
 import { classifyMutationPath, useMarketMutation } from '../utils/marketMutation';
 import ConfirmationDialog from './ConfirmationDialog.vue';
+import MarketTechniquePicker from './MarketTechniquePicker.vue';
+import type { MarketTechniqueQty } from '../types/market';
 import MarketWishEditor from './MarketWishEditor.vue';
 
 const props = withDefaults(
@@ -23,7 +25,12 @@ const path = (trade ? 'trades/' : 'auctions/') + id;
 const action = ref('');
 const version = ref('');
 const limit = ref(0);
+const techRows = ref<MarketTechniqueQty[]>([]);
 const rows = ref<MarketWish[]>([]);
+const wishFamily = ref<'PLAYER' | 'TECHNIQUE'>('PLAYER');
+const hasInvalidTechWishes = ref(false);
+const totalWishes = computed(() => rows.value.length + techRows.value.length);
+const wishesInvalid = computed(() => hasInvalidTechWishes.value || totalWishes.value > limit.value);
 const statusNotice = ref('');
 
 function refresh() {
@@ -130,7 +137,10 @@ async function edit() {
   if (!('wishes' in props.detail) || !props.detail.canEditWishes) return;
   statusNotice.value = '';
   version.value = props.detail.version;
+  techRows.value = (props.detail.techniqueWishes ?? []).map(t => ({ ...t }));
   rows.value = props.detail.wishes.map((w) => ({ ...w }));
+  wishFamily.value = rows.value.length === 0 && techRows.value.length > 0 ? 'TECHNIQUE' : 'PLAYER';
+  hasInvalidTechWishes.value = false;
   try {
     limit.value = (await inventory()).lot;
     if ('canEditWishes' in props.detail && props.detail.canEditWishes) {
@@ -143,6 +153,7 @@ async function edit() {
 
 function confirm() {
   const target = action.value;
+  if (target === 'wishes' && wishesInvalid.value) return;
   if (target === 'cancel') action.value = '';
   statusNotice.value = '';
   void send(path + '/' + target, () => {
@@ -153,7 +164,7 @@ function confirm() {
     ) {
       return null;
     }
-    return { version: version.value, ...(target === 'wishes' ? { wishes: rows.value } : {}) };
+    return { version: version.value, ...(target === 'wishes' ? { wishes: rows.value, techniqueWishes: techRows.value } : {}) };
   });
 }
 
@@ -250,9 +261,90 @@ function decideAuction(decision: 'accept' | 'reject') {
       </div>
 
       <template v-else-if="action === 'wishes'">
-        <MarketWishEditor v-model="rows" :limit="limit" class="w-full" />
-        <button type="button" @click="action = ''">Retour</button>
-        <button type="button" @click="confirm">Enregistrer les souhaits</button>
+        <div
+          data-testid="seller-wishes-section"
+          class="w-full space-y-3 rounded-2xl border border-white/10 bg-gray-900/90 p-4"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 data-testid="seller-wishes-global-counter" class="text-sm font-bold text-gray-100">
+              Souhaits indicatifs · {{ totalWishes }}/{{ limit }}
+            </h3>
+            <p v-if="totalWishes > 0" class="text-xs font-semibold text-gray-300 tabular-nums">
+              {{ rows.length }} {{ rows.length > 1 ? 'joueurs' : 'joueur' }} ·
+              {{ techRows.length }} {{ techRows.length > 1 ? 'techniques' : 'technique' }}
+            </p>
+          </div>
+
+          <div role="group" aria-label="Famille de souhaits vendeur" class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              data-testid="seller-wish-tab-PLAYER"
+              :aria-pressed="wishFamily === 'PLAYER'"
+              class="inline-flex items-center gap-1.5 rounded-full border-2 px-4 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-400"
+              :class="
+                wishFamily === 'PLAYER'
+                  ? 'border-yellow-500 bg-yellow-500 text-gray-900 shadow-[0_0_12px_rgba(234,179,8,0.35)]'
+                  : 'border-gray-700 bg-gray-800 text-gray-300 hover:border-yellow-500/50 hover:text-yellow-100'
+              "
+              @click="wishFamily = 'PLAYER'"
+            >
+              <span>Joueurs</span>
+              <span v-if="rows.length > 0" class="rounded-full bg-gray-950/25 px-1.5 font-mono text-[11px]">{{ rows.length }}</span>
+            </button>
+            <button
+              type="button"
+              data-testid="seller-wish-tab-TECHNIQUE"
+              :aria-pressed="wishFamily === 'TECHNIQUE'"
+              class="inline-flex items-center gap-1.5 rounded-full border-2 px-4 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-400"
+              :class="
+                wishFamily === 'TECHNIQUE'
+                  ? 'border-yellow-500 bg-yellow-500 text-gray-900 shadow-[0_0_12px_rgba(234,179,8,0.35)]'
+                  : 'border-gray-700 bg-gray-800 text-gray-300 hover:border-yellow-500/50 hover:text-yellow-100'
+              "
+              @click="wishFamily = 'TECHNIQUE'"
+            >
+              <span>Techniques</span>
+              <span v-if="techRows.length > 0" class="rounded-full bg-gray-950/25 px-1.5 font-mono text-[11px]">{{ techRows.length }}</span>
+            </button>
+          </div>
+
+          <MarketWishEditor
+            v-show="wishFamily === 'PLAYER'"
+            v-model="rows"
+            :limit="limit - techRows.length"
+            hide-header
+            class="w-full"
+          />
+          <MarketTechniquePicker
+            v-show="wishFamily === 'TECHNIQUE'"
+            v-model="techRows"
+            mode="wish"
+            :places="limit - rows.length"
+            @update:has-invalid="hasInvalidTechWishes = $event"
+          />
+
+          <p v-if="wishesInvalid" role="alert" class="text-xs font-semibold text-amber-300">
+            Corrigez vos souhaits avant d’enregistrer.
+          </p>
+
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button
+              type="button"
+              class="rounded-xl bg-slate-700 px-4 py-2 text-sm font-bold text-white hover:bg-slate-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-400"
+              @click="action = ''"
+            >
+              Retour
+            </button>
+            <button
+              type="button"
+              :disabled="wishesInvalid"
+              class="rounded-xl bg-yellow-400 px-4 py-2 text-sm font-bold text-gray-950 hover:bg-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-200 disabled:cursor-not-allowed disabled:opacity-45"
+              @click="confirm"
+            >
+              Enregistrer les souhaits
+            </button>
+          </div>
+        </div>
       </template>
       <template v-else>
         <button v-if="'canEditWishes' in detail && detail.canEditWishes" type="button" @click="edit">

@@ -315,7 +315,10 @@ internal class MarketContinuousJourneysTest : MarketScenario() {
         val techniqueService = TechniqueService(techniqueRepository, pricing)
         val techniqueCardService = TechniqueCardService(techniqueCardRepository, inventoryTechniqueService)
         val techniqueStuffService = TechniqueStuffService(techniqueTypeRepository, techniqueMasteryRepository)
-        val userService = UserService(userRepository)
+        val profileRules = InazumaProfileRules(HoconApplicationConfig(
+            com.typesafe.config.ConfigFactory.parseResources("profile.conf").getConfig("inazuma.profile")
+        ))
+        val userService = UserService(userRepository, profileRules)
         val userCardService = UserCardService(
             userCardRepository, inventoryTechniqueService, techniqueCardRepository, techniqueLearningRepository,
             userRepository, pricing

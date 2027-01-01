@@ -188,6 +188,7 @@ async function createSession(label, userId, token, hooks = {}) {
     window.__marketApi = async (endpoint, options = {}) => {
       if (
         endpoint.startsWith('/inazuma/market/') ||
+        endpoint === '/inazuma/users/me/initialize' ||
         /^\/inazuma\/users\/[^/]+\/players\/cards\//.test(endpoint)
       ) {
         const res = await window.realKtorCall(endpoint, { method: options.method, body: options.body });

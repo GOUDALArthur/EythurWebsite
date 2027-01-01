@@ -13,7 +13,6 @@ export function defaultMarketFilters(): MarketFilterState {
     minPrice: '',
     maxPrice: '',
     modelId: null,
-    playerIds: [],
     teamIds: [],
     positionIds: [],
     elementIds: [],
@@ -53,7 +52,9 @@ export function formatExactAmount(raw: string | number | bigint | null | undefin
 }
 
 export function formatMarketBalance(availableGold: string, lockedGold: string): string {
-  return `${formatExactAmount(availableGold)} (${formatExactAmount(lockedGold)})`;
+  const available = formatExactAmount(availableGold);
+  const locked = formatExactAmount(lockedGold);
+  return locked === '0' ? available : `${available} (${locked})`;
 }
 
 export function validatePriceBounds(minPrice: string, maxPrice: string): string | null {
@@ -166,7 +167,19 @@ export function computeCountdown(
   return { phase: 'EXPIRED', prefix: '', formatted: '0s', remainingMs: 0, boundaryCrossed: true };
 }
 
+export function unitCount(cards: readonly { quantity?: string }[]) {
+  return cards.reduce((sum, card) => sum + Number(card.quantity ?? '1'), 0);
+}
+
+export function techniquePreviews(rows: readonly { techniqueCardId: string; quantity: string }[] = []) {
+  return rows.map(row => ({
+    ...row, family: 'TECHNIQUE' as const, modelId: row.techniqueCardId,
+    isFullArt: false, isFoil: false, isPrismatic: false, isUpgraded: false, isMaxed: false,
+  }));
+}
+
 export interface SortableCardSpec {
+  techniqueCardId?: string;
   modelId: string;
   isFullArt: boolean;
   isFoil: boolean;
@@ -175,7 +188,7 @@ export interface SortableCardSpec {
 
 /**
  * Orders cards for the 3-card fan and the full trade detail grid:
- * rarity rank DESC (missing rarity last), Full Art, Foil, Prismatic, modelId ASC, stable index.
+ * rarity rank DESC (missing rarity last), Full Art, Foil, Prismatic, stable index.
  */
 export function sortMarketCards<T extends SortableCardSpec>(
   cards: T[],
@@ -184,8 +197,8 @@ export function sortMarketCards<T extends SortableCardSpec>(
   return cards
     .map((card, index) => ({ card, index }))
     .sort((a, b) => {
-      const ra = rarityRankByModelId.get(a.card.modelId);
-      const rb = rarityRankByModelId.get(b.card.modelId);
+      const ra = rarityRankByModelId.get(a.card.techniqueCardId ? 'T:' + a.card.techniqueCardId : a.card.modelId);
+      const rb = rarityRankByModelId.get(b.card.techniqueCardId ? 'T:' + b.card.techniqueCardId : b.card.modelId);
       const rankA = ra === null || ra === undefined ? -Infinity : ra;
       const rankB = rb === null || rb === undefined ? -Infinity : rb;
       if (rankB !== rankA) return rankB - rankA;
@@ -195,9 +208,6 @@ export function sortMarketCards<T extends SortableCardSpec>(
       if (fl !== 0) return fl;
       const pr = Number(b.card.isPrismatic) - Number(a.card.isPrismatic);
       if (pr !== 0) return pr;
-      const ma = BigInt(a.card.modelId);
-      const mb = BigInt(b.card.modelId);
-      if (ma !== mb) return ma < mb ? -1 : 1;
       return a.index - b.index;
     })
     .map((entry) => entry.card);
@@ -310,10 +320,13 @@ export function saveReadAlertKeys(accountId: string, keys: Set<string>, storage?
 export function hasActivePublicFilters(filters: MarketFilterState): boolean {
   return (
     filters.type !== null ||
+    Boolean(filters.family) ||
     filters.minPrice.trim() !== '' ||
     filters.maxPrice.trim() !== '' ||
     filters.modelId !== null ||
-    filters.playerIds.length > 0 ||
+    Boolean(filters.techniqueCardId) ||
+    Boolean(filters.techniqueId) ||
+    Boolean(filters.techniqueTypeIds && filters.techniqueTypeIds.length > 0) ||
     filters.teamIds.length > 0 ||
     filters.positionIds.length > 0 ||
     filters.elementIds.length > 0 ||
@@ -352,12 +365,15 @@ export function buildMarketAdsQuery(params: {
   if (params.tab === 'MARKET' && params.filters) {
     const f = params.filters;
     if (f.type) q.set('type', f.type);
+    if (f.family) q.set('family', f.family);
     if (f.type !== 'TRADE') {
       if (f.minPrice.trim()) q.set('minPrice', f.minPrice.trim());
       if (f.maxPrice.trim()) q.set('maxPrice', f.maxPrice.trim());
     }
     if (f.modelId) q.set('modelId', f.modelId);
-    if (f.playerIds.length) q.set('playerIds', f.playerIds.join(','));
+    if (f.techniqueCardId) q.set('techniqueCardId', f.techniqueCardId);
+    if (f.techniqueId) q.set('techniqueId', f.techniqueId);
+    if (f.techniqueTypeIds && f.techniqueTypeIds.length) q.set('techniqueTypeIds', f.techniqueTypeIds.join(','));
     if (f.teamIds.length) q.set('teamIds', f.teamIds.join(','));
     if (f.positionIds.length) q.set('positionIds', f.positionIds.join(','));
     if (f.elementIds.length) q.set('elementIds', f.elementIds.join(','));

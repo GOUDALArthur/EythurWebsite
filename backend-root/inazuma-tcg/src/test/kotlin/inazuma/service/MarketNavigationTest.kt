@@ -3,6 +3,7 @@ package com.example.inazuma.service
 import com.auth0.jwt.JWT
 import com.auth0.jwt.algorithms.Algorithm
 import com.example.inazuma.controller.auctionRoutes
+import com.example.inazuma.controller.inazumaUserRoutes
 import com.example.inazuma.controller.marketQueryRoutes
 import com.example.inazuma.controller.tradeRoutes
 import com.example.inazuma.controller.userCardRoutes
@@ -41,6 +42,10 @@ internal class MarketNavigationTest : MarketScenario() {
     }, clock)
     private val snapshotStore = MarketSnapshotStore(ttl = Duration.ofMinutes(5), maxSnapshots = 16, maxIdsPerSnapshot = 5000)
     private val query = MarketQueryService(rules, deadlines, commands, snapshotStore, clock)
+    private val profileRules = InazumaProfileRules(io.ktor.server.config.HoconApplicationConfig(
+        com.typesafe.config.ConfigFactory.parseResources("profile.conf").getConfig("inazuma.profile")
+    ))
+    private val userService = UserService(UserRepository(), profileRules)
     private val fifth = UUID(0, 5)
     private val noProfile = UUID(0, 9)
 
@@ -58,7 +63,7 @@ internal class MarketNavigationTest : MarketScenario() {
                 (101, 'Gardien Legendaire', 'img101', true, true, 5, 1, 2),
                 (102, 'Tornade de Feu', 'img102', true, true, 4, 2, 3),
                 (103, 'Homonyme Libero', 'img103', false, false, 3, 3, 4),
-                (104, 'Modele Sans Rarete', 'img104', false, false, NULL, 2, 2),
+                (104, 'Modele Sans Rarete', 'img104', true, false, NULL, 2, 2),
                 (105, 'Modele Absent', 'img105', true, false, 2, 1, 3);
             INSERT INTO card_team(id_card, id_team, team_order) VALUES
                 (101, 2, 1), (101, 3, 2),
@@ -90,6 +95,7 @@ internal class MarketNavigationTest : MarketScenario() {
                     auctionRoutes(engine, auctionDetail)
                     tradeRoutes(trade, tradeDetail)
                     marketQueryRoutes(query)
+                    inazumaUserRoutes(userService)
                 }
             }
         }.start(wait = false)
@@ -367,9 +373,9 @@ internal class MarketNavigationTest : MarketScenario() {
         // N05: Reject false positive where Mark Evans (101) is Foil and Axel Blaze (102) is Prismatic on ad 2!
         val falsePos = query.list(d, MarketTab.MARKET, filter = MarketFilter(modelId = 101, isPrismatic = true))["items"]!!.jsonArray
         assertEquals(emptyList(), falsePos.toList())
-        // Also by playerId=2 (Mark Evans) + isPrismatic=true -> ad 1 matches via card 115 (model 104 is player 2 & prismatic!), ad 2 does NOT!
-        val byPlayerPrismatic = query.list(d, MarketTab.MARKET, filter = MarketFilter(playerIds = setOf(2), isPrismatic = true))["items"]!!.jsonArray
-        assertEquals(listOf("1"), byPlayerPrismatic.map { it.jsonObject["id"]!!.jsonPrimitive.content })
+        // By model 104 + isPrismatic=true -> ad 1 matches via card 115 (model 104 is player 2 & prismatic!), ad 2 does NOT!
+        val byModelPrismatic = query.list(d, MarketTab.MARKET, filter = MarketFilter(modelId = 104, isPrismatic = true))["items"]!!.jsonArray
+        assertEquals(listOf("1"), byModelPrismatic.map { it.jsonObject["id"]!!.jsonPrimitive.content })
 
         // N05: Secondary position (3=DEF is second_position of variant 2 / model 101; 2=MIL is second_position of variant 3 / model 102)
         val secPos = query.list(d, MarketTab.MARKET, filter = MarketFilter(positionIds = setOf(3), modelId = 101))["items"]!!.jsonArray
@@ -780,7 +786,7 @@ internal class MarketNavigationTest : MarketScenario() {
 
         val t2 = System.nanoTime()
         val filtered = query.list(d, MarketTab.MARKET, MarketSort.PRICE_DESC,
-            MarketFilter(playerIds = setOf(2), teamIds = setOf(2), isFoil = true, isUpgraded = true), limit = 24)
+            MarketFilter(teamIds = setOf(2), isFoil = true, isUpgraded = true), limit = 24)
         val filterMs = (System.nanoTime() - t2) / 1e6
 
         val t3 = System.nanoTime()
@@ -816,7 +822,7 @@ internal class MarketNavigationTest : MarketScenario() {
             cursor = measure("page$page") { query.list(d, MarketTab.MARKET, cursor = cursor) }["nextCursor"]!!.jsonPrimitive.content
         }
         measure("filtered") { query.list(d, MarketTab.MARKET, MarketSort.PRICE_DESC,
-            MarketFilter(playerIds = setOf(2), teamIds = setOf(2), isFoil = true, isUpgraded = true)) }
+            MarketFilter(teamIds = setOf(2), isFoil = true, isUpgraded = true)) }
         measure("alerts") { query.alerts(a) }
         for (batch in (1L..96L).chunked(60)) measure("check${batch.first()}") { query.recheck(d, batch, MarketFilter()) }
         println("N14 metrics: ads=150 firstPageMs=%.2f bytes=%d items=%d nextPageMs=%.2f bytes=%d filterMs=%.2f matches=%d alertsMs=%.2f snapshots=%d/%d explain=[%s]"
@@ -1005,6 +1011,7 @@ internal class MarketNavigationTest : MarketScenario() {
                     auctionRoutes(engine, auctionDetail)
                     tradeRoutes(trade, tradeDetail)
                     marketQueryRoutes(query)
+                    inazumaUserRoutes(userService)
                     userCardRoutes(userCardService, lineupService)
                 }
                 // Test-only clock & sweep control for deterministic U10/U13/U14 transitions on disposable PG
@@ -1248,6 +1255,7 @@ internal class MarketNavigationTest : MarketScenario() {
                     auctionRoutes(engine, auctionDetail)
                     tradeRoutes(trade, tradeDetail)
                     marketQueryRoutes(query)
+                    inazumaUserRoutes(userService)
                 }
                 post("/test-control/clock") {
                     val body = Json.parseToJsonElement(call.receiveText()).jsonObject

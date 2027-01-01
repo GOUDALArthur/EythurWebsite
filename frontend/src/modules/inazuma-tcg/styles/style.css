@@ -44,33 +44,33 @@
     @apply text-sky-400
 }
 
-.custom-scrollbar {
+:is(.custom-scrollbar, html:has(.inazuma-tcg), html:has(.inazuma-tcg) *) {
     scrollbar-width: thin;
     scrollbar-color: theme('colors.yellow.500') theme('colors.slate.800');
 }
 
 @supports selector(::-webkit-scrollbar) {
-    .custom-scrollbar {
+    :is(.custom-scrollbar, html:has(.inazuma-tcg), html:has(.inazuma-tcg) *) {
         scrollbar-width: auto;
         scrollbar-color: auto;
     }
 
-    .custom-scrollbar::-webkit-scrollbar {
+    :is(.custom-scrollbar, html:has(.inazuma-tcg), html:has(.inazuma-tcg) *)::-webkit-scrollbar {
         width: 7px;
         height: 7px;
     }
 
-    .custom-scrollbar::-webkit-scrollbar-track {
+    :is(.custom-scrollbar, html:has(.inazuma-tcg), html:has(.inazuma-tcg) *)::-webkit-scrollbar-track {
         background: theme('colors.slate.800');
         border-radius: 999px;
     }
 
-    .custom-scrollbar::-webkit-scrollbar-thumb {
+    :is(.custom-scrollbar, html:has(.inazuma-tcg), html:has(.inazuma-tcg) *)::-webkit-scrollbar-thumb {
         background: theme('colors.yellow.500');
         border-radius: 999px;
     }
 
-    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    :is(.custom-scrollbar, html:has(.inazuma-tcg), html:has(.inazuma-tcg) *)::-webkit-scrollbar-thumb:hover {
         background: theme('colors.yellow.400');
     }
 }

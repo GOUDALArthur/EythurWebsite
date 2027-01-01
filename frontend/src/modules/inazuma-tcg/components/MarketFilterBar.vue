@@ -51,9 +51,9 @@ const sortOptions: { value: MarketSort; label: string }[] = [
 ];
 
 const catalogEntries = computed(() => {
-  const models = marketStore.catalog?.models ?? [];
+  const models = marketStore.filters.family === 'TECHNIQUE' ? [] : marketStore.availableModels;
   const expansionsById = new Map((marketStore.catalog?.expansions ?? []).map((e) => [e.id, e.name]));
-  return models.map((m) => {
+  const players = models.map((m) => {
     const variant = playerStore.getPlayer(Number(m.playerId));
     const elem = variant ? elementStore.getElement(variant.player.elementId) : null;
     const pos = variant ? positionStore.getPosition(variant.positionId) : null;
@@ -74,8 +74,13 @@ const catalogEntries = computed(() => {
       .filter(Boolean)
       .join(' · ');
     const haystack = `${displayName} ${playerName} ${nickname} ${pos?.label ?? ''} ${elem?.label ?? ''} ${rarity?.label ?? 'sans rarete'} ${expansionName} ${m.id}`.toLowerCase();
-    return { model: m, displayName, subtitle, haystack };
+    return { key: 'P:' + m.id, model: m, displayName, subtitle, haystack };
   });
+  const techniques = (marketStore.filters.family === 'PLAYER' ? [] : marketStore.availableTechniqueModels).map(m => {
+    const subtitle = ['Technique', expansionsById.get(m.expansionId ?? ''), '#' + m.id].filter(Boolean).join(' · ');
+    return { key: 'T:' + m.id, model: m, displayName: m.name, subtitle, haystack: (m.name + ' ' + subtitle).toLowerCase() };
+  });
+  return [...players, ...techniques];
 });
 
 const matchingModels = computed(() => {
@@ -85,22 +90,10 @@ const matchingModels = computed(() => {
 });
 
 const selectedModelEntry = computed(() => {
-  const id = marketStore.filters.modelId;
+  const { modelId, techniqueCardId } = marketStore.filters;
+  const id = techniqueCardId ? 'T:' + techniqueCardId : modelId ? 'P:' + modelId : null;
   if (!id) return null;
-  return catalogEntries.value.find((e) => e.model.id === id) ?? null;
-});
-
-const uniquePlayers = computed(() => {
-  const map = new Map<string, string>();
-  for (const variant of playerStore.getPlayers().values()) {
-    const pid = String(variant.player.id);
-    if (!map.has(pid)) map.set(pid, variant.player.name);
-  }
-  const counts = new Map<string, number>();
-  for (const name of map.values()) counts.set(name, (counts.get(name) ?? 0) + 1);
-  return Array.from(map.entries())
-    .map(([id, name]) => ({ id, name: (counts.get(name) ?? 0) > 1 ? `${name} (#${id})` : name }))
-    .sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+  return catalogEntries.value.find((e) => e.key === id) ?? null;
 });
 
 const elements = computed(() =>
@@ -127,8 +120,10 @@ const activeFilterCount = computed(() => {
   if (f.type) c++;
   if (f.minPrice.trim()) c++;
   if (f.maxPrice.trim()) c++;
-  if (f.modelId) c++;
-  c += f.playerIds.length + f.teamIds.length + f.positionIds.length + f.elementIds.length + f.rarityIds.length + f.expansionIds.length;
+  if (f.modelId || f.techniqueCardId) c++;
+  if (f.family) c++;
+  c += f.techniqueTypeIds?.length ?? 0;
+  c += f.teamIds.length + f.positionIds.length + f.elementIds.length + f.rarityIds.length + f.expansionIds.length;
   if (f.isFoil) c++;
   if (f.isPrismatic) c++;
   if (f.isFullArt) c++;
@@ -140,14 +135,34 @@ const activeFilterCount = computed(() => {
 
 const hasFilters = computed(() => hasActivePublicFilters(marketStore.filters));
 
-function selectModel(modelId: string) {
+import { useTechniqueTypeStore } from '../stores/techniqueTypeStore';
+const typeStore = useTechniqueTypeStore();
+const techniqueTypes = computed(() => Array.from(new Set(marketStore.availableTechniqueModels.map(m => m.typeId)))
+  .filter((id): id is string => !!id).map(id => ({ id, label: typeStore.getTechniqueType(Number(id))?.label ?? '#' + id })));
+function toggleTechniqueType(id: string) {
+  const ids = marketStore.filters.techniqueTypeIds ?? [];
+  void marketStore.updateFilters({ techniqueTypeIds: ids.includes(id) ? ids.filter(i => i !== id) : [...ids, id] });
+}
+const onlyTechniques = computed(() => marketStore.filters.family === 'TECHNIQUE' || !!marketStore.filters.techniqueCardId);
+const clearPlayer = { teamIds: [], positionIds: [], isFoil: false, isPrismatic: false, isFullArt: false, isMaxed: false, isUpgraded: false };
+
+function changeFamily(event: Event) {
+  const family = (event.target as HTMLSelectElement).value as 'PLAYER' | 'TECHNIQUE' | '';
+  void marketStore.updateFilters({ family: family || null, modelId: null, techniqueCardId: null,
+    techniqueId: null, techniqueTypeIds: [], ...(family === 'TECHNIQUE' ? clearPlayer : {}) });
+}
+
+function selectModel(key: string) {
   searchQuery.value = '';
   searchFocused.value = false;
-  void marketStore.updateFilters({ modelId });
+  void marketStore.updateFilters(key.startsWith('T:')
+    ? { ...clearPlayer, modelId: null, techniqueCardId: key.slice(2) }
+    : { modelId: key.slice(2), techniqueCardId: null, techniqueId: null, techniqueTypeIds: [] });
 }
 
 function clearModel() {
-  void marketStore.updateFilters({ modelId: null });
+  void marketStore.updateFilters({ modelId: null, techniqueCardId: null,
+    ...(marketStore.filters.family === 'TECHNIQUE' ? {} : { techniqueTypeIds: [] }) });
 }
 
 function setType(type: MarketAdType | null) {
@@ -167,7 +182,7 @@ function applyPriceBounds() {
 }
 
 function toggleArrayFilter(
-  key: 'playerIds' | 'teamIds' | 'positionIds' | 'elementIds' | 'rarityIds' | 'expansionIds',
+  key: 'teamIds' | 'positionIds' | 'elementIds' | 'rarityIds' | 'expansionIds',
   id: string,
 ) {
   const current = marketStore.filters[key];
@@ -200,6 +215,11 @@ function handleSearchFocusOut(e: FocusEvent) {
     <div class="flex flex-wrap items-center justify-between gap-3">
       <!-- Public tab ONLY: Model search combobox + Filters toggle + Reset -->
       <div v-if="isPublicTab" class="flex min-w-[260px] flex-1 flex-wrap items-center gap-3">
+        <select aria-label="Famille de cartes" class="rounded-lg bg-gray-800 p-2 text-white" :value="marketStore.filters.family ?? ''" @change="changeFamily">
+          <option value="">Toutes les cartes</option>
+          <option value="PLAYER">Joueurs</option>
+          <option value="TECHNIQUE">Techniques</option>
+        </select>
         <div
           ref="searchBoxEl"
           class="relative min-w-[240px] flex-1 max-w-md"
@@ -211,7 +231,7 @@ function handleSearchFocusOut(e: FocusEvent) {
             v-model="searchQuery"
             type="search"
             autocomplete="off"
-            placeholder="Rechercher un modèle (catalogue complet)..."
+            placeholder="Nom ou édition…"
             aria-label="Rechercher un modèle de carte"
             aria-autocomplete="list"
             :aria-expanded="searchFocused"
@@ -231,12 +251,12 @@ function handleSearchFocusOut(e: FocusEvent) {
             <li v-if="matchingModels.length === 0" class="px-3 py-2 text-xs text-gray-400">
               Aucun modèle trouvé dans le catalogue.
             </li>
-            <li v-for="entry in matchingModels" :key="entry.model.id" role="option" :aria-selected="marketStore.filters.modelId === entry.model.id">
+            <li v-for="entry in matchingModels" :key="entry.key" role="option" :aria-selected="selectedModelEntry?.key === entry.key">
               <button
                 type="button"
                 class="flex w-full flex-col items-start rounded-lg px-3 py-2 text-left transition-colors hover:bg-yellow-500/15 focus:bg-yellow-500/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-400"
-                @mousedown.prevent="selectModel(entry.model.id)"
-                @click="selectModel(entry.model.id)"
+                @mousedown.prevent
+                @click="selectModel(entry.key)"
                 @keydown.escape.stop="searchFocused = false"
               >
                 <span class="text-sm font-bold text-yellow-200">{{ entry.displayName }}</span>
@@ -297,9 +317,6 @@ function handleSearchFocusOut(e: FocusEvent) {
 
       <!-- Sort control (present on ALL 4 consultation tabs) -->
       <div class="ml-auto flex items-center gap-2">
-        <label :for="`market-sort-${tab}`" class="text-xs font-bold uppercase tracking-wider text-gray-400">
-          Tri
-        </label>
         <select
           :id="`market-sort-${tab}`"
           :value="marketStore.currentSort"
@@ -410,8 +427,16 @@ function handleSearchFocusOut(e: FocusEvent) {
             </div>
           </div>
 
+          <div v-if="onlyTechniques && techniqueTypes.length">
+            <p class="mb-1.5 text-xs font-bold uppercase text-gray-400">Type de technique</p>
+            <div class="flex flex-wrap gap-2">
+              <button v-for="t in techniqueTypes" :key="t.id" type="button" class="filter-pill"
+                :aria-pressed="marketStore.filters.techniqueTypeIds?.includes(t.id) ?? false"
+                @click="toggleTechniqueType(t.id)">{{ t.label }}</button>
+            </div>
+          </div>
           <!-- Cosmetics & UP/MAX -->
-          <div class="md:col-span-2">
+          <div v-if="!onlyTechniques" class="md:col-span-2">
             <p class="mb-1.5 text-xs font-bold uppercase tracking-wider text-gray-400">Finitions et statuts</p>
             <div class="flex flex-wrap gap-1.5">
               <button type="button" class="filter-pill" :aria-pressed="marketStore.filters.isFoil" @click="toggleBoolFilter('isFoil')">Foil</button>
@@ -440,7 +465,7 @@ function handleSearchFocusOut(e: FocusEvent) {
           </div>
 
           <!-- Position -->
-          <div>
+          <div v-if="!onlyTechniques">
             <p class="mb-1.5 text-xs font-bold uppercase tracking-wider text-gray-400">Poste (principal ou secondaire)</p>
             <div class="flex flex-wrap gap-1.5">
               <button
@@ -491,7 +516,7 @@ function handleSearchFocusOut(e: FocusEvent) {
           </div>
 
           <!-- Teams -->
-          <div v-if="teams.length">
+          <div v-if="!onlyTechniques && teams.length">
             <p class="mb-1.5 text-xs font-bold uppercase tracking-wider text-gray-400">Équipe</p>
             <div class="custom-scrollbar flex max-h-28 flex-wrap gap-1.5 overflow-y-auto pr-1">
               <button
@@ -507,22 +532,6 @@ function handleSearchFocusOut(e: FocusEvent) {
             </div>
           </div>
 
-          <!-- Players -->
-          <div v-if="uniquePlayers.length">
-            <p class="mb-1.5 text-xs font-bold uppercase tracking-wider text-gray-400">Joueur</p>
-            <div class="custom-scrollbar flex max-h-28 flex-wrap gap-1.5 overflow-y-auto pr-1">
-              <button
-                v-for="pl in uniquePlayers"
-                :key="pl.id"
-                type="button"
-                class="filter-pill"
-                :aria-pressed="marketStore.filters.playerIds.includes(pl.id)"
-                @click="toggleArrayFilter('playerIds', pl.id)"
-              >
-                {{ pl.name }}
-              </button>
-            </div>
-          </div>
         </div>
       </div>
     </div>

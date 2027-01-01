@@ -14,6 +14,14 @@ import java.util.concurrent.CopyOnWriteArrayList
 
 class MarketConflict(val code: String) : RuntimeException(code)
 
+internal class CapacityOverflowException(
+    val adId: Long,
+    val recipient: UUID,
+    val techniqueCardId: Long,
+    val requiredQuantity: Int,
+    val offerId: Long? = null
+) : RuntimeException("capacity_exceeded")
+
 internal data class Invalidation(val topic: String, val recipient: UUID? = null, val ad: Long? = null)
 
 internal object MarketEvents {
@@ -97,6 +105,7 @@ internal class MarketTx(
     fun revise(ad: Long, expected: Long? = null): Long {
         val version = ids("UPDATE ad SET version=version+1 WHERE id=? AND version=coalesce(?,version) RETURNING version",
             ad, expected).singleOrNull() ?: throw MarketConflict("selection_changed")
+        ids("DELETE FROM market_settlement_block WHERE ad_id=? RETURNING ad_id", ad)
         events += Invalidation("ad", ad = ad)
         return version
     }

@@ -323,6 +323,7 @@ async function createRealSession(label, userId, token, ktorPort, startRoute = '/
       window.__marketApi = async (endpoint, options = {}) => {
         if (
           endpoint.startsWith('/inazuma/market/') ||
+          endpoint === '/inazuma/users/me/initialize' ||
           endpoint.startsWith('/inazuma/lineups') ||
           /^\/inazuma\/users\/[^/]+\/cards\/players/.test(endpoint) ||
           /^\/inazuma\/users\/[^/]+\/players\/cards/.test(endpoint)
@@ -446,7 +447,7 @@ async function createRealSession(label, userId, token, ktorPort, startRoute = '/
             { id: 104, title: 'Ouragan', general: 82, strike: 80, attack: 82, defense: 80, speed: 84, physical: 80, agility: 84, imageUrl: '/images/inz-tcg/cards/meneur_de_genie_fullart.jpg', isAvailable: true, canBeFullArt: false, playerId: 2, rarityId: 2, teams: [{ teamId: 2, teamOrder: 1 }], techniquesIds: [1] },
           ];
         }
-        if (endpoint.startsWith('/inazuma/cards/techniques') || endpoint.includes('/recent') || endpoint.includes('/appearances')) {
+        if (endpoint.startsWith('/inazuma/techniques/cards') || endpoint.startsWith('/inazuma/cards/techniques') || endpoint.includes('/recent') || endpoint.includes('/appearances')) {
           return [];
         }
         return {};

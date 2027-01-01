@@ -20,6 +20,7 @@ import type {
   MarketBalance,
   MarketCatalog,
   MarketCatalogModel,
+  MarketTechniqueCatalogModel,
   MarketFilterState,
   MarketRealtimeEvent,
   MarketSort,
@@ -193,12 +194,31 @@ export const useMarketStore = defineStore('market', () => {
     return map;
   });
 
+  const availableModels = computed(() => catalog.value?.models.filter((model) => model.isAvailable) ?? []);
   const ownedModelSet = computed(() => new Set(catalog.value?.ownedModelIds ?? []));
+
+  const techniqueModelsById = computed(() => {
+    const map = new Map<string, MarketTechniqueCatalogModel>();
+    if (catalog.value?.techniqueModels) {
+      for (const m of catalog.value.techniqueModels) map.set(m.id, m);
+    }
+    return map;
+  });
+  const availableTechniqueModels = computed(
+    () => catalog.value?.techniqueModels?.filter((model) => model.isAvailable) ?? [],
+  );
+  const ownedTechniqueCardSet = computed(() => new Set(catalog.value?.ownedTechniqueCardIds ?? []));
+  const discoveredTechniqueCardSet = computed(
+    () => new Set(catalog.value?.discoveredTechniqueCardIds ?? []),
+  );
 
   const rarityRankByModelId = computed(() => {
     const rarityStore = useCardRarityStore();
     const map = new Map<string, number | null>();
     if (catalog.value) {
+      for (const m of catalog.value.techniqueModels ?? []) {
+        map.set('T:' + m.id, m.rarityId == null ? null : rarityStore.getCardRarity(Number(m.rarityId))?.level ?? null);
+      }
       for (const m of catalog.value.models) {
         if (m.rarityId == null) {
           map.set(m.id, null);
@@ -822,9 +842,12 @@ export const useMarketStore = defineStore('market', () => {
           endAt: detail.endAt,
           decisionAt: detail.decisionAt ?? null,
           isFavorite: detail.isFavorite,
-          hasWishes: detail.wishes.length > 0,
+          hasWishes: detail.wishes.length > 0 || (detail.techniqueWishes?.length ?? 0) > 0,
           wishes: detail.wishes,
-          cardCount: detail.cards.length,
+          techniqueWishes: detail.techniqueWishes,
+          cardCount:
+            detail.cards.length +
+            (detail.techniques ?? []).reduce((acc, t) => acc + Number(t.quantity || 0), 0),
           participantAlertKeys: extractTradeDetailAlertKeys(detail),
         };
       }
@@ -1428,7 +1451,12 @@ export const useMarketStore = defineStore('market', () => {
     catalogLoaded,
     catalogError,
     modelsById,
+    availableModels,
     ownedModelSet,
+    techniqueModelsById,
+    availableTechniqueModels,
+    ownedTechniqueCardSet,
+    discoveredTechniqueCardSet,
     rarityRankByModelId,
     alerts,
     readAlertKeys,

@@ -3,13 +3,17 @@ export type MarketSort = 'TIME_ASC' | 'TIME_DESC' | 'PRICE_ASC' | 'PRICE_DESC' |
 export type MarketAdType = 'AUCTION' | 'TRADE';
 export type MarketAdState = 'SCHEDULED' | 'ACTIVE' | 'AWAITING_DECISION';
 export type MarketOwnershipFilter = 'OWNED' | 'MISSING';
+export type MarketCardFamily = 'PLAYER' | 'TECHNIQUE';
 
 export interface MarketFilterState {
   type: MarketAdType | null;
+  family?: MarketCardFamily | null;
   minPrice: string;
   maxPrice: string;
   modelId: string | null;
-  playerIds: string[];
+  techniqueCardId?: string | null;
+  techniqueId?: string | null;
+  techniqueTypeIds?: string[];
   teamIds: string[];
   positionIds: string[];
   elementIds: string[];
@@ -50,6 +54,20 @@ export interface MarketCatalogModel {
   techniquesIds: string[];
 }
 
+export interface MarketTechniqueCatalogModel {
+  id: string;
+  techniqueId: string;
+  name: string;
+  imageUrl: string;
+  isAvailable: boolean;
+  rarityId: string | null;
+  expansionId: string | null;
+  elementId: string | null;
+  typeId: string | null;
+  power: number | null;
+  masteryId: string | null;
+}
+
 export interface MarketExpansion {
   id: string;
   name: string;
@@ -57,12 +75,52 @@ export interface MarketExpansion {
 
 export interface MarketCatalog {
   models: MarketCatalogModel[];
+  techniqueModels?: MarketTechniqueCatalogModel[];
   expansions: MarketExpansion[];
   ownedModelIds: string[];
+  ownedTechniqueCardIds?: string[];
+  discoveredTechniqueCardIds?: string[];
+}
+
+export interface MarketTechniqueQty {
+  techniqueCardId: string;
+  quantity: string;
+}
+
+export interface MarketTechniqueWish {
+  techniqueCardId: string;
+  quantity: string;
+}
+
+export interface MarketDetailTechniqueCard {
+  techniqueCardId: string;
+  techniqueId?: string;
+  quantity: string;
+}
+
+export interface MarketTechniqueInventoryItem {
+  techniqueCardId: string;
+  techniqueId: string;
+  rarityId: string | null;
+  imageUrl: string;
+  isAvailable: boolean;
+  quantityObtained: number;
+  quantityHeld: number;
+  quantityBound: number;
+  quantityConsumed: number;
+  quantityReserved: number;
+  quantityLearnable: number;
+  quantityTradable: number;
+  quantityPublishable: number;
+  nextAvailableAt: string | null;
 }
 
 export interface MarketPreviewCard {
+  family?: MarketCardFamily;
   modelId: string;
+  techniqueCardId?: string;
+  techniqueId?: string;
+  quantity?: string;
   isFoil: boolean;
   isPrismatic: boolean;
   isFullArt: boolean;
@@ -95,6 +153,7 @@ export interface MarketAdSummary {
   displayPrice?: string | null;
   hasWishes: boolean;
   wishes?: MarketWish[];
+  techniqueWishes?: MarketTechniqueWish[];
   cardCount: number;
   previewCards: MarketPreviewCard[];
   sellerActionRequired: boolean;
@@ -129,6 +188,8 @@ export interface MarketDetailTechnique {
 }
 
 export interface MarketDetailCard {
+  techniqueCardId?: string;
+  quantity?: string;
   modelId: string;
   matchesPlayed: string;
   isFoil: boolean;
@@ -155,7 +216,8 @@ export interface AuctionDetailResponse {
   beginAt: string;
   endAt: string;
   decisionAt?: string;
-  card: MarketDetailCard;
+  card?: MarketDetailCard | null;
+  technique?: MarketDetailTechniqueCard | null;
   favoriteCount: string;
   isFavorite: boolean;
   isMine: boolean;
@@ -191,6 +253,7 @@ export interface TradeOfferDetail {
   canAccept: boolean;
   canReject: boolean;
   cards: MarketDetailCard[];
+  techniques?: MarketDetailTechniqueCard[];
 }
 
 export interface TradeDetailResponse {
@@ -211,13 +274,25 @@ export interface TradeDetailResponse {
   canEditWishes: boolean;
   resaleCooldownHours?: number;
   cards: MarketDetailCard[];
+  techniques?: MarketDetailTechniqueCard[];
   wishes: MarketWish[];
+  techniqueWishes?: MarketTechniqueWish[];
   offers: TradeOfferDetail[];
 }
 
 export type MarketNoticeType = 'AUCTION_WON' | 'AUCTION_SOLD' | 'TRADE_COMPLETED' | 'AUCTION_UNSOLD';
 
+export interface MarketNoticeItem {
+  family: MarketCardFamily;
+  modelId?: string;
+  techniqueCardId?: string;
+  quantity: string;
+}
+
 export interface MarketNoticePayload {
+  payloadVersion?: number;
+  items?: MarketNoticeItem[];
+  givenItems?: MarketNoticeItem[];
   models: string[];
   amount?: string;
   given?: string[];

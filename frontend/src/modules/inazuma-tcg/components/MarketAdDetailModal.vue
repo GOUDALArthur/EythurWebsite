@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { unitCount, techniquePreviews } from '../utils/market';
 import MarketSeller from './MarketSeller.vue';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useElementStore } from '../stores/elementStore';
@@ -42,14 +43,17 @@ const tradeData = computed<TradeDetailResponse | null>(() =>
   detailState.value?.type === 'TRADE' ? detailState.value.data : null,
 );
 
-const orderedTradeCards = computed<MarketDetailCard[]>(() => {
+const orderedTradeCards = computed(() => {
   if (!tradeData.value) return [];
-  return sortMarketCards(tradeData.value.cards, marketStore.rarityRankByModelId);
+  return sortMarketCards([...tradeData.value.cards, ...techniquePreviews(tradeData.value.techniques)], marketStore.rarityRankByModelId);
 });
+
+const tradeUnitCount = computed(() => unitCount(orderedTradeCards.value));
 
 const inspectedTradeCard = computed<MarketDetailCard | null>(() => {
   if (inspectedTradeCardIndex.value === null) return null;
-  return orderedTradeCards.value[inspectedTradeCardIndex.value] ?? null;
+  const card = orderedTradeCards.value[inspectedTradeCardIndex.value];
+  return card && 'matchesPlayed' in card ? card : null;
 });
 
 watch(
@@ -334,14 +338,18 @@ function handleRetry() {
 
             <!-- Personal copies consultative popover for this card model -->
             <MarketPersonalCopiesTooltip
+              v-if="auctionData.card"
               :account-id="marketStore.accountId ?? ''"
               :model-id="auctionData.card.modelId"
               :ad-id="auctionData.id"
             />
           </div>
 
+          <div v-if="auctionData.technique" class="w-[220px] sm:w-[256px] lg:w-[272px]">
+            <MarketCardThumb :model-id="auctionData.technique.techniqueCardId" v-bind="auctionData.technique" />
+          </div>
           <!-- Centered enlarged card directly over blurred backdrop -->
-          <div class="w-[220px] sm:w-[256px] lg:w-[272px]" data-testid="auction-card-stage">
+          <div v-if="auctionData.card" class="w-[220px] sm:w-[256px] lg:w-[272px]" data-testid="auction-card-stage">
             <MarketCardThumb
               :model-id="auctionData.card.modelId"
               :is-foil="auctionData.card.isFoil"
@@ -355,7 +363,7 @@ function handleRetry() {
           </div>
 
           <!-- Card identity & direct technique progression (no click needed, over subtle translucent backdrop) -->
-          <div class="w-full max-w-md space-y-3" data-testid="auction-techniques-panel">
+          <div v-if="auctionData.card" class="w-full max-w-md space-y-3" data-testid="auction-techniques-panel">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-2">
               <div>
                 <h2 class="text-lg font-extrabold text-yellow-200">{{ cardMeta(auctionData.card).title }}</h2>
@@ -492,11 +500,11 @@ function handleRetry() {
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2.5">
               <h2 class="text-sm font-bold uppercase tracking-wider text-gray-200">
-                Lot proposé ({{ orderedTradeCards.length }} {{ orderedTradeCards.length > 1 ? 'cartes' : 'carte' }})
+                Lot proposé ({{ tradeUnitCount }} {{ tradeUnitCount > 1 ? 'cartes' : 'carte' }})
               </h2>
               <MarketWishesTooltip
-                v-if="tradeData.wishes.length > 0"
-                :wishes="tradeData.wishes"
+                v-if="tradeData.wishes.length > 0 || tradeData.techniqueWishes?.length"
+                :wishes="tradeData.wishes" :technique-wishes="tradeData.techniqueWishes"
                 placement="bottom"
               />
             </div>
@@ -549,7 +557,7 @@ function handleRetry() {
               @click="inspectedTradeCardIndex = inspectedTradeCardIndex === idx ? null : idx"
             >
               <MarketCardThumb
-                :model-id="card.modelId"
+                :technique-card-id="card.techniqueCardId" :quantity="card.quantity" :model-id="card.modelId"
                 :is-foil="card.isFoil"
                 :is-prismatic="card.isPrismatic"
                 :is-full-art="card.isFullArt"
@@ -559,6 +567,9 @@ function handleRetry() {
             </button>
           </div>
 
+          <div v-if="inspectedTradeCardIndex !== null && !inspectedTradeCard && orderedTradeCards[inspectedTradeCardIndex]" class="mx-auto w-56">
+            <MarketCardThumb v-bind="orderedTradeCards[inspectedTradeCardIndex]!" detailed />
+          </div>
           <!-- Inspected copy panel (works for any card, including the 16th card) -->
           <div
             v-if="inspectedTradeCard"
@@ -584,14 +595,14 @@ function handleRetry() {
               </button>
             </div>
 
-            <div class="grid gap-2.5 sm:grid-cols-2">
+            <div class="space-y-2.5">
               <p v-if="cardTechniques(inspectedTradeCard).length === 0" class="text-xs text-gray-400">
                 Aucune technique associée à ce modèle.
               </p>
               <div
                 v-for="{ technique, learning } in cardTechniques(inspectedTradeCard)"
                 :key="technique.id"
-                class="flex min-w-0 flex-col gap-1.5 rounded-xl bg-gray-800/70 p-2.5"
+                class="flex min-w-0 flex-col gap-1.5 rounded-xl bg-gray-900/75 p-2.5 backdrop-blur-sm"
               >
                 <Technique :technique="technique" :forced-learnt="learning.masteryLevel > 0" class="pointer-events-none" />
                 <div class="flex min-w-0 flex-wrap items-center justify-between gap-2 px-2">

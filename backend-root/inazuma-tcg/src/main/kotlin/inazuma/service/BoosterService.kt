@@ -64,9 +64,13 @@ class BoosterService(
         } ?: emptyList()
     }
 
-    fun openBooster(userUuid: UUID, boosterId: Long): BoosterOpeningResult {
+    fun openBooster(userUuid: UUID, boosterId: Long, operation: UUID = UUID.randomUUID()): BoosterOpeningResult {
         return marketWrite {
             owners(listOf(userUuid))
+            query("SELECT booster_id,result FROM booster_receipt WHERE user_id=? AND operation_id=?", userUuid, operation) {
+                if (it.getLong(1) != boosterId) BoosterOpeningResult(false, "Opération incompatible")
+                else kotlinx.serialization.json.Json.decodeFromString(BoosterOpeningResult.serializer(), it.getString(2))
+            }.singleOrNull()?.let { return@marketWrite it }
             val user = users.findByIdForUpdate(userUuid)
                 ?: return@marketWrite BoosterOpeningResult(false, "Utilisateur introuvable")
 
@@ -283,7 +287,7 @@ class BoosterService(
 
             // Sauvegarde des cartes techniques
             if (pulledTechniques.isNotEmpty()) {
-                inventoryTechniqueService.saveCards(userUuid, pulledTechniques)
+                inventoryTechniqueService.saveCards(this, userUuid, pulledTechniques)
             }
 
             // Retour au front
@@ -297,7 +301,11 @@ class BoosterService(
                 earnedToken = earnedToken,
                 newTokenBalance = user.token,
                 cards = pulledCards
-            )
+            ).also { result ->
+                ids("""INSERT INTO booster_receipt(user_id,operation_id,booster_id,result)
+                    VALUES(?,?,?,?::jsonb) RETURNING booster_id""", userUuid, operation, boosterId,
+                    kotlinx.serialization.json.Json.encodeToString(BoosterOpeningResult.serializer(), result)).single()
+            }
 
             // ----
         }

@@ -694,13 +694,22 @@ try {
   assert.ok(touchB.page.url().includes('/inazuma/market'));
 
   // Scroll via CDP touch drag to Ad 2 if needed, then tap Ad 2 via CDP coordinates!
+  // The first tap during kinetic scrolling stops the fling without producing a click.
+  await touchB.page.evaluate(() => {
+    window.adListScrolling = false;
+    document.addEventListener('scroll', () => { window.adListScrolling = true; });
+    document.addEventListener('scrollend', () => { window.adListScrolling = false; });
+  });
+  const waitForAdList = () => touchB.page.waitForFunction(() => !window.adListScrolling);
   const ad2Visible = await touchDragUntilVisible(touchB.cdp, touchB.page, '[data-ad-id="2"]', 0, 'body', 8).catch(async () => {
     const m = await measureIntersectionAndHit(touchB.page, '[data-ad-id="2"]', 0);
     return { reached: m.visibleRatio >= 0.5 && m.hitMatches, final: m, steps: [] };
   });
+  await waitForAdList();
   let ad2Hit = await measureIntersectionAndHit(touchB.page, '[data-ad-id="2"]', 0);
   for (let i = 0; i < 6 && !(ad2Hit.visibleRatio >= 0.5 && ad2Hit.hitMatches); i++) {
     await cdpTouchDrag(touchB.cdp, touchB.page, 187, 650, 220, 12);
+    await waitForAdList();
     ad2Hit = await measureIntersectionAndHit(touchB.page, '[data-ad-id="2"]', 0);
   }
   assert.equal(ad2Hit.hitMatches, true, `Ad 2 not reachable by CDP touch: ${JSON.stringify(ad2Hit)}`);
@@ -832,7 +841,8 @@ try {
     !h.path.endsWith('/operations') &&
     !h.path.endsWith('/ads/recheck') &&
     !h.path.endsWith('/notices/ack') &&
-    !h.path.endsWith('/selection');
+    !h.path.endsWith('/selection') &&
+    h.path !== '/api/inazuma/users/me/initialize';
 
   // Verify ZERO business mutations during all touch browsing + card 16 inspection so far!
   const touchHttpSoFar = httpLog.slice(httpIdxBeforeTouch).filter((h) => h.session === 'B');

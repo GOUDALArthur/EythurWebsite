@@ -82,7 +82,12 @@ fun Route.userCardRoutes(userCardService: UserCardService, lineups: LineupServic
             val techniqueCardId = call.parameters["techniqueCardId"]?.toLongOrNull()
                 ?: return@put call.respond(HttpStatusCode.BadRequest, mapOf("error" to "ID de carte technique manquant ou invalide"))
 
-            when (val result = userCardService.learnTechnique(userUuid, userCardId, techniqueCardId)) {
+            val operation = call.request.queryParameters["operationId"]?.let { raw ->
+                runCatching { java.util.UUID.fromString(raw) }.getOrNull()?.takeIf { it.toString() == raw }
+            } ?: return@put call.respond(HttpStatusCode.BadRequest, mapOf("error" to "Identifiant requis"))
+            when (val result = userCardService.learnTechnique(userUuid, userCardId, techniqueCardId, operation)) {
+                TechniqueLearningResult.OperationConflict -> call.respond(HttpStatusCode.Conflict,
+                    mapOf("error" to "Opération incompatible"))
                 is TechniqueLearningResult.Success -> call.respond(HttpStatusCode.OK, result.learning)
                 TechniqueLearningResult.Rejected -> call.respond(
                     HttpStatusCode.Conflict, mapOf("error" to "Ce manuscrit ne peut pas être utilisé pour cet exemplaire.")

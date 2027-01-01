@@ -1,3 +1,4 @@
+import { stockIntent } from './stockIntent';
 import { apiCall } from '@/lib/api/api';
 import type { TechniqueLearning } from '../types/techniqueLearning';
 import type { UserCard } from '../types/userCard';
@@ -32,7 +33,7 @@ export async function setUserCardFavorite(userId: string, userCardId: number, is
 }
 
 export async function learnTechnique(userId: string, userCardId: number, techniqueCardId: number): Promise<TechniqueLearning> {
-    return apiCall(`/inazuma/users/${userId}/cards/players/${userCardId}/technique-learnings/${techniqueCardId}`, {
+    return stockIntent(userId, `/inazuma/users/${userId}/cards/players/${userCardId}/technique-learnings/${techniqueCardId}`, {
         method: 'PUT',
     });
 }

@@ -126,12 +126,13 @@ internal class MarketLot10cTest : MarketScenario() {
                 (101, 'Gardien Legendaire', '/images/inz-tcg/cards/le_roi_des_gardiens_fullart.png?m=101', true, true,  5, 1, 2),
                 (102, 'Tornade de Feu',     '/images/inz-tcg/cards/l_attaquant_de_feu_fullart.jpg?m=102',  true, true,  4, 2, 3),
                 (103, 'Meneur de Genie',    '/images/inz-tcg/cards/le_capitaine_fullart.jpg?m=103',        true, false, 3, 3, 4),
-                (104, 'Modele Cache 16e',   '/images/inz-tcg/cards/l_ouragan_fullart.jpg?m=104',           false, false, NULL, 2, 2),
-                (105, 'Souhait Uniquement', '/images/inz-tcg/cards/l_ouragan_fullart.jpg?m=105',           true, false, 2, 1, 5),
-                (106, 'Modele Sans Resultat','/images/inz-tcg/cards/le_capitaine_fullart.jpg?m=106',       true, false, 2, 3, 6),
-                (107, 'Visuel Page Deux',   '/images/inz-tcg/cards/l_attaquant_de_feu_fullart.jpg?m=107',  true, true,  3, 2, 5),
-                (108, 'Visuel Page Trois',  '/images/inz-tcg/cards/le_roi_des_gardiens_fullart.png?m=108', true, true,  3, 3, 6),
-                (109, 'Visuel Bas Page Un', '/images/inz-tcg/cards/l_ouragan_fullart.jpg?m=109',           true, false, 2, 1, 4)
+                (104, 'Modele Cache 16e',   '/images/inz-tcg/cards/l_ouragan_fullart.jpg?m=104',           true,  false, 1, 2, 2),
+                (105, 'Souhait Uniquement', '/images/inz-tcg/cards/l_ouragan_fullart.jpg?m=105',           true,  false, 2, 1, 5),
+                (106, 'Modele Sans Resultat','/images/inz-tcg/cards/le_capitaine_fullart.jpg?m=106',       true,  false, 2, 3, 6),
+                (107, 'Visuel Page Deux',   '/images/inz-tcg/cards/l_attaquant_de_feu_fullart.jpg?m=107',  true,  true,  3, 2, 5),
+                (108, 'Visuel Page Trois',  '/images/inz-tcg/cards/le_roi_des_gardiens_fullart.png?m=108', true,  true,  3, 3, 6),
+                (109, 'Visuel Bas Page Un', '/images/inz-tcg/cards/l_ouragan_fullart.jpg?m=109',           true,  false, 2, 1, 4),
+                (110, 'Modele Indisponible','/images/inz-tcg/cards/l_ouragan_fullart.jpg?m=110',           false, false, NULL, 2, 2)
             ON CONFLICT (id) DO NOTHING;
 
             INSERT INTO card_team(id_card, id_team, team_order) VALUES
@@ -143,7 +144,8 @@ internal class MarketLot10cTest : MarketScenario() {
                 (106, 4, 1),
                 (107, 2, 1),
                 (108, 4, 1),
-                (109, 3, 1)
+                (109, 3, 1),
+                (110, 2, 1)
             ON CONFLICT DO NOTHING;
 
             DELETE FROM ad;
@@ -156,7 +158,7 @@ internal class MarketLot10cTest : MarketScenario() {
             DELETE FROM market_notification;
             DELETE FROM auction_sale;
             UPDATE player_card SET is_available=false WHERE id NOT IN (101, 102, 103, 104, 105, 106, 107, 108, 109);
-            DELETE FROM card_team WHERE id_card NOT IN (101, 102, 103, 104, 105, 106, 107, 108, 109);
+            DELETE FROM card_team WHERE id_card NOT IN (101, 102, 103, 104, 105, 106, 107, 108, 109, 110);
         """)
     }
 
@@ -190,6 +192,9 @@ internal class MarketLot10cTest : MarketScenario() {
         val boosterService = BoosterService(boosterRepository, playerCardRepository, techniqueCardRepository, userCardRepository, inventoryTechniqueService, userRepository)
         val pricing = TechniqueLearningPricing(HoconApplicationConfig(
             com.typesafe.config.ConfigFactory.parseResources("technique-learning.conf").getConfig("inazuma.technique-learning")
+        ))
+        val profileRules = InazumaProfileRules(HoconApplicationConfig(
+            com.typesafe.config.ConfigFactory.parseResources("profile.conf").getConfig("inazuma.profile")
         ))
         val userCardService = UserCardService(
             userCardRepository, inventoryTechniqueService, techniqueCardRepository, techniqueLearningRepository,
@@ -225,7 +230,7 @@ internal class MarketLot10cTest : MarketScenario() {
                     cardStuffRoutes(cardStuffService = CardStuffService(cardRarityRepository))
                     debugRoutes(debugService, isAdmin = { false })
                     elementRoutes(elementService = ElementService(elementRepository))
-                    inazumaUserRoutes(userService = UserService(userRepository))
+                    inazumaUserRoutes(userService = UserService(userRepository, profileRules))
                     playerRoutes(playerService = PlayerService(playerRepository))
                     playerCardRoutes(playerCardService = PlayerCardService(playerCardRepository))
                     positionRoutes(positionService = PositionService(positionRepository))

@@ -1,10 +1,15 @@
 <script setup lang="ts">
+import MarketTechniquePicker from './MarketTechniquePicker.vue';
+import type { MarketTechniqueQty, MarketTechniqueInventoryItem } from '../types/market';
+import { lotKey, maximumFor, validQuantity } from '../utils/marketLot';
+import { unitCount, techniquePreviews } from '../utils/market';
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import {
   checkTradeSelection,
   inventory,
   type MarketCopy,
   type TradeCardBlockReason,
+  type TradeTechniqueBlockReason,
 } from '../services/marketService';
 import { useMarketStore } from '../stores/marketStore';
 import type { MarketPreviewCard, TradeDetailResponse, TradeOfferDetail } from '../types/market';
@@ -14,8 +19,10 @@ import {
   chunkCardIds,
   evaluateTradeOfferSubmit,
   formatTradeCopyBlockReason,
+  hasBlockedTechniqueRow,
   INCOMPATIBLE_COPY_MESSAGE,
   normalizeCardIdSet,
+  normalizeUnavailableTechniques,
   PREVIOUSLY_REJECTED_MESSAGE,
 } from '../utils/trade';
 import ConfirmationDialog from './ConfirmationDialog.vue';
@@ -45,6 +52,7 @@ const emit = defineEmits<{
     offerId?: string;
     offerVersion?: string;
     cards: string[];
+    techniques: MarketTechniqueQty[];
     anonymous: boolean;
   }];
 }>();
@@ -64,7 +72,18 @@ const initialIds = computed<string[]>(() =>
     : [],
 );
 
+const initialTechniques = props.mode === 'edit' ? props.editingOffer?.techniques ?? [] : [];
+const techRows = ref<MarketTechniqueQty[]>(initialTechniques.map(({ techniqueCardId, quantity }) => ({ techniqueCardId, quantity })));
+import { useStockDeadline } from '../utils/useStockDeadline';
+const scheduleStock = useStockDeadline(() => void loadInventory());
+const techStock = ref<MarketTechniqueInventoryItem[]>([]);
 const selectedIds = ref<string[]>([...initialIds.value]);
+const used = computed(() => selectedIds.value.length + unitCount(techRows.value));
+const techUnitTotal = computed(() => unitCount(techRows.value));
+const activeFamily = ref<'PLAYER' | 'TECHNIQUE'>(
+  initialIds.value.length === 0 && initialTechniques.length > 0 ? 'TECHNIQUE' : 'PLAYER',
+);
+const hasInvalidTechInput = ref(false);
 const anonymous = ref<boolean>(
   props.mode === 'edit' && props.editingOffer
     ? Boolean(props.editingOffer.myAnonymous)
@@ -93,11 +112,17 @@ const exactCheckStatus = ref<'idle' | 'checking' | 'done' | 'error'>('idle');
 const exactCheckKey = ref('');
 const exactCheckVersion = ref('');
 const previouslyRejected = ref(false);
+const serverTechBlocks = ref<Record<string, TradeTechniqueBlockReason>>({});
 
 // Deduplication of in-flight/cached exact checks per (version, key)
 const exactCheckCache = new Map<
   string,
-  { compatible: boolean; previouslyRejected: boolean; unavailable: Record<string, TradeCardBlockReason> }
+  {
+    compatible: boolean;
+    previouslyRejected: boolean;
+    unavailable: Record<string, TradeCardBlockReason>;
+    unavailableTechniques: Record<string, TradeTechniqueBlockReason>;
+  }
 >();
 const inFlightExact = new Map<string, Promise<void>>();
 const inFlightBatch = new Map<string, Promise<void>>();
@@ -109,6 +134,7 @@ const confirmSnapshot = ref<{
   offerId?: string;
   offerVersion?: string;
   cards: string[];
+    techniques: MarketTechniqueQty[];
   anonymous: boolean;
 } | null>(null);
 const versionNotice = ref('');
@@ -136,6 +162,7 @@ function resetVersionCaches() {
   exactCheckKey.value = '';
   exactCheckVersion.value = '';
   previouslyRejected.value = false;
+  serverTechBlocks.value = {};
   exactCheckCache.clear();
   inFlightExact.clear();
   inFlightBatch.clear();
@@ -165,17 +192,58 @@ const hasBlockedSelectedCopy = computed(() =>
   selectedIds.value.some((id) => copyBlockInfo(id).blocked),
 );
 
-const currentSelectionKey = computed(() => canonicalSelectionKey(selectedIds.value));
+const hasLocallyBlockedTechnique = computed(() =>
+  techRows.value.some(
+    (t) =>
+      props.detail.techniques?.some((o) => o.techniqueCardId === t.techniqueCardId) ||
+      !validQuantity(
+        t.quantity,
+        maximumFor(
+          t.techniqueCardId,
+          techRows.value,
+          techStock.value,
+          lotLimit.value - selectedIds.value.length,
+          'offer',
+        ),
+      ),
+  ),
+);
+
+const currentSelectionKey = computed(() => canonicalSelectionKey(selectedIds.value) + lotKey(techRows.value));
+
+const activeServerTechBlocks = computed<Record<string, TradeTechniqueBlockReason>>(() => {
+  if (
+    exactCheckStatus.value !== 'done' ||
+    exactCheckKey.value !== currentSelectionKey.value ||
+    exactCheckVersion.value !== props.detail.version
+  ) {
+    return {};
+  }
+  return serverTechBlocks.value;
+});
+
+const hasServerBlockedTechnique = computed(() =>
+  hasBlockedTechniqueRow(techRows.value, activeServerTechBlocks.value),
+);
+
+const hasAnyTechniqueProblem = computed(
+  () => hasInvalidTechInput.value || hasLocallyBlockedTechnique.value || hasServerBlockedTechnique.value,
+);
 
 const validation = computed(() =>
   evaluateTradeOfferSubmit({
     mode: props.mode,
     detail: props.detail,
     editingOffer: props.editingOffer,
+    techniqueUnits: unitCount(techRows.value),
+    techniqueKey: lotKey(techRows.value),
+    initialTechniqueKey: lotKey(initialTechniques),
     selectedIds: selectedIds.value,
     initialIds: initialIds.value,
     lotLimit: lotLimit.value,
-    hasBlockedSelectedCopy: hasBlockedSelectedCopy.value,
+    hasBlockedSelectedCopy: hasBlockedSelectedCopy.value || hasLocallyBlockedTechnique.value,
+    hasInvalidTechniqueInput: hasInvalidTechInput.value,
+    hasServerBlockedTechnique: hasServerBlockedTechnique.value,
     exactCheckStatus: exactCheckStatus.value,
     exactCheckKey: exactCheckKey.value,
     exactCheckVersion: exactCheckVersion.value,
@@ -242,7 +310,7 @@ const modelRowDisabled = computed(
         .filter((r) => {
           const isSelected = selectedIds.value.includes(r.cardId);
           if (isSelected) return false; // Always allow removing an already selected copy!
-          if (selectedIds.value.length >= lotLimit.value) return true;
+          if (used.value >= lotLimit.value) return true;
           if (copyBlockInfo(r.cardId).blocked) return true;
           if (checkingModelCopies.value && !r.locked && !checkedCopyIds.value.has(r.cardId)) return true;
           return false;
@@ -338,27 +406,45 @@ async function checkCandidateCopies(candidateIds: readonly string[]): Promise<bo
  */
 async function verifyExactSelection(force = false) {
   const cards = normalizeCardIdSet(selectedIds.value);
-  if (cards.length === 0) {
+  const techniquesSnapshot = techRows.value.map((t) => ({ ...t }));
+  if (used.value === 0) {
     exactAbort?.abort();
     exactCheckStatus.value = 'idle';
     exactCheckKey.value = '';
     exactCheckVersion.value = '';
     previouslyRejected.value = false;
+    serverTechBlocks.value = {};
     return;
   }
 
   const version = props.detail.version;
-  const key = cards.join(',');
+  const key = currentSelectionKey.value;
   const cacheKey = `${account}:${adId}:${version}:${key}`;
 
-  if (!force) {
+  if (force) {
+    exactCheckCache.delete(cacheKey);
+    inFlightExact.delete(cacheKey);
+  } else {
     const cached = exactCheckCache.get(cacheKey);
     if (cached) {
+      exactAbort?.abort();
+      ++checkGen;
       recordCandidateResult(cards, cached);
+      serverTechBlocks.value = { ...cached.unavailableTechniques };
       previouslyRejected.value = cached.previouslyRejected;
       exactCheckKey.value = key;
       exactCheckVersion.value = version;
       exactCheckStatus.value = 'done';
+      return;
+    }
+    const existingReq = inFlightExact.get(cacheKey);
+    if (existingReq) {
+      exactCheckStatus.value = 'checking';
+      try {
+        await existingReq;
+      } catch (e) {
+        if (e instanceof DOMException && e.name === 'AbortError') return;
+      }
       return;
     }
   }
@@ -369,34 +455,35 @@ async function verifyExactSelection(force = false) {
   const signal = exactAbort.signal;
   exactCheckStatus.value = 'checking';
   previouslyRejected.value = false;
+  serverTechBlocks.value = {};
 
-  let req = inFlightExact.get(cacheKey);
-  if (!req) {
-    req = (async () => {
-      const res = await checkTradeSelection(adId, cards, signal);
-      if (
-        signal.aborted || !alive ||
-        store.accountId !== account ||
-        props.detail.id !== adId ||
-        props.detail.version !== version
-      ) {
-        return;
-      }
-      exactCheckCache.set(cacheKey, {
-        compatible: res.compatible,
-        previouslyRejected: res.previouslyRejected,
-        unavailable: res.unavailable,
-      });
-      recordCandidateResult(cards, res);
-      if (currentSelectionKey.value === key && props.detail.version === version) {
-        previouslyRejected.value = res.previouslyRejected;
-        exactCheckKey.value = key;
-        exactCheckVersion.value = version;
-        exactCheckStatus.value = 'done';
-      }
-    })();
-    inFlightExact.set(cacheKey, req);
-  }
+  const req = (async () => {
+    const res = await checkTradeSelection(adId, cards, signal, techniquesSnapshot);
+    if (
+      signal.aborted || !alive ||
+      store.accountId !== account ||
+      props.detail.id !== adId ||
+      props.detail.version !== version
+    ) {
+      return;
+    }
+    const normalizedTechBlocks = normalizeUnavailableTechniques(res.unavailableTechniques);
+    exactCheckCache.set(cacheKey, {
+      compatible: res.compatible,
+      previouslyRejected: res.previouslyRejected,
+      unavailable: { ...res.unavailable },
+      unavailableTechniques: normalizedTechBlocks,
+    });
+    recordCandidateResult(cards, res);
+    if (currentSelectionKey.value === key && props.detail.version === version) {
+      serverTechBlocks.value = normalizedTechBlocks;
+      previouslyRejected.value = res.previouslyRejected;
+      exactCheckKey.value = key;
+      exactCheckVersion.value = version;
+      exactCheckStatus.value = 'done';
+    }
+  })();
+  inFlightExact.set(cacheKey, req);
 
   try {
     await req;
@@ -418,9 +505,11 @@ async function loadInventory() {
     const inv = await inventory();
     if (!alive || gen !== invGen || store.accountId !== account) return;
     stock.value = inv.cards;
+    techStock.value = inv.techniques ?? [];
+    scheduleStock(techStock.value, inv.serverTime);
     lotLimit.value = inv.lot;
     if (copyDialog.value?.open) void checkCandidateCopies(modelRows.value.map(row => row.cardId));
-    if (selectedIds.value.length > 0) {
+    if (used.value > 0) {
       void verifyExactSelection();
     }
   } catch {
@@ -442,7 +531,7 @@ function toggleCopy(cardId: string) {
     selectedIds.value = selectedIds.value.filter((id) => id !== cardId);
     return;
   }
-  if (selectedIds.value.length >= lotLimit.value) return;
+  if (used.value >= lotLimit.value) return;
   if (copyBlockInfo(cardId).blocked) return;
   selectedIds.value = [...selectedIds.value, cardId];
 }
@@ -472,7 +561,7 @@ async function handleSelectModel(modelIdNum: number) {
       copyDialog.value?.showModal();
       return;
     }
-    if (selectedIds.value.length < lotLimit.value) {
+    if (used.value < lotLimit.value) {
       selectedIds.value = [...selectedIds.value, only.cardId];
     } else {
       copyDialog.value?.showModal();
@@ -491,12 +580,13 @@ function handleAnonymousChange(event: Event) {
   writeAccountAnonymousPref(account, checked);
 }
 
-// Re-verify exact selection whenever selected cards change
+// Re-verify exact selection whenever selected cards or technique quantities change
 watch(currentSelectionKey, () => {
   if (confirmSnapshot.value) {
     confirmSnapshot.value = null;
   }
-  if (selectedIds.value.length === 0) {
+  serverTechBlocks.value = {};
+  if (used.value === 0) {
     exactAbort?.abort();
     exactCheckStatus.value = 'idle';
     exactCheckKey.value = '';
@@ -520,7 +610,7 @@ watch(
         'L’annonce ou votre offre a évolué. Vérifiez votre sélection puis confirmez de nouveau.';
     }
     resetVersionCaches();
-    if (selectedIds.value.length > 0) {
+    if (used.value > 0) {
       void verifyExactSelection(true);
     }
   },
@@ -551,6 +641,7 @@ function openConfirmation() {
     offerId: props.mode === 'edit' ? props.editingOffer?.id : undefined,
     offerVersion: props.mode === 'edit' ? props.editingOffer?.version : undefined,
     cards: normalizeCardIdSet(selectedIds.value),
+    techniques: techRows.value.map(t => ({ ...t })),
     anonymous: anonymous.value,
   };
 }
@@ -566,6 +657,7 @@ function confirmSubmit() {
       (!props.editingOffer ||
         props.editingOffer.id !== snap.offerId ||
         props.editingOffer.version !== snap.offerVersion)) ||
+    lotKey(techRows.value) !== lotKey(snap.techniques) ||
     canonicalSelectionKey(selectedIds.value) !== snap.cards.join(',') ||
     !validation.value.canSubmit
   ) {
@@ -581,6 +673,7 @@ function confirmSubmit() {
     offerId: snap.offerId,
     offerVersion: snap.offerVersion,
     cards: snap.cards,
+    techniques: snap.techniques,
     anonymous: snap.anonymous,
   });
 }
@@ -616,7 +709,7 @@ onBeforeUnmount(() => {
         data-testid="offer-editor-counter"
         class="rounded-full bg-gray-800 px-3 py-1 font-mono text-xs font-bold text-gray-200"
       >
-        {{ selectedIds.length }}/{{ lotLimit }}
+        {{ used }}/{{ lotLimit }}
       </span>
     </div>
 
@@ -645,8 +738,92 @@ onBeforeUnmount(() => {
     </div>
 
     <template v-else>
-      <!-- Selected copies grid (click a card to remove, + Carte button blocked at cap) -->
-      <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+      <!-- Coherent family switcher reusing Collection pill tabs + combined selection summary -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div role="group" aria-label="Famille de cartes de l’offre" class="inline-flex flex-wrap gap-2">
+          <button
+            type="button"
+            data-testid="offer-family-tab-PLAYER"
+            :aria-pressed="activeFamily === 'PLAYER'"
+            class="inline-flex items-center gap-1.5 rounded-full border-2 px-4 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400"
+            :class="
+              activeFamily === 'PLAYER'
+                ? 'border-yellow-500 bg-yellow-500 text-gray-900 shadow-[0_0_12px_rgba(234,179,8,0.35)]'
+                : 'border-gray-700 bg-gray-800 text-gray-300 hover:border-yellow-500/50 hover:text-yellow-100'
+            "
+            @click="activeFamily = 'PLAYER'"
+          >
+            <span>Joueurs</span>
+            <span
+              v-if="selectedIds.length > 0"
+              class="rounded-full px-1.5 py-0.2 font-mono text-[11px]"
+              :class="activeFamily === 'PLAYER' ? 'bg-gray-950/20 text-gray-950' : 'bg-gray-700 text-gray-100'"
+            >
+              {{ selectedIds.length }}
+            </span>
+            <span
+              v-if="hasBlockedSelectedCopy"
+              aria-label="Exemplaire joueur indisponible"
+              class="h-2 w-2 rounded-full bg-rose-500"
+            />
+          </button>
+
+          <button
+            type="button"
+            data-testid="offer-family-tab-TECHNIQUE"
+            :aria-pressed="activeFamily === 'TECHNIQUE'"
+            class="inline-flex items-center gap-1.5 rounded-full border-2 px-4 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400"
+            :class="
+              activeFamily === 'TECHNIQUE'
+                ? 'border-yellow-500 bg-yellow-500 text-gray-900 shadow-[0_0_12px_rgba(234,179,8,0.35)]'
+                : 'border-gray-700 bg-gray-800 text-gray-300 hover:border-yellow-500/50 hover:text-yellow-100'
+            "
+            @click="activeFamily = 'TECHNIQUE'"
+          >
+            <span>Techniques</span>
+            <span
+              v-if="techUnitTotal > 0"
+              class="rounded-full px-1.5 py-0.2 font-mono text-[11px]"
+              :class="activeFamily === 'TECHNIQUE' ? 'bg-gray-950/20 text-gray-950' : 'bg-gray-700 text-gray-100'"
+            >
+              {{ techUnitTotal }}
+            </span>
+            <span
+              v-if="hasAnyTechniqueProblem"
+              aria-label="Technique indisponible ou invalide"
+              class="h-2 w-2 rounded-full bg-rose-500"
+            />
+          </button>
+        </div>
+
+        <p
+          v-if="used > 0"
+          data-testid="offer-selection-summary"
+          class="text-xs font-semibold text-gray-300 tabular-nums"
+        >
+          {{ selectedIds.length }} {{ selectedIds.length > 1 ? 'joueurs' : 'joueur' }} ·
+          {{ techUnitTotal }} {{ techUnitTotal > 1 ? 'techniques' : 'technique' }}
+        </p>
+      </div>
+
+      <!-- Techniques panel -->
+      <MarketTechniquePicker
+        v-show="activeFamily === 'TECHNIQUE'"
+        v-model="techRows"
+        mode="offer"
+        :places="lotLimit - selectedIds.length"
+        :stock="techStock"
+        :excluded="detail.techniques"
+        :server-blocks="activeServerTechBlocks"
+        :disabled="busy || hasPending || countdownExpired"
+        @update:has-invalid="hasInvalidTechInput = $event"
+      />
+
+      <!-- Selected player copies grid (click a card to remove, + Carte button blocked at cap) -->
+      <div
+        v-show="activeFamily === 'PLAYER'"
+        class="custom-scrollbar grid max-h-72 grid-cols-2 gap-3 overflow-y-auto pr-1 sm:grid-cols-3 md:grid-cols-4"
+      >
         <button
           v-for="id in selectedIds"
           :key="id"
@@ -687,7 +864,7 @@ onBeforeUnmount(() => {
         <button
           type="button"
           data-testid="offer-add-card-btn"
-          :disabled="selectedIds.length >= lotLimit || busy || hasPending || countdownExpired"
+          :disabled="used >= lotLimit || busy || hasPending || countdownExpired"
           class="flex min-h-[140px] items-center justify-center rounded-xl border border-dashed border-slate-400 bg-slate-800/60 px-3 py-4 text-sm font-bold text-gray-100 transition-colors hover:border-yellow-400 hover:text-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-400 disabled:cursor-not-allowed disabled:opacity-45"
           @click="picker?.open()"
         >
@@ -739,7 +916,7 @@ onBeforeUnmount(() => {
           class="mt-3 w-full rounded-xl bg-slate-700 py-2.5 text-sm font-bold text-white hover:bg-slate-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-400"
           @click="copyDialog?.close()"
         >
-          Terminer · {{ selectedIds.length }}/{{ lotLimit }}
+          Terminer · {{ used }}/{{ lotLimit }}
         </button>
       </dialog>
 
@@ -836,8 +1013,8 @@ onBeforeUnmount(() => {
       </template>
       <div class="space-y-3">
         <MarketTradeLotComparison
-          :given-cards="selectedPreviewCards"
-          :received-cards="detail.cards"
+          :given-cards="[...selectedPreviewCards, ...techniquePreviews(techRows)]"
+          :received-cards="[...detail.cards, ...techniquePreviews(detail.techniques)]"
           given-title="Vous cédez"
           received-title="Vous recevez"
         />

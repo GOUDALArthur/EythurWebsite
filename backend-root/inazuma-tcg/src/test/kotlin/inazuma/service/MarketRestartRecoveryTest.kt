@@ -179,7 +179,11 @@ internal class MarketRestartRecoveryTest : MarketScenario() {
     }
 
     @Test fun b2RealProcessRestartRecoveryAcrossAllDeadlines() = MarketPostgresTest().database {
+        sql(File("src/test/resources/technique-11b.sql").readText())
         sql(File("src/test/resources/core.sql").readText())
+        sql(File("migrations/20261229120000_technique_stock.sql").readText())
+        sql(File("migrations/20261230120000_market_techniques_12c.sql").readText())
+        sql(File("migrations/20261230150000_market_settlement_scope_12c.sql").readText())
         sql("""
             DELETE FROM ad;
             DELETE FROM lineup_player;

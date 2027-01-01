@@ -24,8 +24,10 @@ import TechniqueCard from "./TechniqueCard.vue";
 import TechniqueLearntDisplay from "./TechniqueLearntDisplay.vue";
 import { fetchCardsByPlayerId } from '../services/playerCardService';
 import { fetchCardsByTechniqueId } from '../services/techniqueCardService';
+import { pendingStock } from '../services/stockIntent';
 import { fetchInventoryByPlayerCardId, learnTechnique, setUserCardFavorite } from '../services/userCardService';
 import { fetchUserData } from '../services/userDataService';
+import { resolveLearningEmptyState } from '../utils/techniqueLearning';
 
 const authStore = useAuthStore();
 const elementStore = useElementStore();
@@ -88,11 +90,20 @@ watch([techniqueName, () => selectedTechnique.value?.name], ([element], _, onCle
 
   const fitTechniqueName = () => {
     element.style.fontSize = '';
+    element.style.whiteSpace = '';
+    element.style.overflowWrap = '';
     const availableWidth = element.clientWidth;
     const textWidth = element.firstElementChild?.getBoundingClientRect().width ?? 0;
     if (availableWidth > 0 && textWidth > availableWidth) {
       const fontSize = parseFloat(getComputedStyle(element).fontSize);
-      element.style.fontSize = `${fontSize * availableWidth / textWidth}px`;
+      const scaled = fontSize * availableWidth / textWidth;
+      if (scaled >= 12) {
+        element.style.fontSize = `${scaled}px`;
+      } else {
+        element.style.fontSize = '0.8125rem';
+        element.style.whiteSpace = 'normal';
+        element.style.overflowWrap = 'anywhere';
+      }
     }
   };
 
@@ -107,7 +118,14 @@ watch([techniqueName, () => selectedTechnique.value?.name], ([element], _, onCle
   });
 }, { flush: 'post' });
 
+const fetchedTechniqueCardsForLearning = ref<TechniqueCardType[] | null>(null);
 const techniqueCardsForLearning = ref<TechniqueCardType[]>([]);
+const learningEmptyState = computed(() =>
+  resolveLearningEmptyState(fetchedTechniqueCardsForLearning.value, selectedTechnique.value?.id)
+);
+const learningEmptyMessage = computed(() =>
+  learningEmptyState.value.message ?? 'Aucun manuscrit utilisable pour le moment.'
+);
 const isLoadingTechniques = ref(false);
 const isLearningTechnique = ref(false);
 const pendingTechniqueCard = ref<TechniqueCardType | null>(null);
@@ -151,31 +169,39 @@ const cardTeams = computed(() => {
 
 watch(() => props.card, (newCard) => {
   currentCard.value = newCard;
-});
+}, { flush: 'sync' });
 
 const goToDetail = (newCard: PlayerCard) => {
   closeLearningPanel();
   currentCard.value = newCard;
 };
 
+import { useMarketSignalStore } from '../stores/marketSignalStore';
+const marketSignals = useMarketSignalStore();
+watch(() => marketSignals.inventoryVersion, () => {
+  if (selectedTechnique.value && !isLearningTechnique.value) void openLearningPanel(selectedTechnique.value);
+});
+
 const openLearningPanel = async (technique: TechniqueType) => {
   const userId = authStore.user?.id;
   if (!userId || !currentInstance.value || isLearningTechnique.value) return;
 
   const request = ++learningPanelRequest;
+  fetchedTechniqueCardsForLearning.value = null;
   techniqueCardsForLearning.value = [];
   trainingTokenBalance.value = null;
   learningError.value = null;
   selectedTechnique.value = technique;
   isLoadingTechniques.value = true;
   try {
-    if (isSelectedTechniqueMaxed.value) return;
     const [fetchedCards, userData] = await Promise.all([
       fetchCardsByTechniqueId(technique.id, userId),
       fetchUserData(userId)
     ]);
     if (request === learningPanelRequest) {
-      techniqueCardsForLearning.value = fetchedCards.filter(card => card.quantityHeld > 0);
+      fetchedTechniqueCardsForLearning.value = Array.isArray(fetchedCards) ? fetchedCards : null;
+      techniqueCardsForLearning.value = (Array.isArray(fetchedCards) ? fetchedCards : [])
+        .filter(card => (card.quantityLearnable ?? 0) > 0 || unresolvedLearning(card));
       trainingTokenBalance.value = userData.token;
     }
   } catch (e) {
@@ -199,54 +225,57 @@ const openLearningConfirmation = (techniqueCard: TechniqueCardType) => {
 const closeLearningPanel = () => {
   closeLearningConfirmation();
   learningPanelRequest++;
+  isLearningTechnique.value = false;
   selectedTechnique.value = null;
+  fetchedTechniqueCardsForLearning.value = null;
   techniqueCardsForLearning.value = [];
   trainingTokenBalance.value = null;
   learningError.value = null;
   isLoadingTechniques.value = false;
 };
 
-const confirmTechniqueLearning = async () => {
-  const techniqueCard = pendingTechniqueCard.value;
+function unresolvedLearning(card: TechniqueCardType) {
+  const id = authStore.user?.id;
+  const instance = currentInstance.value;
+  return id && instance && pendingStock(id, `/inazuma/users/${id}/cards/players/${instance.id}/technique-learnings/${card.id}`);
+}
+
+const confirmTechniqueLearning = async (resume?: TechniqueCardType) => {
+  const techniqueCard = resume ?? pendingTechniqueCard.value;
   closeLearningConfirmation();
   const userId = authStore.user?.id;
   const instance = currentInstance.value;
   const technique = selectedTechnique.value;
-  if (!techniqueCard || !userId || !instance || !technique || isLearningTechnique.value || isSelectedTechniqueMaxed.value ||
-      !canAffordTechniqueLearning.value || techniqueCard.techniqueId !== technique.id || techniqueCard.quantityHeld < 1) return;
+  if (!techniqueCard || !userId || !instance || !technique || isLearningTechnique.value ||
+      techniqueCard.techniqueId !== technique.id) return;
+  if (resume ? !unresolvedLearning(resume) : isSelectedTechniqueMaxed.value ||
+      !canAffordTechniqueLearning.value || (techniqueCard.quantityLearnable ?? 0) < 1) return;
 
 
   const request = learningPanelRequest;
   learningError.value = null;
   isLearningTechnique.value = true;
   try {
-    const { techniqueLearnt: learnt, newTokenBalance } = await learnTechnique(userId, instance.id, techniqueCard.id);
-    const updatedInstance = userInventory.value[instance.id];
-    if (updatedInstance && authStore.user?.id === userId) {
-      const techniquesLearnt = updatedInstance.techniquesLearnt ?? [];
-      const index = techniquesLearnt.findIndex(item => item.id === learnt.id);
-      if (index === -1) {
-        updatedInstance.techniquesLearnt = [...techniquesLearnt, learnt];
-      } else {
-        techniquesLearnt[index] = learnt;
-      }
-    }
-    if (updatedInstance) {
-      updatedInstance.isUpgraded = updatedInstance.techniquesLearnt.every(t => t.masteryLevel >= 1);
-      updatedInstance.isMaxed = updatedInstance.techniquesLearnt.every(t => t.masteryLevel >= 3);
-    }
+    await learnTechnique(userId, instance.id, techniqueCard.id);
+    if (authStore.user?.id === userId) marketSignals.bumpInventory();
+    if (request !== learningPanelRequest) return;
+    // A replayed receipt may predate another learning on this instance.
+    const cards = await fetchInventoryByPlayerCardId(userId, currentCard.value.id);
     if (request === learningPanelRequest) {
-      trainingTokenBalance.value = newTokenBalance;
-      techniqueCardsForLearning.value = techniqueCardsForLearning.value
-        .map(card => card.id === techniqueCard.id ? { ...card, quantityHeld: card.quantityHeld - 1 } : card)
-        .filter(card => card.quantityHeld > 0);
+      userInventory.value = Object.fromEntries(cards.map(card => [card.id, card]));
     }
   } catch (e) {
     if (request === learningPanelRequest) {
       learningError.value = e instanceof Error ? e.message : "Impossible d’utiliser le manuscrit.";
     }
   } finally {
+    if (request !== learningPanelRequest) return;
     isLearningTechnique.value = false;
+    if (request === learningPanelRequest && authStore.user?.id === userId) {
+      const error = learningError.value;
+      await openLearningPanel(technique);
+      if (request + 1 === learningPanelRequest && error && selectedTechnique.value?.id === technique.id) learningError.value = error;
+    }
   }
 };
 
@@ -255,41 +284,53 @@ const unselectCard = () => {
   closeLearningPanel();
 };
 
+watch(userCardId, closeLearningPanel, { flush: 'sync' });
+let viewVersion = 0;
 const toggleFavorite = async () => {
   const instance = currentInstance.value;
   const userId = authStore.user?.id;
   if (!instance || !userId || pendingFavoriteUpdate.value) return;
 
   favoriteError.value = null;
+  const version = viewVersion;
   const update = setUserCardFavorite(userId, instance.id, !instance.isFavorite);
   pendingFavoriteUpdate.value = update;
   try {
     const { isFavorite } = await update;
     const savedInstance = userInventory.value[instance.id];
-    if (authStore.user?.id === userId && savedInstance) {
+    if (version === viewVersion && authStore.user?.id === userId && savedInstance) {
       savedInstance.isFavorite = isFavorite;
     }
   } catch {
-    if (authStore.user?.id === userId && userCardId.value === instance.id) {
+    if (version === viewVersion && authStore.user?.id === userId && userCardId.value === instance.id) {
       favoriteError.value = "Impossible d’enregistrer le favori.";
     }
   } finally {
-    pendingFavoriteUpdate.value = null;
+    if (pendingFavoriteUpdate.value === update) pendingFavoriteUpdate.value = null;
   }
 };
 
 onMounted(async () => {
   if (!player.value || !authStore.user?.id) return;
+  const version = viewVersion;
   try {
-    samePlayerCards.value = (await fetchCardsByPlayerId(player.value.player.id)).filter(card => card.isAvailable).map(card => renderCard(card, props.best.get(card.id)));
+    const cards = (await fetchCardsByPlayerId(player.value.player.id)).filter(card => card.isAvailable).map(card => renderCard(card, props.best.get(card.id)));
+    if (version === viewVersion) samePlayerCards.value = cards;
   } catch {
-    error.value = "Impossible de charger les cartes du joueur.";
+    if (version === viewVersion) error.value = "Impossible de charger les cartes du joueur.";
   }
 });
 
-watch([() => currentCard.value.id, () => authStore.user?.id], async ([cardId, userId], _, onCleanup) => {
+watch([() => currentCard.value.id, () => authStore.user?.id], async ([cardId, userId], previous, onCleanup) => {
   let active = true;
-  onCleanup(() => { active = false; });
+  if (previous?.[1] !== userId) {
+    pendingFavoriteUpdate.value = null;
+    samePlayerCards.value = [];
+    transferSide.value = null;
+    favoriteError.value = null;
+  }
+  viewVersion++;
+  onCleanup(() => { active = false; viewVersion++; learningPanelRequest++; });
 
   unselectCard();
   userInventory.value = {};
@@ -312,7 +353,7 @@ watch([() => currentCard.value.id, () => authStore.user?.id], async ([cardId, us
   } finally {
     if (active) isLoading.value = false;
   }
-}, { immediate: true });
+}, { immediate: true, flush: 'sync' });
 </script>
 
 <template>
@@ -434,7 +475,7 @@ watch([() => currentCard.value.id, () => authStore.user?.id], async ([cardId, us
         <div class="learning-panel min-w-0 mt-[100px]">
           <div
               v-if="selectedTechnique && !isLoadingTechniques"
-              class="w-full bg-gray-900 p-3 rounded-3xl flex flex-col border border-gray-600 animate-fade-in relative">
+              class="w-full min-w-0 bg-gray-900 p-3 rounded-3xl flex flex-col border border-gray-600 animate-fade-in relative">
 
             <h3 class="min-w-0 font-bold text-center mb-2 border-b border-gray-600 pb-2">
               <span
@@ -444,15 +485,24 @@ watch([() => currentCard.value.id, () => authStore.user?.id], async ([cardId, us
               </span>
             </h3>
 
-            <p v-if="selectedTechniqueLearning" class="mb-2">
-              <TechniqueLearntDisplay :technique-learnt="selectedTechniqueLearning" />
-            </p>
+            <div v-if="selectedTechniqueLearning" data-testid="learning-panel-progress" class="mb-2 w-full min-w-0">
+              <TechniqueLearntDisplay :technique-learnt="selectedTechniqueLearning" wrap />
+            </div>
             <p v-if="learningError" role="alert" class="mb-3 text-red-400">{{ learningError }}</p>
+            <button v-for="card in techniqueCardsForLearning.filter(unresolvedLearning)" :key="card.id"
+                    class="p-3 text-yellow-300" :disabled="isLearningTechnique"
+                    @click="confirmTechniqueLearning(card)">
+              Reprendre l’apprentissage en attente
+            </button>
             <div v-if="isSelectedTechniqueMaxed" class="text-center py-10 text-gray-400">
               Maîtrise maximale atteinte.
             </div>
-            <div v-else-if="techniqueCardsForLearning.length === 0 && !learningError" class="text-center py-10 text-gray-400">
-              Aucun manuscrit possédé.
+            <div
+                v-else-if="techniqueCardsForLearning.length === 0 && !learningError"
+                data-testid="learning-empty-message"
+                :data-learning-empty-kind="learningEmptyState.kind"
+                class="text-center py-10 text-gray-400">
+              {{ learningEmptyMessage }}
             </div>
 
             <div v-else class="flex flex-col items-center gap-6 overflow-y-auto max-h-[600px] custom-scrollbar">
@@ -462,7 +512,7 @@ watch([() => currentCard.value.id, () => authStore.user?.id], async ([cardId, us
                   class="flex flex-col items-center gap-2">
                 <button
                     type="button"
-                    :disabled="isLearningTechnique"
+                    :disabled="isLearningTechnique || !tCard.quantityLearnable"
                     :aria-label="`Utiliser un manuscrit : ${selectedTechnique.name}`"
                     class="w-32 md:w-40 aspect-[3/4] cursor-pointer disabled:cursor-wait"
                     @click="openLearningConfirmation(tCard)">
@@ -473,7 +523,7 @@ watch([() => currentCard.value.id, () => authStore.user?.id], async ([cardId, us
                       class="w-full h-full"/>
                 </button>
                 <div class="bg-white px-3 py-0.5 rounded-full border border-black shadow-sm">
-                  <span class="text-gray-900 font-bold text-md">x{{ tCard.quantityHeld || 0 }}</span>
+                  <span class="text-gray-900 font-bold text-md">x{{ tCard.quantityLearnable ?? 0 }}</span>
                 </div>
               </div>
             </div>
@@ -590,7 +640,7 @@ watch([() => currentCard.value.id, () => authStore.user?.id], async ([cardId, us
       v-if="pendingTechniqueCard && selectedTechnique && currentInstance"
       :disabled="!canAffordTechniqueLearning || isLearningTechnique"
       @cancel="closeLearningConfirmation"
-      @confirm="confirmTechniqueLearning">
+      @confirm="confirmTechniqueLearning()">
     <template #title>
       Consommer un manuscrit <strong class="text-orange-400">{{ selectedTechnique.name }}</strong> ?
     </template>

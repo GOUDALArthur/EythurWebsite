@@ -1,11 +1,13 @@
 import { defineStore } from 'pinia'
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { supabase } from '@/lib/api/supabase'
 import type { AuthChangeEvent, User, Session } from '@supabase/supabase-js'
 
 export const useAuthStore = defineStore('auth', () => {
     const user = ref<User | null>(null)
     const session = ref<Session | null>(null)
+    const accountVersion = ref(0)
+    watch(() => user.value?.id, () => { accountVersion.value++ }, { flush: 'sync' })
     const isInitialized = ref(false)
     let initializationPromise: Promise<void> | null = null
 
@@ -90,10 +92,12 @@ export const useAuthStore = defineStore('auth', () => {
     }
 
     const signOut = async () => {
+        const version = accountVersion.value
         await supabase.auth.signOut()
+        if (version !== accountVersion.value) return
         user.value = null
         session.value = null
     }
 
-    return { user, session, isAuthenticated, isInitialized, initializeAuth, signIn, signUp, signOut }
+    return { accountVersion, user, session, isAuthenticated, isInitialized, initializeAuth, signIn, signUp, signOut }
 })

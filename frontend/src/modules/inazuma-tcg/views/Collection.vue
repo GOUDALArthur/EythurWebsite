@@ -30,7 +30,34 @@ const initialId = ref<number>();
 const copies = ref<Appearance[]>([]);
 const best = computed(() => representatives(copies.value));
 const ownedCards = computed(() => Array.from(best.value.keys()));
-const techniques = ref<any[]>([]);
+import type { TechniqueCard as StockCard } from '../types/techniqueCard';
+import { useStockDeadline } from '../utils/useStockDeadline';
+import { inventory } from '../services/marketService';
+
+const techniques = ref<StockCard[]>([]);
+const scheduleStock = useStockDeadline(() => marketStore.bumpInventory());
+let stockGeneration = 0;
+async function refreshStock(userId: string) {
+  const gen = ++stockGeneration;
+  const [cards, snapshot] = await Promise.all([TechniqueCardService.fetchCards(true, userId), inventory()]);
+  if (gen !== stockGeneration || authStore.user?.id !== userId) return;
+  const byId = new Map(snapshot.techniques?.map(t => [t.techniqueCardId, t]));
+  techniques.value = cards.map(card => {
+    const stock = byId.get(String(card.id));
+    if (!stock) return card;
+    const { quantityHeld, quantityObtained, quantityBound, quantityReserved, quantityTradable,
+      quantityPublishable, quantityLearnable, nextAvailableAt } = stock;
+    return { ...card, quantityHeld, quantityObtained, quantityBound, quantityReserved, quantityTradable,
+      quantityPublishable, quantityLearnable, nextAvailableAt };
+  });
+  scheduleStock(techniques.value, snapshot.serverTime);
+}
+
+watch(() => authStore.user?.id, id => {
+  stockGeneration++;
+  techniques.value = [];
+  if (id) void loadCards();
+});
 const isLoading = ref(false);
 const error = ref<string | null>(null);
 
@@ -66,14 +93,15 @@ const loadCards = async () => {
   try {
     const read = ++inventoryRead;
     const [initial] = await Promise.all([appearances(userId), loadStores()]);
-    if (read === inventoryRead && userId === authStore.user?.id) copies.value = initial;
-    const target = copies.value.find(c => c.id === exactId(route.query.instance));
+    if (userId !== authStore.user?.id) return;
+    if (read === inventoryRead) copies.value = initial;
+    const target = initial.find(c => c.id === exactId(route.query.instance));
     if (target) {
       initialId.value = target.id;
       selectedCard.value = playerCardStore.getPlayerCard(target.modelId)
         ?? (await fetchCards()).find(card => card.id === target.modelId) ?? null;
     }
-    techniques.value = await TechniqueCardService.fetchCards(true, userId);
+    await refreshStock(userId);
   } catch (e) {
     console.error(e);
     error.value = "Impossible de charger la collection.";
@@ -111,7 +139,7 @@ watch(
     try {
       const read = ++inventoryRead;
       const userId = authStore.user.id;
-      const fresh = await appearances(userId);
+      const [fresh] = await Promise.all([appearances(userId), refreshStock(userId)]);
       if (read !== inventoryRead || userId !== authStore.user?.id) return;
       copies.value = fresh;
       if (selectedCard.value && !ownedCards.value.includes(selectedCard.value.id)) {
@@ -189,9 +217,11 @@ watch(
 
           <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 xl:grid-cols-8 gap-4 px-4">
             <template v-for="tech in techniques" :key="tech.id">
+              <div class="min-w-0">
               <TechniqueCard
                   :card="tech"
                   :calculate-is-owned="true" />
+              </div>
             </template>
           </div>
         </div>

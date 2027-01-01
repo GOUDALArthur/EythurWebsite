@@ -411,7 +411,8 @@ internal class PostgresMarketRelay(
     private val broker: MarketRealtimeBroker,
     private val pollMs: Int = 250,
     private val livenessMs: Long = 10_000L,
-    private val beforeReconnect: () -> Unit = {}
+    private val beforeReconnect: () -> Unit = {},
+    private val applicationName: String? = null
 ) {
     private val log = LoggerFactory.getLogger(javaClass)
     private val activeConnection = AtomicReference<Connection?>(null)
@@ -432,7 +433,14 @@ internal class PostgresMarketRelay(
                 try {
                     state.set(if (hasConnectedBefore) RelayState.RECONNECTING else RelayState.CONNECTING)
                     if (hasConnectedBefore) beforeReconnect()
-                    conn = DriverManager.getConnection(url, user, password)
+                    val props = java.util.Properties().apply {
+                        setProperty("user", user)
+                        setProperty("password", password)
+                        if (!applicationName.isNullOrBlank() && !url.contains("ApplicationName=", ignoreCase = true)) {
+                            setProperty("ApplicationName", applicationName)
+                        }
+                    }
+                    conn = DriverManager.getConnection(url, props)
                     conn.autoCommit = true
                     conn.createStatement().use { st ->
                         st.execute("LISTEN $MARKET_NOTIFY_CHANNEL")

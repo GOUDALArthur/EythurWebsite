@@ -20,3 +20,19 @@ export interface DebugTechnique {
     masteryLevel: number;
     masteryProgress: number;
 }
+
+export interface DebugCollectionItem {
+    cardId: number;
+    quantity: number;
+    condition?: string | null;
+}
+
+export interface DebugCollection {
+    id?: number;
+    version?: string;
+    name: string;
+    players: DebugCollectionItem[];
+    techniques: DebugCollectionItem[];
+    playerRewards: DebugCollectionItem[];
+    techniqueRewards: DebugCollectionItem[];
+}

@@ -49,7 +49,11 @@ internal abstract class MarketScenario {
         AND amount=current_price WHERE bid.user_id=u.user_id))""")
 
     protected fun scenario(block: Connection.() -> Unit) = MarketPostgresTest().database {
+        sql(File("src/test/resources/technique-11b.sql").readText())
         sql(File("src/test/resources/core.sql").readText())
+        sql(File("migrations/20261229120000_technique_stock.sql").readText())
+        sql(File("migrations/20261230120000_market_techniques_12c.sql").readText())
+        sql(File("migrations/20261230150000_market_settlement_scope_12c.sql").readText())
         sql("""DELETE FROM ad; UPDATE user_card SET is_locked=false WHERE id IN (21,22);
             INSERT INTO user_data(user_id,gold,badge) VALUES('$d',1000,0);
             UPDATE user_data SET gold=1000 WHERE user_id<>'$a'""")

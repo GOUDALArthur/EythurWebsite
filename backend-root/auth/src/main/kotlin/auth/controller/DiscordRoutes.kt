@@ -34,6 +34,13 @@ fun Route.discordRoutes(botToken: String) {
         get("/user/{userId}") {
             val userId = call.parameters["userId"] ?: return@get call.respond(HttpStatusCode.BadRequest, mapOf("error" to "ID manquant"))
 
+            if (botToken.isBlank()) {
+                return@get call.respond(
+                    HttpStatusCode.ServiceUnavailable,
+                    mapOf("error" to "Service Discord non configuré sur cet environnement")
+                )
+            }
+
             try {
                 val response = client.get("https://discord.com/api/v10/users/$userId") {
                     header(HttpHeaders.Authorization, "Bot ${botToken.trim()}")

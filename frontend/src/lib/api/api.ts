@@ -15,11 +15,22 @@ export class ApiError extends Error {
     }
 }
 
-export async function apiCall(endpoint: string, options: RequestInit = {}) {
+export async function apiCall(endpoint: string, options: RequestInit = {}, owner?: { id: string; version: number }) {
     const authStore = useAuthStore();
 
-    const { data }: any = await supabase.auth.getSession();
+    const version = owner?.version ?? authStore.accountVersion;
+    const current = () => version === authStore.accountVersion;
+    const check = () => {
+        if (owner !== undefined && (!current() || authStore.user?.id !== owner.id))
+            throw new ApiError('Compte modifié', 403, 'session_changed');
+    };
+    check();
+    const { data } = await supabase.auth.getSession();
     const token = data.session?.access_token;
+
+    check();
+    if (owner !== undefined && (!token || data.session?.user?.id !== owner.id))
+        throw new ApiError('Session incompatible', 403, 'session_changed');
 
     const headers = {
         'Content-Type': 'application/json',
@@ -33,10 +44,14 @@ export async function apiCall(endpoint: string, options: RequestInit = {}) {
     });
 
     if (response.status === 401) {
-        await authStore.signOut()
+        if (current() && token && authStore.session?.access_token === token) {
+            const latest = await supabase.auth.getSession();
+            if (current() && latest.data.session?.access_token === token) await authStore.signOut();
+        }
         throw new ApiError('Session expirée', 401, 'unauthorized')
     }
 
+    check();
     if (!response.ok) {
         const errorText = await response.text();
         let errorMessage = `Erreur système : ${errorText}`;
@@ -50,8 +65,11 @@ export async function apiCall(endpoint: string, options: RequestInit = {}) {
             } catch {}
         }
 
+        check();
         throw new ApiError(errorMessage, response.status, errorCode);
     }
 
-    return endpoint.startsWith('/inazuma/') ? parseInazuma(await response.text()) : response.json()
+    const result = endpoint.startsWith('/inazuma/') ? parseInazuma(await response.text()) : await response.json()
+    check();
+    return result;
 }

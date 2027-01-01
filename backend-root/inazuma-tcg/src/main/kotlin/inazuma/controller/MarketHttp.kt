@@ -27,6 +27,32 @@ internal fun JsonObject.optionalFlag(name: String): Boolean? {
     return (get(name) as? JsonPrimitive)?.takeUnless { it.isString }?.booleanOrNull ?: invalid()
 }
 
+internal fun JsonObject.cardsOrEmpty(requireLot: Boolean = true): List<Long> {
+    if ("cards" !in this) {
+        if (requireLot && "techniques" !in this) invalid()
+        return emptyList()
+    }
+    return (get("cards") as? JsonArray)?.map { it.text().positive() } ?: invalid()
+}
+
+internal fun JsonObject.techniquesOrEmpty(): List<Pair<Long, Long>> {
+    if ("techniques" !in this) return emptyList()
+    return (get("techniques") as? JsonArray)?.map {
+        val obj = it as? JsonObject ?: invalid()
+        if (obj.keys != setOf("techniqueCardId", "quantity")) invalid()
+        obj["techniqueCardId"]?.text().positive() to obj["quantity"]?.text().positive()
+    } ?: invalid()
+}
+
+internal fun JsonObject.techniqueWishesOrEmpty(): List<TechniqueWish> {
+    if ("techniqueWishes" !in this) return emptyList()
+    return (get("techniqueWishes") as? JsonArray)?.map {
+        val obj = it as? JsonObject ?: invalid()
+        if (obj.keys != setOf("techniqueCardId", "quantity")) invalid()
+        TechniqueWish(obj["techniqueCardId"]?.text().positive(), obj["quantity"]?.text().positive())
+    } ?: invalid()
+}
+
 internal suspend fun ApplicationCall.body(vararg fields: String): JsonObject {
     val parsed = try {
         Json.parseToJsonElement(receiveText()) as? JsonObject ?: invalid()

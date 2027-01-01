@@ -14,6 +14,7 @@ import org.jetbrains.exposed.sql.transactions.transaction
 import java.util.UUID
 
 sealed interface TechniqueLearningResult {
+    data object OperationConflict : TechniqueLearningResult
     data class Success(val learning: TechniqueLearningDTO) : TechniqueLearningResult
     data object Rejected : TechniqueLearningResult
     data object InsufficientTokens : TechniqueLearningResult
@@ -25,7 +26,8 @@ class UserCardService(
     private val techniqueCardRepository: TechniqueCardRepository,
     private val techniqueLearningRepository: TechniqueLearningRepository,
     private val userRepository: UserRepository,
-    private val techniqueLearningPricing: TechniqueLearningPricing
+    private val techniqueLearningPricing: TechniqueLearningPricing,
+    private val clock: (() -> java.time.Instant)? = null
 ) {
 
     private fun mapTechniquesToDto(
@@ -144,52 +146,67 @@ class UserCardService(
             cards.values.map { it.playerCard.id.value }.distinct().flatMap { findUserCardsByPlayerCardId(userUuid, it) }
         }
 
-    fun learnTechnique(userUuid: UUID, cardId: Long, techniqueCardId: Long): TechniqueLearningResult =
-        marketWrite(evolution = true) {
-            owners(listOf(userUuid))
-            val refs = references(listOf(cardId))
-            val user = userRepository.findByIdForUpdate(userUuid)
-                ?: return@marketWrite TechniqueLearningResult.Rejected
-            val userCard = userCardRepository.findUserCardById(userUuid, cardId, forUpdate = true)
-                ?: return@marketWrite TechniqueLearningResult.Rejected
-            if (userCard.isLocked) return@marketWrite TechniqueLearningResult.Rejected
-            val techniqueCard = techniqueCardRepository.findCardById(techniqueCardId)
-                ?: return@marketWrite TechniqueLearningResult.Rejected
+    fun learnTechnique(userUuid: UUID, cardId: Long, techniqueCardId: Long, operation: UUID = UUID.randomUUID()): TechniqueLearningResult =
+        try {
+            marketWrite(graph = true, clock = clock) {
+                owners(listOf(userUuid))
+                query("""SELECT card_id,player_instance,result FROM technique_spend
+                    WHERE user_id=? AND operation_id=?""", userUuid, operation) {
+                    if (it.getLong(1) != techniqueCardId || it.getLong(2) != cardId)
+                        TechniqueLearningResult.OperationConflict
+                    else TechniqueLearningResult.Success(kotlinx.serialization.json.Json.decodeFromString(
+                        TechniqueLearningDTO.serializer(), it.getString(3)))
+                }.singleOrNull()?.let { return@marketWrite it }
+                val refs = references(listOf(cardId), techniqueTargets = listOf(userUuid to setOf(techniqueCardId)))
+                val user = userRepository.findByIdForUpdate(userUuid)
+                    ?: return@marketWrite TechniqueLearningResult.Rejected
+                val userCard = userCardRepository.findUserCardById(userUuid, cardId, forUpdate = true)
+                    ?: return@marketWrite TechniqueLearningResult.Rejected
+                if (userCard.isLocked) return@marketWrite TechniqueLearningResult.Rejected
+                val techniqueCard = techniqueCardRepository.findCardById(techniqueCardId)
+                    ?: return@marketWrite TechniqueLearningResult.Rejected
 
-            val techniqueId = techniqueCard.technique.id.value
-            val availableTechniques = (userCard.playerCard.player.techniques.toList() +
-                userCard.playerCard.techniques.toList()).map { it.id.value }.toSet()
-            if (techniqueId !in availableTechniques) return@marketWrite TechniqueLearningResult.Rejected
+                val techniqueId = techniqueCard.technique.id.value
+                val availableTechniques = (userCard.playerCard.player.techniques.toList() +
+                    userCard.playerCard.techniques.toList()).map { it.id.value }.toSet()
+                if (techniqueId !in availableTechniques) return@marketWrite TechniqueLearningResult.Rejected
 
-            val currentLearning = techniqueLearningRepository.getTechniqueLearning(cardId, techniqueId)
-            if ((currentLearning?.masteryLevel ?: 0) >= 3) return@marketWrite TechniqueLearningResult.Rejected
-            val mastery = techniqueCard.technique.mastery
-            val tokenCost = techniqueLearningPricing.getTokenCost(mastery.id.value)
-            if (user.token < tokenCost) return@marketWrite TechniqueLearningResult.InsufficientTokens
-            if (!inventoryTechniqueService.useCard(userUuid, techniqueCardId)) {
-                return@marketWrite TechniqueLearningResult.Rejected
+                val currentLearning = techniqueLearningRepository.getTechniqueLearning(cardId, techniqueId)
+                if ((currentLearning?.masteryLevel ?: 0) >= 3) return@marketWrite TechniqueLearningResult.Rejected
+                val mastery = techniqueCard.technique.mastery
+                val tokenCost = techniqueLearningPricing.getTokenCost(mastery.id.value)
+                if (user.token < tokenCost) return@marketWrite TechniqueLearningResult.InsufficientTokens
+                if (!inventoryTechniqueService.useCard(this, userUuid, techniqueCardId)) {
+                    return@marketWrite TechniqueLearningResult.Rejected
+                }
+
+                val techniqueLearnt = if (currentLearning == null) {
+                    check(techniqueLearningRepository.insertTechniqueLearning(cardId, techniqueId))
+                    UserCardDTO.TechniqueLearntDTO(techniqueId, 1, 0)
+                } else {
+                    val threshold = if (currentLearning.masteryLevel == 1) mastery.stepOne else mastery.stepTwo
+                    val progress = currentLearning.masteryProgress + 1
+                    val shouldLevelUp = progress >= threshold
+                    val nextLevel = if (shouldLevelUp) currentLearning.masteryLevel + 1 else currentLearning.masteryLevel
+                    val nextProgress = if (shouldLevelUp) 0 else progress
+
+                    check(techniqueLearningRepository.updateTechniqueLearning(cardId, techniqueId, nextLevel, nextProgress))
+                    UserCardDTO.TechniqueLearntDTO(techniqueId, nextLevel, nextProgress)
+                }
+                refs.changed(this)
+                events += Invalidation("inventory", userUuid)
+                events += Invalidation("balance", userUuid)
+                refreshStatus(userCard)
+                val newTokenBalance = user.token - tokenCost
+                user.token = newTokenBalance
+                val receipt = TechniqueLearningDTO(techniqueLearnt, newTokenBalance)
+                ids("""INSERT INTO technique_spend(user_id,operation_id,card_id,player_instance,result)
+                    VALUES(?,?,?,?,?::jsonb) RETURNING card_id""", userUuid, operation, techniqueCardId, cardId,
+                    kotlinx.serialization.json.Json.encodeToString(TechniqueLearningDTO.serializer(), receipt)).single()
+                TechniqueLearningResult.Success(receipt)
             }
-
-            val techniqueLearnt = if (currentLearning == null) {
-                check(techniqueLearningRepository.insertTechniqueLearning(cardId, techniqueId))
-                UserCardDTO.TechniqueLearntDTO(techniqueId, 1, 0)
-            } else {
-                val threshold = if (currentLearning.masteryLevel == 1) mastery.stepOne else mastery.stepTwo
-                val progress = currentLearning.masteryProgress + 1
-                val shouldLevelUp = progress >= threshold
-                val nextLevel = if (shouldLevelUp) currentLearning.masteryLevel + 1 else currentLearning.masteryLevel
-                val nextProgress = if (shouldLevelUp) 0 else progress
-
-                check(techniqueLearningRepository.updateTechniqueLearning(cardId, techniqueId, nextLevel, nextProgress))
-                UserCardDTO.TechniqueLearntDTO(techniqueId, nextLevel, nextProgress)
-            }
-            refs.changed(this)
-            events += Invalidation("inventory", userUuid)
-            events += Invalidation("balance", userUuid)
-            refreshStatus(userCard)
-            val newTokenBalance = user.token - tokenCost
-            user.token = newTokenBalance
-            TechniqueLearningResult.Success(TechniqueLearningDTO(techniqueLearnt, newTokenBalance))
+        } catch (_: MarketConflict) {
+            TechniqueLearningResult.Rejected
         }
 
 }

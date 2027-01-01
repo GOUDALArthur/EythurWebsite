@@ -10,10 +10,14 @@ import java.util.UUID
 internal data class Publication(
     val cards: List<Long>, val startingPrice: Long, val reservePrice: Long,
     val durationMinutes: Long, val beginAt: Instant? = null,
-    val anonymous: Boolean = false, val autoReject: Boolean = true
+    val anonymous: Boolean = false, val autoReject: Boolean = true,
+    val techniques: List<Pair<Long, Long>> = emptyList()
 ) {
-    fun normalized() = buildJsonObject {
-        putJsonArray("cards") { cards.forEach { add(it.toString()) } }
+    fun normalized(canonicalCards: List<Long> = cards, canonicalTechs: List<TechniqueQty> = emptyList()) = buildJsonObject {
+        putJsonArray("cards") { canonicalCards.forEach { add(it.toString()) } }
+        if (canonicalTechs.isNotEmpty()) {
+            putJsonArray("techniques") { canonicalTechs.forEach { add(it.json()) } }
+        }
         put("startingPrice", startingPrice.toString())
         put("reservePrice", reservePrice.toString())
         put("durationMinutes", durationMinutes)
@@ -63,18 +67,36 @@ internal class AuctionService(
         }
     }
 
-    fun publish(actor: UUID, key: UUID, request: Publication) =
-        deadlines.guarded {
-            commands.execute(actor, key, "auction.publish", request.normalized()) {
-                val card = request.cards.singleOrNull() ?: throw MarketConflict("invalid_lot")
+    fun publish(actor: UUID, key: UUID, request: Publication): JsonObject {
+        val (canonicalCards, canonicalTechs) = if (request.techniques.isEmpty()) {
+            // Preserve exact legacy fingerprint/validation path for player-only auction requests.
+            request.cards to emptyList()
+        } else {
+            rules.aggregateLot(request.cards, request.techniques, maxUnits = 1)
+        }
+        return deadlines.guarded {
+            commands.execute(actor, key, "auction.publish", request.normalized(canonicalCards, canonicalTechs)) {
+                val (validCards, validTechs) = rules.aggregateLot(
+                    request.cards, request.techniques, maxUnits = 1
+                )
                 if (request.startingPrice <= 0 || request.reservePrice < request.startingPrice)
                     throw MarketConflict("invalid_price")
                 owners(listOf(actor))
-                references(request.cards)
+                val techModels = validTechs.mapTo(mutableSetOf()) { it.cardId }
+                references(validCards, techniqueTargets = if (techModels.isEmpty()) emptyList() else listOf(actor to techModels))
                 if (ids("SELECT 1 FROM user_data WHERE user_id=? FOR UPDATE", actor).isEmpty())
                     throw MarketConflict("missing_profile")
-                if (ids("SELECT id FROM user_card WHERE id=? AND user_id=? FOR UPDATE", card, actor).isEmpty())
-                    throw MarketConflict("unavailable")
+                if (validCards.isNotEmpty()) {
+                    val card = validCards.single()
+                    if (ids("SELECT id FROM user_card WHERE id=? AND user_id=? FOR UPDATE", card, actor).isEmpty())
+                        throw MarketConflict("unavailable")
+                }
+                if (validTechs.isNotEmpty()) {
+                    val techCardId = validTechs.single().cardId
+                    if (ids("SELECT id FROM technique_card WHERE id=? FOR SHARE", techCardId).isEmpty())
+                        throw MarketConflict("invalid_lot")
+                    lockTechniqueStocks(listOf(actor to techCardId))
+                }
                 val at = now()
                 val window = rules.publicationWindow(at, request.beginAt, request.durationMinutes)
                 val state = if (window.begin > at) AdState.SCHEDULED else AdState.ACTIVE
@@ -82,9 +104,10 @@ internal class AuctionService(
                     VALUES(?,?,?,?,?) RETURNING id""", actor, state.id, window.begin, window.end, request.anonymous).single()
                 ids("""INSERT INTO ad_auction(ad_id,starting_price,reserve_price,auto_reject)
                     VALUES(?,?,?,?) RETURNING ad_id""", id, request.startingPrice, request.reservePrice, request.autoReject).single()
-                cards.publish(this, id, actor, request.cards)
+                cards.publish(this, id, actor, validCards, validTechs)
             }
         }
+    }
 
     private fun mutate(actor: UUID, key: UUID, id: Long, version: Long, operation: String,
                        fields: JsonObjectBuilder.() -> Unit = {}, action: MarketTx.(Deadline, Auction) -> Unit): JsonObject {
@@ -103,6 +126,9 @@ internal class AuctionService(
                     action(root, auction)
                 }
             }
+        } catch (overflow: CapacityOverflowException) {
+            deadlines.recordManualCapacityIncident("MANUAL_AUCTION_ACCEPT", actor, overflow)
+            throw MarketConflict("capacity_exceeded")
         } catch (e: MarketConflict) {
             // A late command may have made this root private or removed it.
             if (e.code == "phase_changed") marketWrite(clock = clock) { visibleAuction(id, actor) }
@@ -118,6 +144,9 @@ internal class AuctionService(
             val at = root.effectiveAt
             if (root.state != AdState.ACTIVE || !root.window.open(at)) throw MarketConflict("closed")
             if (!auction.eligible(actor)) throw MarketConflict("ineligible")
+            if (auction.techniqueCardId != null) {
+                cards.checkReceptionCapacity(this, id, listOf(Triple(actor, auction.techniqueCardId, 1)), atSettlement = false)
+            }
             val minimum = auction.minimum(rules) ?: throw MarketConflict("price_limit")
             if (amount < minimum) throw MarketConflict("low_bid")
             val end = root.window.extended(at, rules).end
@@ -179,26 +208,36 @@ internal class AuctionService(
         val snap = captureAd(id)
         val distinctBidders = query("SELECT DISTINCT user_id FROM bid WHERE auction_id=?", id) { it.getObject(1, UUID::class.java) }
         if (leader != null) with(gold) { changeLeader(id, leader, null, sell = sell) }
-        val models = listOf(auction.model)
+        val noticeItems = if (auction.card != null) {
+            listOf(NoticeItem.player(auction.model!!, 1))
+        } else {
+            listOf(NoticeItem.technique(auction.techniqueCardId!!, 1))
+        }
+        val at = now()
         val event = UUID.randomUUID()
         if (sell) {
             checkNotNull(leader)
-            ids("""INSERT INTO auction_sale(player_card_id,price,is_foil,is_prismatic,is_full_art,is_upgraded,is_maxed,sold_at)
-                SELECT player_card_id,?,is_foil,is_prismatic,is_full_art,is_upgraded,is_maxed,?
-                FROM user_card WHERE id=? RETURNING id""", leader.amount, now(), auction.card).single()
-            cards.transfer(this, id, leader.buyer)
-            notices.record(this, event, leader.buyer, Outcome.AUCTION_WON, models, leader.amount)
-            notices.record(this, event, auction.seller, Outcome.AUCTION_SOLD, models, leader.amount)
+            if (auction.card != null) {
+                ids("""INSERT INTO auction_sale(player_card_id,price,is_foil,is_prismatic,is_full_art,is_upgraded,is_maxed,sold_at)
+                    SELECT player_card_id,?,is_foil,is_prismatic,is_full_art,is_upgraded,is_maxed,?
+                    FROM user_card WHERE id=? RETURNING id""", leader.amount, at, auction.card).single()
+            } else {
+                ids("""INSERT INTO auction_sale_technique(technique_card_id,quantity,price,sold_at)
+                    VALUES(?,1,?,?) RETURNING id""", auction.techniqueCardId!!, leader.amount, at).single()
+            }
+            cards.transfer(this, id, leader.buyer, at = at)
+            notices.recordTyped(this, event, leader.buyer, Outcome.AUCTION_WON, noticeItems, leader.amount)
+            notices.recordTyped(this, event, auction.seller, Outcome.AUCTION_SOLD, noticeItems, leader.amount)
         } else {
-            cards.unsold(this, id, cancelled)
+            cards.unsold(this, id, cancelled, at = at)
             if (cancelled) {
                 distinctBidders.forEach {
                     events += Invalidation("cancelled", it, id)
                     signals += MarketRealtimeSignal("toast", "PRIVATE", recipients = setOf(it), adId = id, adType = MarketType.AUCTION.name, toastKind = "cancelled")
                 }
             } else {
-                notices.record(this, event, auction.seller, Outcome.AUCTION_UNSOLD, models, role = "SELLER")
-                leader?.let { notices.record(this, event, it.buyer, Outcome.AUCTION_UNSOLD, models, role = "BUYER") }
+                notices.recordTyped(this, event, auction.seller, Outcome.AUCTION_UNSOLD, noticeItems, role = "SELLER")
+                leader?.let { notices.recordTyped(this, event, it.buyer, Outcome.AUCTION_UNSOLD, noticeItems, role = "BUYER") }
             }
         }
         val wasPrivate = snap != null && !snap.isPublic

@@ -47,3 +47,10 @@ frontend/dist/
 
 ### Environment Files ###
 .env
+.env.local
+.env.*.local
+
+### Local Isolated Backend Configuration ###
+application-local.conf
+backend-root/site-backend/cors-local.conf
+local-bench.conf

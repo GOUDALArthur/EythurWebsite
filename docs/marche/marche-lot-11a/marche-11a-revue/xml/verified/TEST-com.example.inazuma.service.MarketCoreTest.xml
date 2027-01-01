@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.inazuma.service.MarketCoreTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-12-28T19:39:48.546Z" hostname="&lt;LOCAL_HOST&gt;" time="15.592">
+  <properties/>
+  <testcase name="acquisitionGuard" classname="com.example.inazuma.service.MarketCoreTest" time="1.388"/>
+  <testcase name="a1" classname="com.example.inazuma.service.MarketCoreTest" time="0.841"/>
+  <testcase name="a2" classname="com.example.inazuma.service.MarketCoreTest" time="0.843"/>
+  <testcase name="a3" classname="com.example.inazuma.service.MarketCoreTest" time="1.072"/>
+  <testcase name="a4" classname="com.example.inazuma.service.MarketCoreTest" time="1.31"/>
+  <testcase name="b1" classname="com.example.inazuma.service.MarketCoreTest" time="1.075"/>
+  <testcase name="b2" classname="com.example.inazuma.service.MarketCoreTest" time="0.925"/>
+  <testcase name="b3" classname="com.example.inazuma.service.MarketCoreTest" time="0.986"/>
+  <testcase name="b4" classname="com.example.inazuma.service.MarketCoreTest" time="0.975"/>
+  <testcase name="b5" classname="com.example.inazuma.service.MarketCoreTest" time="1.002"/>
+  <testcase name="c1" classname="com.example.inazuma.service.MarketCoreTest" time="0.787"/>
+  <testcase name="c2" classname="com.example.inazuma.service.MarketCoreTest" time="0.946"/>
+  <testcase name="c3" classname="com.example.inazuma.service.MarketCoreTest" time="0.856"/>
+  <testcase name="c4" classname="com.example.inazuma.service.MarketCoreTest" time="0.867"/>
+  <testcase name="bidAtAdmission" classname="com.example.inazuma.service.MarketCoreTest" time="0.835"/>
+  <testcase name="outbidAndIntegrity" classname="com.example.inazuma.service.MarketCoreTest" time="0.881"/>
+  <system-out><![CDATA[shared=false global=false ops/s=1185 meanUs=209.70666666666665 p95Us=278 attempts=120
+shared=false global=true ops/s=957 meanUs=2004.0491666666667 p95Us=2985 attempts=120
+shared=true global=false ops/s=1094 meanUs=1719.6658333333332 p95Us=2579 attempts=120
+shared=true global=true ops/s=1047 meanUs=1859.1408333333331 p95Us=2727 attempts=120
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -17,11 +17,16 @@ export function validWish(w: MarketWish) {
 
 export function mergeWish(rows: MarketWish[], index: number, wish: MarketWish, limit: number) {
   const next = rows.filter((_, i) => i !== index);
-  if (!validWish(wish) || next.reduce((n, w) => n + Number(w.quantity), Number(wish.quantity)) > limit)
-    return null;
+  if (!validWish(wish)) return null;
   const i = next.findIndex((w) => w.modelId === wish.modelId && flags.every((k) => w[k] === wish[k]));
-  if (i < 0) next.push({ ...wish });
-  else next[i] = { ...wish, quantity: String(Number(next[i].quantity) + Number(wish.quantity)) };
+  if (i < 0) {
+    if (next.length >= limit) return null;
+    next.push({ ...wish });
+  } else {
+    const quantity = String(BigInt(next[i].quantity) + BigInt(wish.quantity));
+    if (!positive(quantity)) return null;
+    next[i] = { ...wish, quantity };
+  }
   return next;
 }
 
@@ -206,6 +211,14 @@ export function scheduleInputBounds(now: number, startLimitMinutes: number): { m
     }
   }
   return { min, max };
+}
+
+export function formatResaleDelay(ms: number): string {
+  const totalMinutes = Math.ceil(ms / 60_000);
+  const days = Math.floor(totalMinutes / 1440);
+  const hours = Math.floor(totalMinutes / 60) % 24;
+  const minutes = totalMinutes % 60;
+  return [days && `${days} j`, hours && `${hours} h`, minutes && `${minutes} min`].filter(Boolean).join(' ');
 }
 
 export const duration = (n: number) =>

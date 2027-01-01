@@ -10,7 +10,10 @@ import io.ktor.server.response.*
 import java.util.UUID
 
 fun Application.configureSecurity() {
-    val jwtSecret = environment.config.property("jwt.secret").getString().trim()
+    val jwtSecret = environment.config.propertyOrNull("jwt.secret")?.getString()?.trim().orEmpty()
+    if (jwtSecret.isEmpty()) {
+        throw IllegalStateException("Configuration incomplète : jwt.secret (AUTH_JWT_SECRET / LOCAL_JWT_SECRET) est obligatoire.")
+    }
 
     authentication {
         jwt("auth-jwt") {

@@ -1,17 +1,47 @@
 <script setup lang="ts">
-import { onBeforeUnmount, ref } from 'vue';
+import { onBeforeUnmount, ref, watch } from 'vue';
 import type { MarketWish } from '../types/market';
 import { formatExactAmount } from '../utils/market';
 import MarketCardThumb from './MarketCardThumb.vue';
 
-defineProps<{
+const props = defineProps<{
   wishes: MarketWish[];
+  techniqueWishes?: import('../types/market').MarketTechniqueQty[];
   placement?: 'top' | 'bottom';
 }>();
 
 const open = ref(false);
 const pinnedByClick = ref(false);
 const rootEl = ref<HTMLElement | null>(null);
+const popover = ref<HTMLElement | null>(null);
+
+function positionPopover() {
+  if (!rootEl.value || !popover.value) return;
+  const anchor = rootEl.value.getBoundingClientRect();
+  const panel = popover.value;
+  const above = anchor.top - 20;
+  const below = window.innerHeight - anchor.bottom - 20;
+  const preferBelow = props.placement === 'bottom';
+  const fits = panel.scrollHeight + 2 <= (preferBelow ? below : above);
+  const bottom = fits ? preferBelow : below > above;
+  const left = Math.max(12, Math.min(anchor.left, document.documentElement.clientWidth - panel.offsetWidth - 12));
+  panel.style.left = (left - anchor.left) + 'px';
+  panel.style.top = bottom ? 'calc(100% + 8px)' : 'auto';
+  panel.style.bottom = bottom ? 'auto' : 'calc(100% + 8px)';
+  panel.style.maxHeight = Math.max(0, bottom ? below : above) + 'px';
+}
+
+watch(open, (visible, _, onCleanup) => {
+  if (!visible) return;
+  positionPopover();
+  window.addEventListener('resize', positionPopover);
+  window.addEventListener('scroll', positionPopover, true);
+  onCleanup(() => {
+    window.removeEventListener('resize', positionPopover);
+    window.removeEventListener('scroll', positionPopover, true);
+  });
+}, { flush: 'post' });
+
 let closeTimer: ReturnType<typeof setTimeout> | null = null;
 
 function cancelClose() {
@@ -123,20 +153,37 @@ function showQuantity(qty: string): boolean {
 
     <div
       v-if="open"
+      ref="popover"
       role="region"
       aria-label="Souhaits d'échange"
       data-market-popover-open="true"
-      class="wishes-popover absolute left-0 z-[120] min-w-[210px] max-w-[min(340px,calc(100vw-2rem))] rounded-2xl border border-purple-400/60 bg-gray-900/95 p-3 shadow-2xl backdrop-blur-md"
-      :class="placement === 'bottom' ? 'top-full mt-2' : 'bottom-full mb-2'"
+      class="wishes-popover absolute z-[120] w-max max-w-[min(560px,calc(100vw-24px))] overflow-y-auto rounded-2xl border border-purple-400/60 bg-gray-900/95 p-4 shadow-2xl backdrop-blur-md"
       @pointerenter="handleEnter"
       @pointerleave="scheduleClose"
       @click.stop
     >
-      <div class="flex flex-wrap justify-start gap-3">
+      <div class="flex flex-wrap justify-center gap-4">
+        <div
+          v-for="t in techniqueWishes"
+          :key="'T:' + t.techniqueCardId"
+          class="flex w-[min(160px,calc(50vw-42px))] flex-col items-center gap-2"
+        >
+          <MarketCardThumb
+            :model-id="t.techniqueCardId"
+            :technique-card-id="t.techniqueCardId"
+            disable-hover
+          />
+          <div
+            v-if="showQuantity(t.quantity)"
+            class="max-w-full rounded-full border border-black bg-white px-2.5 py-0.5 shadow-sm"
+          >
+            <span class="block break-all text-center font-mono text-xs font-bold text-gray-900 tabular-nums">x{{ formatExactAmount(t.quantity) }}</span>
+          </div>
+        </div>
         <div
           v-for="(wish, idx) in wishes"
           :key="`${wish.modelId}-${idx}`"
-          class="flex flex-col items-center gap-1.5"
+          class="flex w-[min(160px,calc(50vw-42px))] flex-col items-center gap-2"
         >
           <MarketCardThumb
             :model-id="wish.modelId"
@@ -146,13 +193,13 @@ function showQuantity(qty: string): boolean {
             :is-upgraded="wish.isUpgraded"
             :is-maxed="wish.isMaxed"
             :is-wish="true"
-            :mini="true"
+            disable-hover
           />
           <div
             v-if="showQuantity(wish.quantity)"
-            class="rounded-full border border-black bg-white px-2.5 py-0.5 shadow-sm"
+            class="max-w-full rounded-full border border-black bg-white px-2.5 py-0.5 shadow-sm"
           >
-            <span class="text-xs font-bold text-gray-900">x{{ formatExactAmount(wish.quantity) }}</span>
+            <span class="block break-all text-center font-mono text-xs font-bold text-gray-900 tabular-nums">x{{ formatExactAmount(wish.quantity) }}</span>
           </div>
         </div>
       </div>

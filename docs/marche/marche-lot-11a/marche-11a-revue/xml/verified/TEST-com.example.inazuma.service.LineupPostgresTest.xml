@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.inazuma.service.LineupPostgresTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-28T19:39:47.056Z" hostname="&lt;LOCAL_HOST&gt;" time="1.483">
+  <properties/>
+  <testcase name="lifecycle" classname="com.example.inazuma.service.LineupPostgresTest" time="1.483"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

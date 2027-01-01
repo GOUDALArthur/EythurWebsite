@@ -7,6 +7,15 @@ function detectInitialTouchMode(): boolean {
 }
 
 const marketTouchMode = ref<boolean>(detectInitialTouchMode());
+// Scale the title, portrait and stats together from a 168 x 224 layout.
+const cardSizes = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver((entries) => {
+  for (const { target, contentRect } of entries) {
+    if (target instanceof HTMLElement && contentRect.width > 0) {
+      target.style.setProperty('--card-scale', String(contentRect.width / 168));
+    }
+  }
+});
+
 let activeThumbInstances = 0;
 let mediaQueryList: MediaQueryList | null = null;
 
@@ -57,6 +66,8 @@ function releasePointerModeListeners() {
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted } from 'vue';
 import { useMarketStore } from '../stores/marketStore';
+import { formatExactAmount } from '../utils/market';
+import TechniqueCard from './TechniqueCard.vue';
 import BadgeMax from './BadgeMax.vue';
 import BadgeUpgrade from './BadgeUpgrade.vue';
 import PlayerCardBasic from './PlayerCardBasic.vue';
@@ -65,6 +76,8 @@ import PlayerCardFullArt from './PlayerCardFullArt.vue';
 const props = withDefaults(
   defineProps<{
     modelId: string;
+    techniqueCardId?: string;
+    quantity?: string;
     isFoil?: boolean;
     isPrismatic?: boolean;
     isFullArt?: boolean;
@@ -97,6 +110,7 @@ let lazyObserver: IntersectionObserver | null = null;
 
 onMounted(() => {
   retainPointerModeListeners();
+  if (thumbEl.value && !props.mini && !props.detailed) cardSizes?.observe(thumbEl.value);
   if (visualReady.value || !thumbEl.value || typeof IntersectionObserver === 'undefined') {
     visualReady.value = true;
     return;
@@ -120,12 +134,19 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
+  if (thumbEl.value) cardSizes?.unobserve(thumbEl.value);
   releasePointerModeListeners();
   lazyObserver?.disconnect();
   lazyObserver = null;
 });
 
 const effectiveDisableHover = computed(() => props.disableHover || marketTouchMode.value);
+
+const technique = computed(() => {
+  const m = props.techniqueCardId && marketStore.techniqueModelsById.get(props.techniqueCardId);
+  return m ? { ...m, id: Number(m.id), techniqueId: Number(m.techniqueId), rarityId: Number(m.rarityId),
+    quantityHeld: 0, quantityObtained: 0 } : null;
+});
 
 const rendered = computed(() =>
   marketStore.toRenderedCard(props.modelId, {
@@ -144,14 +165,19 @@ const showMaxBadge = computed(() => props.isMaxed);
 <template>
   <div
     ref="thumbEl"
-    class="market-card-thumb relative aspect-[3/4] w-full select-none"
+    class="market-card-thumb relative aspect-[3/4] w-full shrink-0 self-start select-none"
     :class="{
       'market-card-thumb--mini': mini,
       'market-card-thumb--hoverable': !mini && !effectiveDisableHover,
     }"
   >
+    <template v-if="techniqueCardId">
+      <TechniqueCard v-if="technique" :card="technique" :disable-hover="mini || effectiveDisableHover" class="h-full w-full" />
+      <span v-else>Technique #{{ techniqueCardId }}</span>
+      <span v-if="quantity && quantity !== '1'" class="absolute bottom-1 right-1 z-[65] pointer-events-none rounded-full bg-gray-950 px-2 py-0.5 font-mono font-bold text-white ring-1 ring-white/40" :class="mini ? 'text-xs' : 'text-sm'">×{{ formatExactAmount(quantity) }}</span>
+    </template>
     <div
-      v-if="!rendered"
+      v-else-if="!rendered"
       class="flex h-full w-full items-center justify-center rounded-lg border border-gray-700 bg-gray-800 text-xs font-semibold text-gray-300"
     >
       #{{ modelId }}
@@ -174,19 +200,20 @@ const showMaxBadge = computed(() => props.isMaxed);
       />
     </div>
 
-    <component
-      v-else
-      :is="rendered.isFullArt ? PlayerCardFullArt : PlayerCardBasic"
-      :card="rendered"
-      :is-owned="true"
-      :detailed="detailed"
-      :disable-hover="effectiveDisableHover"
-      class="h-full w-full"
-    />
+    <div v-else class="absolute inset-0" style="zoom: var(--card-scale, 1)">
+      <component
+        :is="rendered.isFullArt ? PlayerCardFullArt : PlayerCardBasic"
+        :card="rendered"
+        :is-owned="true"
+        :detailed="detailed"
+        :disable-hover="effectiveDisableHover"
+        class="h-full w-full"
+      />
+    </div>
 
     <!-- Status badges in top-right corner, cleanly above own card (z-49) and isolated per card -->
     <div
-      v-if="showUpBadge || showMaxBadge"
+      v-if="!techniqueCardId && (showUpBadge || showMaxBadge)"
       class="market-badge-overlay pointer-events-none absolute -right-2 -top-2 z-[60] flex items-center"
       aria-hidden="true"
     >
@@ -213,13 +240,12 @@ const showMaxBadge = computed(() => props.isMaxed);
 
 .market-card-thumb--mini {
   width: 78px;
-  height: 104px;
 }
 
 .mini-card-shell {
   position: relative;
-  width: 78px;
-  height: 104px;
+  width: 100%;
+  height: 100%;
   overflow: visible;
   pointer-events: none;
 }

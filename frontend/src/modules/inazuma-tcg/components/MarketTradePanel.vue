@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { techniquePreviews } from '../utils/market';
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { useMarketStore } from '../stores/marketStore';
 import type { TradeDetailResponse, TradeOfferDetail } from '../types/market';
@@ -265,6 +266,7 @@ function handleEditorSubmit(payload: {
   offerId?: string;
   offerVersion?: string;
   cards: string[];
+  techniques: import('../types/market').MarketTechniqueQty[];
   anonymous: boolean;
 }) {
   if (actionsDisabled.value) return;
@@ -284,6 +286,7 @@ function handleEditorSubmit(payload: {
       return {
         version: payload.version,
         cards: payload.cards,
+        ...(payload.techniques.length ? { techniques: payload.techniques } : {}),
         anonymous: payload.anonymous,
       };
     });
@@ -308,6 +311,7 @@ function handleEditorSubmit(payload: {
         version: payload.version,
         offerVersion,
         cards: payload.cards,
+        ...(payload.techniques.length ? { techniques: payload.techniques } : {}),
         anonymous: payload.anonymous,
       };
     });
@@ -603,8 +607,8 @@ defineExpose({
       <template #title>Accepter cet échange ?</template>
       <div class="space-y-3">
         <MarketTradeLotComparison
-          :given-cards="detail.cards"
-          :received-cards="confirmAccept.offer.cards"
+          :given-cards="[...detail.cards, ...techniquePreviews(detail.techniques)]"
+          :received-cards="[...confirmAccept.offer.cards, ...techniquePreviews(confirmAccept.offer.techniques)]"
           given-title="Vous cédez"
           received-title="Vous recevez"
         />

@@ -1,5 +1,7 @@
 package com.example.inazuma.controller
 
+import com.example.inazuma.dto.DebugCollectionDTO
+import com.example.inazuma.service.DebugCollections
 import com.example.inazuma.dto.DebugAccessDTO
 import com.example.inazuma.dto.DebugCurrencyDTO
 import com.example.inazuma.dto.DebugMasteryDTO
@@ -24,6 +26,19 @@ fun Route.debugRoutes(service: DebugService, isAdmin: (UUID) -> Boolean) {
 
         get {
             call.withDebugAccess(isAdmin) { call.respond(service.getState(it)) }
+        }
+        get("/collections") {
+            call.withDebugAccess(isAdmin) { call.respond(DebugCollections.list()) }
+        }
+        post("/collections") {
+            call.withDebugAccess(isAdmin) {
+                call.respond(HttpStatusCode.Created, DebugCollections.save(null, call.receive<DebugCollectionDTO>()))
+            }
+        }
+        put("/collections/{id}") {
+            call.withDebugAccess(isAdmin) {
+                call.respond(DebugCollections.save(call.debugId("id"), call.receive<DebugCollectionDTO>()))
+            }
         }
         get("/players/{cardId}/techniques") {
             call.withDebugAccess(isAdmin) { call.respond(service.getTechniques(it, call.debugId("cardId"))) }

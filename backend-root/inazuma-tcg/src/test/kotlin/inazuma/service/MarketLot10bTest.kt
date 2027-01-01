@@ -118,6 +118,9 @@ internal class MarketLot10bTest : MarketScenario() {
         val pricing = TechniqueLearningPricing(HoconApplicationConfig(
             com.typesafe.config.ConfigFactory.parseResources("technique-learning.conf").getConfig("inazuma.technique-learning")
         ))
+        val profileRules = InazumaProfileRules(HoconApplicationConfig(
+            com.typesafe.config.ConfigFactory.parseResources("profile.conf").getConfig("inazuma.profile")
+        ))
         val userCardService = UserCardService(
             userCardRepository, inventoryTechniqueService, techniqueCardRepository, techniqueLearningRepository,
             userRepository, pricing
@@ -153,7 +156,7 @@ internal class MarketLot10bTest : MarketScenario() {
                         cardStuffRoutes(cardStuffService = CardStuffService(cardRarityRepository))
                         debugRoutes(debugService, isAdmin = { false })
                         elementRoutes(elementService = ElementService(elementRepository))
-                        inazumaUserRoutes(userService = UserService(userRepository))
+                        inazumaUserRoutes(userService = UserService(userRepository, profileRules))
                         playerRoutes(playerService = PlayerService(playerRepository))
                         playerCardRoutes(playerCardService = PlayerCardService(playerCardRepository))
                         positionRoutes(positionService = PositionService(positionRepository))

@@ -3,6 +3,7 @@ package com.example.inazuma.service
 import com.auth0.jwt.JWT
 import com.auth0.jwt.algorithms.Algorithm
 import com.example.inazuma.controller.auctionRoutes
+import com.example.inazuma.controller.inazumaUserRoutes
 import com.example.inazuma.controller.lineupRoutes
 import com.example.inazuma.controller.marketQueryRoutes
 import com.example.inazuma.controller.marketRealtimeRoutes
@@ -123,6 +124,10 @@ internal class MarketRealtimeTest : MarketScenario() {
             users,
             TechniqueLearningPricing(HoconApplicationConfig(com.typesafe.config.ConfigFactory.parseResources("technique-learning.conf").getConfig("inazuma.technique-learning")))
         )
+        val profileRules = InazumaProfileRules(HoconApplicationConfig(
+            com.typesafe.config.ConfigFactory.parseResources("profile.conf").getConfig("inazuma.profile")
+        ))
+        val userService = UserService(users, profileRules)
         val server = embeddedServer(Netty, host = "127.0.0.1", port = 0) {
             intercept(ApplicationCallPipeline.Plugins) {
                 val origin = call.request.headers[HttpHeaders.Origin]
@@ -156,6 +161,7 @@ internal class MarketRealtimeTest : MarketScenario() {
                     tradeRoutes(trade, tradeDetail)
                     marketQueryRoutes(query)
                     marketRealtimeRoutes(broker, notices, brokerClock)
+                    inazumaUserRoutes(userService)
                     lineupRoutes(lineups)
                     userCardRoutes(uCardSvc, lineups)
                 }

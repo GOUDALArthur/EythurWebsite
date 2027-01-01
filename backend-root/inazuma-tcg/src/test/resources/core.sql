@@ -10,8 +10,6 @@ CREATE TABLE booster_guaranteed_card(booster_id bigint,card_rarity_id bigint,typ
 CREATE TABLE booster_team(booster_id bigint,team_id bigint);
 CREATE TABLE team(id bigint PRIMARY KEY,name text,logo text,is_real boolean);
 CREATE TABLE card_team(id_card bigint,id_team bigint,team_order smallint);
-CREATE TABLE technique_card(id bigint PRIMARY KEY,image_url text,is_available boolean,technique_id bigint,
-    rarity_id bigint,expansion_id bigint);
 ALTER TABLE technique ADD name text DEFAULT 'test',ADD description text DEFAULT '',ADD power int DEFAULT 1,
     ADD element_id bigint DEFAULT 1,ADD type_id bigint DEFAULT 1,ADD mastery_id bigint DEFAULT 1,
     ADD blockade boolean DEFAULT false,ADD long_shot boolean DEFAULT false,ADD chain boolean DEFAULT false;
@@ -48,7 +46,6 @@ INSERT INTO player_technique VALUES(1,1);
 CREATE TABLE technique_mastery(id bigint PRIMARY KEY, step_one int,step_two int);
 INSERT INTO technique_mastery VALUES(1,50,100);
 INSERT INTO technique_card VALUES(1,'test',true,1,1,1);
-CREATE TABLE inventory_technique(user_id uuid,card_id bigint,quantity_obtained int,quantity_held int,obtained_at timestamp);
 INSERT INTO inventory_technique VALUES('00000000-0000-0000-0000-000000000001',1,2,2,now());
 UPDATE player_card SET is_available=true WHERE id=5000000001;
 UPDATE user_card SET is_upgraded=true WHERE id IN (10,11);

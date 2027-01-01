@@ -1,5 +1,9 @@
-import type { TradeDetailResponse, TradeOfferDetail } from '../types/market';
-import type { MarketCopy, TradeCardBlockReason } from '../services/marketService';
+import type { MarketTechniqueQty, TradeDetailResponse, TradeOfferDetail } from '../types/market';
+import type {
+  MarketCopy,
+  TradeCardBlockReason,
+  TradeTechniqueBlockReason,
+} from '../services/marketService';
 import { classifyMutationPath, type PendingIntent } from './marketMutation';
 
 export type TradeOfferSectionState = 'VALIDATED' | 'REJECTED' | 'PENDING';
@@ -183,6 +187,60 @@ export function formatTradeCopyBlockReason(
   return { blocked: false, icon: 'none', tooltip: '' };
 }
 
+/**
+ * Formats a server-reported unavailability reason for a technique line in a trade offer.
+ * CRITICAL: Never reveals the seller's stock or cumulative count for CAPACITY.
+ */
+export function formatTradeTechniqueBlockReason(
+  serverBlock: TradeTechniqueBlockReason | undefined,
+): { blocked: boolean; message: string } {
+  if (serverBlock === 'CAPACITY') {
+    return {
+      blocked: true,
+      message: 'Cette quantité ne peut pas être reçue dans cet échange.',
+    };
+  }
+  if (serverBlock === 'INSUFFICIENT') {
+    return {
+      blocked: true,
+      message: 'Stock disponible insuffisant pour cette édition.',
+    };
+  }
+  if (serverBlock === 'INCOMPATIBLE') {
+    return {
+      blocked: true,
+      message: 'Cette édition figure déjà dans le lot adverse.',
+    };
+  }
+  return { blocked: false, message: '' };
+}
+
+const VALID_TECH_BLOCKS = new Set<TradeTechniqueBlockReason>([
+  'INSUFFICIENT',
+  'INCOMPATIBLE',
+  'CAPACITY',
+]);
+
+export function normalizeUnavailableTechniques(
+  raw: Record<string, TradeTechniqueBlockReason> | undefined | null,
+): Record<string, TradeTechniqueBlockReason> {
+  const result: Record<string, TradeTechniqueBlockReason> = {};
+  if (!raw || typeof raw !== 'object') return result;
+  for (const [key, value] of Object.entries(raw)) {
+    if (isValidDecimalId(key) && VALID_TECH_BLOCKS.has(value)) {
+      result[key] = value;
+    }
+  }
+  return result;
+}
+
+export function hasBlockedTechniqueRow(
+  rows: readonly MarketTechniqueQty[],
+  serverBlocks: Readonly<Record<string, TradeTechniqueBlockReason>>,
+): boolean {
+  return rows.some((row) => formatTradeTechniqueBlockReason(serverBlocks[row.techniqueCardId]).blocked);
+}
+
 export type TradeSubmitUnavailabilityReason =
   | 'ok'
   | 'busy'
@@ -194,6 +252,8 @@ export type TradeSubmitUnavailabilityReason =
   | 'empty'
   | 'over_limit'
   | 'copy_blocked'
+  | 'technique_invalid'
+  | 'technique_blocked'
   | 'checking'
   | 'check_error'
   | 'check_stale'
@@ -211,10 +271,15 @@ export function evaluateTradeOfferSubmit(params: {
   mode: 'create' | 'edit';
   detail: TradeDetailResponse;
   editingOffer: TradeOfferDetail | null;
+  techniqueUnits?: number;
+  techniqueKey?: string;
+  initialTechniqueKey?: string;
   selectedIds: readonly string[];
   initialIds: readonly string[];
   lotLimit: number;
   hasBlockedSelectedCopy: boolean;
+  hasInvalidTechniqueInput?: boolean;
+  hasServerBlockedTechnique?: boolean;
   exactCheckStatus: 'idle' | 'checking' | 'done' | 'error';
   exactCheckKey: string;
   exactCheckVersion: string;
@@ -228,10 +293,13 @@ export function evaluateTradeOfferSubmit(params: {
     mode,
     detail,
     editingOffer,
+    techniqueUnits = 0, techniqueKey = '', initialTechniqueKey = '',
     selectedIds,
     initialIds,
     lotLimit,
     hasBlockedSelectedCopy,
+    hasInvalidTechniqueInput = false,
+    hasServerBlockedTechnique = false,
     exactCheckStatus,
     exactCheckKey,
     exactCheckVersion,
@@ -264,24 +332,31 @@ export function evaluateTradeOfferSubmit(params: {
   }
 
   const normalized = normalizeCardIdSet(selectedIds);
-  if (normalized.length === 0) {
+  if (normalized.length + techniqueUnits === 0) {
     return { canSubmit: false, reason: 'empty', message: 'Sélectionnez au moins un exemplaire.' };
   }
-  if (normalized.length > lotLimit) {
+  if (normalized.length + techniqueUnits > lotLimit) {
     return {
       canSubmit: false,
       reason: 'over_limit',
       message: `Maximum ${lotLimit} exemplaires par proposition.`,
     };
   }
+  if (hasInvalidTechniqueInput) {
+    return {
+      canSubmit: false,
+      reason: 'technique_invalid',
+      message: 'Corrigez les quantités invalides avant d’envoyer.',
+    };
+  }
   if (hasBlockedSelectedCopy) {
     return {
       canSubmit: false,
       reason: 'copy_blocked',
-      message: 'Retirez les exemplaires indisponibles de votre sélection.',
+      message: 'Corrigez ou retirez les lignes indisponibles de votre sélection.',
     };
   }
-  if (mode === 'edit' && sameCardIdSet(normalized, initialIds)) {
+  if (mode === 'edit' && sameCardIdSet(normalized, initialIds) && techniqueKey === initialTechniqueKey) {
     return {
       canSubmit: false,
       reason: 'unchanged',
@@ -302,7 +377,7 @@ export function evaluateTradeOfferSubmit(params: {
       message: 'Impossible de vérifier votre sélection. Réessayez.',
     };
   }
-  const currentKey = normalized.join(',');
+  const currentKey = normalized.join(',') + techniqueKey;
   if (
     exactCheckStatus !== 'done' ||
     exactCheckKey !== currentKey ||
@@ -319,6 +394,13 @@ export function evaluateTradeOfferSubmit(params: {
       canSubmit: false,
       reason: 'seller_lot_incompatible',
       message: 'Cet échange est impossible avec au moins un exemplaire du lot proposé.',
+    };
+  }
+  if (hasServerBlockedTechnique) {
+    return {
+      canSubmit: false,
+      reason: 'technique_blocked',
+      message: 'Corrigez ou retirez les techniques indisponibles de votre sélection.',
     };
   }
   if (previouslyRejected) {

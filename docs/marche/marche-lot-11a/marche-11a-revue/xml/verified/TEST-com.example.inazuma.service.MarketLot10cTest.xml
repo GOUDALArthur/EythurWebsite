@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.inazuma.service.MarketLot10cTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-28T19:36:14.925Z" hostname="&lt;LOCAL_HOST&gt;" time="36.867">
+  <properties/>
+  <testcase name="c3AndC4ReadabilityTooltipsKeyboardTouchAndHome" classname="com.example.inazuma.service.MarketLot10cTest" time="22.981"/>
+  <testcase name="c1AndC2SearchSortThreePagesAndStableReturn" classname="com.example.inazuma.service.MarketLot10cTest" time="13.886"/>
+  <system-out><![CDATA[?[2m20:36:16?[22m ?[36m?[1m[vite]?[22m?[39m ?[90m?[2m(client)?[22m?[39m Re-optimizing dependencies because vite config has changed
+10C_C3_C4_OK
+
+?[2m20:36:39?[22m ?[36m?[1m[vite]?[22m?[39m ?[90m?[2m(client)?[22m?[39m Re-optimizing dependencies because vite config has changed
+C1_LAZY_BEFORE_SCROLL={"m101LoadedOnPage1Top":true,"m109LoadedBeforeScrollToBottomOfPage1":false,"m107LoadedBeforePage2":false,"m108LoadedBeforePage3":false,"imgElementsLazyAttrCount":{"totalImgs":11,"lazyImgs":0}}
+10C_C1_C2_OK
+
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

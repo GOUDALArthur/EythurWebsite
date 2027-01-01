@@ -26,3 +26,15 @@ data class UserDataDTO(
         )
     }
 }
+
+@Serializable
+data class UserProfileInitializationDTO(
+    val userId: String,
+    val lockedGold: Long,
+    val availableGold: Long,
+    val gold: Long,
+    val token: Long,
+    val badge: Long,
+    val createdAt: String,
+    val created: Boolean
+)

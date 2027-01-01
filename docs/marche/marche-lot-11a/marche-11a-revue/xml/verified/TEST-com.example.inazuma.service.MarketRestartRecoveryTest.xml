@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.inazuma.service.MarketRestartRecoveryTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-28T19:40:20.909Z" hostname="&lt;LOCAL_HOST&gt;" time="7.977">
+  <properties/>
+  <testcase name="b2RealProcessRestartRecoveryAcrossAllDeadlines" classname="com.example.inazuma.service.MarketRestartRecoveryTest" time="7.977"/>
+  <system-out><![CDATA[B2_PROC1_STOPPING pid=18596 port=53258 db=[datname=market_test_677ef3b6264d461c93f65518c63845b3 addr=127.0.0.1/32 port=55952 cluster=inazuma_market_disposable user=service_role postmaster=2026-12-28 20:35:06.124283+01] clock=2026-12-25T18:05:00Z ads=5
+B2_PROC1_STOPPED pid=18596 port=53258 confirmedClosed=true
+B2_PROC2_STARTED pid=14000 port=53272 db=[datname=market_test_677ef3b6264d461c93f65518c63845b3 addr=127.0.0.1/32 port=55952 cluster=inazuma_market_disposable user=service_role postmaster=2026-12-28 20:35:06.124283+01] clock=2026-12-25T20:00:00Z handler=[MarketDeadlines.start(Application)->sweep()->wake(id) + PostgresMarketRelay.start(Application)] pollMs=1000
+B2_PROC2_CATCHUP_DONE elapsedMs=318 clientRequestsSent=0
+B2_IDEMPOTENCY_AFTER_SUBSEQUENT_SWEEPS=OK
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
