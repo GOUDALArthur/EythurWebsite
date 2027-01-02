@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useLazyBackground } from '../composables/useLazyBackground';
 import { vCardLight } from '../utils/cardLight';
 import { computed } from "vue";
 import { useCardRarityStore } from "../stores/cardRarityStore";
@@ -6,7 +7,7 @@ import { useElementStore } from '../stores/elementStore';
 import { usePlayerStore } from '../stores/playerStore';
 import { usePositionStore } from "../stores/positionStore";
 import type { RenderedCard as PlayerCard } from '../utils/fusion';
-import { getImageUrl } from '../utils/imageHelper';
+import { getImageUrl, type ImageSize } from '../utils/imageHelper';
 
 const cardRarityStore = useCardRarityStore();
 const elementStore = useElementStore();
@@ -15,6 +16,8 @@ const playerStore = usePlayerStore();
 
 const props = withDefaults(defineProps<{
   card: PlayerCard,
+  imageSize?: ImageSize,
+  lazyBackground?: boolean,
   isOwned?: boolean,
   detailed?: boolean,
   disableHover?: boolean
@@ -22,6 +25,11 @@ const props = withDefaults(defineProps<{
   isOwned: true,
   disableHover: false
 });
+
+const { backgroundTarget, backgroundImage } = useLazyBackground(
+  () => getImageUrl(props.card.imageUrl, props.imageSize ?? (props.detailed ? 'large' : 'medium')),
+  () => props.lazyBackground
+);
 
 const player = computed(() => playerStore.getPlayer(props.card.playerId));
 const element = computed(() => {
@@ -50,7 +58,7 @@ const isOwned = computed(() => {
   </div>
 
   <div
-      v-else v-card-light
+      v-else v-card-light ref="backgroundTarget"
       class="card-frame aspect-[3/4] rounded-lg relative shadow-lg transition-all duration-300"
       :class="[
         { detailed, foil: card.isFoil, prism: card.isPrismatic, panorama: card.isFullArt },
@@ -65,7 +73,7 @@ const isOwned = computed(() => {
         isOwned ? (rarity ? `border-[3px] border-${rarity.colorClass}` : 'border-[3px] border-gray-400') : 'border border-gray-600'
       ]"
       :style="{
-        backgroundImage:`url('${getImageUrl(card.imageUrl)}')`,
+        backgroundImage,
         backgroundSize: 'cover',
         backgroundPosition: 'center'
       }"

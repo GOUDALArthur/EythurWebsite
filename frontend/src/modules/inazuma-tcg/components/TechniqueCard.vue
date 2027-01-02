@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useLazyBackground } from '../composables/useLazyBackground';
 import { vCardLight } from '../utils/cardLight';
 import { computed, ref, watch } from 'vue';
 import { useCardRarityStore } from "../stores/cardRarityStore";
@@ -6,7 +7,7 @@ import { useElementStore } from '../stores/elementStore';
 import { useTechniqueStore } from '../stores/techniqueStore';
 import { useTechniqueTypeStore } from '../stores/techniqueTypeStore';
 import type { TechniqueCard } from '../types/techniqueCard';
-import { getImageUrl } from '../utils/imageHelper';
+import { getImageUrl, type ImageSize } from '../utils/imageHelper';
 
 const cardRarityStore = useCardRarityStore();
 const elementStore = useElementStore();
@@ -15,9 +16,16 @@ const techniqueTypeStore = useTechniqueTypeStore();
 
 const props = defineProps<{
   card: TechniqueCard
+  imageSize?: ImageSize
+  lazyBackground?: boolean
   calculateIsOwned?: boolean | undefined,
   disableHover?: boolean
 }>();
+
+const { backgroundTarget, backgroundImage } = useLazyBackground(
+  () => getImageUrl(props.card.imageUrl, props.imageSize),
+  () => props.lazyBackground
+);
 
 const technique = computed(() => techniqueStore.getTechnique(props.card.techniqueId));
 const rarity = computed(() => cardRarityStore.getCardRarity(props.card.rarityId));
@@ -112,7 +120,7 @@ watch([titleRef, () => technique.value?.name], ([element], _, onCleanup) => {
   </div>
 
   <div
-    v-else v-card-light
+    v-else v-card-light ref="backgroundTarget"
     class="card-frame aspect-[3/4] rounded-lg relative shadow-lg transition-all duration-300"
     :class="[
       isOwned ? 'owned' : 'unowned cursor-default',
@@ -125,7 +133,7 @@ watch([titleRef, () => technique.value?.name], ([element], _, onCleanup) => {
         isOwned ? `border-3 border-${rarity.colorClass}` : 'border border-gray-600'
       ]"
       :style="{
-        '--card-bg': `url('${getImageUrl(card.imageUrl)}')`,
+        '--card-bg': backgroundImage,
         backgroundImage: 'var(--card-bg)',
         backgroundSize: 'cover',
         backgroundPosition: 'center'

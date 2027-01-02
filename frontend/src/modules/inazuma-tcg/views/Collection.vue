@@ -195,12 +195,16 @@ watch(
                 <PlayerCardBasic
                     v-if="!card.isFullArt"
                     :card="card"
+                    lazy-background
+                    image-size="medium"
                     :is-owned="ownedCards.includes(card.id)"
                     @click="openCardDetail(card)" />
 
                 <PlayerCardFullArt
                     v-else
                     :card="card"
+                    lazy-background
+                    image-size="large"
                     :is-owned="ownedCards.includes(card.id)"
                     @click="openCardDetail(card)" />
               </template>
@@ -220,6 +224,8 @@ watch(
               <div class="min-w-0">
               <TechniqueCard
                   :card="tech"
+                  lazy-background
+                  image-size="medium"
                   :calculate-is-owned="true" />
               </div>
             </template>
